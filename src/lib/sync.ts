@@ -104,7 +104,8 @@ async function syncOnce() {
   syncStatus.value = 'syncing'
   try {
     const remote = await pull(keys)
-    if (remote && remote.at !== ls.get(AT_KEY)) applyBackup(remote, 'merge')
+    if (remote && remote.at !== ls.get(AT_KEY) && applyBackup(remote, 'merge'))
+      window.dispatchEvent(new Event('nihongo-synced'))
     const local = collect()
     if (fp(local) !== lastPushed || !remote) {
       await push(keys, local)
@@ -136,15 +137,20 @@ export function syncNow(): Promise<void> {
   return running
 }
 
-/** Called after every saved answer / finished test; debounced. */
-export function requestSync() {
+/**
+ * After every save; debounced. `now` for the moments that matter (a finished
+ * test): upload at once, so closing the phone on the train loses nothing.
+ */
+export function requestSync(now = false) {
   if (!keys) return
   clearTimeout(timer)
-  timer = setTimeout(() => void syncNow(), 2500)
+  if (now) void syncNow()
+  else timer = setTimeout(() => void syncNow(), 2500)
 }
 
+// Leaving the tab (screen lock, app switch) flushes pending changes; coming back pulls.
 const onWake = () => {
-  if (keys && document.visibilityState !== 'hidden') void syncNow()
+  if (keys) void syncNow()
 }
 
 /** Client-only, once at app start. */

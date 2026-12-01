@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Flame, Play, Trophy } from 'lucide-vue-next'
 
+import ActivityStreak from '@/components/ActivityStreak.vue'
 import { summarize, type Summary } from '@/lib/dashboard'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
@@ -42,13 +43,19 @@ const S = {
   reading: ['Okuma (問題4・5) · dinleme', 'Reading (問題4・5) · listening'],
 }
 const sum = ref<Summary | null>(null)
-onMounted(() => {
+function refresh() {
   try {
     sum.value = summarize(localStorage)
   } catch {
     sum.value = summarize(null)
   }
+}
+// Read again after a cloud sync brought in progress from another device.
+onMounted(() => {
+  refresh()
+  window.addEventListener('nihongo-synced', refresh)
 })
+onBeforeUnmount(() => window.removeEventListener('nihongo-synced', refresh))
 const hasStats = computed(() => !!sum.value && (sum.value.finished > 0 || !!sum.value.resume))
 const pageTitle = (p: { title: string; en: { title: string } }) => (lang.value === 'en' ? p.en.title : p.title)
 const date = (iso: string) =>
@@ -57,6 +64,8 @@ const date = (iso: string) =>
 
 <template>
   <div class="grid gap-3">
+    <ActivityStreak v-if="sum" :activity="sum.activity" :streak="sum.streakDays" :tr="lang === 'tr'" />
+
     <!-- Continue -->
     <RouterLink
       v-if="sum?.resume"
@@ -135,6 +144,5 @@ const date = (iso: string) =>
         </li>
       </ul>
     </div>
-
   </div>
 </template>

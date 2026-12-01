@@ -181,6 +181,7 @@ export const HISTORY_CAP = 50
 export function addAttempt(key: string, a: Attempt) {
   // The last 50 runs are plenty to see a trend, and keep storage small.
   write(HISTORY(key), [...loadHistory(key), a].slice(-HISTORY_CAP))
+  requestSync(true) // a finished test goes up at once
 }
 export const clearHistory = (key: string) => write(HISTORY(key), null)
 
