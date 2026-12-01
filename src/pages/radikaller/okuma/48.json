@@ -12,12 +12,7 @@
       "reading": "ゆだん",
       "meaning_tr": "gaflet, dikkatsizlik",
       "sentence": "若いからと[[油断]]していたので、ショックでした。",
-      "options": [
-        "ゆだん",
-        "ゆうだん",
-        "ゆたん",
-        "あぶらだん"
-      ],
+      "options": ["ゆだん", "ゆうだん", "ゆたん", "あぶらだん"],
       "explain_tr": "油 ユ (kısa) + 断 ダン."
     },
     {
@@ -27,12 +22,7 @@
       "reading": "しんだん",
       "meaning_tr": "teşhis, kontrol",
       "sentence": "先月、会社の健康[[診断]]で、医者にお酒を控えたほうがいいと言われました。",
-      "options": [
-        "しんだん",
-        "しんたん",
-        "しんだい",
-        "じんだん"
-      ],
+      "options": ["しんだん", "しんたん", "しんだい", "じんだん"],
       "explain_tr": "診 シン + 断 ダン."
     },
     {
@@ -42,12 +32,7 @@
       "reading": "だんすい",
       "meaning_tr": "su kesintisi",
       "sentence": "家に帰ると、工事のためにマンションが[[断水]]していて、シャワーも使えませんでした。",
-      "options": [
-        "だんすい",
-        "たんすい",
-        "だんみず",
-        "だんずい"
-      ],
+      "options": ["だんすい", "たんすい", "だんみず", "だんずい"],
       "explain_tr": "断 ダン + 水 スイ (゛ yok)."
     },
     {
@@ -57,12 +42,7 @@
       "reading": "だんねん",
       "meaning_tr": "vazgeçme",
       "sentence": "運動のためにマラソン大会に出ようと思いましたが、足を痛めて[[断念]]しました。",
-      "options": [
-        "だんねん",
-        "たんねん",
-        "だんにん",
-        "だんねい"
-      ],
+      "options": ["だんねん", "たんねん", "だんにん", "だんねい"],
       "explain_tr": "念 ネン; 丹念 たんねん tuzak."
     },
     {
@@ -72,12 +52,7 @@
       "reading": "たつ",
       "meaning_tr": "kesmek, bırakmak",
       "sentence": "それで、しばらくお酒を[[断つ]]ことにしました。",
-      "options": [
-        "たつ",
-        "だつ",
-        "きる",
-        "ことつ"
-      ],
+      "options": ["たつ", "だつ", "きる", "ことつ"],
       "explain_tr": "酒を断つ = alkolü bırakmak; 断る ことわる ile karıştırma."
     },
     {
@@ -87,12 +62,7 @@
       "reading": "ことわって",
       "meaning_tr": "reddedip",
       "sentence": "友達に飲み会に誘われても、理由を話して[[ことわって]]います。",
-      "options": [
-        "断って",
-        "継って",
-        "新って",
-        "折って"
-      ],
+      "options": ["断って", "継って", "新って", "折って"],
       "explain_tr": "断る ことわる; 継・折 benzer görünür."
     },
     {
@@ -102,12 +72,7 @@
       "reading": "はんだん",
       "meaning_tr": "karar, yargı",
       "sentence": "信号が変わったと思って渡りましたが、私の[[はんだん]]が早すぎたのです。",
-      "options": [
-        "判断",
-        "半断",
-        "判段",
-        "反断"
-      ],
+      "options": ["判断", "半断", "判段", "反断"],
       "explain_tr": "判 ハン 'yargı'; 半・反 aynı ses."
     },
     {
@@ -117,12 +82,7 @@
       "reading": "おうだんほどう",
       "meaning_tr": "yaya geçidi",
       "sentence": "そのかわりに毎朝散歩をしていますが、ある朝、[[おうだんほどう]]で車にぶつかりそうになりました。",
-      "options": [
-        "横断歩道",
-        "黄断歩道",
-        "横段歩道",
-        "構断歩道"
-      ],
+      "options": ["横断歩道", "黄断歩道", "横段歩道", "構断歩道"],
       "explain_tr": "横 オウ 'yan'; 黄 aynı ses."
     },
     {
@@ -132,12 +92,7 @@
       "reading": "しんぶん",
       "meaning_tr": "gazete",
       "sentence": "[[しんぶん]]によると、工事は雨で一度中断したそうです。",
-      "options": [
-        "新聞",
-        "親聞",
-        "新問",
-        "新間"
-      ],
+      "options": ["新聞", "親聞", "新問", "新間"],
       "explain_tr": "新 (斤 radikali) + 聞 ブン."
     },
     {
@@ -147,12 +102,7 @@
       "reading": "ちゅうだん",
       "meaning_tr": "yarıda kesme",
       "sentence": "新聞によると、工事は雨で一度[[ちゅうだん]]したそうです。",
-      "options": [
-        "中断",
-        "中段",
-        "仲断",
-        "中談"
-      ],
+      "options": ["中断", "中段", "仲断", "中談"],
       "explain_tr": "断 'kesmek'; 段 'basamak'."
     },
     {
@@ -162,12 +112,7 @@
       "reading": "けつだん",
       "meaning_tr": "karar (kesin)",
       "sentence": "それでも、生活を変えたのは正しい（　　）だったと思います。",
-      "options": [
-        "決断",
-        "油断",
-        "診断",
-        "断水"
-      ],
+      "options": ["決断", "油断", "診断", "断水"],
       "explain_tr": "正しい決断 = doğru karar."
     },
     {
@@ -177,12 +122,7 @@
       "reading": "むだん",
       "meaning_tr": "izinsiz",
       "sentence": "工事の会社が住民に（　　）で予定を変えたので、みんな怒っていました。",
-      "options": [
-        "無断",
-        "油断",
-        "中断",
-        "判断"
-      ],
+      "options": ["無断", "油断", "中断", "判断"],
       "explain_tr": "無断で = izin almadan."
     },
     {
@@ -192,12 +132,7 @@
       "reading": "だんぜん",
       "meaning_tr": "kesinlikle, kat kat",
       "sentence": "お酒をやめてから、体の調子は（　　）よくなりました。",
-      "options": [
-        "断然",
-        "断念",
-        "断水",
-        "決断"
-      ],
+      "options": ["断然", "断念", "断水", "決断"],
       "explain_tr": "断然よくなる = kat kat iyileşmek."
     },
     {
@@ -207,12 +142,7 @@
       "reading": "しんせん",
       "meaning_tr": "taze",
       "sentence": "最近は野菜や果物など、（　　）な食べ物を買うようにしています。",
-      "options": [
-        "新鮮",
-        "新聞",
-        "新年",
-        "新型"
-      ],
+      "options": ["新鮮", "新聞", "新年", "新型"],
       "explain_tr": "新鮮な野菜 = taze sebze."
     },
     {
@@ -222,12 +152,7 @@
       "reading": "さいしん",
       "meaning_tr": "en yeni",
       "sentence": "スマホの（　　）のアプリで、毎日の歩数も記録しています。",
-      "options": [
-        "最新",
-        "新鮮",
-        "新人",
-        "新年"
-      ],
+      "options": ["最新", "新鮮", "新人", "新年"],
       "explain_tr": "最新のアプリ = en yeni uygulama."
     }
   ],

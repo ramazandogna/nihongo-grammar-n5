@@ -12,12 +12,7 @@
       "reading": "おおゆき",
       "meaning_tr": "yoğun kar",
       "sentence": "去年の冬、私の町に[[大雪]]が降った。",
-      "options": [
-        "おおゆき",
-        "おおせつ",
-        "だいせつ",
-        "おゆき"
-      ],
+      "options": ["おおゆき", "おおせつ", "だいせつ", "おゆき"],
       "explain_tr": "Hava durumu kelimesi: 大 おお + 雪 ゆき (kun)."
     },
     {
@@ -27,12 +22,7 @@
       "reading": "ゆきぐも",
       "meaning_tr": "kar bulutu",
       "sentence": "朝から空は暗い[[雪雲]]におおわれ、夜になると雷まで鳴り始めた。",
-      "options": [
-        "ゆきぐも",
-        "ゆきくも",
-        "せつうん",
-        "ゆきも"
-      ],
+      "options": ["ゆきぐも", "ゆきくも", "せつうん", "ゆきも"],
       "explain_tr": "雲 くも birleşikte ぐも olur (rendaku)."
     },
     {
@@ -42,12 +32,7 @@
       "reading": "じしん",
       "meaning_tr": "deprem",
       "sentence": "古いラジオに新しい電池を入れてつけると、近くで小さな[[地震]]もあったというニュースが流れた。",
-      "options": [
-        "じしん",
-        "ちしん",
-        "じじん",
-        "ちじん"
-      ],
+      "options": ["じしん", "ちしん", "じじん", "ちじん"],
       "explain_tr": "地 ジ + 震 シン."
     },
     {
@@ -57,12 +42,7 @@
       "reading": "ふんいき",
       "meaning_tr": "atmosfer",
       "sentence": "家族はろうそくの周りに集まり、いつもと違う不思議な[[雰囲気]]の中で話をした。",
-      "options": [
-        "ふんいき",
-        "ふいんき",
-        "ふんいけ",
-        "ぶんいき"
-      ],
+      "options": ["ふんいき", "ふいんき", "ふんいけ", "ぶんいき"],
       "explain_tr": "Sık yapılan hata ふいんき; doğrusu ふん・い・き."
     },
     {
@@ -72,12 +52,7 @@
       "reading": "でんせん",
       "meaning_tr": "elektrik teli",
       "sentence": "空には雲一つなく、[[電線]]に積もった雪がきらきら光っていた。",
-      "options": [
-        "でんせん",
-        "てんせん",
-        "でんせい",
-        "でんぜん"
-      ],
+      "options": ["でんせん", "てんせん", "でんせい", "でんぜん"],
       "explain_tr": "電 デン + 線 セン."
     },
     {
@@ -87,12 +62,7 @@
       "reading": "かみなり",
       "meaning_tr": "gök gürültüsü",
       "sentence": "朝から空は暗い雪雲におおわれ、夜になると[[かみなり]]まで鳴り始めた。",
-      "options": [
-        "雷",
-        "雪",
-        "電",
-        "霜"
-      ],
+      "options": ["雷", "雪", "電", "霜"],
       "explain_tr": "雨 + 田 = 雷 かみなり."
     },
     {
@@ -102,12 +72,7 @@
       "reading": "ていでん",
       "meaning_tr": "elektrik kesintisi",
       "sentence": "そして突然、[[ていでん]]になった。",
-      "options": [
-        "停電",
-        "低電",
-        "停雷",
-        "亭電"
-      ],
+      "options": ["停電", "低電", "停雷", "亭電"],
       "explain_tr": "停 (durmak) + 電; 低・亭 de テイ okunur."
     },
     {
@@ -117,12 +82,7 @@
       "reading": "ふるえた",
       "meaning_tr": "titredi",
       "sentence": "電気がつかないので、家の中は寒くて体が[[ふるえた]]。",
-      "options": [
-        "震えた",
-        "振えた",
-        "農えた",
-        "雲えた"
-      ],
+      "options": ["震えた", "振えた", "農えた", "雲えた"],
       "explain_tr": "震える (雨 radikali); 振る (sallamak) tuzaktır."
     },
     {
@@ -132,12 +92,7 @@
       "reading": "ゆきだるま",
       "meaning_tr": "kardan adam",
       "sentence": "次の朝、窓を開けると、外は一面の雪で、子供たちが[[ゆきだるま]]を作っていた。",
-      "options": [
-        "雪だるま",
-        "雷だるま",
-        "霜だるま",
-        "雲だるま"
-      ],
+      "options": ["雪だるま", "雷だるま", "霜だるま", "雲だるま"],
       "explain_tr": "ゆき = 雪 (雨 + ヨ)."
     },
     {
@@ -147,12 +102,7 @@
       "reading": "でんしゃ",
       "meaning_tr": "tren",
       "sentence": "その日は[[でんしゃ]]も止まっていたので、父は会社に電話で遅れると連絡した。",
-      "options": [
-        "電車",
-        "雷車",
-        "電単",
-        "雪車"
-      ],
+      "options": ["電車", "雷車", "電単", "雪車"],
       "explain_tr": "電 ile 雷 karıştırılmamalı."
     },
     {
@@ -162,12 +112,7 @@
       "reading": "でんき",
       "meaning_tr": "elektrik",
       "sentence": "（　　）がつかないので、家の中は寒くて体が震えた。",
-      "options": [
-        "電気",
-        "電池",
-        "電話",
-        "電車"
-      ],
+      "options": ["電気", "電池", "電話", "電車"],
       "explain_tr": "電気がつかない = ışık/elektrik yanmıyor."
     },
     {
@@ -177,12 +122,7 @@
       "reading": "でんち",
       "meaning_tr": "pil",
       "sentence": "古いラジオに新しい（　　）を入れてつけると、近くで小さな地震もあったというニュースが流れた。",
-      "options": [
-        "電池",
-        "電線",
-        "電車",
-        "電報"
-      ],
+      "options": ["電池", "電線", "電車", "電報"],
       "explain_tr": "Radyoya takılan şey → 電池."
     },
     {
@@ -192,12 +132,7 @@
       "reading": "ゆき",
       "meaning_tr": "kar",
       "sentence": "次の朝、窓を開けると、外は一面の（　　）で、子供たちが雪だるまを作っていた。",
-      "options": [
-        "雪",
-        "雲",
-        "雷",
-        "雨"
-      ],
+      "options": ["雪", "雲", "雷", "雨"],
       "explain_tr": "一面の雪 = her yer bembeyaz kar."
     },
     {
@@ -207,12 +142,7 @@
       "reading": "くも",
       "meaning_tr": "bulut",
       "sentence": "空には（　　）一つなく、電線に積もった雪がきらきら光っていた。",
-      "options": [
-        "雲",
-        "雪",
-        "雷",
-        "雨"
-      ],
+      "options": ["雲", "雪", "雷", "雨"],
       "explain_tr": "雲一つない = tek bulut yok."
     },
     {
@@ -222,12 +152,7 @@
       "reading": "でんわ",
       "meaning_tr": "telefon",
       "sentence": "その日は電車も止まっていたので、父は会社に（　　）で遅れると連絡した。",
-      "options": [
-        "電話",
-        "電線",
-        "電池",
-        "停電"
-      ],
+      "options": ["電話", "電線", "電池", "停電"],
       "explain_tr": "Geç kalacağını bildirmek → 電話で連絡."
     }
   ],

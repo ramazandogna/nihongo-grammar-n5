@@ -72,7 +72,12 @@ onMounted(() => requestAnimationFrame(() => (ready.value = true)))
     class="study-tabs bg-canvas/85 sticky top-[calc(3rem+1px)] z-10 -mx-4 px-4 py-2 backdrop-blur sm:mx-0 sm:px-0"
     :style="{ '--n': tabs.length, '--i': index }"
   >
-    <div role="tablist" class="surface rounded-card relative grid p-1" :class="ready ? 'is-ready' : ''" @keydown="onKey">
+    <div
+      role="tablist"
+      class="surface rounded-card relative grid p-1"
+      :class="ready ? 'is-ready' : ''"
+      @keydown="onKey"
+    >
       <span class="study-tabs-pill bg-primary rounded-control absolute inset-y-1 start-1" aria-hidden="true" />
       <button
         v-for="(t, i) in tabs"

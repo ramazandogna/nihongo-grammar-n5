@@ -12,12 +12,7 @@
       "reading": "けんしゅう",
       "meaning_tr": "eğitim, staj",
       "sentence": "四月に会社に入って、二週間の[[研修]]を受けた。",
-      "options": [
-        "けんしゅう",
-        "けんしゅ",
-        "げんしゅう",
-        "けんじゅう"
-      ],
+      "options": ["けんしゅう", "けんしゅ", "げんしゅう", "けんじゅう"],
       "explain_tr": "研 ケン + 修 シュウ (uzun)."
     },
     {
@@ -27,12 +22,7 @@
       "reading": "さとう",
       "meaning_tr": "şeker",
       "sentence": "[[砂糖]]を一グラム間違えるだけで、味が変わってしまうそうだ。",
-      "options": [
-        "さとう",
-        "さと",
-        "すなとう",
-        "さどう"
-      ],
+      "options": ["さとう", "さと", "すなとう", "さどう"],
       "explain_tr": "砂 サ + 糖 トウ (uzun); さどう = 茶道."
     },
     {
@@ -42,12 +32,7 @@
       "reading": "こうか",
       "meaning_tr": "madeni para",
       "sentence": "休み時間には、ホテルの自動販売機に[[硬貨]]を入れて飲み物を買った。",
-      "options": [
-        "こうか",
-        "こか",
-        "こうが",
-        "かたか"
-      ],
+      "options": ["こうか", "こか", "こうが", "かたか"],
       "explain_tr": "硬 コウ + 貨 カ; ゛ yok."
     },
     {
@@ -57,12 +42,7 @@
       "reading": "かくにん",
       "meaning_tr": "kontrol, teyit",
       "sentence": "作業の前には、必ず材料の量を[[確認]]しなければならない。",
-      "options": [
-        "かくにん",
-        "かくいん",
-        "かっにん",
-        "かくに"
-      ],
+      "options": ["かくにん", "かくいん", "かっにん", "かくに"],
       "explain_tr": "確 カク + 認 ニン."
     },
     {
@@ -72,12 +52,7 @@
       "reading": "すなはま",
       "meaning_tr": "kumsal",
       "sentence": "研修の場所は海の近くのホテルで、窓から[[砂浜]]が見えた。",
-      "options": [
-        "すなはま",
-        "すなばま",
-        "さひん",
-        "すなはん"
-      ],
+      "options": ["すなはま", "すなばま", "さひん", "すなはん"],
       "explain_tr": "Kun okunuş: 砂 すな + 浜 はま (゛ yok)."
     },
     {
@@ -87,12 +62,7 @@
       "reading": "けんきゅう",
       "meaning_tr": "araştırma",
       "sentence": "会社は食品の[[けんきゅう]]をしていて、私は新しいお菓子を作る部署に入った。",
-      "options": [
-        "研究",
-        "研空",
-        "妍究",
-        "研求"
-      ],
+      "options": ["研究", "研空", "妍究", "研求"],
       "explain_tr": "研 (石) + 究 araştırmak; 空/求 tuzak."
     },
     {
@@ -102,12 +72,7 @@
       "reading": "せいかく",
       "meaning_tr": "doğru, kesin",
       "sentence": "最初の日、先輩は「[[せいかく]]に量ることが一番大切だ」と言った。",
-      "options": [
-        "正確",
-        "性格",
-        "正格",
-        "生確"
-      ],
+      "options": ["正確", "性格", "正格", "生確"],
       "explain_tr": "性格 (karakter) de せいかく okunur; 'doğru ölçmek' → 正確."
     },
     {
@@ -117,12 +82,7 @@
       "reading": "やぶれて",
       "meaning_tr": "yırtılmış",
       "sentence": "ある日、材料の袋が[[やぶれて]]いて、床に粉が落ちていた。",
-      "options": [
-        "破れて",
-        "敗れて",
-        "被れて",
-        "波れて"
-      ],
+      "options": ["破れて", "敗れて", "被れて", "波れて"],
       "explain_tr": "敗れる (yenilmek) de やぶれる; torba için 破れる."
     },
     {
@@ -132,12 +92,7 @@
       "reading": "たしかめた",
       "meaning_tr": "kontrol ettim",
       "sentence": "先輩に言われて、ほかの袋も一つずつ[[たしかめた]]。",
-      "options": [
-        "確かめた",
-        "碓かめた",
-        "硬かめた",
-        "確がめた"
-      ],
+      "options": ["確かめた", "碓かめた", "硬かめた", "確がめた"],
       "explain_tr": "確 (石) kesin; 碓 benzer görünüş."
     },
     {
@@ -147,12 +102,7 @@
       "reading": "ほうせき",
       "meaning_tr": "mücevher",
       "sentence": "売店では、小さな[[ほうせき]]のアクセサリーも売っていた。",
-      "options": [
-        "宝石",
-        "宝右",
-        "宝岩",
-        "宝砂"
-      ],
+      "options": ["宝石", "宝右", "宝岩", "宝砂"],
       "explain_tr": "石 セキ taş; 右 çok benzer görünür."
     },
     {
@@ -162,12 +112,7 @@
       "reading": "たしか",
       "meaning_tr": "yanılmıyorsam",
       "sentence": "（　　）、来月にもう一度研修があると思う。",
-      "options": [
-        "確か",
-        "正確",
-        "確実",
-        "確認"
-      ],
+      "options": ["確か", "正確", "確実", "確認"],
       "explain_tr": "Cümle başında 確か、… = sanırım/yanılmıyorsam."
     },
     {
@@ -177,12 +122,7 @@
       "reading": "かたくて",
       "meaning_tr": "sert olup",
       "sentence": "昼に出たパンは（　　）食べにくかったが、みんなで笑いながら食べた。",
-      "options": [
-        "硬くて",
-        "柔らかくて",
-        "正確で",
-        "新鮮で"
-      ],
+      "options": ["硬くて", "柔らかくて", "正確で", "新鮮で"],
       "explain_tr": "食べにくい → 硬くて."
     },
     {
@@ -192,12 +132,7 @@
       "reading": "やぶる",
       "meaning_tr": "bozmak, çiğnemek",
       "sentence": "先輩は「約束の時間を（　　）人は信用されない」とよく言っていた。",
-      "options": [
-        "破る",
-        "守る",
-        "研ぐ",
-        "確かめる"
-      ],
+      "options": ["破る", "守る", "研ぐ", "確かめる"],
       "explain_tr": "約束を破る人は信用されない: sözünü tutmayan."
     },
     {
@@ -207,12 +142,7 @@
       "reading": "かくじつ",
       "meaning_tr": "kesin",
       "sentence": "新しい商品を（　　）に成功させるため、これからも勉強を続けたい。",
-      "options": [
-        "確実",
-        "硬貨",
-        "研究",
-        "砂浜"
-      ],
+      "options": ["確実", "硬貨", "研究", "砂浜"],
       "explain_tr": "確実に成功させる: kesin olarak başarmak."
     },
     {
@@ -222,12 +152,7 @@
       "reading": "せきゆ",
       "meaning_tr": "petrol",
       "sentence": "最近は（　　）の値段が上がって、材料費も高くなっているそうだ。",
-      "options": [
-        "石油",
-        "宝石",
-        "砂糖",
-        "硬貨"
-      ],
+      "options": ["石油", "宝石", "砂糖", "硬貨"],
       "explain_tr": "石油の値段が上がる: petrol fiyatı artmak."
     }
   ],

@@ -17,7 +17,16 @@ export interface LearnWord {
   /** Which reading of the kanji the word uses, e.g. "音 ビョウ". */
   used?: string
 }
-const { kanji, on, kun, meaning, words, learned, just = false, num } = defineProps<{
+const {
+  kanji,
+  on,
+  kun,
+  meaning,
+  words,
+  learned,
+  just = false,
+  num,
+} = defineProps<{
   id?: string
   kanji: string
   on: string[]
@@ -36,7 +45,12 @@ const emit = defineEmits<{ toggle: [] }>()
 function sealDot(n: number) {
   const a = (n / 6) * Math.PI * 2
   const colors = ['var(--color-positive)', 'var(--color-warning)', 'var(--color-primary)']
-  return { '--x': `${Math.cos(a) * 34}px`, '--y': `${Math.sin(a) * 34}px`, '--r': `${n * 60}deg`, background: colors[n % 3] }
+  return {
+    '--x': `${Math.cos(a) * 34}px`,
+    '--y': `${Math.sin(a) * 34}px`,
+    '--r': `${n * 60}deg`,
+    background: colors[n % 3],
+  }
 }
 </script>
 

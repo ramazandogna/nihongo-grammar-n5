@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { requestSync } from '@/lib/sync'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { BaseButton, BaseCard, SegmentedControl } from 'rei-kit'
 import { Check, ChevronLeft, ChevronRight, Clock, Flag, Headphones, RotateCcw, X } from 'lucide-vue-next'
@@ -185,6 +186,7 @@ function load(): exam.ExamState | null {
 function save() {
   try {
     if (sitting.value) localStorage.setItem(KEY.value, JSON.stringify(sitting.value))
+    requestSync()
     saved.value = sitting.value ? { ...sitting.value } : saved.value
   } catch {
     // Not kept; the sitting still works for this visit.

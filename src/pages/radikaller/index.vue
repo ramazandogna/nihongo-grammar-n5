@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ResumePrompt from '@/components/ResumePrompt.vue'
 import { requestSync } from '@/lib/sync'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Eye, Image, Lightbulb, MapPin, Puzzle, TriangleAlert, Volume2 } from 'lucide-vue-next'
@@ -399,6 +400,7 @@ function startOver(x: TestDef) {
 /* ── Pick up where the reader left off ──
    Storage is read after hydration, so the prerendered page stays the list. */
 const LAST_LESSON = 'nihongo-radikaller:lesson'
+const resume = ref<{ label: string; go: () => void } | null>(null)
 onMounted(() => {
   readStates()
   if (testId.value || leftOnPurpose()) return
@@ -408,13 +410,15 @@ onMounted(() => {
     .filter(({ st }) => st.open !== null)
     .sort((a, b) => b.st.at.localeCompare(a.st.at))[0]
   if (open) {
-    openTest(open.x.id)
+    resume.value = { label: title(open.x), go: () => openTest(open.x.id) }
     return
   }
   // …otherwise the last radical lesson that was open.
   try {
     const saved = localStorage.getItem(LAST_LESSON)
-    if (saved !== null && radicals[Number(saved)]) reading.value = Number(saved)
+    const i = Number(saved)
+    if (saved !== null && radicals[i])
+      resume.value = { label: `${i + 1}. ders · ${radicals[i]!.radical}`, go: () => (reading.value = i) }
   } catch {
     // No storage: start on the list.
   }
@@ -1116,6 +1120,7 @@ const itemLabel = (i: number) => {
 
     <!-- Home: learn list and tests -->
     <template v-else>
+      <ResumePrompt v-if="resume" :label="resume.label" @go="(resume.go(), (resume = null))" @dismiss="resume = null" />
       <section class="py-6 text-center">
         <p class="font-jp text-primary text-6xl leading-none" aria-hidden="true">部首</p>
         <p class="text-ink-soft mt-3">{{ u('lead')(radicals.length, all.length, wordCount) }}</p>

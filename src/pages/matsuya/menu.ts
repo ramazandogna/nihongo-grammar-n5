@@ -61,10 +61,20 @@ export const MENU_CATEGORIES: WordCategory[] = [
       W('牛めし', 'ぎゅうめし', 'gyūmeshi', 'sığır etli pilav kasesi (Matsuya’nın gyūdon’u)', 'みそ汁付'),
       W('ネギたま牛めし', 'ネギたまぎゅうめし', 'negitama gyūmeshi', 'yeşil soğan + yumurtalı gyūmeshi'),
       W('キムチ牛めし', 'キムチぎゅうめし', 'kimuchi gyūmeshi', 'kimchili gyūmeshi'),
-      W('おろしポン酢牛めし', 'おろしポンずぎゅうめし', 'oroshi ponzu gyūmeshi', 'rendelenmiş turp + ponzu soslu gyūmeshi'),
+      W(
+        'おろしポン酢牛めし',
+        'おろしポンずぎゅうめし',
+        'oroshi ponzu gyūmeshi',
+        'rendelenmiş turp + ponzu soslu gyūmeshi',
+      ),
       W('とろろ牛めし', 'とろろぎゅうめし', 'tororo gyūmeshi', 'rendelenmiş dağ patatesi (tororo) gyūmeshi'),
       W('牛皿', 'ぎゅうざら', 'gyūzara', 'pilavsız sığır eti tabağı'),
-      W('牛焼肉定食', 'ぎゅうやきにくていしょく', 'gyū yakiniku teishoku', 'ızgara sığır eti seti (pilav, çorba, salata)'),
+      W(
+        '牛焼肉定食',
+        'ぎゅうやきにくていしょく',
+        'gyū yakiniku teishoku',
+        'ızgara sığır eti seti (pilav, çorba, salata)',
+      ),
       W('カルビ焼肉定食', 'カルビやきにくていしょく', 'karubi yakiniku teishoku', 'ızgara kaburga eti seti'),
       W('豚焼肉定食', 'ぶたやきにくていしょく', 'buta yakiniku teishoku', 'ızgara domuz eti seti'),
       W('牛焼肉丼', 'ぎゅうやきにくどん', 'gyū yakiniku don', 'ızgara sığır eti kasesi'),
@@ -77,7 +87,12 @@ export const MENU_CATEGORIES: WordCategory[] = [
       W('ごろごろチキンカレー', 'ごろごろチキンカレー', 'gorogoro chikin karē', 'iri tavuk parçalı köri'),
       W('カレギュウ', 'カレギュウ', 'karegyū', 'köri + sığır eti bir arada'),
       W('朝定食', 'あさていしょく', 'asa teishoku', 'kahvaltı seti (sabah saatleri)'),
-      W('ソーセージエッグ定食', 'ソーセージエッグていしょく', 'sōsēji eggu teishoku', 'sosis + sahanda yumurta kahvaltısı'),
+      W(
+        'ソーセージエッグ定食',
+        'ソーセージエッグていしょく',
+        'sōsēji eggu teishoku',
+        'sosis + sahanda yumurta kahvaltısı',
+      ),
       W('焼鮭定食', 'やきざけていしょく', 'yakizake teishoku', 'ızgara somon seti'),
       W('納豆定食', 'なっとうていしょく', 'nattō teishoku', 'nattō seti'),
       W('玉子かけごはん', 'たまごかけごはん', 'tamago kake gohan', 'çiğ yumurtalı pilav (TKG)'),
@@ -146,7 +161,8 @@ export const MENU_CATEGORIES: WordCategory[] = [
 export const ONLINE_SLIPS: Slip[] = [
   {
     title: 'モバイルオーダー · 4{人分|にんぶん}',
-    setting: 'Mobil siparişten gelen paket fişi. Müşteri saatte gelip alacak. Her ürünün altındaki └ satırları o ürüne ait seçenekler.',
+    setting:
+      'Mobil siparişten gelen paket fişi. Müşteri saatte gelip alacak. Her ürünün altındaki └ satırları o ürüne ait seçenekler.',
     lines: [
       '【モバイルオーダー】　{受取番号|うけとりばんごう} M-0412',
       '{受取時間|うけとりじかん}　12:30　お{持|も}ち{帰|かえ}り',
