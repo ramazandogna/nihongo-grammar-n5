@@ -12,7 +12,12 @@
       "reading": "やちん",
       "meaning_tr": "kira",
       "sentence": "賃貸のアパートに住んでいるが、毎月の[[家賃]]は給料の三分の一ぐらいで、かなり大きな負担だ。",
-      "options": ["やちん", "やっちん", "やじん", "いえちん"],
+      "options": [
+        "やちん",
+        "やっちん",
+        "やじん",
+        "いえちん"
+      ],
       "explain_tr": "家 ヤ + 賃 チン; 'いえ' okunmaz, っ yok."
     },
     {
@@ -22,7 +27,12 @@
       "reading": "ふたん",
       "meaning_tr": "yük, külfet",
       "sentence": "賃貸のアパートに住んでいるが、毎月の家賃は給料の三分の一ぐらいで、かなり大きな[[負担]]だ。",
-      "options": ["ふたん", "ぶたん", "ふだん", "ふうたん"],
+      "options": [
+        "ふたん",
+        "ぶたん",
+        "ふだん",
+        "ふうたん"
+      ],
       "explain_tr": "負 フ + 担 タン; ゛ yok, uzun ünlü yok (ふだん = 普段)."
     },
     {
@@ -32,7 +42,12 @@
       "reading": "ちょきん",
       "meaning_tr": "birikim, para biriktirme",
       "sentence": "それでも、毎月少しずつ[[貯金]]することにした。",
-      "options": ["ちょきん", "ちょうきん", "ちょぎん", "ちょっきん"],
+      "options": [
+        "ちょきん",
+        "ちょうきん",
+        "ちょぎん",
+        "ちょっきん"
+      ],
       "explain_tr": "貯 チョ (kısa) + 金 キン; ゛ ve っ tuzağı."
     },
     {
@@ -42,7 +57,12 @@
       "reading": "ひよう",
       "meaning_tr": "masraf",
       "sentence": "先週、先輩に生活の[[費用]]について質問したら、いろいろ教えてくれた。",
-      "options": ["ひよう", "ひょう", "ひよ", "ひいよう"],
+      "options": [
+        "ひよう",
+        "ひょう",
+        "ひよ",
+        "ひいよう"
+      ],
       "explain_tr": "費 ヒ + 用 ヨウ; ひょう (表) ile karıştırma."
     },
     {
@@ -52,7 +72,12 @@
       "reading": "しつもん",
       "meaning_tr": "soru",
       "sentence": "先週、先輩に生活の費用について[[質問]]したら、いろいろ教えてくれた。",
-      "options": ["しつもん", "しちもん", "しつぶん", "しっもん"],
+      "options": [
+        "しつもん",
+        "しちもん",
+        "しつぶん",
+        "しっもん"
+      ],
       "explain_tr": "質 シツ + 問 モン."
     },
     {
@@ -62,7 +87,12 @@
       "reading": "さいふ",
       "meaning_tr": "cüzdan",
       "sentence": "先輩は「買い物の前に、まず[[さいふ]]の中を見るといい」と言った。",
-      "options": ["財布", "材布", "財希", "才布"],
+      "options": [
+        "財布",
+        "材布",
+        "財希",
+        "才布"
+      ],
       "explain_tr": "財 (貝) para ile ilgili; 材 (木) malzeme. 布 'bez'."
     },
     {
@@ -72,7 +102,12 @@
       "reading": "さんせい",
       "meaning_tr": "katılma, onaylama",
       "sentence": "私もその意見に[[さんせい]]だ。",
-      "options": ["賛成", "替成", "賛正", "質成"],
+      "options": [
+        "賛成",
+        "替成",
+        "賛正",
+        "質成"
+      ],
       "explain_tr": "賛 (貝) destek; 替 değiştirmek. 成 olmak."
     },
     {
@@ -82,7 +117,12 @@
       "reading": "ひんしつ",
       "meaning_tr": "kalite",
       "sentence": "また、安い物より[[ひんしつ]]のいい物を長く使うほうがいいそうだ。",
-      "options": ["品質", "品室", "品貨", "品資"],
+      "options": [
+        "品質",
+        "品室",
+        "品貨",
+        "品資"
+      ],
       "explain_tr": "質 シツ nitelik; 室 oda, aynı okunuş tuzağı."
     },
     {
@@ -92,7 +132,12 @@
       "reading": "せきにん",
       "meaning_tr": "sorumluluk",
       "sentence": "そのとき友達は私を強く責めることはしなかったが、自分の生活は自分で[[せきにん]]を持たなければならないと思った。",
-      "options": ["責任", "積任", "債任", "責仁"],
+      "options": [
+        "責任",
+        "積任",
+        "債任",
+        "責仁"
+      ],
       "explain_tr": "責 (貝) sorumluluk; 積 biriktirmek, aynı セキ."
     },
     {
@@ -102,7 +147,12 @@
       "reading": "かいひ",
       "meaning_tr": "aidat",
       "sentence": "ただ、サークルの[[かいひ]]を払うのを忘れて、友達に注意されたこともある。",
-      "options": ["会費", "会貴", "会賀", "会肥"],
+      "options": [
+        "会費",
+        "会貴",
+        "会賀",
+        "会肥"
+      ],
       "explain_tr": "費 ヒ masraf; 貴/賀 benzer görünen 貝'li kanjiler."
     },
     {
@@ -112,7 +162,12 @@
       "reading": "ちんたい",
       "meaning_tr": "kiralık",
       "sentence": "（　　）のアパートに住んでいるが、毎月の家賃は給料の三分の一ぐらいで、かなり大きな負担だ。",
-      "options": ["賃貸", "賃金", "運賃", "家賃"],
+      "options": [
+        "賃貸",
+        "賃金",
+        "運賃",
+        "家賃"
+      ],
       "explain_tr": "賃貸 kiralık; 賃金 ücret, 運賃 yol ücreti."
     },
     {
@@ -122,7 +177,12 @@
       "reading": "ばいばい",
       "meaning_tr": "alım satım",
       "sentence": "最近は個人同士で中古品を（　　）するアプリもあって、便利だ。",
-      "options": ["売買", "貯金", "費用", "賛成"],
+      "options": [
+        "売買",
+        "貯金",
+        "費用",
+        "賛成"
+      ],
       "explain_tr": "中古品を売買する: ikinci el eşya alıp satmak."
     },
     {
@@ -132,7 +192,12 @@
       "reading": "こうつうひ",
       "meaning_tr": "ulaşım masrafı",
       "sentence": "会社までの（　　）は会社が払ってくれるので、少し助かっている。",
-      "options": ["交通費", "会費", "学費", "家賃"],
+      "options": [
+        "交通費",
+        "会費",
+        "学費",
+        "家賃"
+      ],
       "explain_tr": "会社まで gidiş geliş masrafı → 交通費."
     },
     {
@@ -142,7 +207,12 @@
       "reading": "せめる",
       "meaning_tr": "suçlamak",
       "sentence": "そのとき友達は私を強く（　　）ことはしなかったが、自分の生活は自分で責任を持たなければならないと思った。",
-      "options": ["責める", "負ける", "貸す", "貯める"],
+      "options": [
+        "責める",
+        "負ける",
+        "貸す",
+        "貯める"
+      ],
       "explain_tr": "人を強く責める: birini sert suçlamak."
     },
     {
@@ -152,7 +222,12 @@
       "reading": "まけ",
       "meaning_tr": "yenilmek",
       "sentence": "お金の使い方で自分に（　　）ないように、これからも頑張りたい。",
-      "options": ["負け", "責め", "貸さ", "買わ"],
+      "options": [
+        "負け",
+        "責め",
+        "貸さ",
+        "買わ"
+      ],
       "explain_tr": "自分に負けない: kendine yenik düşmemek."
     }
   ],

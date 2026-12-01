@@ -40,21 +40,9 @@ export const LESSONS: Lesson[] = [
             jp: '{食|た}べながらおしゃべりしたり、ゲームをしたりして、{交流|こうりゅう}しましょう。{近|ちか}くの{大学|だいがく}の{学生|がくせい}もたくさん{来|き}ます。{生活便利|せいかつべんり}ガイドブックもプレゼント!!',
             tr: 'Yemek yerken sohbet edip oyun oynayarak kaynaşalım. Yakındaki üniversiteden de çok öğrenci geliyor. Günlük yaşam rehberi kitapçığı da hediye!',
           },
-          {
-            who: '',
-            jp: '{日時|にちじ}：◇{月|がつ}△{日|にち}（{土|ど}）10:30～14:00ごろ',
-            tr: 'Tarih ve saat: ◇ ay △ gün (cumartesi), 10:30 – yaklaşık 14:00',
-          },
-          {
-            who: '',
-            jp: '{場所|ばしょ}：さくら{公園|こうえん}（バーベキュー{広場|ひろば}）',
-            tr: 'Yer: Sakura Parkı (barbekü alanı)',
-          },
-          {
-            who: '',
-            jp: '{参加募集人数|さんかぼしゅうにんずう}：{先着|せんちゃく}50{名|めい}',
-            tr: 'Katılımcı sayısı: ilk gelen 50 kişi',
-          },
+          { who: '', jp: '{日時|にちじ}：◇{月|がつ}△{日|にち}（{土|ど}）10:30～14:00ごろ', tr: 'Tarih ve saat: ◇ ay △ gün (cumartesi), 10:30 – yaklaşık 14:00' },
+          { who: '', jp: '{場所|ばしょ}：さくら{公園|こうえん}（バーベキュー{広場|ひろば}）', tr: 'Yer: Sakura Parkı (barbekü alanı)' },
+          { who: '', jp: '{参加募集人数|さんかぼしゅうにんずう}：{先着|せんちゃく}50{名|めい}', tr: 'Katılımcı sayısı: ilk gelen 50 kişi' },
           { who: '', jp: '{参加費|さんかひ}：300{円|えん}', tr: 'Katılım ücreti: 300 yen' },
           {
             who: '',
@@ -62,17 +50,10 @@ export const LESSONS: Lesson[] = [
             tr: 'Başvuru: telefonla ya da derneğin danışma masasından başvurduktan sonra ücreti etkinlik günü ödeyin. Nerede oturursanız oturun katılabilirsiniz!',
           },
           { who: '', jp: '＊{雨天中止|うてんちゅうし}!!', tr: '* Yağmur yağarsa iptal!' },
-          {
-            who: '',
-            jp: 'たくさんの{人|ひと}に{来|き}て[[ほしい]]です！{待|ま}ってまーす!!',
-            tr: 'Çok kişinin gelmesini istiyoruz! Bekliyoruz!',
-          },
+          { who: '', jp: 'たくさんの{人|ひと}に{来|き}て[[ほしい]]です！{待|ま}ってまーす!!', tr: 'Çok kişinin gelmesini istiyoruz! Bekliyoruz!' },
         ],
         questions: [
-          {
-            q: 'パーティーはどこで{行|おこな}われますか。',
-            a: 'Sakura Parkı’nın barbekü alanında (さくら公園のバーベキュー広場)',
-          },
+          { q: 'パーティーはどこで{行|おこな}われますか。', a: 'Sakura Parkı’nın barbekü alanında (さくら公園のバーベキュー広場)' },
           { q: '{何時|なんじ}から{何時|なんじ}までですか。', a: '10:30’dan yaklaşık 14:00’e kadar' },
           { q: '{何人|なんにん}{参加|さんか}できますか。', a: 'İlk gelen 50 kişi (先着50名)' },
           { q: '{参加費|さんかひ}はいくらで、いつ{払|はら}いますか。', a: '300 yen; etkinlik günü (当日) ödenir' },
@@ -89,18 +70,9 @@ export const LESSONS: Lesson[] = [
           '<b>“~de (yer ya da durum)”</b> — で’nin resmî, yazı dili karşılığı (改まった表現). Afişte, haberde, konuşmada kullanılır. Ardından isim gelirse <b>における</b> olur. <span class="text-ink-soft">N2 ★★★</span>',
         note: 'Gündelik, küçük yerlerde kullanılmaz: 私のうち<b>において</b>パーティー ✗ → 私のうち<b>で</b> ✓',
         examples: [
-          [
-            'ウェルカムパーティーはさくら{公園|こうえん}[[において]]{行|おこな}われる{予定|よてい}です。',
-            'Hoş geldin partisinin Sakura Parkı’nda yapılması planlanıyor.',
-          ],
-          [
-            'さくら{公園|こうえん}のバーベキュー{広場|ひろば}[[において]]、ウェルカムパーティーを{行|おこな}います。',
-            'Sakura Parkı’nın barbekü alanında hoş geldin partisi düzenliyoruz. (metinden)',
-          ],
-          [
-            '{日本|にほん}[[における]]{自動車産業|じどうしゃさんぎょう}の{発展|はってん}',
-            'Japonya’daki otomobil sanayisinin gelişimi',
-          ],
+          ['ウェルカムパーティーはさくら{公園|こうえん}[[において]]{行|おこな}われる{予定|よてい}です。', 'Hoş geldin partisinin Sakura Parkı’nda yapılması planlanıyor.'],
+          ['さくら{公園|こうえん}のバーベキュー{広場|ひろば}[[において]]、ウェルカムパーティーを{行|おこな}います。', 'Sakura Parkı’nın barbekü alanında hoş geldin partisi düzenliyoruz. (metinden)'],
+          ['{日本|にほん}[[における]]{自動車産業|じどうしゃさんぎょう}の{発展|はってん}', 'Japonya’daki otomobil sanayisinin gelişimi'],
         ],
       },
       {
@@ -110,14 +82,8 @@ export const LESSONS: Lesson[] = [
           '<b>“~dıktan sonra (önce onu yapıp)”</b> — 〜てから／〜たあとで anlamında, biraz resmî (少し硬い言い方). Önce bir işi tamamlayıp ona dayanarak sonrakini yap. <span class="text-ink-soft">N2 ★★★</span>',
         note: 'N, “N する” biçiminde kullanılan isim olur: 確認<b>の上</b>, 申し込み<b>の上</b>. Gündelik sıralama için 〜てから daha doğal.',
         examples: [
-          [
-            '{金額|きんがく}を{確認|かくにん}した[[上で]]{領収書|りょうしゅうしょ}にサインをしてください。',
-            'Tutarı kontrol ettikten sonra makbuzu imzalayın.',
-          ],
-          [
-            '{電話|でんわ}または{協会窓口|きょうかいまどぐち}でお{申|もう}し{込|こ}みの[[上]]、{当日|とうじつ}{参加費|さんかひ}をお{支払|しはら}いください。',
-            'Telefonla ya da danışmadan başvurduktan sonra ücreti etkinlik günü ödeyin. (metinden)',
-          ],
+          ['{金額|きんがく}を{確認|かくにん}した[[上で]]{領収書|りょうしゅうしょ}にサインをしてください。', 'Tutarı kontrol ettikten sonra makbuzu imzalayın.'],
+          ['{電話|でんわ}または{協会窓口|きょうかいまどぐち}でお{申|もう}し{込|こ}みの[[上]]、{当日|とうじつ}{参加費|さんかひ}をお{支払|しはら}いください。', 'Telefonla ya da danışmadan başvurduktan sonra ücreti etkinlik günü ödeyin. (metinden)'],
         ],
       },
       {
@@ -127,10 +93,7 @@ export const LESSONS: Lesson[] = [
           '<b>“(Başkasının) ~ yapmasını istiyorum”</b> — başka bir kişinin ya da şeyin bir şey yapmasını / yapmamasını istemek. Yapacak kişi <b>に</b> ile gösterilir. <span class="text-ink-soft">N3 ★★</span>',
         note: 'Kendin yapmak istersen 〜たい: 私が行き<b>たい</b>. Başkası yapsın istersen: 友達に来て<b>ほしい</b>.',
         examples: [
-          [
-            'このイベントにはたくさんの{人|ひと}に{来|き}て[[ほしい]]です。',
-            'Bu etkinliğe çok kişinin gelmesini istiyoruz.',
-          ],
+          ['このイベントにはたくさんの{人|ひと}に{来|き}て[[ほしい]]です。', 'Bu etkinliğe çok kişinin gelmesini istiyoruz.'],
           ['みんなに{食|た}べて[[もらいたい]]と{思|おも}って。', 'Herkesin yemesini istedim de.'],
           ['{忙|いそが}しいので、やめないで[[ほしい]]と{言|い}われた。', 'Yoğun olduğumuz için bırakmamamı istediler.'],
         ],
@@ -168,43 +131,22 @@ export const LESSONS: Lesson[] = [
       {
         title: '1. 〜において／〜における',
         items: [
-          {
-            q: 'スピーチコンテストは{渋谷文化|しぶやぶんか}センターにおいて（　）。',
-            a: '{行|おこな}われます',
-            note: 'において resmî; fiil de resmî seçilir.',
-          },
+          { q: 'スピーチコンテストは{渋谷文化|しぶやぶんか}センターにおいて（　）。', a: '{行|おこな}われます', note: 'において resmî; fiil de resmî seçilir.' },
           {
             q: '{私|わたし}の{研究|けんきゅう}テーマは、{日本|にほん}［において・における］{自動車産業|じどうしゃさんぎょう}の{発展|はってん}です。',
             hint: 'Doğru olanı seç.',
             a: 'における',
             note: 'Arkasından isim (自動車産業) geliyor → における.',
           },
-          {
-            q: '{人生|じんせい}において{一番大切|いちばんたいせつ}なものは（　）だと{思|おも}います。',
-            hint: 'Serbest.',
-            a: '{健康|けんこう}',
-            note: 'Örnek. 家族／友達 da olur.',
-          },
-          {
-            q: '{今晩|こんばん}、{私|わたし}のうち［において・で］パーティーがあります。',
-            hint: 'Doğru olanı seç.',
-            a: 'で',
-            note: 'Kendi evin gibi gündelik yerde において kullanılmaz.',
-          },
+          { q: '{人生|じんせい}において{一番大切|いちばんたいせつ}なものは（　）だと{思|おも}います。', hint: 'Serbest.', a: '{健康|けんこう}', note: 'Örnek. 家族／友達 da olur.' },
+          { q: '{今晩|こんばん}、{私|わたし}のうち［において・で］パーティーがあります。', hint: 'Doğru olanı seç.', a: 'で', note: 'Kendi evin gibi gündelik yerde において kullanılmaz.' },
         ],
       },
       {
         title: '2. 〜上（で）',
         items: [
-          {
-            q: '〈イベント{案内|あんない}〉{注意事項|ちゅういじこう}をよく（　）、お{申込|もうしこ}みください。',
-            a: '{読|よ}んだ{上|うえ}で',
-            note: 'お読みの上 de olur.',
-          },
-          {
-            q: '〈アルバイト{募集|ぼしゅう}〉{電話|でんわ}でお{問|と}い{合|あ}わせの{上|うえ}、（　）を{持|も}って{面接|めんせつ}に{来|き}てください。',
-            a: '{履歴書|りれきしょ}',
-          },
+          { q: '〈イベント{案内|あんない}〉{注意事項|ちゅういじこう}をよく（　）、お{申込|もうしこ}みください。', a: '{読|よ}んだ{上|うえ}で', note: 'お読みの上 de olur.' },
+          { q: '〈アルバイト{募集|ぼしゅう}〉{電話|でんわ}でお{問|と}い{合|あ}わせの{上|うえ}、（　）を{持|も}って{面接|めんせつ}に{来|き}てください。', a: '{履歴書|りれきしょ}' },
           {
             q: '{私|わたし}はいつも{次|つぎ}の{日|ひ}の{服|ふく}を［{用意|ようい}した{上|うえ}で・{用意|ようい}してから］{寝|ね}ます。',
             hint: 'Doğru olanı seç.',
@@ -216,11 +158,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '3. 〜てほしい／〜てもらいたい',
         items: [
-          {
-            q: 'A：Bさん、どうぞ。B：わあ、おいしそう。Aさんが{作|つく}ったの？A：うん、みんなに（　）と{思|おも}って。',
-            a: '{食|た}べてほしい',
-            note: '食べてもらいたい da olur.',
-          },
+          { q: 'A：Bさん、どうぞ。B：わあ、おいしそう。Aさんが{作|つく}ったの？A：うん、みんなに（　）と{思|おも}って。', a: '{食|た}べてほしい', note: '食べてもらいたい da olur.' },
           {
             q: 'アルバイト{先|さき}の{店長|てんちょう}にやめたいと{言|い}ったら、{忙|いそが}しいので（　）と{言|い}われた。',
             a: 'やめないでほしい',
@@ -230,66 +168,16 @@ export const LESSONS: Lesson[] = [
       },
     ],
     quiz: [
-      {
-        q: 'パーティーはさくら{公園|こうえん}（　）{行|おこな}われます。',
-        opts: ['において', 'における', 'によって', 'について'],
-        a: 0,
-        why: 'Yer + fiil → において (resmî で).',
-      },
-      {
-        q: '{日本|にほん}（　）{自動車産業|じどうしゃさんぎょう}の{発展|はってん}',
-        opts: ['における', 'において', 'にとって', 'にかけて'],
-        a: 0,
-        why: 'Arkasından isim geliyor → における.',
-      },
-      {
-        q: '{今晩|こんばん}、{私|わたし}のうち（　）パーティーがあります。',
-        opts: ['で', 'において', 'における', 'にとって'],
-        a: 0,
-        why: 'Gündelik küçük yer → で.',
-      },
-      {
-        q: '{金額|きんがく}を{確認|かくにん}した（　）、サインをしてください。',
-        opts: ['{上|うえ}で', 'うちに', 'わりに', 'ほど'],
-        a: 0,
-        why: 'Önce kontrol et, sonra imzala → 上で.',
-      },
-      {
-        q: 'お{申|もう}し{込|こ}み（　）{上|うえ}、{参加費|さんかひ}をお{支払|しはら}いください。',
-        opts: ['の', 'に', 'を', 'が'],
-        a: 0,
-        why: 'N + の + 上.',
-      },
-      {
-        q: 'たくさんの{人|ひと}に{来|き}て（　）です。',
-        opts: ['ほしい', 'たい', 'あげたい', 'くれたい'],
-        a: 0,
-        why: 'Başkasının gelmesini istemek → 〜てほしい.',
-      },
-      {
-        q: '{店長|てんちょう}に「やめ（　）ほしい」と{言|い}われた。',
-        opts: ['ないで', 'なくて', 'ず', 'ない'],
-        a: 0,
-        why: 'Olumsuz istek: 〜ないでほしい.',
-      },
-      {
-        q: '「{先着|せんちゃく}50{名|めい}」の{意味|いみ}は？',
-        opts: ['ilk gelen 50 kişi', 'en az 50 kişi', '50 yaş üstü', '50 yen'],
-        a: 0,
-        why: '先着 = önce gelen.',
-      },
-      {
-        q: '「{雨天中止|うてんちゅうし}」の{意味|いみ}は？',
-        opts: ['yağmurda iptal', 'yağmurda da yapılır', 'yağmurda ertelenir', 'kapalı alanda yapılır'],
-        a: 0,
-        why: '雨天 = yağmurlu hava, 中止 = iptal.',
-      },
-      {
-        q: '{参加費|さんかひ}はいつ{払|はら}いますか。',
-        opts: ['{当日|とうじつ}', '{申|もう}し{込|こ}みのとき', '{前|まえ}の{日|ひ}', '{払|はら}わない'],
-        a: 0,
-        why: 'Afiş: 当日参加費をお支払いください.',
-      },
+      { q: 'パーティーはさくら{公園|こうえん}（　）{行|おこな}われます。', opts: ['において', 'における', 'によって', 'について'], a: 0, why: 'Yer + fiil → において (resmî で).' },
+      { q: '{日本|にほん}（　）{自動車産業|じどうしゃさんぎょう}の{発展|はってん}', opts: ['における', 'において', 'にとって', 'にかけて'], a: 0, why: 'Arkasından isim geliyor → における.' },
+      { q: '{今晩|こんばん}、{私|わたし}のうち（　）パーティーがあります。', opts: ['で', 'において', 'における', 'にとって'], a: 0, why: 'Gündelik küçük yer → で.' },
+      { q: '{金額|きんがく}を{確認|かくにん}した（　）、サインをしてください。', opts: ['{上|うえ}で', 'うちに', 'わりに', 'ほど'], a: 0, why: 'Önce kontrol et, sonra imzala → 上で.' },
+      { q: 'お{申|もう}し{込|こ}み（　）{上|うえ}、{参加費|さんかひ}をお{支払|しはら}いください。', opts: ['の', 'に', 'を', 'が'], a: 0, why: 'N + の + 上.' },
+      { q: 'たくさんの{人|ひと}に{来|き}て（　）です。', opts: ['ほしい', 'たい', 'あげたい', 'くれたい'], a: 0, why: 'Başkasının gelmesini istemek → 〜てほしい.' },
+      { q: '{店長|てんちょう}に「やめ（　）ほしい」と{言|い}われた。', opts: ['ないで', 'なくて', 'ず', 'ない'], a: 0, why: 'Olumsuz istek: 〜ないでほしい.' },
+      { q: '「{先着|せんちゃく}50{名|めい}」の{意味|いみ}は？', opts: ['ilk gelen 50 kişi', 'en az 50 kişi', '50 yaş üstü', '50 yen'], a: 0, why: '先着 = önce gelen.' },
+      { q: '「{雨天中止|うてんちゅうし}」の{意味|いみ}は？', opts: ['yağmurda iptal', 'yağmurda da yapılır', 'yağmurda ertelenir', 'kapalı alanda yapılır'], a: 0, why: '雨天 = yağmurlu hava, 中止 = iptal.' },
+      { q: '{参加費|さんかひ}はいつ{払|はら}いますか。', opts: ['{当日|とうじつ}', '{申|もう}し{込|こ}みのとき', '{前|まえ}の{日|ひ}', '{払|はら}わない'], a: 0, why: 'Afiş: 当日参加費をお支払いください.' },
     ],
   },
   {
@@ -308,63 +196,34 @@ export const LESSONS: Lesson[] = [
         intro: 'ワン (ワ) ilan panosunda gördüğü kaynaşma partisine Maryam’ı (マ) davet ediyor.',
         lines: [
           { who: 'ワ', jp: '{掲示板|けいじばん}のお{知|し}らせ{見|み}た？', tr: 'Panodaki duyuruyu gördün mü?' },
-          {
-            who: 'マ',
-            jp: 'ううん、まだ。{何|なに}かおもしろそうなイベントあった？',
-            tr: 'Hayır, daha görmedim. İlginç bir etkinlik var mıydı?',
-          },
-          {
-            who: 'ワ',
-            jp: 'うん。{来週|らいしゅう}、{交流会|こうりゅうかい}があるんだって。{一緒|いっしょ}に{行|い}ってみない？',
-            tr: 'Evet. Haftaya kaynaşma partisi varmış. Birlikte gitmeyi denemez miyiz?',
-          },
+          { who: 'マ', jp: 'ううん、まだ。{何|なに}かおもしろそうなイベントあった？', tr: 'Hayır, daha görmedim. İlginç bir etkinlik var mıydı?' },
+          { who: 'ワ', jp: 'うん。{来週|らいしゅう}、{交流会|こうりゅうかい}があるんだって。{一緒|いっしょ}に{行|い}ってみない？', tr: 'Evet. Haftaya kaynaşma partisi varmış. Birlikte gitmeyi denemez miyiz?' },
           { who: 'マ', jp: '{交流会|こうりゅうかい}かあ。', tr: 'Kaynaşma partisi ha…' },
           {
             who: 'ワ',
             jp: 'うん。マリヤムさん、{日本人|にほんじん}と{友達|ともだち}になりたいって{言|い}ってた[[よね]]。{大学生|だいがくせい}も{来|く}るって{書|か}いてあるし、とてもいい{機会|きかい}だと{思|おも}うよ。',
             tr: 'Evet. Maryam, Japonlarla arkadaş olmak istiyorum demiştin, değil mi? Üniversite öğrencileri de gelecekmiş, bence çok iyi bir fırsat.',
           },
-          {
-            who: 'マ',
-            jp: 'うーん、{行|い}ってみたいけど……。どんなことするの？',
-            tr: 'Hmm, gitmek isterim ama… Neler yapılıyor?',
-          },
+          { who: 'マ', jp: 'うーん、{行|い}ってみたいけど……。どんなことするの？', tr: 'Hmm, gitmek isterim ama… Neler yapılıyor?' },
           {
             who: 'ワ',
             jp: 'バーベキュー[[とか]]ゲーム[[とか]]を{一緒|いっしょ}にしたり、{生活|せいかつ}の{役|やく}に{立|た}つ{情報|じょうほう}を{教|おし}えてもらえたりするらしいよ。',
             tr: 'Barbekü, oyun falan birlikte yapılıyor, günlük hayatta işe yarayan bilgiler de öğretiliyormuş.',
           },
           { who: 'マ', jp: 'ふーん。', tr: 'Hmm.' },
-          {
-            who: 'ワ',
-            jp: '{新|あたら}しい{友達|ともだち}ができたらラッキーだし、{行|い}ってみようよ。',
-            tr: 'Yeni arkadaş edinirsen ne güzel olur, hadi gidip görelim.',
-          },
+          { who: 'ワ', jp: '{新|あたら}しい{友達|ともだち}ができたらラッキーだし、{行|い}ってみようよ。', tr: 'Yeni arkadaş edinirsen ne güzel olur, hadi gidip görelim.' },
           { who: 'マ', jp: 'そうだね。じゃ、{行|い}ってみようかな……。', tr: 'Haklısın. O zaman gideyim mi acaba…' },
           {
             who: 'ワ',
             jp: 'そうだよ。{行|い}こうよ。{定員|ていいん}があるから、{行|い}くならできる[[だけ]]{早|はや}く{申|もう}し{込|こ}んだほうがいいらしいよ。',
             tr: 'Evet, gidelim. Kontenjan varmış, gideceksen mümkün olduğunca erken başvurmak iyiymiş.',
           },
-          {
-            who: 'マ',
-            jp: 'そっか。じゃ、{行|い}くかどうかできるだけ{早|はや}く{決|き}めるね。',
-            tr: 'Anladım. O zaman gidip gitmeyeceğime en kısa sürede karar veririm.',
-          },
+          { who: 'マ', jp: 'そっか。じゃ、{行|い}くかどうかできるだけ{早|はや}く{決|き}めるね。', tr: 'Anladım. O zaman gidip gitmeyeceğime en kısa sürede karar veririm.' },
         ],
         questions: [
-          {
-            q: 'ワンさんはマリヤムさんをどこに{誘|さそ}いましたか。',
-            a: 'Haftaya yapılacak kaynaşma partisine (交流会)',
-          },
-          {
-            q: 'マリヤムさんは{前|まえ}に{何|なん}と{言|い}っていましたか。',
-            a: 'Japonlarla arkadaş olmak istediğini',
-          },
-          {
-            q: '{交流会|こうりゅうかい}では{何|なに}をしますか。',
-            a: 'Barbekü, oyun; günlük hayata yarayan bilgiler öğretiliyor',
-          },
+          { q: 'ワンさんはマリヤムさんをどこに{誘|さそ}いましたか。', a: 'Haftaya yapılacak kaynaşma partisine (交流会)' },
+          { q: 'マリヤムさんは{前|まえ}に{何|なん}と{言|い}っていましたか。', a: 'Japonlarla arkadaş olmak istediğini' },
+          { q: '{交流会|こうりゅうかい}では{何|なに}をしますか。', a: 'Barbekü, oyun; günlük hayata yarayan bilgiler öğretiliyor' },
           { q: 'どうして{早|はや}く{申|もう}し{込|こ}んだほうがいいですか。', a: 'Kontenjan (定員) olduğu için' },
         ],
       },
@@ -378,34 +237,18 @@ export const LESSONS: Lesson[] = [
         note: 'Karşıdakinin bilmediği bir bilgiyi verirken / düzeltirken <b>よ</b>: 10時からです<b>よ</b>. よね sadece teyit içindir.',
         examples: [
           ['{確|たし}か、{明日|あした}テストだ[[よね]]。', 'Yanılmıyorsam yarın sınav var, değil mi?'],
-          [
-            'A：Bさん、{来週|らいしゅう}の{飲|の}み{会|かい}には{行|い}けないんだ[[よね]]。B：うん、{残念|ざんねん}だけど{用事|ようじ}があるから。',
-            'A: B, haftaya içmeye gelemiyorsun, değil mi? B: Evet, ne yazık ki işim var.',
-          ],
-          [
-            'マリヤムさん、{日本人|にほんじん}と{友達|ともだち}になりたいって{言|い}ってた[[よね]]。',
-            'Maryam, Japonlarla arkadaş olmak istiyorum demiştin, değil mi? (metinden)',
-          ],
+          ['A：Bさん、{来週|らいしゅう}の{飲|の}み{会|かい}には{行|い}けないんだ[[よね]]。B：うん、{残念|ざんねん}だけど{用事|ようじ}があるから。', 'A: B, haftaya içmeye gelemiyorsun, değil mi? B: Evet, ne yazık ki işim var.'],
+          ['マリヤムさん、{日本人|にほんじん}と{友達|ともだち}になりたいって{言|い}ってた[[よね]]。', 'Maryam, Japonlarla arkadaş olmak istiyorum demiştin, değil mi? (metinden)'],
         ],
       },
       {
         title: '〜とか〜とか',
         form: '{普通形|ふつうけい}（ナA（だ）／N（だ））＋ とか',
-        meaning:
-          '<b>“~, ~ gibi; ~ falan ~ falan”</b> — örnek sayarken (〜や〜など’nin konuşma hâli). Fiil ve cümlelerle de kullanılır. <span class="text-ink-soft">N3 ★★</span>',
+        meaning: '<b>“~, ~ gibi; ~ falan ~ falan”</b> — örnek sayarken (〜や〜など’nin konuşma hâli). Fiil ve cümlelerle de kullanılır. <span class="text-ink-soft">N3 ★★</span>',
         examples: [
-          [
-            'うん、{大好|だいす}き。プリン[[とか]]ゼリー[[とか]]{甘|あま}くてやわらかい{物|もの}が{好|す}き。',
-            'Evet, bayılırım. Puding, jöle gibi tatlı ve yumuşak şeyleri severim.',
-          ],
-          [
-            'えっ、{海|うみ}へ{行|い}く[[とか]]、{美術館|びじゅつかん}へ{行|い}く[[とか]]してみたら？',
-            'Ne? Denize gitmek, müzeye gitmek gibi bir şey yapsana?',
-          ],
-          [
-            'バーベキュー[[とか]]ゲーム[[とか]]を{一緒|いっしょ}にしたり…',
-            'Barbekü, oyun falan birlikte yapıp… (metinden)',
-          ],
+          ['うん、{大好|だいす}き。プリン[[とか]]ゼリー[[とか]]{甘|あま}くてやわらかい{物|もの}が{好|す}き。', 'Evet, bayılırım. Puding, jöle gibi tatlı ve yumuşak şeyleri severim.'],
+          ['えっ、{海|うみ}へ{行|い}く[[とか]]、{美術館|びじゅつかん}へ{行|い}く[[とか]]してみたら？', 'Ne? Denize gitmek, müzeye gitmek gibi bir şey yapsana?'],
+          ['バーベキュー[[とか]]ゲーム[[とか]]を{一緒|いっしょ}にしたり…', 'Barbekü, oyun falan birlikte yapıp… (metinden)'],
         ],
       },
       {
@@ -416,18 +259,9 @@ export const LESSONS: Lesson[] = [
         note: 'N ile kullanılmaz. Genelde olasılık fiilleri ve istek ifadeleriyle gelir: 〜られる, ほしい, 〜たい, 好きな, 必要な.',
         examples: [
           ['{遠慮|えんりょ}しないで、{好|す}きな[[だけ]]{食|た}べてください。', 'Çekinmeden istediğin kadar ye.'],
-          [
-            '{試合|しあい}に{勝|か}つために、やれる[[だけ]]のことを{全部|ぜんぶ}しておきたいです。',
-            'Maçı kazanmak için yapabileceğim her şeyi yapmak istiyorum.',
-          ],
-          [
-            '{映画|えいが}を{見|み}て{泣|な}きたい[[だけ]]{泣|な}いたら{気分|きぶん}がすっきりした。',
-            'Filmi izleyip istediğim kadar ağlayınca rahatladım.',
-          ],
-          [
-            'できる[[だけ]]{早|はや}く{申|もう}し{込|こ}んだほうがいいらしいよ。',
-            'Mümkün olduğunca erken başvurmak iyiymiş. (metinden)',
-          ],
+          ['{試合|しあい}に{勝|か}つために、やれる[[だけ]]のことを{全部|ぜんぶ}しておきたいです。', 'Maçı kazanmak için yapabileceğim her şeyi yapmak istiyorum.'],
+          ['{映画|えいが}を{見|み}て{泣|な}きたい[[だけ]]{泣|な}いたら{気分|きぶん}がすっきりした。', 'Filmi izleyip istediğim kadar ağlayınca rahatladım.'],
+          ['できる[[だけ]]{早|はや}く{申|もう}し{込|こ}んだほうがいいらしいよ。', 'Mümkün olduğunca erken başvurmak iyiymiş. (metinden)'],
         ],
       },
     ],
@@ -461,117 +295,37 @@ export const LESSONS: Lesson[] = [
       {
         title: '4. 〜よね',
         items: [
-          {
-            q: 'A：{明日|あした}テストだって、Cさんが{言|い}うんだけど、（　）よね？B：うん、そうだよ。',
-            hint: 'Teyit iste.',
-            a: 'テストはあさってだった',
-            note: 'Örnek. Bildiğini sandığın bilgiyi teyit et: 明日じゃなかった／来週だった da olur.',
-          },
-          {
-            q: '〈{音楽|おんがく}を{聞|き}いていて〉A：このバンド、{本当|ほんとう}に（　）。B：うん。',
-            a: 'かっこいいよね',
-            note: 'Karşıdan onay bekleniyor → よね.',
-          },
-          {
-            q: 'A：{会議|かいぎ}は11{時|じ}からですよね。B：いえ、10{時|じ}からです［よ・ね］。',
-            hint: 'Doğru olanı seç.',
-            a: 'よ',
-            note: 'Karşıdakinin bilmediği / yanlış bildiği bilgiyi düzeltirken よ.',
-          },
+          { q: 'A：{明日|あした}テストだって、Cさんが{言|い}うんだけど、（　）よね？B：うん、そうだよ。', hint: 'Teyit iste.', a: 'テストはあさってだった', note: 'Örnek. Bildiğini sandığın bilgiyi teyit et: 明日じゃなかった／来週だった da olur.' },
+          { q: '〈{音楽|おんがく}を{聞|き}いていて〉A：このバンド、{本当|ほんとう}に（　）。B：うん。', a: 'かっこいいよね', note: 'Karşıdan onay bekleniyor → よね.' },
+          { q: 'A：{会議|かいぎ}は11{時|じ}からですよね。B：いえ、10{時|じ}からです［よ・ね］。', hint: 'Doğru olanı seç.', a: 'よ', note: 'Karşıdakinin bilmediği / yanlış bildiği bilgiyi düzeltirken よ.' },
         ],
       },
       {
         title: '5. 〜とか〜とか',
         items: [
-          {
-            q: 'A：Bさんの{国|くに}の{料理|りょうり}ってどんなのがあるの？B：うーん、{有名|ゆうめい}なのは（　）とか（　）とかかな。',
-            hint: 'Kendi ülkeni anlat.',
-            a: 'ケバブ／バクラヴァ',
-            note: 'Örnek (Türkiye).',
-          },
-          {
-            q: '{彼|かれ}にお{金|かね}を{貸|か}していますが、（　）とか（　）とか{言|い}って、{全然|ぜんぜん}{返|かえ}してくれません。',
-            a: '{今|いま}お{金|かね}がない／{来月|らいげつ}{返|かえ}す',
-            note: 'Örnek. Cümle de とか ile sayılabilir.',
-          },
+          { q: 'A：Bさんの{国|くに}の{料理|りょうり}ってどんなのがあるの？B：うーん、{有名|ゆうめい}なのは（　）とか（　）とかかな。', hint: 'Kendi ülkeni anlat.', a: 'ケバブ／バクラヴァ', note: 'Örnek (Türkiye).' },
+          { q: '{彼|かれ}にお{金|かね}を{貸|か}していますが、（　）とか（　）とか{言|い}って、{全然|ぜんぜん}{返|かえ}してくれません。', a: '{今|いま}お{金|かね}がない／{来月|らいげつ}{返|かえ}す', note: 'Örnek. Cümle de とか ile sayılabilir.' },
         ],
       },
       {
         title: '6. 〜だけ／〜だけのN',
         items: [
-          {
-            q: '〈パーティーで〉{幹事|かんじ}：{今日|きょう}は{飲|の}み{放題|ほうだい}なので、{好|す}きなだけ（　）ください！',
-            a: '{飲|の}んで',
-          },
-          {
-            q: 'お{正月|しょうがつ}などの{長|なが}い{休|やす}みは、（　）だけ{食|た}べ、（　）だけ{寝|ね}るという{人|ひと}が{多|おお}い。',
-            a: '{食|た}べたい／{寝|ね}たい',
-            note: '食べられる／寝られる da olur.',
-          },
+          { q: '〈パーティーで〉{幹事|かんじ}：{今日|きょう}は{飲|の}み{放題|ほうだい}なので、{好|す}きなだけ（　）ください！', a: '{飲|の}んで' },
+          { q: 'お{正月|しょうがつ}などの{長|なが}い{休|やす}みは、（　）だけ{食|た}べ、（　）だけ{寝|ね}るという{人|ひと}が{多|おお}い。', a: '{食|た}べたい／{寝|ね}たい', note: '食べられる／寝られる da olur.' },
         ],
       },
     ],
     quiz: [
-      {
-        q: '{確|たし}か、{明日|あした}テストだ（　）。',
-        opts: ['よね', 'よ', 'か', 'わ'],
-        a: 0,
-        why: 'Bildiğini teyit ediyor → よね.',
-      },
-      {
-        q: 'A：{会議|かいぎ}は11{時|じ}からですよね。B：いえ、10{時|じ}からです（　）。',
-        opts: ['よ', 'よね', 'ね', 'か'],
-        a: 0,
-        why: 'Yanlışı düzeltip yeni bilgi veriyor → よ.',
-      },
-      {
-        q: 'プリン（　）ゼリー（　）{甘|あま}い{物|もの}が{好|す}き。',
-        opts: ['とか／とか', 'も／も', 'の／の', 'だけ／だけ'],
-        a: 0,
-        why: 'Örnek sayma → 〜とか〜とか.',
-      },
-      {
-        q: '{海|うみ}へ{行|い}く（　）、{美術館|びじゅつかん}へ{行|い}くとかしてみたら？',
-        opts: ['とか', 'だけ', 'ほど', 'わりに'],
-        a: 0,
-        why: 'Fiil ile de とか kullanılır.',
-      },
-      {
-        q: '{遠慮|えんりょ}しないで、{好|す}きな（　）{食|た}べてください。',
-        opts: ['だけ', 'ほど', 'とか', 'ばかり'],
-        a: 0,
-        why: 'İstediğin kadar → 好きなだけ.',
-      },
-      {
-        q: '{試合|しあい}に{勝|か}つために、やれる（　）のことを{全部|ぜんぶ}しておきたい。',
-        opts: ['だけ', 'ほど', 'まで', 'しか'],
-        a: 0,
-        why: 'Yapabileceğin her şey → やれるだけのこと.',
-      },
-      {
-        q: '「〜だけ（〜ebildiği kadar）」と{一緒|いっしょ}に{使|つか}わないのはどれ？',
-        opts: ['N（{名詞|めいし}）', '{可能動詞|かのうどうし}', '〜たい', '{好|す}きな'],
-        a: 0,
-        why: 'Bu anlamda N ile kullanılmaz.',
-      },
-      {
-        q: '{定員|ていいん}があるから、できるだけ{早|はや}く（　）ほうがいい。',
-        opts: ['{申|もう}し{込|こ}んだ', '{申|もう}し{込|こ}む', '{申|もう}し{込|こ}んで', '{申|もう}し{込|こ}み'],
-        a: 0,
-        why: '〜たほうがいい: tavsiye.',
-      },
-      {
-        q: '「{定員|ていいん}」の{意味|いみ}は？',
-        opts: ['kontenjan', 'personel', 'ücret', 'başvuru'],
-        a: 0,
-        why: '定員 = belirlenmiş kişi sayısı.',
-      },
-      {
-        q: '「{役|やく}に{立|た}つ」の{意味|いみ}は？',
-        opts: ['işe yaramak', 'ayağa kalkmak', 'rol oynamak', 'yardım istemek'],
-        a: 0,
-        why: '役に立つ = faydalı olmak.',
-      },
+      { q: '{確|たし}か、{明日|あした}テストだ（　）。', opts: ['よね', 'よ', 'か', 'わ'], a: 0, why: 'Bildiğini teyit ediyor → よね.' },
+      { q: 'A：{会議|かいぎ}は11{時|じ}からですよね。B：いえ、10{時|じ}からです（　）。', opts: ['よ', 'よね', 'ね', 'か'], a: 0, why: 'Yanlışı düzeltip yeni bilgi veriyor → よ.' },
+      { q: 'プリン（　）ゼリー（　）{甘|あま}い{物|もの}が{好|す}き。', opts: ['とか／とか', 'も／も', 'の／の', 'だけ／だけ'], a: 0, why: 'Örnek sayma → 〜とか〜とか.' },
+      { q: '{海|うみ}へ{行|い}く（　）、{美術館|びじゅつかん}へ{行|い}くとかしてみたら？', opts: ['とか', 'だけ', 'ほど', 'わりに'], a: 0, why: 'Fiil ile de とか kullanılır.' },
+      { q: '{遠慮|えんりょ}しないで、{好|す}きな（　）{食|た}べてください。', opts: ['だけ', 'ほど', 'とか', 'ばかり'], a: 0, why: 'İstediğin kadar → 好きなだけ.' },
+      { q: '{試合|しあい}に{勝|か}つために、やれる（　）のことを{全部|ぜんぶ}しておきたい。', opts: ['だけ', 'ほど', 'まで', 'しか'], a: 0, why: 'Yapabileceğin her şey → やれるだけのこと.' },
+      { q: '「〜だけ（〜ebildiği kadar）」と{一緒|いっしょ}に{使|つか}わないのはどれ？', opts: ['N（{名詞|めいし}）', '{可能動詞|かのうどうし}', '〜たい', '{好|す}きな'], a: 0, why: 'Bu anlamda N ile kullanılmaz.' },
+      { q: '{定員|ていいん}があるから、できるだけ{早|はや}く（　）ほうがいい。', opts: ['{申|もう}し{込|こ}んだ', '{申|もう}し{込|こ}む', '{申|もう}し{込|こ}んで', '{申|もう}し{込|こ}み'], a: 0, why: '〜たほうがいい: tavsiye.' },
+      { q: '「{定員|ていいん}」の{意味|いみ}は？', opts: ['kontenjan', 'personel', 'ücret', 'başvuru'], a: 0, why: '定員 = belirlenmiş kişi sayısı.' },
+      { q: '「{役|やく}に{立|た}つ」の{意味|いみ}は？', opts: ['işe yaramak', 'ayağa kalkmak', 'rol oynamak', 'yardım istemek'], a: 0, why: '役に立つ = faydalı olmak.' },
     ],
   },
   {
@@ -587,34 +341,21 @@ export const LESSONS: Lesson[] = [
     readings: [
       {
         title: '{使|つか}ってみよう · {天気予報|てんきよほう}',
-        intro:
-          'Televizyonda sunucu (キ = キャスター) ile meteoroloji uzmanı (気 = 気象予報士) hafta sonu havasını konuşuyor.',
+        intro: 'Televizyonda sunucu (キ = キャスター) ile meteoroloji uzmanı (気 = 気象予報士) hafta sonu havasını konuşuyor.',
         lines: [
-          {
-            who: 'キ',
-            jp: '{明日|あした}からのお{天気|てんき}はどうですか。',
-            tr: 'Yarından itibaren hava nasıl olacak?',
-          },
+          { who: 'キ', jp: '{明日|あした}からのお{天気|てんき}はどうですか。', tr: 'Yarından itibaren hava nasıl olacak?' },
           {
             who: '気',
             jp: 'はい、{金曜日|きんようび}は{一日中|いちにちじゅう}、いい{天気|てんき}になりそうです。{青空|あおぞら}が{広|ひろ}がる[[でしょう]]。{日中|にっちゅう}は{今日|きょう}より4{度|ど}{高|たか}く、{最高気温|さいこうきおん}は25{度|ど}の{見込|みこ}みです。{汗|あせ}ばむ{陽気|ようき}になりそうです。',
             tr: 'Evet, cuma günü bütün gün güzel bir hava olacak gibi. Gökyüzü masmavi açılacak. Gündüz bugünden 4 derece yüksek, en yüksek sıcaklığın 25 derece olması bekleniyor. Hafif terletecek kadar ılık bir hava olacak.',
           },
-          {
-            who: 'キ',
-            jp: '{洗濯日和|せんたくびより}になりそうですね。',
-            tr: 'Çamaşır yıkamak için tam bir gün olacak gibi.',
-          },
+          { who: 'キ', jp: '{洗濯日和|せんたくびより}になりそうですね。', tr: 'Çamaşır yıkamak için tam bir gün olacak gibi.' },
           {
             who: '気',
             jp: 'そうですね。{夜|よる}もきれいな{星空|ほしぞら}が{見|み}られる[[でしょう]]。{土曜日|どようび}の{天気|てんき}は{晴|は}れのち{雨|あめ}になりそうです。{午前中|ごぜんちゅう}は{前日|ぜんじつ}の{天気|てんき}が{続|つづ}いて、{青空|あおぞら}が{見|み}られますが、{夕方|ゆうがた}[[から]]{日曜日|にちようび}の{朝|あさ}[[にかけて]]{雨|あめ}になりそうです。',
             tr: 'Evet. Gece de güzel bir yıldızlı gökyüzü görülecek. Cumartesi hava açık, sonra yağmurlu olacak gibi. Öğleden önce önceki günün havası sürüp mavi gökyüzü görülecek ama akşamüstünden pazar sabahına kadar yağmur bekleniyor.',
           },
-          {
-            who: 'キ',
-            jp: 'お{出|で}かけの{方|かた}は{傘|かさ}があったほうがよさそうですね。',
-            tr: 'Dışarı çıkacakların yanına şemsiye alması iyi olacak gibi.',
-          },
+          { who: 'キ', jp: 'お{出|で}かけの{方|かた}は{傘|かさ}があったほうがよさそうですね。', tr: 'Dışarı çıkacakların yanına şemsiye alması iyi olacak gibi.' },
           {
             who: '気',
             jp: 'はい。{折|お}りたたみ{傘|がさ}がある[[と]]{便利|べんり}でしょう。{続|つづ}いて{日曜日|にちようび}のお{天気|てんき}です。{日曜日|にちようび}の{朝|あさ}も{雨|あめ}が{続|つづ}くでしょう。{日中|にっちゅう}のお{天気|てんき}は{曇|くも}りときどき{雨|あめ}、{気温|きおん}は{平年並|へいねんな}みの{予想|よそう}ですが、{風|かぜ}が{強|つよ}くなりそうです。{夜|よる}は{肌寒|はだざむ}く{感|かん}じるかもしれません。',
@@ -628,22 +369,10 @@ export const LESSONS: Lesson[] = [
           { who: '気', jp: 'はい、そうですね。', tr: 'Evet, öyle.' },
         ],
         questions: [
-          {
-            q: '{金曜日|きんようび}の{最高気温|さいこうきおん}は{何度|なんど}ですか。',
-            a: '25度 (bugünden 4 derece yüksek)',
-          },
-          {
-            q: '{土曜日|どようび}はいつ{雨|あめ}になりますか。',
-            a: 'Akşamüstünden pazar sabahına kadar (夕方から日曜日の朝にかけて)',
-          },
-          {
-            q: '{日曜日|にちようび}の{夜|よる}は{何|なに}があったほうがいいですか。',
-            a: 'Ceket (上着) — gece serin olacak (肌寒い)',
-          },
-          {
-            q: '「{洗濯日和|せんたくびより}」はどんな{日|ひ}ですか。',
-            a: 'Çamaşırı yıkayıp kurutmak için ideal, güneşli gün',
-          },
+          { q: '{金曜日|きんようび}の{最高気温|さいこうきおん}は{何度|なんど}ですか。', a: '25度 (bugünden 4 derece yüksek)' },
+          { q: '{土曜日|どようび}はいつ{雨|あめ}になりますか。', a: 'Akşamüstünden pazar sabahına kadar (夕方から日曜日の朝にかけて)' },
+          { q: '{日曜日|にちようび}の{夜|よる}は{何|なに}があったほうがいいですか。', a: 'Ceket (上着) — gece serin olacak (肌寒い)' },
+          { q: '「{洗濯日和|せんたくびより}」はどんな{日|ひ}ですか。', a: 'Çamaşırı yıkayıp kurutmak için ideal, güneşli gün' },
         ],
       },
     ],
@@ -675,14 +404,8 @@ export const LESSONS: Lesson[] = [
             '{明日|あした}は{東北地方|とうほくちほう}[[から]]{関東地方|かんとうちほう}[[にかけて]]{天気|てんき}が{崩|くず}れるでしょう。',
             'Yarın Tohoku bölgesinden Kanto bölgesine kadar hava bozacak.',
           ],
-          [
-            '9{月|がつ}[[から]]10{月|がつ}[[にかけて]]、{各地|かくち}で{祭|まつ}りが{行|おこな}われます。',
-            'Eylülden ekime kadar her yerde festivaller yapılır.',
-          ],
-          [
-            '{夕方|ゆうがた}[[から]]{日曜日|にちようび}の{朝|あさ}[[にかけて]]{雨|あめ}になりそうです。',
-            'Akşamüstünden pazar sabahına kadar yağmur bekleniyor. (metinden)',
-          ],
+          ['9{月|がつ}[[から]]10{月|がつ}[[にかけて]]、{各地|かくち}で{祭|まつ}りが{行|おこな}われます。', 'Eylülden ekime kadar her yerde festivaller yapılır.'],
+          ['{夕方|ゆうがた}[[から]]{日曜日|にちようび}の{朝|あさ}[[にかけて]]{雨|あめ}になりそうです。', 'Akşamüstünden pazar sabahına kadar yağmur bekleniyor. (metinden)'],
         ],
       },
       {
@@ -692,18 +415,9 @@ export const LESSONS: Lesson[] = [
           '<b>“~ınca (her zaman) ~”</b> — bir şey olunca doğal olarak ortaya çıkan sonuç. Arkasından gelen kısımda çoğu zaman bir <b>değerlendirme ya da duygu</b> olur (便利だ, 助かる, 迷惑になる).',
         note: 'と’dan önce hep şimdiki zaman (sözlük/ない hâli): 置く<b>と</b> ✓ · 置いた<b>と</b> ✗',
         examples: [
-          [
-            'ここに{荷物|にもつ}を{置|お}く[[と]]、{迷惑|めいわく}になるから、あそこに{置|お}こう。',
-            'Eşyayı buraya koyarsak (başkalarına) rahatsızlık olur, şuraya koyalım.',
-          ],
-          [
-            'A：お{手伝|てつだ}いしましょうか。B：ありがとうございます。{手伝|てつだ}っていただける[[と]]、{助|たす}かります。',
-            'A: Yardım edeyim mi? B: Teşekkürler. Yardım ederseniz çok iyi olur.',
-          ],
-          [
-            '{折|お}りたたみ{傘|がさ}がある[[と]]{便利|べんり}でしょう。',
-            'Katlanır şemsiye olursa kullanışlı olur. (metinden)',
-          ],
+          ['ここに{荷物|にもつ}を{置|お}く[[と]]、{迷惑|めいわく}になるから、あそこに{置|お}こう。', 'Eşyayı buraya koyarsak (başkalarına) rahatsızlık olur, şuraya koyalım.'],
+          ['A：お{手伝|てつだ}いしましょうか。B：ありがとうございます。{手伝|てつだ}っていただける[[と]]、{助|たす}かります。', 'A: Yardım edeyim mi? B: Teşekkürler. Yardım ederseniz çok iyi olur.'],
+          ['{折|お}りたたみ{傘|がさ}がある[[と]]{便利|べんり}でしょう。', 'Katlanır şemsiye olursa kullanışlı olur. (metinden)'],
         ],
       },
     ],
@@ -726,10 +440,7 @@ export const LESSONS: Lesson[] = [
           ['{蒸|む}し{暑|あつ}い', 'nemli ve sıcak, bunaltıcı'],
           ['{日差|ひざ}しが{強|つよ}い', 'güneş yakıcı'],
           ['{肌寒|はだざむ}い', 'serin, hafif üşütücü'],
-          [
-            '（お{出|で}かけ／{洗濯|せんたく}／{行楽|こうらく}…）{日和|びより}',
-            '(gezmek / çamaşır / piknik…) için ideal gün',
-          ],
+          ['（お{出|で}かけ／{洗濯|せんたく}／{行楽|こうらく}…）{日和|びより}', '(gezmek / çamaşır / piknik…) için ideal gün'],
           ['ぽかぽか', 'güneşli ve içi ısıtan ılık'],
           ['じめじめ', 'nemli, rutubetli'],
           ['からっと', 'kuru ve ferah (nem yok)'],
@@ -745,10 +456,7 @@ export const LESSONS: Lesson[] = [
           ['{一緒|いっしょ}に〜てみない？', 'birlikte ~ yapmayı denemez misin?'],
           ['{一緒|いっしょ}に〜たいと{思|おも}って……', 'birlikte ~ yapmak istiyorum da… (yumuşak davet)'],
           ['{一緒|いっしょ}に〜てみようよ', 'hadi birlikte ~ deneyelim!'],
-          [
-            '{例|れい}：よかったら、{一緒|いっしょ}に{花火大会|はなびたいかい}に{行|い}ってみない？',
-            'Örnek: İstersen birlikte havai fişek festivaline gitmeyi denemez miyiz?',
-          ],
+          ['{例|れい}：よかったら、{一緒|いっしょ}に{花火大会|はなびたいかい}に{行|い}ってみない？', 'Örnek: İstersen birlikte havai fişek festivaline gitmeyi denemez miyiz?'],
         ],
       },
     ],
@@ -860,83 +568,18 @@ export const LESSONS: Lesson[] = [
       },
     ],
     quiz: [
-      {
-        q: '{明日|あした}は{雨|あめ}が（　）でしょう。',
-        opts: ['{降|ふ}る', '{降|ふ}ります', '{降|ふ}って', '{降|ふ}れ'],
-        a: 0,
-        why: 'でしょう’dan önce sade hâl: 降る.',
-      },
-      {
-        q: '{東京|とうきょう}は{明日|あした}も（　）でしょう。',
-        opts: ['{晴|は}れ', '{晴|は}れだ', '{晴|は}れな', '{晴|は}れの'],
-        a: 0,
-        why: 'İsimde だ düşer: 晴れでしょう.',
-      },
-      {
-        q: '{公園|こうえん}の{子|こ}どもを{迎|むか}えに{来|き}たのは、きっと{父親|ちちおや}（　）。',
-        opts: ['だろう', 'だろうか', 'なら', 'ので'],
-        a: 0,
-        why: 'きっと + だろう = büyük ihtimalle.',
-      },
-      {
-        q: '6{月|がつ}{下旬|げじゅん}から7{月|がつ}{下旬|げじゅん}（　）{雨|あめ}の{日|ひ}が{続|つづ}きます。',
-        opts: ['にかけて', 'までに', 'について', 'によって'],
-        a: 0,
-        why: 'Net sınırı olmayan dönem: 〜から〜にかけて.',
-      },
-      {
-        q: '{東北地方|とうほくちほう}（　）{関東地方|かんとうちほう}にかけて{天気|てんき}が{崩|くず}れるでしょう。',
-        opts: ['から', 'まで', 'に', 'で'],
-        a: 0,
-        why: 'Kalıp: から … にかけて.',
-      },
-      {
-        q: 'ここに{荷物|にもつ}を（　）と、{迷惑|めいわく}になります。',
-        opts: ['{置|お}く', '{置|お}いた', '{置|お}いて', '{置|お}き'],
-        a: 0,
-        why: 'と’dan önce şimdiki zaman: 置く.',
-      },
-      {
-        q: '{手伝|てつだ}っていただける（　）、{助|たす}かります。',
-        opts: ['と', 'のに', 'ても', 'から'],
-        a: 0,
-        why: 'Sonuç + duygu (助かる): 〜と.',
-      },
-      {
-        q: '「{晴|は}れのち{雨|あめ}」の{意味|いみ}は？',
-        opts: ['önce açık, sonra yağmur', 'açık ve yağmurlu karışık', 'bütün gün yağmur', 'önce yağmur, sonra açık'],
-        a: 0,
-        why: 'のち = sonra.',
-      },
-      {
-        q: '「{肌寒|はだざむ}い」の{意味|いみ}は？',
-        opts: ['biraz serin', 'çok sıcak', 'çok nemli', 'rüzgârlı'],
-        a: 0,
-        why: '肌 (cilt) + 寒い: cilde serin gelen.',
-      },
-      {
-        q: '「{洗濯日和|せんたくびより}」の{意味|いみ}は？',
-        opts: ['çamaşır için ideal gün', 'çamaşır yıkanamayan gün', 'yağmurlu gün', 'çamaşır yıkama makinesi'],
-        a: 0,
-        why: '〜日和 = ~ için ideal hava.',
-      },
-      {
-        q: '「{汗|あせ}ばむ{陽気|ようき}」はどんな{天気|てんき}？',
-        opts: ['hafif terletecek kadar ılık', 'dondurucu soğuk', 'fırtınalı', 'sisli'],
-        a: 0,
-        why: '汗ばむ = hafif terlemek.',
-      },
-      {
-        q: '{友達|ともだち}を{誘|さそ}う{表現|ひょうげん}はどれ？',
-        opts: [
-          'よかったら、{一緒|いっしょ}に{行|い}ってみない？',
-          '{行|い}かないでください。',
-          '{行|い}ったことがあります。',
-          '{行|い}けばよかった。',
-        ],
-        a: 0,
-        why: 'よかったら + 一緒に〜てみない？ = davet.',
-      },
+      { q: '{明日|あした}は{雨|あめ}が（　）でしょう。', opts: ['{降|ふ}る', '{降|ふ}ります', '{降|ふ}って', '{降|ふ}れ'], a: 0, why: 'でしょう’dan önce sade hâl: 降る.' },
+      { q: '{東京|とうきょう}は{明日|あした}も（　）でしょう。', opts: ['{晴|は}れ', '{晴|は}れだ', '{晴|は}れな', '{晴|は}れの'], a: 0, why: 'İsimde だ düşer: 晴れでしょう.' },
+      { q: '{公園|こうえん}の{子|こ}どもを{迎|むか}えに{来|き}たのは、きっと{父親|ちちおや}（　）。', opts: ['だろう', 'だろうか', 'なら', 'ので'], a: 0, why: 'きっと + だろう = büyük ihtimalle.' },
+      { q: '6{月|がつ}{下旬|げじゅん}から7{月|がつ}{下旬|げじゅん}（　）{雨|あめ}の{日|ひ}が{続|つづ}きます。', opts: ['にかけて', 'までに', 'について', 'によって'], a: 0, why: 'Net sınırı olmayan dönem: 〜から〜にかけて.' },
+      { q: '{東北地方|とうほくちほう}（　）{関東地方|かんとうちほう}にかけて{天気|てんき}が{崩|くず}れるでしょう。', opts: ['から', 'まで', 'に', 'で'], a: 0, why: 'Kalıp: から … にかけて.' },
+      { q: 'ここに{荷物|にもつ}を（　）と、{迷惑|めいわく}になります。', opts: ['{置|お}く', '{置|お}いた', '{置|お}いて', '{置|お}き'], a: 0, why: 'と’dan önce şimdiki zaman: 置く.' },
+      { q: '{手伝|てつだ}っていただける（　）、{助|たす}かります。', opts: ['と', 'のに', 'ても', 'から'], a: 0, why: 'Sonuç + duygu (助かる): 〜と.' },
+      { q: '「{晴|は}れのち{雨|あめ}」の{意味|いみ}は？', opts: ['önce açık, sonra yağmur', 'açık ve yağmurlu karışık', 'bütün gün yağmur', 'önce yağmur, sonra açık'], a: 0, why: 'のち = sonra.' },
+      { q: '「{肌寒|はだざむ}い」の{意味|いみ}は？', opts: ['biraz serin', 'çok sıcak', 'çok nemli', 'rüzgârlı'], a: 0, why: '肌 (cilt) + 寒い: cilde serin gelen.' },
+      { q: '「{洗濯日和|せんたくびより}」の{意味|いみ}は？', opts: ['çamaşır için ideal gün', 'çamaşır yıkanamayan gün', 'yağmurlu gün', 'çamaşır yıkama makinesi'], a: 0, why: '〜日和 = ~ için ideal hava.' },
+      { q: '「{汗|あせ}ばむ{陽気|ようき}」はどんな{天気|てんき}？', opts: ['hafif terletecek kadar ılık', 'dondurucu soğuk', 'fırtınalı', 'sisli'], a: 0, why: '汗ばむ = hafif terlemek.' },
+      { q: '{友達|ともだち}を{誘|さそ}う{表現|ひょうげん}はどれ？', opts: ['よかったら、{一緒|いっしょ}に{行|い}ってみない？', '{行|い}かないでください。', '{行|い}ったことがあります。', '{行|い}けばよかった。'], a: 0, why: 'よかったら + 一緒に〜てみない？ = davet.' },
     ],
   },
   {
@@ -986,18 +629,9 @@ export const LESSONS: Lesson[] = [
           },
         ],
         questions: [
-          {
-            q: '{王華|おうか}さんは{友達|ともだち}から{何|なん}と{呼|よ}ばれていますか。',
-            a: '“ワンさん” ya da “はなちゃん”',
-          },
-          {
-            q: '{日本|にほん}に{興味|きょうみ}を{持|も}ったきっかけは{何|なん}ですか。',
-            a: 'İnternette Japon bir arkadaş edinmesi',
-          },
-          {
-            q: '{王華|おうか}さんはどんな{性格|せいかく}ですか。',
-            a: 'Dışarıdan aklı başında görünür ama aslında dalgın ve unutkandır (おっちょこちょい・忘れっぽい)',
-          },
+          { q: '{王華|おうか}さんは{友達|ともだち}から{何|なん}と{呼|よ}ばれていますか。', a: '“ワンさん” ya da “はなちゃん”' },
+          { q: '{日本|にほん}に{興味|きょうみ}を{持|も}ったきっかけは{何|なん}ですか。', a: 'İnternette Japon bir arkadaş edinmesi' },
+          { q: '{王華|おうか}さんはどんな{性格|せいかく}ですか。', a: 'Dışarıdan aklı başında görünür ama aslında dalgın ve unutkandır (おっちょこちょい・忘れっぽい)' },
           { q: '{趣味|しゅみ}は{何|なん}ですか。', a: 'Yemek yapmak; film ve dizi izlemek' },
         ],
       },
@@ -1047,19 +681,10 @@ export const LESSONS: Lesson[] = [
           },
         ],
         questions: [
-          {
-            q: '{旅|たび}のお{供|とも}はどんな{動物|どうぶつ}ですか。',
-            a: 'Koyun, at, maymun, aslan, inek (羊・馬・猿・ライオン・牛)',
-          },
-          {
-            q: '{馬|うま}は{何|なに}を{表|あらわ}しますか。どうしてですか。',
-            a: 'İşi (仕事); binip yol alınabildiği için geçim aracını temsil eder',
-          },
+          { q: '{旅|たび}のお{供|とも}はどんな{動物|どうぶつ}ですか。', a: 'Koyun, at, maymun, aslan, inek (羊・馬・猿・ライオン・牛)' },
+          { q: '{馬|うま}は{何|なに}を{表|あらわ}しますか。どうしてですか。', a: 'İşi (仕事); binip yol alınabildiği için geçim aracını temsil eder' },
           { q: 'ライオンはどうして{親|おや}を{表|あらわ}しますか。', a: 'Güçlüdür ve seni zorluklardan korur' },
-          {
-            q: '{手放|てばな}す{順番|じゅんばん}は{何|なに}を{表|あらわ}していますか。',
-            a: 'Hayatta zorlukla karşılaşınca vazgeçebileceğin şeylerin sırası',
-          },
+          { q: '{手放|てばな}す{順番|じゅんばん}は{何|なに}を{表|あらわ}していますか。', a: 'Hayatta zorlukla karşılaşınca vazgeçebileceğin şeylerin sırası' },
         ],
       },
     ],
@@ -1067,22 +692,12 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜がきっかけで',
         form: 'N ＋ がきっかけで',
-        meaning:
-          '<b>“~ sayesinde / ~ yüzünden (başladı)”</b> — bir şey oldu ve oradan yeni bir şey başladı. <span class="text-ink-soft">N2 ★</span>',
+        meaning: '<b>“~ sayesinde / ~ yüzünden (başladı)”</b> — bir şey oldu ve oradan yeni bir şey başladı. <span class="text-ink-soft">N2 ★</span>',
         note: 'Fiil cümlesini isim yapmak için こと: 友達ができた<b>こと</b>がきっかけで.',
         examples: [
-          [
-            '{日本|にほん}のアニメ[[がきっかけで]]{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めました。',
-            'Japon animeleri sayesinde Japonca öğrenmeye başladım.',
-          ],
-          [
-            '{音楽|おんがく}[[がきっかけで]]イギリスに{興味|きょうみ}を{持|も}つようになりました。',
-            'Müzik sayesinde İngiltere’ye ilgi duymaya başladım.',
-          ],
-          [
-            'オリンピックで{試合|しあい}を{見|み}たこと[[がきっかけで]]テニスが{好|す}きになりました。',
-            'Olimpiyatlarda maç izlemem sayesinde tenisi sevdim.',
-          ],
+          ['{日本|にほん}のアニメ[[がきっかけで]]{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めました。', 'Japon animeleri sayesinde Japonca öğrenmeye başladım.'],
+          ['{音楽|おんがく}[[がきっかけで]]イギリスに{興味|きょうみ}を{持|も}つようになりました。', 'Müzik sayesinde İngiltere’ye ilgi duymaya başladım.'],
+          ['オリンピックで{試合|しあい}を{見|み}たこと[[がきっかけで]]テニスが{好|す}きになりました。', 'Olimpiyatlarda maç izlemem sayesinde tenisi sevdim.'],
         ],
       },
       {
@@ -1092,33 +707,20 @@ export const LESSONS: Lesson[] = [
           '<b>a. “sık sık ~ yapan (kişilik)”</b>: 忘れっぽい (unutkan), 怒りっぽい (çabuk kızan), 飽きっぽい (çabuk sıkılan). <b>b. “~ gibi hissettiren, ~msı”</b>: 子どもっぽい, 黒っぽい. <span class="text-ink-soft">N3 ★★</span>',
         note: 'b. çoğu zaman olumsuz tını taşır: 子どもっぽい = çocukça. Olumlu “yetişkin gibi” için 大人っぽい.',
         examples: [
-          [
-            '{兄|あに}は{気|き}が{短|みじか}くて{怒|おこ}り[[っぽい]]{性格|せいかく}です。',
-            'Ağabeyim sabırsız ve çabuk kızan biri.',
-          ],
-          [
-            '{田中|たなか}さんはもう24{歳|さい}なのに、{行動|こうどう}がずいぶん{子|こ}ども[[っぽい]]。',
-            'Tanaka 24 yaşında olduğu hâlde davranışları epey çocukça.',
-          ],
+          ['{兄|あに}は{気|き}が{短|みじか}くて{怒|おこ}り[[っぽい]]{性格|せいかく}です。', 'Ağabeyim sabırsız ve çabuk kızan biri.'],
+          ['{田中|たなか}さんはもう24{歳|さい}なのに、{行動|こうどう}がずいぶん{子|こ}ども[[っぽい]]。', 'Tanaka 24 yaşında olduğu hâlde davranışları epey çocukça.'],
           ['{彼|かれ}はいつも{黒|くろ}[[っぽい]]{服|ふく}を{着|き}ている。', 'O hep siyahımsı kıyafetler giyer.'],
         ],
       },
       {
         title: '〜でも',
         form: 'N（＋{助詞|じょし}）＋ でも',
-        meaning:
-          '<b>“~ bile (o yüzden diğerleri de elbette)”</b> — uç bir örneği verip “bu bile olursa, gerisi zaten olur” demek. <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ bile (o yüzden diğerleri de elbette)”</b> — uç bir örneği verip “bu bile olursa, gerisi zaten olur” demek. <span class="text-ink-soft">N3 ★</span>',
         note: '誰<b>にでも</b>: soru kelimesi + (助詞) + でも = “her ~”.',
         examples: [
-          [
-            'この{料理|りょうり}は{火|ひ}を{使|つか}わないので、{小|ちい}さい{子|こ}ども[[でも]]{作|つく}れます。',
-            'Bu yemekte ateş kullanılmadığı için küçük çocuklar bile yapabilir.',
-          ],
+          ['この{料理|りょうり}は{火|ひ}を{使|つか}わないので、{小|ちい}さい{子|こ}ども[[でも]]{作|つく}れます。', 'Bu yemekte ateş kullanılmadığı için küçük çocuklar bile yapabilir.'],
           ['{誰|だれ}に[[でも]]{欠点|けってん}はある。', 'Herkesin bir kusuru vardır.'],
-          [
-            '{大切|たいせつ}な{物|もの}[[でも]]よくいろいろな{所|ところ}に{置|お}いてきてしまいます。',
-            'Önemli eşyaları bile oraya buraya bırakıp gelirim. (metinden)',
-          ],
+          ['{大切|たいせつ}な{物|もの}[[でも]]よくいろいろな{所|ところ}に{置|お}いてきてしまいます。', 'Önemli eşyaları bile oraya buraya bırakıp gelirim. (metinden)'],
         ],
       },
     ],
@@ -1158,120 +760,38 @@ export const LESSONS: Lesson[] = [
       {
         title: '10. 〜がきっかけで',
         items: [
-          {
-            q: '（　）がきっかけで、{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めました。',
-            hint: 'Serbest.',
-            a: '{日本|にほん}のドラマ',
-            note: 'Örnek. 日本人の友達ができたこと da olur (fiil + こと).',
-          },
-          {
-            q: '（　）がきっかけで、（　）に{興味|きょうみ}を{持|も}つようになりました。',
-            hint: 'Serbest.',
-            a: '{健康診断|けんこうしんだん}の{結果|けっか}／{運動|うんどう}',
-            note: 'Örnek.',
-          },
+          { q: '（　）がきっかけで、{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めました。', hint: 'Serbest.', a: '{日本|にほん}のドラマ', note: 'Örnek. 日本人の友達ができたこと da olur (fiil + こと).' },
+          { q: '（　）がきっかけで、（　）に{興味|きょうみ}を{持|も}つようになりました。', hint: 'Serbest.', a: '{健康診断|けんこうしんだん}の{結果|けっか}／{運動|うんどう}', note: 'Örnek.' },
         ],
       },
       {
         title: '11. 〜っぽい',
         items: [
-          {
-            q: '{私|わたし}は［{忘|わす}れっぽい・{飽|あ}きっぽい］{性格|せいかく}で、よく{傘|かさ}をどこかへ{置|お}いてきてしまいます。',
-            hint: 'Doğru olanı seç.',
-            a: '{忘|わす}れっぽい',
-          },
-          {
-            q: '{妹|いもうと}は［{忘|わす}れっぽい・{飽|あ}きっぽい］{性格|せいかく}で、{始|はじ}めた{習|なら}い{事|ごと}をすぐやめてしまいます。',
-            hint: 'Doğru olanı seç.',
-            a: '{飽|あ}きっぽい',
-            note: 'Hemen bırakmak = çabuk sıkılmak.',
-          },
-          {
-            q: 'あの{子|こ}はまだ{小学生|しょうがくせい}なのに、{話|はな}し{方|かた}が（　）。（{大人|おとな}のようだ）',
-            a: '{大人|おとな}っぽい',
-          },
+          { q: '{私|わたし}は［{忘|わす}れっぽい・{飽|あ}きっぽい］{性格|せいかく}で、よく{傘|かさ}をどこかへ{置|お}いてきてしまいます。', hint: 'Doğru olanı seç.', a: '{忘|わす}れっぽい' },
+          { q: '{妹|いもうと}は［{忘|わす}れっぽい・{飽|あ}きっぽい］{性格|せいかく}で、{始|はじ}めた{習|なら}い{事|ごと}をすぐやめてしまいます。', hint: 'Doğru olanı seç.', a: '{飽|あ}きっぽい', note: 'Hemen bırakmak = çabuk sıkılmak.' },
+          { q: 'あの{子|こ}はまだ{小学生|しょうがくせい}なのに、{話|はな}し{方|かた}が（　）。（{大人|おとな}のようだ）', a: '{大人|おとな}っぽい' },
           { q: '{彼女|かのじょ}は（　）{性格|せいかく}です。（{男|おとこ}のような）', a: '{男|おとこ}っぽい' },
         ],
       },
       {
         title: '12. 〜でも',
         items: [
-          {
-            q: 'この{料理|りょうり}はとても{簡単|かんたん}なので、［{料理|りょうり}が{苦手|にがて}な・{料理|りょうり}が{得意|とくい}な］{人|ひと}でも{作|つく}れます。',
-            hint: 'Doğru olanı seç.',
-            a: '{料理|りょうり}が{苦手|にがて}な',
-            note: 'Uç örnek: beceriksiz biri bile yapabilir.',
-          },
-          {
-            q: '{北海道|ほっかいどう}は［{夏|なつ}・{冬|ふゆ}］でも{涼|すず}しくて、{過|す}ごしやすいです。',
-            hint: 'Doğru olanı seç.',
-            a: '{夏|なつ}',
-            note: 'Yazın bile serin → uç örnek 夏.',
-          },
+          { q: 'この{料理|りょうり}はとても{簡単|かんたん}なので、［{料理|りょうり}が{苦手|にがて}な・{料理|りょうり}が{得意|とくい}な］{人|ひと}でも{作|つく}れます。', hint: 'Doğru olanı seç.', a: '{料理|りょうり}が{苦手|にがて}な', note: 'Uç örnek: beceriksiz biri bile yapabilir.' },
+          { q: '{北海道|ほっかいどう}は［{夏|なつ}・{冬|ふゆ}］でも{涼|すず}しくて、{過|す}ごしやすいです。', hint: 'Doğru olanı seç.', a: '{夏|なつ}', note: 'Yazın bile serin → uç örnek 夏.' },
         ],
       },
     ],
     quiz: [
-      {
-        q: '{日本|にほん}のアニメ（　）、{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めました。',
-        opts: ['がきっかけで', 'において', 'にとって', 'によって'],
-        a: 0,
-        why: 'Başlangıç sebebi → がきっかけで.',
-      },
-      {
-        q: '{友達|ともだち}ができた（　）がきっかけで、{日本|にほん}に{興味|きょうみ}を{持|も}った。',
-        opts: ['こと', 'もの', 'の', 'ところ'],
-        a: 0,
-        why: 'Fiil cümlesi + こと + がきっかけで.',
-      },
-      {
-        q: 'よく{傘|かさ}を{置|お}いてきてしまう。{私|わたし}は（　）{性格|せいかく}だ。',
-        opts: ['{忘|わす}れっぽい', '{飽|あ}きっぽい', '{怒|おこ}りっぽい', '{子|こ}どもっぽい'],
-        a: 0,
-        why: 'Sık unutmak → 忘れっぽい.',
-      },
-      {
-        q: '{始|はじ}めた{習|なら}い{事|ごと}をすぐやめる{人|ひと}は（　）。',
-        opts: ['{飽|あ}きっぽい', '{忘|わす}れっぽい', '{大人|おとな}っぽい', '{黒|くろ}っぽい'],
-        a: 0,
-        why: 'Çabuk sıkılmak → 飽きっぽい.',
-      },
-      {
-        q: '24{歳|さい}なのに、{行動|こうどう}が（　）。',
-        opts: ['{子|こ}どもっぽい', '{大人|おとな}っぽい', '{忘|わす}れっぽい', '{男|おとこ}っぽい'],
-        a: 0,
-        why: 'Yaşına göre çocukça → 子どもっぽい.',
-      },
-      {
-        q: '{火|ひ}を{使|つか}わないので、{小|ちい}さい{子|こ}ども（　）{作|つく}れます。',
-        opts: ['でも', 'だけ', 'こそ', 'とか'],
-        a: 0,
-        why: 'Uç örnek → でも (bile).',
-      },
-      {
-        q: '{誰|だれ}に（　）{欠点|けってん}はある。',
-        opts: ['でも', 'だけ', 'しか', 'こそ'],
-        a: 0,
-        why: '誰にでも = herkeste.',
-      },
-      {
-        q: '「おっちょこちょい」の{意味|いみ}は？',
-        opts: ['dalgın, sakar', 'çok çalışkan', 'utangaç', 'konuşkan'],
-        a: 0,
-        why: 'Dikkatsiz, aceleci biri.',
-      },
-      {
-        q: '{羊|ひつじ}は{何|なに}の{象徴|しょうちょう}ですか。',
-        opts: ['{恋人|こいびと}', '{仕事|しごと}', '{親|おや}', '{財産|ざいさん}'],
-        a: 0,
-        why: 'Metin: 羊は恋人.',
-      },
-      {
-        q: '{牛|うし}は{何|なに}を{表|あらわ}しますか。',
-        opts: ['{財産|ざいさん}', '{友達|ともだち}', '{仕事|しごと}', '{親|おや}'],
-        a: 0,
-        why: 'Besin dolu süt veren inek → servet.',
-      },
+      { q: '{日本|にほん}のアニメ（　）、{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めました。', opts: ['がきっかけで', 'において', 'にとって', 'によって'], a: 0, why: 'Başlangıç sebebi → がきっかけで.' },
+      { q: '{友達|ともだち}ができた（　）がきっかけで、{日本|にほん}に{興味|きょうみ}を{持|も}った。', opts: ['こと', 'もの', 'の', 'ところ'], a: 0, why: 'Fiil cümlesi + こと + がきっかけで.' },
+      { q: 'よく{傘|かさ}を{置|お}いてきてしまう。{私|わたし}は（　）{性格|せいかく}だ。', opts: ['{忘|わす}れっぽい', '{飽|あ}きっぽい', '{怒|おこ}りっぽい', '{子|こ}どもっぽい'], a: 0, why: 'Sık unutmak → 忘れっぽい.' },
+      { q: '{始|はじ}めた{習|なら}い{事|ごと}をすぐやめる{人|ひと}は（　）。', opts: ['{飽|あ}きっぽい', '{忘|わす}れっぽい', '{大人|おとな}っぽい', '{黒|くろ}っぽい'], a: 0, why: 'Çabuk sıkılmak → 飽きっぽい.' },
+      { q: '24{歳|さい}なのに、{行動|こうどう}が（　）。', opts: ['{子|こ}どもっぽい', '{大人|おとな}っぽい', '{忘|わす}れっぽい', '{男|おとこ}っぽい'], a: 0, why: 'Yaşına göre çocukça → 子どもっぽい.' },
+      { q: '{火|ひ}を{使|つか}わないので、{小|ちい}さい{子|こ}ども（　）{作|つく}れます。', opts: ['でも', 'だけ', 'こそ', 'とか'], a: 0, why: 'Uç örnek → でも (bile).' },
+      { q: '{誰|だれ}に（　）{欠点|けってん}はある。', opts: ['でも', 'だけ', 'しか', 'こそ'], a: 0, why: '誰にでも = herkeste.' },
+      { q: '「おっちょこちょい」の{意味|いみ}は？', opts: ['dalgın, sakar', 'çok çalışkan', 'utangaç', 'konuşkan'], a: 0, why: 'Dikkatsiz, aceleci biri.' },
+      { q: '{羊|ひつじ}は{何|なに}の{象徴|しょうちょう}ですか。', opts: ['{恋人|こいびと}', '{仕事|しごと}', '{親|おや}', '{財産|ざいさん}'], a: 0, why: 'Metin: 羊は恋人.' },
+      { q: '{牛|うし}は{何|なに}を{表|あらわ}しますか。', opts: ['{財産|ざいさん}', '{友達|ともだち}', '{仕事|しごと}', '{親|おや}'], a: 0, why: 'Besin dolu süt veren inek → servet.' },
     ],
   },
   {
@@ -1295,22 +815,14 @@ export const LESSONS: Lesson[] = [
             jp: '{今日|きょう}はさくら{市|し}にあるレストラン「オランジェ」に{来|き}て[[います]]。こちらのランチは{人気|にんき}があるそうで、{見|み}てください、{私|わたし}の{後|うし}ろ、たくさんの{方|かた}が{並|なら}んでいます。{今|いま}、やっと{中|なか}に{入|はい}れます。',
             tr: 'Bugün Sakura şehrindeki “Orange” restoranındayız. Buranın öğle menüsü çok popülermiş; bakın, arkamda bir sürü insan sırada. Şimdi nihayet içeri girebiliyoruz.',
           },
-          {
-            who: '店',
-            jp: 'いらっしゃいませ。こちらへどうぞ……こちら、メニューです。',
-            tr: 'Hoş geldiniz. Buyurun bu taraftan… Menünüz.',
-          },
+          { who: '店', jp: 'いらっしゃいませ。こちらへどうぞ……こちら、メニューです。', tr: 'Hoş geldiniz. Buyurun bu taraftan… Menünüz.' },
           {
             who: 'リ',
             jp: 'ありがとうございます。あ、{今週|こんしゅう}のランチが{書|か}いてあります。ああ、ランチのメイン{料理|りょうり}は{曜日|ようび}[[によって]]{変|か}わるんですね。あ、{今日|きょう}のメインは「{春野菜|はるやさい}と{鶏肉|とりにく}のグラタンとニンジンサラダ」。いいですね。あっ、すみません！',
             tr: 'Teşekkürler. A, bu haftanın öğle menüsü yazıyor. Ana yemek güne göre değişiyormuş. Bugünkü: “bahar sebzeli tavuk graten ve havuç salatası”. Güzel. Pardon!',
           },
           { who: '店', jp: 'はい。', tr: 'Buyurun.' },
-          {
-            who: 'リ',
-            jp: '{今日|きょう}のランチを{一|ひと}つお{願|ねが}いします。',
-            tr: 'Günün menüsünden bir tane lütfen.',
-          },
+          { who: 'リ', jp: '{今日|きょう}のランチを{一|ひと}つお{願|ねが}いします。', tr: 'Günün menüsünden bir tane lütfen.' },
           { who: '店', jp: 'はい、かしこまりました。', tr: 'Tabii efendim.' },
           {
             who: '店',
@@ -1323,11 +835,7 @@ export const LESSONS: Lesson[] = [
             tr: 'Teşekkürler. Ekmek sınırsızmış. Graten, salata, çorba… hepsi çok lezzetli görünüyor! Bu menünün fiyatı ne kadar?',
           },
           { who: '店', jp: '600{円|えん}です。', tr: '600 yen.' },
-          {
-            who: 'リ',
-            jp: 'えっ、600{円|えん}！わあ。{量|りょう}の[[わりに]]{値段|ねだん}が{安|やす}いですね。',
-            tr: 'Ne, 600 yen mi! Porsiyona göre fiyat çok ucuz.',
-          },
+          { who: 'リ', jp: 'えっ、600{円|えん}！わあ。{量|りょう}の[[わりに]]{値段|ねだん}が{安|やす}いですね。', tr: 'Ne, 600 yen mi! Porsiyona göre fiyat çok ucuz.' },
           {
             who: '店',
             jp: 'こちらで{使|つか}っている{野菜|やさい}などは{全部|ぜんぶ}シェフが{自分|じぶん}で{作|つく}っているので、{安|やす}い{値段|ねだん}にできるんです。',
@@ -1340,15 +848,9 @@ export const LESSONS: Lesson[] = [
           },
         ],
         questions: [
-          {
-            q: 'ランチのメイン{料理|りょうり}は{何|なに}によって{変|か}わりますか。',
-            a: 'Haftanın gününe göre (曜日によって)',
-          },
+          { q: 'ランチのメイン{料理|りょうり}は{何|なに}によって{変|か}わりますか。', a: 'Haftanın gününe göre (曜日によって)' },
           { q: '{何|なに}が{無料|むりょう}ですか。', a: 'Ekmek — ücretsiz tazelenir (食べ放題)' },
-          {
-            q: 'ランチはいくらですか。{量|りょう}と{比|くら}べてどうですか。',
-            a: '600 yen; porsiyona göre ucuz (量のわりに安い)',
-          },
+          { q: 'ランチはいくらですか。{量|りょう}と{比|くら}べてどうですか。', a: '600 yen; porsiyona göre ucuz (量のわりに安い)' },
           { q: 'どうして{安|やす}くできるんですか。', a: 'Sebzeleri şef kendisi yetiştiriyor' },
         ],
       },
@@ -1360,70 +862,45 @@ export const LESSONS: Lesson[] = [
         meaning:
           '<b>“(gitmiş/gelmiş) orada bulunuyor”</b> — bir yere gidip / gelip / dönüp hâlâ orada olmak (動作の結果の状態). “Gidiyor” değil, <b>gitmiş ve orada</b>.',
         examples: [
-          [
-            'アナウンサー：{今日|きょう}、{私|わたし}は{駅前|えきまえ}にできた{新|あたら}しいデパートに{来|き}て[[います]]。',
-            'Spiker: Bugün istasyon önünde açılan yeni alışveriş merkezindeyim.',
-          ],
+          ['アナウンサー：{今日|きょう}、{私|わたし}は{駅前|えきまえ}にできた{新|あたら}しいデパートに{来|き}て[[います]]。', 'Spiker: Bugün istasyon önünde açılan yeni alışveriş merkezindeyim.'],
           ['{兄|あに}は{中国|ちゅうごく}に{行|い}って[[います]]。', 'Ağabeyim Çin’e gitti (şu an orada).'],
         ],
       },
       {
         title: '〜によって',
         form: 'N ＋ によって',
-        meaning:
-          '<b>“~ e göre (değişir / farklıdır / çeşitlidir)”</b> — N değişince sonuç da değişir. <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“~ e göre (değişir / farklıdır / çeşitlidir)”</b> — N değişince sonuç da değişir. <span class="text-ink-soft">N3 ★★★</span>',
         examples: [
           ['{人|ひと}[[によって]]{好|この}みは{様々|さまざま}だ。', 'Zevkler kişiden kişiye değişir.'],
           ['{食事|しょくじ}のマナーは{国|くに}[[によって]]{異|こと}なります。', 'Sofra adabı ülkeye göre farklıdır.'],
-          [
-            'ランチのメイン{料理|りょうり}は{曜日|ようび}[[によって]]{変|か}わるんですね。',
-            'Ana yemek güne göre değişiyormuş. (metinden)',
-          ],
+          ['ランチのメイン{料理|りょうり}は{曜日|ようび}[[によって]]{変|か}わるんですね。', 'Ana yemek güne göre değişiyormuş. (metinden)'],
         ],
       },
       {
         title: '〜うちに',
         form: 'V {辞書形|じしょけい}・ない{形|けい}／イAい／ナAな／Nの ＋ うちに',
-        meaning:
-          '<b>“~ iken (durum değişmeden önce) …”</b> — şimdiki durum değişmeden bir şey yap. <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“~ iken (durum değişmeden önce) …”</b> — şimdiki durum değişmeden bir şey yap. <span class="text-ink-soft">N3 ★★★</span>',
         examples: [
-          [
-            '{溶|と}けない[[うちに]]{早|はや}くこのアイスクリームを{食|た}べましょう。',
-            'Erimeden bu dondurmayı hemen yiyelim.',
-          ],
-          [
-            '{祖父|そふ}が{元気|げんき}な[[うちに]]、{家族|かぞく}みんなで{旅行|りょこう}をしたいと{思|おも}っている。',
-            'Dedem sağlıklıyken bütün aile seyahat etmek istiyoruz.',
-          ],
-          [
-            '{夜|よる}は{寒|さむ}くなるから、{昼|ひる}の[[うちに]]{洗濯|せんたく}をしておこう。',
-            'Gece soğuyacak, çamaşırı gündüz yıkayalım.',
-          ],
+          ['{溶|と}けない[[うちに]]{早|はや}くこのアイスクリームを{食|た}べましょう。', 'Erimeden bu dondurmayı hemen yiyelim.'],
+          ['{祖父|そふ}が{元気|げんき}な[[うちに]]、{家族|かぞく}みんなで{旅行|りょこう}をしたいと{思|おも}っている。', 'Dedem sağlıklıyken bütün aile seyahat etmek istiyoruz.'],
+          ['{夜|よる}は{寒|さむ}くなるから、{昼|ひる}の[[うちに]]{洗濯|せんたく}をしておこう。', 'Gece soğuyacak, çamaşırı gündüz yıkayalım.'],
           ['どうぞ{温|あたた}かい[[うちに]]{召|め}し{上|あ}がってください。', 'Lütfen sıcakken yiyin. (metinden)'],
         ],
       },
       {
         title: '〜わりに',
         form: '{普通形|ふつうけい}（ナAな・である／Nの・である）＋ わりに',
-        meaning:
-          '<b>“~ e göre (beklenenden farklı olarak)”</b> — tahmin ya da beklentiden farklı bir sonuç. <span class="text-ink-soft">N2 ★★★</span>',
+        meaning: '<b>“~ e göre (beklenenden farklı olarak)”</b> — tahmin ya da beklentiden farklı bir sonuç. <span class="text-ink-soft">N2 ★★★</span>',
         examples: [
-          [
-            '{今日|きょう}のテストは{勉強|べんきょう}しなかった[[わりに]]、よくできた。',
-            'Bugünkü sınav çalışmadığıma göre iyi geçti.',
-          ],
-          [
-            '{昨日|きのう}、ディズニーランドへ{行|い}ったら、{日曜日|にちようび}の[[わりに]]{空|す}いていた。',
-            'Dün Disneyland’e gittim, pazar gününe göre boştu.',
-          ],
+          ['{今日|きょう}のテストは{勉強|べんきょう}しなかった[[わりに]]、よくできた。', 'Bugünkü sınav çalışmadığıma göre iyi geçti.'],
+          ['{昨日|きのう}、ディズニーランドへ{行|い}ったら、{日曜日|にちようび}の[[わりに]]{空|す}いていた。', 'Dün Disneyland’e gittim, pazar gününe göre boştu.'],
           ['{量|りょう}の[[わりに]]{値段|ねだん}が{安|やす}いですね。', 'Porsiyona göre fiyat ucuz. (metinden)'],
         ],
       },
     ],
     boxes: [
       {
-        title:
-          '{飲食店|いんしょくてん}のメニューの{特徴|とくちょう}を{紹介|しょうかい}するときに{使|つか}われる{表現|ひょうげん}',
+        title: '{飲食店|いんしょくてん}のメニューの{特徴|とくちょう}を{紹介|しょうかい}するときに{使|つか}われる{表現|ひょうげん}',
         items: [
           ['〜は{曜日|ようび}によって{変|か}わる', '~ güne göre değişir'],
           ['{無料|むりょう}で／{自由|じゆう}にお{代|か}わりができる', 'ücretsiz / dilediğin kadar tazelenebilir'],
@@ -1462,39 +939,17 @@ export const LESSONS: Lesson[] = [
       {
         title: '13. 〜ている',
         items: [
-          {
-            q: 'A：{明日|あした}のアルバイト、{代|か}わってくれない？B：{今|いま}、{国|くに}から{両親|りょうしん}が［{来|き}た・{来|き}ている］から、{明日|あした}は…。ごめんね。',
-            hint: 'Doğru olanı seç.',
-            a: '{来|き}ている',
-            note: 'Gelmişler ve hâlâ buradalar.',
-          },
-          {
-            q: '〈{会社|かいしゃ}の{電話|でんわ}で〉A：{田中|たなか}さん、いますか？B：{今|いま}{出張|しゅっちょう}で{北海道|ほっかいどう}に（　）。',
-            a: '{行|い}っています',
-          },
+          { q: 'A：{明日|あした}のアルバイト、{代|か}わってくれない？B：{今|いま}、{国|くに}から{両親|りょうしん}が［{来|き}た・{来|き}ている］から、{明日|あした}は…。ごめんね。', hint: 'Doğru olanı seç.', a: '{来|き}ている', note: 'Gelmişler ve hâlâ buradalar.' },
+          { q: '〈{会社|かいしゃ}の{電話|でんわ}で〉A：{田中|たなか}さん、いますか？B：{今|いま}{出張|しゅっちょう}で{北海道|ほっかいどう}に（　）。', a: '{行|い}っています' },
         ],
       },
       {
         title: '14. 〜によって',
         items: [
           { q: 'ラーメンは{地域|ちいき}や{店|みせ}によって（　）が{違|ちが}います。', a: '{味|あじ}や{値段|ねだん}' },
-          {
-            q: '（　）は{国|くに}によって{違|ちが}います。',
-            hint: 'Serbest.',
-            a: '{文化|ぶんか}や{言葉|ことば}',
-            note: 'Örnek.',
-          },
-          {
-            q: 'A：いつも{帰|かえ}るのは{遅|おそ}いんですか。B：そんなことないですよ。（　）によって{違|ちが}います。',
-            a: '{日|ひ}',
-            note: 'Örnek. 仕事の量 da olur.',
-          },
-          {
-            q: '{天気|てんき}によって、ここから［{富士山|ふじさん}が{見|み}えたり{見|み}えなかったりする・{富士山|ふじさん}は{見|み}えない］。',
-            hint: 'Doğru olanı seç.',
-            a: '{富士山|ふじさん}が{見|み}えたり{見|み}えなかったりする',
-            note: 'によって arkasından değişen bir sonuç gelir.',
-          },
+          { q: '（　）は{国|くに}によって{違|ちが}います。', hint: 'Serbest.', a: '{文化|ぶんか}や{言葉|ことば}', note: 'Örnek.' },
+          { q: 'A：いつも{帰|かえ}るのは{遅|おそ}いんですか。B：そんなことないですよ。（　）によって{違|ちが}います。', a: '{日|ひ}', note: 'Örnek. 仕事の量 da olur.' },
+          { q: '{天気|てんき}によって、ここから［{富士山|ふじさん}が{見|み}えたり{見|み}えなかったりする・{富士山|ふじさん}は{見|み}えない］。', hint: 'Doğru olanı seç.', a: '{富士山|ふじさん}が{見|み}えたり{見|み}えなかったりする', note: 'によって arkasından değişen bir sonuç gelir.' },
         ],
       },
       {
@@ -1502,93 +957,29 @@ export const LESSONS: Lesson[] = [
         items: [
           { q: '{今|いま}、4{時|じ}だ。{明|あか}るいうちに、（　）ておこう。', a: '{家|いえ}に{帰|かえ}っ' },
           { q: '〈{早|はや}くメモしないと、{忘|わす}れてしまう…〉（　）うちに、メモします。', a: '{忘|わす}れない' },
-          {
-            q: '〈{国|くに}に{帰|かえ}ったら、〜できなくなる。だから…〉{日本|にほん}にいるうちに、（　）。',
-            hint: 'Serbest.',
-            a: '{富士山|ふじさん}に{登|のぼ}りたいです',
-            note: 'Örnek.',
-          },
+          { q: '〈{国|くに}に{帰|かえ}ったら、〜できなくなる。だから…〉{日本|にほん}にいるうちに、（　）。', hint: 'Serbest.', a: '{富士山|ふじさん}に{登|のぼ}りたいです', note: 'Örnek.' },
         ],
       },
       {
         title: '16. 〜わりに',
         items: [
-          {
-            q: 'このレストランは{有名|ゆうめい}なわりに、［{値段|ねだん}が{高|たか}い・{値段|ねだん}が{安|やす}い］。',
-            hint: 'Doğru olanı seç.',
-            a: '{値段|ねだん}が{安|やす}い',
-            note: 'Ünlü → pahalı beklenir; beklentinin tersi.',
-          },
+          { q: 'このレストランは{有名|ゆうめい}なわりに、［{値段|ねだん}が{高|たか}い・{値段|ねだん}が{安|やす}い］。', hint: 'Doğru olanı seç.', a: '{値段|ねだん}が{安|やす}い', note: 'Ünlü → pahalı beklenir; beklentinin tersi.' },
           { q: 'あのレストランは、{高|たか}いわりにあまり（　）。', a: 'おいしくない' },
-          {
-            q: 'A：Bさん、この{間|あいだ}の{旅館|りょかん}どうだった？B：{値段|ねだん}のわりに、（　）。',
-            a: '{部屋|へや}がきれいでよかったです',
-            note: 'Örnek. Ucuz fiyata göre beklenenden iyi.',
-          },
+          { q: 'A：Bさん、この{間|あいだ}の{旅館|りょかん}どうだった？B：{値段|ねだん}のわりに、（　）。', a: '{部屋|へや}がきれいでよかったです', note: 'Örnek. Ucuz fiyata göre beklenenden iyi.' },
         ],
       },
     ],
     quiz: [
-      {
-        q: '{兄|あに}は{今|いま}、{中国|ちゅうごく}に（　）。（そこにいる）',
-        opts: ['{行|い}っています', '{行|い}きます', '{行|い}きました', '{行|い}くところです'],
-        a: 0,
-        why: 'Gitmiş ve hâlâ orada → 行っている.',
-      },
-      {
-        q: '{食事|しょくじ}のマナーは{国|くに}（　）{異|こと}なります。',
-        opts: ['によって', 'にとって', 'において', 'について'],
-        a: 0,
-        why: 'Ülkeye göre değişir → によって.',
-      },
-      {
-        q: '{溶|と}けない（　）{早|はや}く{食|た}べましょう。',
-        opts: ['うちに', 'わりに', 'ほど', 'だけ'],
-        a: 0,
-        why: 'Durum değişmeden önce → うちに.',
-      },
-      {
-        q: '{祖父|そふ}が{元気|げんき}（　）うちに、{旅行|りょこう}したい。',
-        opts: ['な', 'の', 'だ', 'に'],
-        a: 0,
-        why: 'ナA + な + うちに.',
-      },
-      {
-        q: '{昼|ひる}（　）うちに{洗濯|せんたく}をしておこう。',
-        opts: ['の', 'な', 'に', 'で'],
-        a: 0,
-        why: 'N + の + うちに.',
-      },
-      {
-        q: '{勉強|べんきょう}しなかった（　）、よくできた。',
-        opts: ['わりに', 'うちに', 'によって', 'ために'],
-        a: 0,
-        why: 'Beklentinin tersi → わりに.',
-      },
-      {
-        q: '{日曜日|にちようび}（　）わりに{空|す}いていた。',
-        opts: ['の', 'な', 'で', 'が'],
-        a: 0,
-        why: 'N + の + わりに.',
-      },
-      {
-        q: '「お{代|か}わりができる」の{意味|いみ}は？',
-        opts: ['tekrar alabilirsin (ikinci porsiyon)', 'değiştirilebilir', 'paketlenebilir', 'iade edilebilir'],
-        a: 0,
-        why: 'お代わり = ikinci porsiyon.',
-      },
-      {
-        q: '「{召|め}し{上|あ}がってください」の{意味|いみ}は？',
-        opts: ['lütfen yiyin', 'lütfen bekleyin', 'lütfen oturun', 'lütfen ödeyin'],
-        a: 0,
-        why: '召し上がる = 食べる’nın saygı dili.',
-      },
-      {
-        q: '{有名|ゆうめい}なわりに、（　）。',
-        opts: ['{値段|ねだん}が{安|やす}い', '{値段|ねだん}が{高|たか}い', '{人|ひと}が{多|おお}い', 'おいしい'],
-        a: 0,
-        why: 'Beklenenin tersi gelir: ünlü ama ucuz.',
-      },
+      { q: '{兄|あに}は{今|いま}、{中国|ちゅうごく}に（　）。（そこにいる）', opts: ['{行|い}っています', '{行|い}きます', '{行|い}きました', '{行|い}くところです'], a: 0, why: 'Gitmiş ve hâlâ orada → 行っている.' },
+      { q: '{食事|しょくじ}のマナーは{国|くに}（　）{異|こと}なります。', opts: ['によって', 'にとって', 'において', 'について'], a: 0, why: 'Ülkeye göre değişir → によって.' },
+      { q: '{溶|と}けない（　）{早|はや}く{食|た}べましょう。', opts: ['うちに', 'わりに', 'ほど', 'だけ'], a: 0, why: 'Durum değişmeden önce → うちに.' },
+      { q: '{祖父|そふ}が{元気|げんき}（　）うちに、{旅行|りょこう}したい。', opts: ['な', 'の', 'だ', 'に'], a: 0, why: 'ナA + な + うちに.' },
+      { q: '{昼|ひる}（　）うちに{洗濯|せんたく}をしておこう。', opts: ['の', 'な', 'に', 'で'], a: 0, why: 'N + の + うちに.' },
+      { q: '{勉強|べんきょう}しなかった（　）、よくできた。', opts: ['わりに', 'うちに', 'によって', 'ために'], a: 0, why: 'Beklentinin tersi → わりに.' },
+      { q: '{日曜日|にちようび}（　）わりに{空|す}いていた。', opts: ['の', 'な', 'で', 'が'], a: 0, why: 'N + の + わりに.' },
+      { q: '「お{代|か}わりができる」の{意味|いみ}は？', opts: ['tekrar alabilirsin (ikinci porsiyon)', 'değiştirilebilir', 'paketlenebilir', 'iade edilebilir'], a: 0, why: 'お代わり = ikinci porsiyon.' },
+      { q: '「{召|め}し{上|あ}がってください」の{意味|いみ}は？', opts: ['lütfen yiyin', 'lütfen bekleyin', 'lütfen oturun', 'lütfen ödeyin'], a: 0, why: '召し上がる = 食べる’nın saygı dili.' },
+      { q: '{有名|ゆうめい}なわりに、（　）。', opts: ['{値段|ねだん}が{安|やす}い', '{値段|ねだん}が{高|たか}い', '{人|ひと}が{多|おお}い', 'おいしい'], a: 0, why: 'Beklenenin tersi gelir: ünlü ama ucuz.' },
     ],
   },
   {
@@ -1610,11 +1001,7 @@ export const LESSONS: Lesson[] = [
             jp: '{今度|こんど}、{国|くに}から{友達|ともだち}が{来|く}るから、{一緒|いっしょ}に{焼|や}き{肉|にく}の{食|た}べ{放題|ほうだい}に{行|い}こうと{思|おも}ってるんだけど、どこかいい{食|た}べ{放題|ほうだい}の{店|みせ}、{知|し}らない？',
             tr: 'Yakında ülkemden bir arkadaşım gelecek, birlikte sınırsız yakiniku’ya gitmeyi düşünüyorum. İyi bir yer biliyor musun?',
           },
-          {
-            who: 'ナ',
-            jp: '{焼|や}き{肉|にく}の{食|た}べ{放題|ほうだい}……あ、「モーモーBBQ」なんか[[いいんじゃない]]？',
-            tr: 'Sınırsız yakiniku… A, “Moo-Moo BBQ” falan iyi olmaz mı?',
-          },
+          { who: 'ナ', jp: '{焼|や}き{肉|にく}の{食|た}べ{放題|ほうだい}……あ、「モーモーBBQ」なんか[[いいんじゃない]]？', tr: 'Sınırsız yakiniku… A, “Moo-Moo BBQ” falan iyi olmaz mı?' },
           { who: 'ミ', jp: 'モーモーBBQ？', tr: 'Moo-Moo BBQ mi?' },
           {
             who: 'ナ',
@@ -1629,11 +1016,7 @@ export const LESSONS: Lesson[] = [
             jp: 'そんなに{高|たか}くない。1,500{円|えん}。あ、お{店|みせ}のホームページにクーポンがあるから、{持|も}って{行|い}くと、{安|やす}くなるよ。',
             tr: 'Çok değil, 1.500 yen. Mekânın sitesinde kupon var, götürürsen ucuzluyor.',
           },
-          {
-            who: 'ミ',
-            jp: 'ありがとう。ナタポンさんはいつもどうやってお{店|みせ}の{情報|じょうほう}を{探|さが}してる？',
-            tr: 'Teşekkürler. Sen mekân bilgilerini hep nasıl buluyorsun?',
-          },
+          { who: 'ミ', jp: 'ありがとう。ナタポンさんはいつもどうやってお{店|みせ}の{情報|じょうほう}を{探|さが}してる？', tr: 'Teşekkürler. Sen mekân bilgilerini hep nasıl buluyorsun?' },
           {
             who: 'ナ',
             jp: '{友達|ともだち}に{教|おし}えてもらったんだけど、「ぐるぐる」というサイトでいろいろなお{店|みせ}が{探|さが}せるんだよ。{場所|ばしょ}や{食|た}べたい{料理|りょうり}と{予算|よさん}を{入|い}れて{検索|けんさく}すると、たくさん{店|みせ}が{出|で}てくるんだ。それを{見|み}て、{比較|ひかく}できる[[ようになってる]]よ。',
@@ -1645,20 +1028,13 @@ export const LESSONS: Lesson[] = [
             jp: 'それに{口|くち}コミといって、そのお{店|みせ}に{行|い}った{人|ひと}のコメントもあるから、それも{参考|さんこう}にするといいよ。おいしかったとかお{店|みせ}のサービスがよかったとか{書|か}いてあるよ。',
             tr: 'Üstelik “kuchikomi” denen, oraya gitmiş kişilerin yorumları da var; onlara da bakmak iyi olur. Lezzetliydi, hizmet iyiydi gibi şeyler yazıyor.',
           },
-          {
-            who: 'ミ',
-            jp: 'そうなんだ。おもしろそうだね。あとで{見|み}てみる。',
-            tr: 'Öyle mi. İlginçmiş. Sonra bakarım.',
-          },
+          { who: 'ミ', jp: 'そうなんだ。おもしろそうだね。あとで{見|み}てみる。', tr: 'Öyle mi. İlginçmiş. Sonra bakarım.' },
         ],
         questions: [
           { q: 'ナタポンさんはどの{店|みせ}を{勧|すす}めましたか。', a: '“モーモーBBQ” (Yanagi istasyonu yakınında)' },
           { q: 'どうしてあまり{待|ま}たないと{思|おも}いますか。', a: 'Sınırsız yeme süresi 70 dakika ile sınırlı' },
           { q: 'どうすると{安|やす}くなりますか。', a: 'Sitedeki kuponu götürürsen' },
-          {
-            q: '「ぐるぐる」で{何|なに}ができますか。',
-            a: 'Yer, yemek türü ve bütçeye göre mekân arayıp karşılaştırmak; yorumları (口コミ) okumak',
-          },
+          { q: '「ぐるぐる」で{何|なに}ができますか。', a: 'Yer, yemek türü ve bütçeye göre mekân arayıp karşılaştırmak; yorumları (口コミ) okumak' },
         ],
       },
     ],
@@ -1669,10 +1045,7 @@ export const LESSONS: Lesson[] = [
         meaning: '<b>“~ iyi olur bence, ne dersin?”</b> — karşıdakine öneri sunarken (提案). Arkadaş dili (友達言葉).',
         note: 'なんか = “mesela, falan”: 意見を柔らかくする. Kibar hâli: 〜がいいんじゃないでしょうか.',
         examples: [
-          [
-            '{彼女|かのじょ}の{誕生日|たんじょうび}プレゼント、これが[[いいんじゃない]]？',
-            'Kız arkadaşının doğum günü hediyesi için bu iyi olmaz mı?',
-          ],
+          ['{彼女|かのじょ}の{誕生日|たんじょうび}プレゼント、これが[[いいんじゃない]]？', 'Kız arkadaşının doğum günü hediyesi için bu iyi olmaz mı?'],
           ['「モーモーBBQ」なんか[[いいんじゃない]]？', '“Moo-Moo BBQ” falan iyi olmaz mı? (metinden)'],
         ],
       },
@@ -1682,14 +1055,8 @@ export const LESSONS: Lesson[] = [
         meaning:
           '<b>“~ yapacak / yapmayacak şekilde ayarlanmış, kurulmuş”</b> — makine ya da sistemin işleyişini anlatırken. <span class="text-ink-soft">N2 ★★</span>',
         examples: [
-          [
-            'このドアは{安全|あんぜん}のため、ボタンを{押|お}さないと{開|あ}かない[[ようになっている]]。',
-            'Bu kapı güvenlik için düğmeye basmadan açılmayacak şekilde yapılmış.',
-          ],
-          [
-            'それを{見|み}て、{比較|ひかく}できる[[ようになってる]]よ。',
-            'Onlara bakıp karşılaştırabileceğin şekilde yapılmış. (metinden)',
-          ],
+          ['このドアは{安全|あんぜん}のため、ボタンを{押|お}さないと{開|あ}かない[[ようになっている]]。', 'Bu kapı güvenlik için düğmeye basmadan açılmayacak şekilde yapılmış.'],
+          ['それを{見|み}て、{比較|ひかく}できる[[ようになってる]]よ。', 'Onlara bakıp karşılaştırabileceğin şekilde yapılmış. (metinden)'],
         ],
       },
     ],
@@ -1717,84 +1084,28 @@ export const LESSONS: Lesson[] = [
       {
         title: '17. 〜（が）いいんじゃない？',
         items: [
-          {
-            q: 'A：お{母|かあ}さんの{誕生日|たんじょうび}プレゼント、どうしよう。{何|なに}がいいかな。B：（　）がいいんじゃない？',
-            hint: 'Serbest.',
-            a: '{花|はな}',
-            note: 'Örnek. スカーフ／手紙 da olur.',
-          },
-          {
-            q: 'A：{来週|らいしゅう}、{国|くに}の{友達|ともだち}が{日本|にほん}に{来|く}るんだけど、どこに{行|い}ったらいいと{思|おも}う？B：（　）なんかいいんじゃない？（　）し。',
-            hint: 'Serbest.',
-            a: '{京都|きょうと}／お{寺|てら}がたくさんあってきれいだ',
-            note: 'Örnek.',
-          },
+          { q: 'A：お{母|かあ}さんの{誕生日|たんじょうび}プレゼント、どうしよう。{何|なに}がいいかな。B：（　）がいいんじゃない？', hint: 'Serbest.', a: '{花|はな}', note: 'Örnek. スカーフ／手紙 da olur.' },
+          { q: 'A：{来週|らいしゅう}、{国|くに}の{友達|ともだち}が{日本|にほん}に{来|く}るんだけど、どこに{行|い}ったらいいと{思|おも}う？B：（　）なんかいいんじゃない？（　）し。', hint: 'Serbest.', a: '{京都|きょうと}／お{寺|てら}がたくさんあってきれいだ', note: 'Örnek.' },
         ],
       },
       {
         title: '18. 〜ようになっている',
         items: [
           { q: 'このライトは、{夜|よる}になると{自動的|じどうてき}に（　）ようになっています。', a: 'つく' },
-          {
-            q: '{銀行|ぎんこう}のカードは{暗証番号|あんしょうばんごう}を{入|い}れないと（　）ようになっています。',
-            a: 'お{金|かね}が{引|ひ}き{出|だ}せない',
-          },
-          {
-            q: '〈{図書館|としょかん}で〉{私|わたし}：すみません。「{手紙|てがみ}」という{小説|しょうせつ}はありますか。{図書館|としょかん}の{人|ひと}：そのパソコンで（　）ようになっていますよ。',
-            a: '{本|ほん}が{検索|けんさく}できる',
-          },
+          { q: '{銀行|ぎんこう}のカードは{暗証番号|あんしょうばんごう}を{入|い}れないと（　）ようになっています。', a: 'お{金|かね}が{引|ひ}き{出|だ}せない' },
+          { q: '〈{図書館|としょかん}で〉{私|わたし}：すみません。「{手紙|てがみ}」という{小説|しょうせつ}はありますか。{図書館|としょかん}の{人|ひと}：そのパソコンで（　）ようになっていますよ。', a: '{本|ほん}が{検索|けんさく}できる' },
         ],
       },
     ],
     quiz: [
-      {
-        q: 'プレゼント、これ（　）いいんじゃない？',
-        opts: ['が', 'を', 'に', 'で'],
-        a: 0,
-        why: 'Öneri: N + が + いいんじゃない？',
-      },
-      {
-        q: '「モーモーBBQ」（　）いいんじゃない？',
-        opts: ['なんか', 'だけ', 'しか', 'ほど'],
-        a: 0,
-        why: 'なんか = mesela, yumuşatır.',
-      },
-      {
-        q: '「〜いいんじゃない？」はどんなときに{使|つか}う？',
-        opts: ['öneri sunarken', 'özür dilerken', 'izin isterken', 'reddederken'],
-        a: 0,
-        why: '相手に提案するとき.',
-      },
-      {
-        q: 'ボタンを{押|お}さないと{開|あ}かない（　）。',
-        opts: ['ようになっている', 'ようにする', 'ことになる', 'はずだ'],
-        a: 0,
-        why: 'Sistemin işleyişi → ようになっている.',
-      },
-      {
-        q: '{夜|よる}になると{自動的|じどうてき}に（　）ようになっている。',
-        opts: ['つく', 'ついた', 'ついて', 'つけ'],
-        a: 0,
-        why: 'Sözlük hâli + ようになっている.',
-      },
-      {
-        q: '「{口|くち}コミ」の{意味|いみ}は？',
-        opts: ['müşteri yorumları', 'ağız sağlığı', 'reklam', 'menü'],
-        a: 0,
-        why: 'Gidenlerin yorumları.',
-      },
-      {
-        q: '「{予算|よさん}」の{意味|いみ}は？',
-        opts: ['bütçe', 'tahmin', 'rezervasyon', 'indirim'],
-        a: 0,
-        why: '予算 = harcanacak para sınırı.',
-      },
-      {
-        q: '「{比較|ひかく}する」の{意味|いみ}は？',
-        opts: ['karşılaştırmak', 'aramak', 'seçmek', 'yorum yapmak'],
-        a: 0,
-        why: '比較 = karşılaştırma.',
-      },
+      { q: 'プレゼント、これ（　）いいんじゃない？', opts: ['が', 'を', 'に', 'で'], a: 0, why: 'Öneri: N + が + いいんじゃない？' },
+      { q: '「モーモーBBQ」（　）いいんじゃない？', opts: ['なんか', 'だけ', 'しか', 'ほど'], a: 0, why: 'なんか = mesela, yumuşatır.' },
+      { q: '「〜いいんじゃない？」はどんなときに{使|つか}う？', opts: ['öneri sunarken', 'özür dilerken', 'izin isterken', 'reddederken'], a: 0, why: '相手に提案するとき.' },
+      { q: 'ボタンを{押|お}さないと{開|あ}かない（　）。', opts: ['ようになっている', 'ようにする', 'ことになる', 'はずだ'], a: 0, why: 'Sistemin işleyişi → ようになっている.' },
+      { q: '{夜|よる}になると{自動的|じどうてき}に（　）ようになっている。', opts: ['つく', 'ついた', 'ついて', 'つけ'], a: 0, why: 'Sözlük hâli + ようになっている.' },
+      { q: '「{口|くち}コミ」の{意味|いみ}は？', opts: ['müşteri yorumları', 'ağız sağlığı', 'reklam', 'menü'], a: 0, why: 'Gidenlerin yorumları.' },
+      { q: '「{予算|よさん}」の{意味|いみ}は？', opts: ['bütçe', 'tahmin', 'rezervasyon', 'indirim'], a: 0, why: '予算 = harcanacak para sınırı.' },
+      { q: '「{比較|ひかく}する」の{意味|いみ}は？', opts: ['karşılaştırmak', 'aramak', 'seçmek', 'yorum yapmak'], a: 0, why: '比較 = karşılaştırma.' },
     ],
   },
   {
@@ -1812,13 +1123,9 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜に{限|かぎ}り',
         form: 'N ＋ に{限|かぎ}り',
-        meaning:
-          '<b>“sadece ~ (için geçerli)”</b> — だけ anlamında, yazı dili (書き言葉); ilan ve duyurularda. <span class="text-ink-soft">N2 ★★</span>',
+        meaning: '<b>“sadece ~ (için geçerli)”</b> — だけ anlamında, yazı dili (書き言葉); ilan ve duyurularda. <span class="text-ink-soft">N2 ★★</span>',
         examples: [
-          [
-            '3000{円|えん}{以上|いじょう}お{買|か}い{上|あ}げのお{客様|きゃくさま}[[に限り]]、{次回|じかい}の{割引券|わりびきけん}をプレゼント！',
-            '3000 yen ve üzeri alışveriş yapan müşterilere özel, bir sonraki alışveriş için indirim kuponu hediye!',
-          ],
+          ['3000{円|えん}{以上|いじょう}お{買|か}い{上|あ}げのお{客様|きゃくさま}[[に限り]]、{次回|じかい}の{割引券|わりびきけん}をプレゼント！', '3000 yen ve üzeri alışveriş yapan müşterilere özel, bir sonraki alışveriş için indirim kuponu hediye!'],
         ],
       },
       {
@@ -1829,17 +1136,13 @@ export const LESSONS: Lesson[] = [
         note: 'Teşekküre karşılık: こちら<b>こそ</b> = “asıl ben teşekkür ederim”.',
         examples: [
           ['{今年|ことし}の{夏|なつ}[[こそ]]{海|うみ}に{行|い}こう！', 'Bu yaz kesinlikle denize gidelim!'],
-          [
-            'いえいえ、こちら[[こそ]]、いつも{助|たす}けてもらって{感謝|かんしゃ}しています。',
-            'Yok canım, asıl ben her zaman yardım ettiğin için minnettarım.',
-          ],
+          ['いえいえ、こちら[[こそ]]、いつも{助|たす}けてもらって{感謝|かんしゃ}しています。', 'Yok canım, asıl ben her zaman yardım ettiğin için minnettarım.'],
         ],
       },
       {
         title: '〜につき',
         form: 'N ＋ につき',
-        meaning:
-          '<b>“~ olduğundan, ~ nedeniyle”</b> — tabela ve duyurularda sık kullanılır; yazı dili. <span class="text-ink-soft">N2 ★★</span>',
+        meaning: '<b>“~ olduğundan, ~ nedeniyle”</b> — tabela ve duyurularda sık kullanılır; yazı dili. <span class="text-ink-soft">N2 ★★</span>',
         examples: [['{閉店|へいてん}[[につき]]、{大|だい}セール！', 'Kapanış nedeniyle büyük indirim!']],
       },
     ],
@@ -1884,105 +1187,36 @@ export const LESSONS: Lesson[] = [
       {
         title: '19. 〜に限り',
         items: [
-          {
-            q: 'このチラシを（　）{方|かた}に{限|かぎ}り、30%{割引|わりび}いたします。',
-            a: 'お{持|も}ちになった',
-            note: '持ってきた da olur.',
-          },
-          {
-            q: 'この{交流会|こうりゅうかい}に{参加|さんか}できるのは、（　）に{限|かぎ}ります。',
-            a: '{会員|かいいん}の{方|かた}',
-          },
+          { q: 'このチラシを（　）{方|かた}に{限|かぎ}り、30%{割引|わりび}いたします。', a: 'お{持|も}ちになった', note: '持ってきた da olur.' },
+          { q: 'この{交流会|こうりゅうかい}に{参加|さんか}できるのは、（　）に{限|かぎ}ります。', a: '{会員|かいいん}の{方|かた}' },
         ],
       },
       {
         title: '20. 〜こそ／〜からこそ',
         items: [
-          {
-            q: 'いつもあのチームに{負|ま}けてしまいます。{次|つぎ}こそ{絶対|ぜったい}に（　）たいです。',
-            a: '{勝|か}ち',
-          },
-          {
-            q: 'A：{本当|ほんとう}にお{世話|せわ}になりました。B：いえいえ、（　）こそ、いつも{助|たす}けてもらって{感謝|かんしゃ}しています。',
-            a: 'こちら',
-          },
-          {
-            q: 'A：{毎日|まいにち}が{休|やす}みだったらいいのに。B：（　）からこそ、{休|やす}みがうれしいんだよ。',
-            a: '{毎日|まいにち}{休|やす}みじゃない',
-            note: 'Sebep vurgusu: her gün tatil olmadığı için.',
-          },
-          {
-            q: 'a.［{明日|あした}こそ・{明日|あした}だけ］{遅刻|ちこく}しないように{頑張|がんば}る。　b.［{明日|あした}こそ・{明日|あした}だけ］{休|やす}みをいただけませんか。',
-            hint: 'Doğru olanı seç.',
-            a: 'a. {明日|あした}こそ　b. {明日|あした}だけ',
-            note: 'a: bu sefer kesinlikle; b: sadece yarın (kısıtlama).',
-          },
+          { q: 'いつもあのチームに{負|ま}けてしまいます。{次|つぎ}こそ{絶対|ぜったい}に（　）たいです。', a: '{勝|か}ち' },
+          { q: 'A：{本当|ほんとう}にお{世話|せわ}になりました。B：いえいえ、（　）こそ、いつも{助|たす}けてもらって{感謝|かんしゃ}しています。', a: 'こちら' },
+          { q: 'A：{毎日|まいにち}が{休|やす}みだったらいいのに。B：（　）からこそ、{休|やす}みがうれしいんだよ。', a: '{毎日|まいにち}{休|やす}みじゃない', note: 'Sebep vurgusu: her gün tatil olmadığı için.' },
+          { q: 'a.［{明日|あした}こそ・{明日|あした}だけ］{遅刻|ちこく}しないように{頑張|がんば}る。　b.［{明日|あした}こそ・{明日|あした}だけ］{休|やす}みをいただけませんか。', hint: 'Doğru olanı seç.', a: 'a. {明日|あした}こそ　b. {明日|あした}だけ', note: 'a: bu sefer kesinlikle; b: sadece yarın (kısıtlama).' },
         ],
       },
       {
         title: '21. 〜につき',
         items: [
-          {
-            q: '〈{店|みせ}の{入|い}り{口|ぐち}の{注意書|ちゅういが}き〉（　）につき、もうしばらくお{待|ま}ちください。',
-            a: '{準備中|じゅんびちゅう}',
-            note: '工事中 da olur.',
-          },
-          {
-            q: '〈イベント{会場|かいじょう}の{張|は}り{紙|がみ}〉{雨天|うてん}につき、{本日|ほんじつ}のイベントは（　）。',
-            a: '{中止|ちゅうし}とさせていただきます',
-          },
+          { q: '〈{店|みせ}の{入|い}り{口|ぐち}の{注意書|ちゅういが}き〉（　）につき、もうしばらくお{待|ま}ちください。', a: '{準備中|じゅんびちゅう}', note: '工事中 da olur.' },
+          { q: '〈イベント{会場|かいじょう}の{張|は}り{紙|がみ}〉{雨天|うてん}につき、{本日|ほんじつ}のイベントは（　）。', a: '{中止|ちゅうし}とさせていただきます' },
         ],
       },
     ],
     quiz: [
-      {
-        q: '3000{円|えん}{以上|いじょう}お{買|か}い{上|あ}げのお{客様|きゃくさま}（　）、{割引券|わりびきけん}をプレゼント！',
-        opts: ['に{限|かぎ}り', 'につき', 'にとって', 'によって'],
-        a: 0,
-        why: 'Sadece bu müşterilere → に限り.',
-      },
-      {
-        q: '{今年|ことし}の{夏|なつ}（　）{海|うみ}に{行|い}こう！',
-        opts: ['こそ', 'だけ', 'でも', 'とか'],
-        a: 0,
-        why: 'Bu sefer kesinlikle → こそ.',
-      },
-      {
-        q: 'A：お{世話|せわ}になりました。B：いえいえ、こちら（　）。',
-        opts: ['こそ', 'だけ', 'しか', 'まで'],
-        a: 0,
-        why: 'こちらこそ = asıl ben.',
-      },
-      {
-        q: '{毎日|まいにち}{休|やす}みじゃない（　）、{休|やす}みがうれしい。',
-        opts: ['からこそ', 'のに', 'わりに', 'につき'],
-        a: 0,
-        why: 'Sebebi vurgulamak → からこそ.',
-      },
-      {
-        q: '［　］{休|やす}みをいただけませんか。（sadece yarın）',
-        opts: ['{明日|あした}だけ', '{明日|あした}こそ', '{明日|あした}につき', '{明日|あした}でも'],
-        a: 0,
-        why: 'Kısıtlama → だけ.',
-      },
-      {
-        q: '{閉店|へいてん}（　）、{大|だい}セール！',
-        opts: ['につき', 'に{限|かぎ}り', 'において', 'にかけて'],
-        a: 0,
-        why: 'Tabelada sebep → につき.',
-      },
-      {
-        q: '「{期間限定|きかんげんてい}」の{意味|いみ}は？',
-        opts: ['sınırlı süre', 'sınırlı adet', 'sadece üyeler', 'bugün kapalı'],
-        a: 0,
-        why: '期間 = süre, 限定 = sınırlı.',
-      },
-      {
-        q: '「{店内全商品|てんないぜんしょうひん}20%{引|び}き」の{意味|いみ}は？',
-        opts: ['mağazadaki tüm ürünlerde %20 indirim', 'sadece 20 ürün', '%20 zam', '20 yen indirim'],
-        a: 0,
-        why: '全商品 = tüm ürünler, 引き = indirim.',
-      },
+      { q: '3000{円|えん}{以上|いじょう}お{買|か}い{上|あ}げのお{客様|きゃくさま}（　）、{割引券|わりびきけん}をプレゼント！', opts: ['に{限|かぎ}り', 'につき', 'にとって', 'によって'], a: 0, why: 'Sadece bu müşterilere → に限り.' },
+      { q: '{今年|ことし}の{夏|なつ}（　）{海|うみ}に{行|い}こう！', opts: ['こそ', 'だけ', 'でも', 'とか'], a: 0, why: 'Bu sefer kesinlikle → こそ.' },
+      { q: 'A：お{世話|せわ}になりました。B：いえいえ、こちら（　）。', opts: ['こそ', 'だけ', 'しか', 'まで'], a: 0, why: 'こちらこそ = asıl ben.' },
+      { q: '{毎日|まいにち}{休|やす}みじゃない（　）、{休|やす}みがうれしい。', opts: ['からこそ', 'のに', 'わりに', 'につき'], a: 0, why: 'Sebebi vurgulamak → からこそ.' },
+      { q: '［　］{休|やす}みをいただけませんか。（sadece yarın）', opts: ['{明日|あした}だけ', '{明日|あした}こそ', '{明日|あした}につき', '{明日|あした}でも'], a: 0, why: 'Kısıtlama → だけ.' },
+      { q: '{閉店|へいてん}（　）、{大|だい}セール！', opts: ['につき', 'に{限|かぎ}り', 'において', 'にかけて'], a: 0, why: 'Tabelada sebep → につき.' },
+      { q: '「{期間限定|きかんげんてい}」の{意味|いみ}は？', opts: ['sınırlı süre', 'sınırlı adet', 'sadece üyeler', 'bugün kapalı'], a: 0, why: '期間 = süre, 限定 = sınırlı.' },
+      { q: '「{店内全商品|てんないぜんしょうひん}20%{引|び}き」の{意味|いみ}は？', opts: ['mağazadaki tüm ürünlerde %20 indirim', 'sadece 20 ürün', '%20 zam', '20 yen indirim'], a: 0, why: '全商品 = tüm ürünler, 引き = indirim.' },
     ],
   },
   {
@@ -2001,11 +1235,7 @@ export const LESSONS: Lesson[] = [
         lines: [
           { who: 'ア', jp: 'すみません。', tr: 'Affedersiniz.' },
           { who: '店', jp: 'いかがですか。', tr: 'Buyurun, nasıl yardımcı olabilirim?' },
-          {
-            who: 'ア',
-            jp: 'ちょっと{裾|すそ}が{長|なが}いので、{短|みじか}くしてもらえませんか。',
-            tr: 'Paçası biraz uzun, kısaltabilir misiniz?',
-          },
+          { who: 'ア', jp: 'ちょっと{裾|すそ}が{長|なが}いので、{短|みじか}くしてもらえませんか。', tr: 'Paçası biraz uzun, kısaltabilir misiniz?' },
           { who: '店', jp: 'はい、かしこまりました。', tr: 'Tabii efendim.' },
           { who: 'ア', jp: 'あのう、どのくらい{時間|じかん}がかかりますか。', tr: 'Ne kadar sürer acaba?' },
           {
@@ -2013,32 +1243,21 @@ export const LESSONS: Lesson[] = [
             jp: 'そうですね。いつもは1{時間|じかん}くらいなんですが、{今日|きょう}は{混|こ}んでいるので、2{時間|じかん}ほど{待|ま}っていただいているんですが……。',
             tr: 'Normalde bir saat kadar sürüyor ama bugün yoğunuz, iki saat kadar bekletiyoruz…',
           },
-          {
-            who: 'ア',
-            jp: '2{時間|じかん}ですか。じゃ、{今|いま}、3{時|じ}だから、5{時|じ}になる[[ということ]]ですね。',
-            tr: 'İki saat mi? O zaman şimdi saat üç, yani beş olacak demek.',
-          },
+          { who: 'ア', jp: '2{時間|じかん}ですか。じゃ、{今|いま}、3{時|じ}だから、5{時|じ}になる[[ということ]]ですね。', tr: 'İki saat mi? O zaman şimdi saat üç, yani beş olacak demek.' },
           { who: '店', jp: 'ええ。5{時|じ}{以降|いこう}になります。', tr: 'Evet, saat beşten sonra olur.' },
           {
             who: 'ア',
             jp: 'そうですか。あのう、ちょっと{急|いそ}いでいるので、4{時|じ}ごろに{受|う}け{取|と}ることはできない[[でしょうか]]。',
             tr: 'Öyle mi. Biraz acelem var, saat dört gibi alabilmem mümkün olmaz mı acaba?',
           },
-          {
-            who: '店',
-            jp: 'お{急|いそ}ぎのときには、{特別料金|とくべつりょうきん}をいただくことになっているんですが……。',
-            tr: 'Acil işlerde ek ücret alıyoruz…',
-          },
+          { who: '店', jp: 'お{急|いそ}ぎのときには、{特別料金|とくべつりょうきん}をいただくことになっているんですが……。', tr: 'Acil işlerde ek ücret alıyoruz…' },
           { who: 'ア', jp: 'あ、いくらですか。', tr: 'A, ne kadar?' },
           { who: '店', jp: '{特別料金|とくべつりょうきん}は200{円|えん}いただいています。', tr: 'Ek ücret 200 yen.' },
           { who: 'ア', jp: 'そうですか。じゃ、お{願|ねが}いします。', tr: 'Öyle mi. O zaman lütfen yapın.' },
         ],
         questions: [
           { q: 'アンナさんは{何|なに}を{頼|たの}みましたか。', a: 'Paçanın (裾) kısaltılmasını' },
-          {
-            q: 'いつもはどのくらい{時間|じかん}がかかりますか。{今日|きょう}は？',
-            a: 'Normalde 1 saat; bugün yoğun olduğu için 2 saat',
-          },
+          { q: 'いつもはどのくらい{時間|じかん}がかかりますか。{今日|きょう}は？', a: 'Normalde 1 saat; bugün yoğun olduğu için 2 saat' },
           { q: 'アンナさんは{何時|なんじ}に{受|う}け{取|と}りたいですか。', a: 'Saat 4 gibi' },
           { q: '{急|いそ}ぐときはいくら{払|はら}いますか。', a: '200 yen ek ücret (特別料金)' },
         ],
@@ -2048,38 +1267,21 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜ということだ',
         form: '{普通形|ふつうけい} ＋ ということだ',
-        meaning:
-          '<b>“yani ~ demek (oluyor)”</b> — 〜という意味だ. 「〜ということですか」 biçiminde karşıdakinin söylediğini teyit ederken de kullanılır (確認). <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“yani ~ demek (oluyor)”</b> — 〜という意味だ. 「〜ということですか」 biçiminde karşıdakinin söylediğini teyit ederken de kullanılır (確認). <span class="text-ink-soft">N3 ★★★</span>',
         note: 'Konuşmada kısaltma: 〜って<b>こと</b>？',
         examples: [
-          [
-            '{今|いま}、3{時|じ}だから、5{時|じ}になる[[ということ]]ですね。',
-            'Şimdi saat üç, yani beş olacak demek. (metinden)',
-          ],
-          [
-            'A：{土曜日|どようび}なので、あいにくキャンセル{待|ま}ちの{方|かた}が{多|おお}くて……。B：そうですか。{今|いま}からでは{予約|よやく}できない[[ということ]]ですね。',
-            'A: Cumartesi olduğu için iptal bekleyen çok kişi var… B: Öyle mi. Yani şu andan itibaren rezervasyon yapılamıyor demek.',
-          ],
-          [
-            'じゃ、{雨|あめ}が{降|ふ}ったら、{日曜日|にちようび}になるっていうこと？',
-            'Yani yağmur yağarsa pazara mı kalıyor?',
-          ],
+          ['{今|いま}、3{時|じ}だから、5{時|じ}になる[[ということ]]ですね。', 'Şimdi saat üç, yani beş olacak demek. (metinden)'],
+          ['A：{土曜日|どようび}なので、あいにくキャンセル{待|ま}ちの{方|かた}が{多|おお}くて……。B：そうですか。{今|いま}からでは{予約|よやく}できない[[ということ]]ですね。', 'A: Cumartesi olduğu için iptal bekleyen çok kişi var… B: Öyle mi. Yani şu andan itibaren rezervasyon yapılamıyor demek.'],
+          ['じゃ、{雨|あめ}が{降|ふ}ったら、{日曜日|にちようび}になるっていうこと？', 'Yani yağmur yağarsa pazara mı kalıyor?'],
         ],
       },
       {
         title: '〜でしょうか',
         form: '{普通形|ふつうけい}（ナA／N）＋ でしょうか',
-        meaning:
-          '<b>“~ acaba?”</b> — 〜ますか／〜ですか’nın daha kibar söylenişi (丁寧な言い方). Ricalarda: 〜てもらえない<b>でしょうか</b>. <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ acaba?”</b> — 〜ますか／〜ですか’nın daha kibar söylenişi (丁寧な言い方). Ricalarda: 〜てもらえない<b>でしょうか</b>. <span class="text-ink-soft">N3 ★</span>',
         examples: [
-          [
-            'すみません、そちらに{行|い}きたいんですが、{駅|えき}からの{道|みち}を{教|おし}えてもらえない[[でしょうか]]。',
-            'Affedersiniz, oraya gitmek istiyorum; istasyondan yolu tarif edebilir misiniz acaba?',
-          ],
-          [
-            '4{時|じ}ごろに{受|う}け{取|と}ることはできない[[でしょうか]]。',
-            'Saat dört gibi almam mümkün olmaz mı acaba? (metinden)',
-          ],
+          ['すみません、そちらに{行|い}きたいんですが、{駅|えき}からの{道|みち}を{教|おし}えてもらえない[[でしょうか]]。', 'Affedersiniz, oraya gitmek istiyorum; istasyondan yolu tarif edebilir misiniz acaba?'],
+          ['4{時|じ}ごろに{受|う}け{取|と}ることはできない[[でしょうか]]。', 'Saat dört gibi almam mümkün olmaz mı acaba? (metinden)'],
         ],
       },
     ],
@@ -2107,86 +1309,28 @@ export const LESSONS: Lesson[] = [
       {
         title: '22. 〜ということだ',
         items: [
-          {
-            q: '{先生|せんせい}：{試験|しけん}は70{点|てん}{以上|いじょう}が{合格|ごうかく}です。Aさんは75{点|てん}でした。{学生|がくせい}：じゃ、（　）ということですか。よかった…。',
-            a: '{合格|ごうかく}',
-          },
-          {
-            q: 'A：Bさん、{土曜日|どようび}の{食事会|しょくじかい}、{来|く}るよね。B：{土曜日|どようび}、ちょっと{忙|いそが}しくて…。A：えっ、（　）ってこと？',
-            a: '{来|こ}られない',
-          },
-          {
-            q: '{学生|がくせい}：{日本|にほん}での{大学進学|だいがくしんがく}はやめようと{思|おも}います。{先生|せんせい}：じゃあ、{卒業|そつぎょう}したら（　）ということですか。',
-            a: '{国|くに}に{帰|かえ}る',
-            note: 'Örnek. 就職する da olur.',
-          },
+          { q: '{先生|せんせい}：{試験|しけん}は70{点|てん}{以上|いじょう}が{合格|ごうかく}です。Aさんは75{点|てん}でした。{学生|がくせい}：じゃ、（　）ということですか。よかった…。', a: '{合格|ごうかく}' },
+          { q: 'A：Bさん、{土曜日|どようび}の{食事会|しょくじかい}、{来|く}るよね。B：{土曜日|どようび}、ちょっと{忙|いそが}しくて…。A：えっ、（　）ってこと？', a: '{来|こ}られない' },
+          { q: '{学生|がくせい}：{日本|にほん}での{大学進学|だいがくしんがく}はやめようと{思|おも}います。{先生|せんせい}：じゃあ、{卒業|そつぎょう}したら（　）ということですか。', a: '{国|くに}に{帰|かえ}る', note: 'Örnek. 就職する da olur.' },
         ],
       },
       {
         title: '23. 〜でしょうか',
         items: [
-          {
-            q: '{客|きゃく}：この{靴|くつ}の{修理|しゅうり}をお{願|ねが}いしたいんですが…。{店員|てんいん}：はい。{客|きゃく}：どのくらい{時間|じかん}がかかりますか→（　）。',
-            hint: 'でしょうか ile kibar söyle.',
-            a: 'どのくらい{時間|じかん}がかかるでしょうか',
-          },
-          {
-            q: '{店員|てんいん}：はい、レストランさくらです。{客|きゃく}：すみません、そちらへ{行|い}きたいんですが、{駅|えき}からの{道|みち}を{教|おし}えていただけませんか→（　）。',
-            hint: 'でしょうか ile kibar söyle.',
-            a: '{教|おし}えていただけないでしょうか',
-          },
+          { q: '{客|きゃく}：この{靴|くつ}の{修理|しゅうり}をお{願|ねが}いしたいんですが…。{店員|てんいん}：はい。{客|きゃく}：どのくらい{時間|じかん}がかかりますか→（　）。', hint: 'でしょうか ile kibar söyle.', a: 'どのくらい{時間|じかん}がかかるでしょうか' },
+          { q: '{店員|てんいん}：はい、レストランさくらです。{客|きゃく}：すみません、そちらへ{行|い}きたいんですが、{駅|えき}からの{道|みち}を{教|おし}えていただけませんか→（　）。', hint: 'でしょうか ile kibar söyle.', a: '{教|おし}えていただけないでしょうか' },
         ],
       },
     ],
     quiz: [
-      {
-        q: '{今|いま}3{時|じ}で2{時間|じかん}かかるなら、5{時|じ}になる（　）ですね。',
-        opts: ['ということ', 'わけ', 'はず', 'ため'],
-        a: 0,
-        why: 'Söyleneni teyit → ということですね.',
-      },
-      {
-        q: '70{点|てん}{以上|いじょう}が{合格|ごうかく}。75{点|てん}なら、{合格|ごうかく}（　）。',
-        opts: ['ということですね', 'はずがないですね', 'だけですね', 'わりにですね'],
-        a: 0,
-        why: 'Çıkarımı teyit → ということ.',
-      },
-      {
-        q: 'えっ、{来|こ}られない（　）？',
-        opts: ['ってこと', 'ってもの', 'ってはず', 'ってわけに'],
-        a: 0,
-        why: 'Konuşma dili: 〜ってこと？',
-      },
-      {
-        q: '{駅|えき}からの{道|みち}を{教|おし}えてもらえない（　）。',
-        opts: ['でしょうか', 'だろうか', 'ですか', 'かな'],
-        a: 0,
-        why: 'Kibar rica → 〜ないでしょうか.',
-      },
-      {
-        q: '「〜でしょうか」は「〜ですか」より（　）。',
-        opts: ['daha kibar', 'daha samimi', 'daha kaba', 'aynı'],
-        a: 0,
-        why: '丁寧な言い方.',
-      },
-      {
-        q: '「{裾|すそ}が{長|なが}い」の{意味|いみ}は？',
-        opts: ['paçası uzun', 'kolu uzun', 'saçı uzun', 'yolu uzun'],
-        a: 0,
-        why: '裾 = paça / etek ucu.',
-      },
-      {
-        q: '「5{時|じ}{以降|いこう}」の{意味|いみ}は？',
-        opts: ['saat 5’ten sonra', 'saat 5’ten önce', 'tam saat 5', '5 saat'],
-        a: 0,
-        why: '以降 = ~den itibaren, sonra.',
-      },
-      {
-        q: '「{特別料金|とくべつりょうきん}」の{意味|いみ}は？',
-        opts: ['ek (özel) ücret', 'indirimli fiyat', 'ücretsiz', 'normal ücret'],
-        a: 0,
-        why: '特別 = özel, 料金 = ücret.',
-      },
+      { q: '{今|いま}3{時|じ}で2{時間|じかん}かかるなら、5{時|じ}になる（　）ですね。', opts: ['ということ', 'わけ', 'はず', 'ため'], a: 0, why: 'Söyleneni teyit → ということですね.' },
+      { q: '70{点|てん}{以上|いじょう}が{合格|ごうかく}。75{点|てん}なら、{合格|ごうかく}（　）。', opts: ['ということですね', 'はずがないですね', 'だけですね', 'わりにですね'], a: 0, why: 'Çıkarımı teyit → ということ.' },
+      { q: 'えっ、{来|こ}られない（　）？', opts: ['ってこと', 'ってもの', 'ってはず', 'ってわけに'], a: 0, why: 'Konuşma dili: 〜ってこと？' },
+      { q: '{駅|えき}からの{道|みち}を{教|おし}えてもらえない（　）。', opts: ['でしょうか', 'だろうか', 'ですか', 'かな'], a: 0, why: 'Kibar rica → 〜ないでしょうか.' },
+      { q: '「〜でしょうか」は「〜ですか」より（　）。', opts: ['daha kibar', 'daha samimi', 'daha kaba', 'aynı'], a: 0, why: '丁寧な言い方.' },
+      { q: '「{裾|すそ}が{長|なが}い」の{意味|いみ}は？', opts: ['paçası uzun', 'kolu uzun', 'saçı uzun', 'yolu uzun'], a: 0, why: '裾 = paça / etek ucu.' },
+      { q: '「5{時|じ}{以降|いこう}」の{意味|いみ}は？', opts: ['saat 5’ten sonra', 'saat 5’ten önce', 'tam saat 5', '5 saat'], a: 0, why: '以降 = ~den itibaren, sonra.' },
+      { q: '「{特別料金|とくべつりょうきん}」の{意味|いみ}は？', opts: ['ek (özel) ücret', 'indirimli fiyat', 'ücretsiz', 'normal ücret'], a: 0, why: '特別 = özel, 料金 = ücret.' },
     ],
   },
   {
@@ -2372,14 +1516,8 @@ export const LESSONS: Lesson[] = [
             '{最近|さいきん}、{一人暮|ひとりぐ}らし[[向け]]の{家電|かでん}は{種類|しゅるい}が{多|おお}く、デザインもおしゃれになっている。',
             'Son zamanlarda tek yaşayanlara yönelik ev aletlerinin çeşidi çok, tasarımları da şıklaştı.',
           ],
-          [
-            'この{本|ほん}は{留学生|りゅうがくせい}[[向け]]に{書|か}かれている。',
-            'Bu kitap yabancı öğrenciler için yazılmış.',
-          ],
-          [
-            'デザインも{高校生|こうこうせい}ぐらいの{人|ひと}[[向け]]で…',
-            'Tasarım da lise çağındakilere yönelikti… (metinden)',
-          ],
+          ['この{本|ほん}は{留学生|りゅうがくせい}[[向け]]に{書|か}かれている。', 'Bu kitap yabancı öğrenciler için yazılmış.'],
+          ['デザインも{高校生|こうこうせい}ぐらいの{人|ひと}[[向け]]で…', 'Tasarım da lise çağındakilere yönelikti… (metinden)'],
         ],
       },
     ],
@@ -2395,14 +1533,8 @@ export const LESSONS: Lesson[] = [
           ['{例|れい}：{次|つぎ}も{買|か}おうと{思|おも}います。', 'Bir dahaki sefere de almayı düşünüyorum.'],
           ['また〜つもりです', 'yine ~ yapmaya niyetliyim'],
           ['{例|れい}：また{来|く}るつもりです。', 'Yine gelmeye niyetliyim.'],
-          [
-            'やっぱり〜／できれば{今度|こんど}こそ〜ないようにしようと{思|おも}います',
-            'sonuçta ~ / mümkünse bu sefer kesinlikle ~ yapmamaya dikkat edeceğim',
-          ],
-          [
-            '{例|れい}：{今度|こんど}こそ{失敗|しっぱい}しないようにしようと{思|おも}います。',
-            'Bu sefer kesinlikle hata yapmamaya dikkat edeceğim.',
-          ],
+          ['やっぱり〜／できれば{今度|こんど}こそ〜ないようにしようと{思|おも}います', 'sonuçta ~ / mümkünse bu sefer kesinlikle ~ yapmamaya dikkat edeceğim'],
+          ['{例|れい}：{今度|こんど}こそ{失敗|しっぱい}しないようにしようと{思|おも}います。', 'Bu sefer kesinlikle hata yapmamaya dikkat edeceğim.'],
           ['〜ので／〜ないように／〜たほうがいいです', 'çünkü ~ / ~ yapmamak için / ~ yapman daha iyi (tavsiye)'],
           ['{例|れい}：{忘|わす}れないように、メモしたほうがいいです。', 'Unutmamak için not alman daha iyi olur.'],
         ],
@@ -2422,26 +1554,11 @@ export const LESSONS: Lesson[] = [
       {
         title: 'やってみよう ・ できる！',
         items: [
-          [
-            'クラスで{買|か}い{物|もの}エピソード{集|しゅう}を{作|つく}りましょう。',
-            'Sınıfta alışveriş anılarından bir derleme hazırlayalım.',
-          ],
-          [
-            '{友達|ともだち}と{一緒|いっしょ}に{買|か}い{物|もの}や{食事|しょくじ}に{行|い}って、{楽|たの}しい{時間|じかん}を{過|す}ごしましょう。',
-            'Arkadaşlarınla alışverişe ya da yemeğe gidip güzel vakit geçir.',
-          ],
-          [
-            '① {行|い}く{前|まえ}に、{店|みせ}やレストランのお{得|とく}{情報|じょうほう}を{探|さが}して、まとめましょう。',
-            'Gitmeden önce dükkân/restoranın fırsat bilgilerini araştırıp toparla.',
-          ],
-          [
-            '② {探|さが}した{店|みせ}へ{行|い}って、{聞|き}きたいことがあったら{店|みせ}の{人|ひと}に{聞|き}きましょう。',
-            'Bulduğun yere git, sormak istediğin bir şey varsa çalışana sor.',
-          ],
-          [
-            '③ {店|みせ}のサービスについてコメントを{書|か}いて、{他|ほか}の{人|ひと}に{紹介|しょうかい}しましょう。',
-            'Hizmet hakkında yorum yazıp başkalarına tanıt.',
-          ],
+          ['クラスで{買|か}い{物|もの}エピソード{集|しゅう}を{作|つく}りましょう。', 'Sınıfta alışveriş anılarından bir derleme hazırlayalım.'],
+          ['{友達|ともだち}と{一緒|いっしょ}に{買|か}い{物|もの}や{食事|しょくじ}に{行|い}って、{楽|たの}しい{時間|じかん}を{過|す}ごしましょう。', 'Arkadaşlarınla alışverişe ya da yemeğe gidip güzel vakit geçir.'],
+          ['① {行|い}く{前|まえ}に、{店|みせ}やレストランのお{得|とく}{情報|じょうほう}を{探|さが}して、まとめましょう。', 'Gitmeden önce dükkân/restoranın fırsat bilgilerini araştırıp toparla.'],
+          ['② {探|さが}した{店|みせ}へ{行|い}って、{聞|き}きたいことがあったら{店|みせ}の{人|ひと}に{聞|き}きましょう。', 'Bulduğun yere git, sormak istediğin bir şey varsa çalışana sor.'],
+          ['③ {店|みせ}のサービスについてコメントを{書|か}いて、{他|ほか}の{人|ひと}に{紹介|しょうかい}しましょう。', 'Hizmet hakkında yorum yazıp başkalarına tanıt.'],
         ],
       },
     ],
@@ -2564,127 +1681,22 @@ export const LESSONS: Lesson[] = [
       },
     ],
     quiz: [
-      {
-        q: '{行|い}きたいって{言|い}っていたから、{来|く}る（　）よ。',
-        opts: ['はずだ', 'つもりだ', '{向|む}けだ', 'ことだ'],
-        a: 0,
-        why: 'Sebebe dayalı güçlü tahmin → はずだ.',
-      },
-      {
-        q: '{絵|え}の{勉強|べんきょう}をしていたから、{上手|じょうず}（　）はずだ。',
-        opts: ['な', 'の', 'だ', 'で'],
-        a: 0,
-        why: 'ナA + な + はず.',
-      },
-      {
-        q: '{明日|あした}は{試験|しけん}だから、{今日|きょう}は{勉強|べんきょう}する（　）です。（{自分|じぶん}の{予定|よてい}）',
-        opts: ['つもり', 'はず', 'わけ', '{向|む}け'],
-        a: 0,
-        why: 'Kendi niyetin → つもり; はず kendi eylemine kullanılmaz.',
-      },
-      {
-        q: 'フリーサイズだから{合|あ}う（　）のに、{全然|ぜんぜん}{合|あ}わなかった。',
-        opts: ['はずだった', 'つもりだった', 'ことだった', 'ようだった'],
-        a: 0,
-        why: 'Boşa çıkan beklenti → はずだったのに.',
-      },
-      {
-        q: 'この{本|ほん}は{留学生|りゅうがくせい}（　）に{書|か}かれている。',
-        opts: ['{向|む}け', 'はず', 'っぽく', 'らしく'],
-        a: 0,
-        why: 'Hedef kitle → N + 向けに.',
-      },
-      {
-        q: '{一人暮|ひとりぐ}らし{向|む}け（　）{家電|かでん}',
-        opts: ['の', 'に', 'な', 'を'],
-        a: 0,
-        why: 'İsim nitelerken 向けの.',
-      },
-      {
-        q: '{留学生|りゅうがくせい}（　）{説明会|せつめいかい}を{開|ひら}く。（eylemin hedefi）',
-        opts: ['に{向|む}けて', '{向|む}けの', 'はずの', 'にとって'],
-        a: 0,
-        why: 'Eylemin hedefi → に向けて.',
-      },
-      {
-        q: '{福袋|ふくぶくろ}がお{得|とく}なのはなぜ？',
-        opts: [
-          '{値段|ねだん}{以上|いじょう}の{品物|しなもの}が{入|はい}っているから',
-          '{中身|なかみ}が{見|み}えるから',
-          '{誰|だれ}でもサイズが{合|あ}うから',
-          '{交換|こうかん}できるから',
-        ],
-        a: 0,
-        why: 'Metin: 5,000円以上の品物が入っていて、お得.',
-      },
-      {
-        q: '{筆者|ひっしゃ}が{福袋|ふくぶくろ}の{服|ふく}をどうしたか？',
-        opts: [
-          'ルームメイトに{全部|ぜんぶ}あげた',
-          '{店|みせ}に{返|かえ}した',
-          '{友達|ともだち}と{交換|こうかん}した',
-          '{自分|じぶん}で{着|き}た',
-        ],
-        a: 0,
-        why: 'ほしいと言ったので、全部あげました. (Değiş tokuşu gelecek yıl deneyecek.)',
-      },
-      {
-        q: '{留学生|りゅうがくせい}が「{思|おも}ったよりおいしい」と{感|かん}じた{理由|りゆう}について、{本人|ほんにん}はどう{言|い}っている？',
-        opts: [
-          'おなかがすいたからか{本当|ほんとう}においしいからか、わからない',
-          'テレビで{見|み}たから',
-          '{安|やす}かったから',
-          '{友達|ともだち}と{一緒|いっしょ}だったから',
-        ],
-        a: 0,
-        why: '〜からか、〜からか、わかりません: sebebinden emin değil.',
-      },
-      {
-        q: '{行列|ぎょうれつ}に{加|くわ}わると、どんな{気持|きも}ちにつながると{言|い}われている？',
-        opts: [
-          '{人|ひと}と{同|おな}じことをしている{安心感|あんしんかん}',
-          '{早|はや}く{食|た}べたい{焦|あせ}り',
-          '{他|ほか}の{人|ひと}より{偉|えら}い{感|かん}じ',
-          '{退屈|たいくつ}な{気持|きも}ち',
-        ],
-        a: 0,
-        why: 'Metin: 人と同じことをしているという安心感.',
-      },
-      {
-        q: '{行列|ぎょうれつ}に{加|くわ}わる{人|ひと}が{多|おお}いと{言|い}われているのはどこ？',
-        opts: ['{関東|かんとう}', '{関西|かんさい}', '{北海道|ほっかいどう}', '{九州|きゅうしゅう}'],
-        a: 0,
-        why: '関西の人より、関東の人のほうが多い.',
-      },
-      {
-        q: '{筆者|ひっしゃ}の{結論|けつろん}は？',
-        opts: [
-          '{自分|じぶん}の{舌|した}で{確|たし}かめるのが{一番|いちばん}だ',
-          '{並|なら}ぶ{店|みせ}は{必|かなら}ずおいしい',
-          '{並|なら}ばないほうがいい',
-          'テレビの{情報|じょうほう}を{信|しん}じるべきだ',
-        ],
-        a: 0,
-        why: '自分の舌で確かめるのが一番よさそうです.',
-      },
-      {
-        q: '{思|おも}ったより{安|やす}（　）、よかったです。',
-        opts: ['くて', 'いて', 'かって', 'さで'],
-        a: 0,
-        why: 'イA て形: 安い → 安くて.',
-      },
-      {
-        q: '{今度|こんど}こそ{失敗|しっぱい}し（　）ようにしようと{思|おも}います。',
-        opts: ['ない', 'なく', 'ず', 'なかった'],
-        a: 0,
-        why: '〜ないようにする = ~ yapmamaya dikkat etmek.',
-      },
-      {
-        q: '「{拒否感|きょひかん}がなくなった」の{意味|いみ}は？',
-        opts: ['isteksizlik kalmadı', 'heves kalmadı', 'para kalmadı', 'sabır kalmadı'],
-        a: 0,
-        why: '拒否感 = karşı koyma/isteksizlik duygusu.',
-      },
+      { q: '{行|い}きたいって{言|い}っていたから、{来|く}る（　）よ。', opts: ['はずだ', 'つもりだ', '{向|む}けだ', 'ことだ'], a: 0, why: 'Sebebe dayalı güçlü tahmin → はずだ.' },
+      { q: '{絵|え}の{勉強|べんきょう}をしていたから、{上手|じょうず}（　）はずだ。', opts: ['な', 'の', 'だ', 'で'], a: 0, why: 'ナA + な + はず.' },
+      { q: '{明日|あした}は{試験|しけん}だから、{今日|きょう}は{勉強|べんきょう}する（　）です。（{自分|じぶん}の{予定|よてい}）', opts: ['つもり', 'はず', 'わけ', '{向|む}け'], a: 0, why: 'Kendi niyetin → つもり; はず kendi eylemine kullanılmaz.' },
+      { q: 'フリーサイズだから{合|あ}う（　）のに、{全然|ぜんぜん}{合|あ}わなかった。', opts: ['はずだった', 'つもりだった', 'ことだった', 'ようだった'], a: 0, why: 'Boşa çıkan beklenti → はずだったのに.' },
+      { q: 'この{本|ほん}は{留学生|りゅうがくせい}（　）に{書|か}かれている。', opts: ['{向|む}け', 'はず', 'っぽく', 'らしく'], a: 0, why: 'Hedef kitle → N + 向けに.' },
+      { q: '{一人暮|ひとりぐ}らし{向|む}け（　）{家電|かでん}', opts: ['の', 'に', 'な', 'を'], a: 0, why: 'İsim nitelerken 向けの.' },
+      { q: '{留学生|りゅうがくせい}（　）{説明会|せつめいかい}を{開|ひら}く。（eylemin hedefi）', opts: ['に{向|む}けて', '{向|む}けの', 'はずの', 'にとって'], a: 0, why: 'Eylemin hedefi → に向けて.' },
+      { q: '{福袋|ふくぶくろ}がお{得|とく}なのはなぜ？', opts: ['{値段|ねだん}{以上|いじょう}の{品物|しなもの}が{入|はい}っているから', '{中身|なかみ}が{見|み}えるから', '{誰|だれ}でもサイズが{合|あ}うから', '{交換|こうかん}できるから'], a: 0, why: 'Metin: 5,000円以上の品物が入っていて、お得.' },
+      { q: '{筆者|ひっしゃ}が{福袋|ふくぶくろ}の{服|ふく}をどうしたか？', opts: ['ルームメイトに{全部|ぜんぶ}あげた', '{店|みせ}に{返|かえ}した', '{友達|ともだち}と{交換|こうかん}した', '{自分|じぶん}で{着|き}た'], a: 0, why: 'ほしいと言ったので、全部あげました. (Değiş tokuşu gelecek yıl deneyecek.)' },
+      { q: '{留学生|りゅうがくせい}が「{思|おも}ったよりおいしい」と{感|かん}じた{理由|りゆう}について、{本人|ほんにん}はどう{言|い}っている？', opts: ['おなかがすいたからか{本当|ほんとう}においしいからか、わからない', 'テレビで{見|み}たから', '{安|やす}かったから', '{友達|ともだち}と{一緒|いっしょ}だったから'], a: 0, why: '〜からか、〜からか、わかりません: sebebinden emin değil.' },
+      { q: '{行列|ぎょうれつ}に{加|くわ}わると、どんな{気持|きも}ちにつながると{言|い}われている？', opts: ['{人|ひと}と{同|おな}じことをしている{安心感|あんしんかん}', '{早|はや}く{食|た}べたい{焦|あせ}り', '{他|ほか}の{人|ひと}より{偉|えら}い{感|かん}じ', '{退屈|たいくつ}な{気持|きも}ち'], a: 0, why: 'Metin: 人と同じことをしているという安心感.' },
+      { q: '{行列|ぎょうれつ}に{加|くわ}わる{人|ひと}が{多|おお}いと{言|い}われているのはどこ？', opts: ['{関東|かんとう}', '{関西|かんさい}', '{北海道|ほっかいどう}', '{九州|きゅうしゅう}'], a: 0, why: '関西の人より、関東の人のほうが多い.' },
+      { q: '{筆者|ひっしゃ}の{結論|けつろん}は？', opts: ['{自分|じぶん}の{舌|した}で{確|たし}かめるのが{一番|いちばん}だ', '{並|なら}ぶ{店|みせ}は{必|かなら}ずおいしい', '{並|なら}ばないほうがいい', 'テレビの{情報|じょうほう}を{信|しん}じるべきだ'], a: 0, why: '自分の舌で確かめるのが一番よさそうです.' },
+      { q: '{思|おも}ったより{安|やす}（　）、よかったです。', opts: ['くて', 'いて', 'かって', 'さで'], a: 0, why: 'イA て形: 安い → 安くて.' },
+      { q: '{今度|こんど}こそ{失敗|しっぱい}し（　）ようにしようと{思|おも}います。', opts: ['ない', 'なく', 'ず', 'なかった'], a: 0, why: '〜ないようにする = ~ yapmamaya dikkat etmek.' },
+      { q: '「{拒否感|きょひかん}がなくなった」の{意味|いみ}は？', opts: ['isteksizlik kalmadı', 'heves kalmadı', 'para kalmadı', 'sabır kalmadı'], a: 0, why: '拒否感 = karşı koyma/isteksizlik duygusu.' },
     ],
   },
   {
@@ -2706,56 +1718,35 @@ export const LESSONS: Lesson[] = [
           '<b>“~ olamaz, ~ olması imkânsız”</b> — 可能性がない. Konuşan “kesinlikle ~ olamaz / mümkün değil” diye düşündüğünde kullanır. <span class="text-ink-soft">N3 ★★</span>',
         note: 'Kibar hâli: 〜はずがありません／〜はずありません.',
         examples: [
-          [
-            '{中野|なかの}さんは{何回|なんかい}も{来|き}たことがあるから、この{場所|ばしょ}を{知|し}らない[[はずがない]]。',
-            'Nakano buraya defalarca geldi, bu yeri bilmemesi imkânsız.',
-          ],
+          ['{中野|なかの}さんは{何回|なんかい}も{来|き}たことがあるから、この{場所|ばしょ}を{知|し}らない[[はずがない]]。', 'Nakano buraya defalarca geldi, bu yeri bilmemesi imkânsız.'],
           ['{今|いま}2{時|じ}50{分|ぷん}ですよ。{間|ま}に{合|あ}う[[はずがない]]よ。', 'Saat 2:50, yetişmen imkânsız.'],
         ],
       },
       {
         title: '〜なんて',
         form: '{普通形|ふつうけい}（ナA／N（だ））＋ なんて',
-        meaning:
-          '<b>“~ mı?! / ~ olması (ne şaşırtıcı)”</b> — beklemediğin bir şeyi duyup görüp şaşırdığında. Konuşma dili (会話言葉). <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ mı?! / ~ olması (ne şaşırtıcı)”</b> — beklemediğin bir şeyi duyup görüp şaşırdığında. Konuşma dili (会話言葉). <span class="text-ink-soft">N3 ★</span>',
         examples: [
-          [
-            '{初心者|しょしんしゃ}が1{人|ひとり}で{登山|とざん}だ[[なんて]]、{危険過|きけんす}ぎる。',
-            'Acemi birinin tek başına dağa tırmanması mı? Çok tehlikeli.',
-          ],
+          ['{初心者|しょしんしゃ}が1{人|ひとり}で{登山|とざん}だ[[なんて]]、{危険過|きけんす}ぎる。', 'Acemi birinin tek başına dağa tırmanması mı? Çok tehlikeli.'],
           ['まだ{食|た}べられるのに、{捨|す}てる[[なんて]]もったいない。', 'Daha yenebilecekken atmak mı? Yazık.'],
         ],
       },
       {
         title: '（〜ば）〜ほど',
         form: 'V {条件形|じょうけんけい}＋{辞書形|じしょけい}／イAければ＋イAい／ナAなら（ば）・であれば＋ナAな・である ＋ ほど',
-        meaning:
-          '<b>“ne kadar ~ o kadar ~”</b> — birinin değişmesiyle öbürü de değişir. Aynı kelime iki kez kullanılır. <span class="text-ink-soft">N3 ★★</span>',
+        meaning: '<b>“ne kadar ~ o kadar ~”</b> — birinin değişmesiyle öbürü de değişir. Aynı kelime iki kez kullanılır. <span class="text-ink-soft">N3 ★★</span>',
         examples: [
-          [
-            '{朝|あさ}は{早|はや}ければ{早|はや}い[[ほど]]{空気|くうき}がきれいで、ジョギングが{楽|たの}しめます。',
-            'Sabah ne kadar erken olursa hava o kadar temiz olur, koşu keyifli olur.',
-          ],
-          [
-            '{練習|れんしゅう}すればする[[ほど]]{上手|じょうず}になります。',
-            'Ne kadar çok çalışırsan o kadar iyi olursun.',
-          ],
+          ['{朝|あさ}は{早|はや}ければ{早|はや}い[[ほど]]{空気|くうき}がきれいで、ジョギングが{楽|たの}しめます。', 'Sabah ne kadar erken olursa hava o kadar temiz olur, koşu keyifli olur.'],
+          ['{練習|れんしゅう}すればする[[ほど]]{上手|じょうず}になります。', 'Ne kadar çok çalışırsan o kadar iyi olursun.'],
         ],
       },
       {
         title: '〜でも（{例|れい}）',
         form: 'N（＋{助詞|じょし}）＋ でも',
-        meaning:
-          '<b>“~ falan, mesela ~”</b> — örnek verirken, öneriyi yumuşatırken (例を出すときに使う). 1課-4’teki “~ bile” でも’den farklı.',
+        meaning: '<b>“~ falan, mesela ~”</b> — örnek verirken, öneriyi yumuşatırken (例を出すときに使う). 1課-4’teki “~ bile” でも’den farklı.',
         examples: [
-          [
-            '{明日|あした}からでも{自分|じぶん}に{合|あ}った{朝活|あさかつ}を{始|はじ}めてみましょう。',
-            'Mesela yarından itibaren sana uygun bir sabah aktivitesine başlayalım.',
-          ],
-          [
-            'ちょっと{休|やす}みたいですね。あそこでコーヒー[[でも]]{飲|の}みませんか。',
-            'Biraz dinlenmek istiyorum. Şurada bir kahve falan içmez miyiz?',
-          ],
+          ['{明日|あした}からでも{自分|じぶん}に{合|あ}った{朝活|あさかつ}を{始|はじ}めてみましょう。', 'Mesela yarından itibaren sana uygun bir sabah aktivitesine başlayalım.'],
+          ['ちょっと{休|やす}みたいですね。あそこでコーヒー[[でも]]{飲|の}みませんか。', 'Biraz dinlenmek istiyorum. Şurada bir kahve falan içmez miyiz?'],
         ],
       },
     ],
@@ -2785,119 +1776,44 @@ export const LESSONS: Lesson[] = [
       {
         title: '26. 〜はずがない',
         items: [
-          {
-            q: '〈Bさんは{絶対|ぜったい}に{間|ま}に{合|あ}わないと{思|おも}っています〉A：{新宿駅|しんじゅくえき}から3{時|じ}の{電車|でんしゃ}に{乗|の}るつもりです。B：えっ？3{時|じ}の{電車|でんしゃ}？{今|いま}2{時|じ}50{分|ぷん}ですよ。（　）よ。',
-            a: '{間|ま}に{合|あ}うはずがない',
-          },
-          {
-            q: '〈Bさんは{絶対|ぜったい}にあると{思|おも}っています〉A：{部屋|へや}の{鍵|かぎ}は？どこにもないよ。B：え？{私|わたし}が{机|つくえ}の{上|うえ}に{置|お}いたから、（　）よ。',
-            a: 'ないはずがない',
-          },
-          {
-            q: 'アリさんはまじめな{人|ひと}だから、（　）はずありません。',
-            a: 'うそをつく',
-            note: 'Örnek. 約束を忘れる da olur.',
-          },
+          { q: '〈Bさんは{絶対|ぜったい}に{間|ま}に{合|あ}わないと{思|おも}っています〉A：{新宿駅|しんじゅくえき}から3{時|じ}の{電車|でんしゃ}に{乗|の}るつもりです。B：えっ？3{時|じ}の{電車|でんしゃ}？{今|いま}2{時|じ}50{分|ぷん}ですよ。（　）よ。', a: '{間|ま}に{合|あ}うはずがない' },
+          { q: '〈Bさんは{絶対|ぜったい}にあると{思|おも}っています〉A：{部屋|へや}の{鍵|かぎ}は？どこにもないよ。B：え？{私|わたし}が{机|つくえ}の{上|うえ}に{置|お}いたから、（　）よ。', a: 'ないはずがない' },
+          { q: 'アリさんはまじめな{人|ひと}だから、（　）はずありません。', a: 'うそをつく', note: 'Örnek. 約束を忘れる da olur.' },
         ],
       },
       {
         title: '27. 〜なんて',
         items: [
-          {
-            q: 'A：ロハンさんと{山田|やまだ}さんが{先月|せんげつ}{結婚|けっこん}したそうだよ。B：え〜！あの2{人|ふたり}が（　）なんて、{全然|ぜんぜん}{知|し}らなかった。',
-            a: '{結婚|けっこん}した',
-          },
-          {
-            q: 'A：{新婚旅行|しんこんりょこう}はアフリカだって。B：え〜！{新婚旅行|しんこんりょこう}が（　）なんて、いいなあ。',
-            a: 'アフリカだ',
-            note: 'N + だ + なんて da olur (N + なんて).',
-          },
+          { q: 'A：ロハンさんと{山田|やまだ}さんが{先月|せんげつ}{結婚|けっこん}したそうだよ。B：え〜！あの2{人|ふたり}が（　）なんて、{全然|ぜんぜん}{知|し}らなかった。', a: '{結婚|けっこん}した' },
+          { q: 'A：{新婚旅行|しんこんりょこう}はアフリカだって。B：え〜！{新婚旅行|しんこんりょこう}が（　）なんて、いいなあ。', a: 'アフリカだ', note: 'N + だ + なんて da olur (N + なんて).' },
           { q: 'まだ{食|た}べられるのに、{捨|す}てるなんて（　）。', a: 'もったいない' },
         ],
       },
       {
         title: '28. （〜ば）〜ほど',
         items: [
-          {
-            q: '〈{練習|れんしゅう}すると、{上手|じょうず}になります。もっと{練習|れんしゅう}すると、もっと{上手|じょうず}になります。〉→（　）',
-            a: '{練習|れんしゅう}すればするほど{上手|じょうず}になります。',
-          },
-          {
-            q: '〈{給料|きゅうりょう}は{高|たか}いほうがいいです。もっと{高|たか}いと、もっといいです。〉→（　）',
-            a: '{給料|きゅうりょう}は{高|たか}ければ{高|たか}いほどいいです。',
-          },
-          {
-            q: '〈{電話|でんわ}で{飲|の}み{会|かい}の{予約|よやく}をしています〉{店員|てんいん}：コースは2,800{円|えん}と3,800{円|えん}、4,800{円|えん}ですが…。A：えーと、（　）ば（　）ほどいいんですが。',
-            a: '{安|やす}けれ／{安|やす}い',
-            note: 'Sonra: では、2800円ということですね.',
-          },
+          { q: '〈{練習|れんしゅう}すると、{上手|じょうず}になります。もっと{練習|れんしゅう}すると、もっと{上手|じょうず}になります。〉→（　）', a: '{練習|れんしゅう}すればするほど{上手|じょうず}になります。' },
+          { q: '〈{給料|きゅうりょう}は{高|たか}いほうがいいです。もっと{高|たか}いと、もっといいです。〉→（　）', a: '{給料|きゅうりょう}は{高|たか}ければ{高|たか}いほどいいです。' },
+          { q: '〈{電話|でんわ}で{飲|の}み{会|かい}の{予約|よやく}をしています〉{店員|てんいん}：コースは2,800{円|えん}と3,800{円|えん}、4,800{円|えん}ですが…。A：えーと、（　）ば（　）ほどいいんですが。', a: '{安|やす}けれ／{安|やす}い', note: 'Sonra: では、2800円ということですね.' },
         ],
       },
       {
         title: '29. 〜でも',
         items: [
-          {
-            q: 'A：{疲|つか}れました。ちょっと{休|やす}みたいですね。B：そうですね、あそこで（　）でも{飲|の}みませんか。',
-            a: '{抹茶|まっちゃ}ラテ',
-            note: 'Örnek. Yorgunluğa yeşil çay latte; コーヒー／お茶 da olur.',
-          },
-          {
-            q: 'A：{週末|しゅうまつ}、どこか{遊|あそ}びに{行|い}かない？B：そうだね。（　）にでも{行|い}こうか。',
-            a: '{星空|ほしぞら}を{見|み}に{山|やま}',
-            note: 'Örnek: “yıldızları seyretmeye dağa falan mı gitsek?” 映画／海 da olur.',
-          },
+          { q: 'A：{疲|つか}れました。ちょっと{休|やす}みたいですね。B：そうですね、あそこで（　）でも{飲|の}みませんか。', a: '{抹茶|まっちゃ}ラテ', note: 'Örnek. Yorgunluğa yeşil çay latte; コーヒー／お茶 da olur.' },
+          { q: 'A：{週末|しゅうまつ}、どこか{遊|あそ}びに{行|い}かない？B：そうだね。（　）にでも{行|い}こうか。', a: '{星空|ほしぞら}を{見|み}に{山|やま}', note: 'Örnek: “yıldızları seyretmeye dağa falan mı gitsek?” 映画／海 da olur.' },
         ],
       },
     ],
     quiz: [
-      {
-        q: '{何回|なんかい}も{来|き}たから、この{場所|ばしょ}を{知|し}らない（　）。',
-        opts: ['はずがない', 'はずだ', 'ことがある', 'わけだ'],
-        a: 0,
-        why: 'Bilmemesi imkânsız → 知らないはずがない.',
-      },
-      {
-        q: '{今|いま}2{時|じ}50{分|ぷん}だから、3{時|じ}の{電車|でんしゃ}に{間|ま}に{合|あ}う（　）。',
-        opts: ['はずがない', 'はずだ', 'ことだ', 'ようになっている'],
-        a: 0,
-        why: 'Yetişmesi imkânsız.',
-      },
-      {
-        q: '{初心者|しょしんしゃ}が1{人|ひとり}で{登山|とざん}だ（　）、{危険過|きけんす}ぎる。',
-        opts: ['なんて', 'こそ', 'とか', 'だけ'],
-        a: 0,
-        why: 'Şaşkınlık/eleştiri → なんて.',
-      },
-      {
-        q: '「〜なんて」はどんなときに{使|つか}う？',
-        opts: ['şaşırınca', 'rica ederken', 'izin isterken', 'özür dilerken'],
-        a: 0,
-        why: '予想していなかったことに驚いたとき.',
-      },
-      {
-        q: '{練習|れんしゅう}すれば（　）ほど{上手|じょうず}になる。',
-        opts: ['する', 'した', 'して', 'しない'],
-        a: 0,
-        why: 'V条件形 + 辞書形 + ほど.',
-      },
-      {
-        q: '{朝|あさ}は{早|はや}ければ（　）ほど{空気|くうき}がきれいだ。',
-        opts: ['{早|はや}い', '{早|はや}く', '{早|はや}かった', '{早|はや}さ'],
-        a: 0,
-        why: 'イAければ + イAい + ほど.',
-      },
-      {
-        q: 'あそこでコーヒー（　）{飲|の}みませんか。',
-        opts: ['でも', 'こそ', 'だけ', 'しか'],
-        a: 0,
-        why: 'Örnek verip yumuşatma → でも.',
-      },
-      {
-        q: '「もったいない」の{意味|いみ}は？',
-        opts: ['yazık (israf)', 'tehlikeli', 'imkânsız', 'utanç verici'],
-        a: 0,
-        why: 'Boşa gitmesine üzülmek.',
-      },
+      { q: '{何回|なんかい}も{来|き}たから、この{場所|ばしょ}を{知|し}らない（　）。', opts: ['はずがない', 'はずだ', 'ことがある', 'わけだ'], a: 0, why: 'Bilmemesi imkânsız → 知らないはずがない.' },
+      { q: '{今|いま}2{時|じ}50{分|ぷん}だから、3{時|じ}の{電車|でんしゃ}に{間|ま}に{合|あ}う（　）。', opts: ['はずがない', 'はずだ', 'ことだ', 'ようになっている'], a: 0, why: 'Yetişmesi imkânsız.' },
+      { q: '{初心者|しょしんしゃ}が1{人|ひとり}で{登山|とざん}だ（　）、{危険過|きけんす}ぎる。', opts: ['なんて', 'こそ', 'とか', 'だけ'], a: 0, why: 'Şaşkınlık/eleştiri → なんて.' },
+      { q: '「〜なんて」はどんなときに{使|つか}う？', opts: ['şaşırınca', 'rica ederken', 'izin isterken', 'özür dilerken'], a: 0, why: '予想していなかったことに驚いたとき.' },
+      { q: '{練習|れんしゅう}すれば（　）ほど{上手|じょうず}になる。', opts: ['する', 'した', 'して', 'しない'], a: 0, why: 'V条件形 + 辞書形 + ほど.' },
+      { q: '{朝|あさ}は{早|はや}ければ（　）ほど{空気|くうき}がきれいだ。', opts: ['{早|はや}い', '{早|はや}く', '{早|はや}かった', '{早|はや}さ'], a: 0, why: 'イAければ + イAい + ほど.' },
+      { q: 'あそこでコーヒー（　）{飲|の}みませんか。', opts: ['でも', 'こそ', 'だけ', 'しか'], a: 0, why: 'Örnek verip yumuşatma → でも.' },
+      { q: '「もったいない」の{意味|いみ}は？', opts: ['yazık (israf)', 'tehlikeli', 'imkânsız', 'utanç verici'], a: 0, why: 'Boşa gitmesine üzülmek.' },
     ],
   },
   {
@@ -2912,19 +1828,10 @@ export const LESSONS: Lesson[] = [
     readings: [
       {
         title: '{使|つか}ってみよう 2 · 1{週間|しゅうかん}の{過|す}ごし{方|かた}',
-        intro:
-          'パク (パ), アニル (ア) ve マルコ (マ) haftanın nasıl hızla geçtiğini konuşuyor; Marco kendi yöntemini anlatıyor (A09).',
+        intro: 'パク (パ), アニル (ア) ve マルコ (マ) haftanın nasıl hızla geçtiğini konuşuyor; Marco kendi yöntemini anlatıyor (A09).',
         lines: [
-          {
-            who: 'パ',
-            jp: 'ねえ、1{週間|しゅうかん}ってあっという{間|ま}に{過|す}ぎちゃうよね。{何|なに}かしようと{思|おも}っているだけで{終|お}わっちゃう。',
-            tr: 'Baksana, bir hafta göz açıp kapayıncaya kadar geçiveriyor, değil mi? Bir şey yapmayı düşünürken bitiveriyor.',
-          },
-          {
-            who: 'ア',
-            jp: '{僕|ぼく}もそうだよ。ちゃんとしようと{思|おも}うんだけど、だらだら{過|す}ごしてしまうんだ。マルコさんはどう？',
-            tr: 'Ben de öyleyim. Düzgün yapayım diyorum ama boş boş vakit geçiriyorum. Marco, sen nasılsın?',
-          },
+          { who: 'パ', jp: 'ねえ、1{週間|しゅうかん}ってあっという{間|ま}に{過|す}ぎちゃうよね。{何|なに}かしようと{思|おも}っているだけで{終|お}わっちゃう。', tr: 'Baksana, bir hafta göz açıp kapayıncaya kadar geçiveriyor, değil mi? Bir şey yapmayı düşünürken bitiveriyor.' },
+          { who: 'ア', jp: '{僕|ぼく}もそうだよ。ちゃんとしようと{思|おも}うんだけど、だらだら{過|す}ごしてしまうんだ。マルコさんはどう？', tr: 'Ben de öyleyim. Düzgün yapayım diyorum ama boş boş vakit geçiriyorum. Marco, sen nasılsın?' },
           {
             who: 'マ',
             jp: '{僕|ぼく}はね、{金曜日|きんようび}の{夕方|ゆうがた}、いつも{同|おな}じ{喫茶店|きっさてん}に{行|い}って、1{人|ひとり}でコーヒーを{飲|の}みながら、この1{週間|しゅうかん}、いつ、どこで、{何|なに}をしたかを{振|ふ}り{返|かえ}ることにしているんだ。これ、{結構|けっこう}いいよ。',
@@ -2945,22 +1852,10 @@ export const LESSONS: Lesson[] = [
           { who: 'ア', jp: 'いいね。{僕|ぼく}もやってみようかな。', tr: 'Güzelmiş. Ben de denesem mi acaba.' },
         ],
         questions: [
-          {
-            q: 'パクさんとアニルさんの{悩|なや}みは{何|なん}ですか。',
-            a: 'Hafta çok çabuk geçiyor; bir şey yapmayı düşünürken boş boş (だらだら) geçirip bitiriyorlar.',
-          },
-          {
-            q: 'マルコさんは{毎週|まいしゅう}いつ、どこで、{何|なに}をしていますか。',
-            a: 'Her cuma akşamüstü hep aynı kafede tek başına kahve içerken o haftayı (ne zaman, nerede, ne yaptığını) gözden geçiriyor.',
-          },
-          {
-            q: '{振|ふ}り{返|かえ}ったあと、マルコさんは{何|なに}をしますか。',
-            a: 'Gelecek haftayı nasıl geçireceğini aklına gelene göre ajandasına (手帳) not ediyor.',
-          },
-          {
-            q: '{振|ふ}り{返|かえ}ることで、マルコさんの{気持|きも}ちはどうなりますか。',
-            a: 'İçi rahatlıyor (気持ちが落ち着く) ve “gelecek hafta da çabalayayım” diye düşünüyor.',
-          },
+          { q: 'パクさんとアニルさんの{悩|なや}みは{何|なん}ですか。', a: 'Hafta çok çabuk geçiyor; bir şey yapmayı düşünürken boş boş (だらだら) geçirip bitiriyorlar.' },
+          { q: 'マルコさんは{毎週|まいしゅう}いつ、どこで、{何|なに}をしていますか。', a: 'Her cuma akşamüstü hep aynı kafede tek başına kahve içerken o haftayı (ne zaman, nerede, ne yaptığını) gözden geçiriyor.' },
+          { q: '{振|ふ}り{返|かえ}ったあと、マルコさんは{何|なに}をしますか。', a: 'Gelecek haftayı nasıl geçireceğini aklına gelene göre ajandasına (手帳) not ediyor.' },
+          { q: '{振|ふ}り{返|かえ}ることで、マルコさんの{気持|きも}ちはどうなりますか。', a: 'İçi rahatlıyor (気持ちが落ち着く) ve “gelecek hafta da çabalayayım” diye düşünüyor.' },
         ],
       },
     ],
@@ -2968,59 +1863,32 @@ export const LESSONS: Lesson[] = [
       {
         title: 'こんな〜／そんな〜／あんな〜／どんな〜',
         form: 'こんな ＋ N',
-        meaning:
-          '<b>“böyle / şöyle / öyle / nasıl bir N”</b> — 〜のような, みたいな. こんな: elindeki, yakındaki; そんな: karşıdakinin söylediği; あんな: ikinizin de bildiği uzaktaki ya da geçmişteki şey.',
+        meaning: '<b>“böyle / şöyle / öyle / nasıl bir N”</b> — 〜のような, みたいな. こんな: elindeki, yakındaki; そんな: karşıdakinin söylediği; あんな: ikinizin de bildiği uzaktaki ya da geçmişteki şey.',
         note: 'Nasıl seçilir? <b>こんな</b>: şu an elinde / önünde olan, kendi söylediğin şey (本を見せながら). <b>そんな</b>: karşındakinin az önce söylediği, senin görmediğin ya da bilmediğin şey (“アンジェラさん？そんな名前の人…”). <b>あんな</b>: ikinizin de bildiği, uzakta ya da geçmişte kalan şey (昨日の店). <b>どんな</b>: soru. Okumadaki “そんなことしてるんだ” da Marco’nun anlattığı şeye tepki olduğu için そんな.',
         examples: [
-          [
-            'A：これは『{風|かぜ}の{中|なか}のマリア』っていう{本|ほん}なんだけど、[[こんな]]おもしろい{本|ほん}、{今|いま}までに{読|よ}んだことがないよ。B：へえ。{私|わたし}も{読|よ}んでみたい。',
-            'A: Bu “Rüzgârdaki Maria” diye bir kitap; şimdiye kadar bu kadar ilginç bir kitap hiç okumadım. B: Vay, ben de okumak isterim.',
-          ],
-          [
-            'A：{昨日|きのう}の{店|みせ}の{料理|りょうり}、おいしかったね。B：そうだね。[[あんな]]おいしい{料理|りょうり}、なかなか{他|ほか}では{食|た}べられないよね。',
-            'A: Dünkü dükkânın yemekleri lezzetliydi, değil mi? B: Evet. O kadar lezzetli yemek başka yerde pek yenmez.',
-          ],
-          [
-            'A：この{間|あいだ}、パーティーに{来|き}ていたアンジェラさんって、{国|くに}ではプロの{歌手|かしゅ}なんだって。B：アンジェラさん？[[そんな]]{名前|なまえ}の{人|ひと}、いた？',
-            'A: Geçen gün partiye gelen Angela, kendi ülkesinde profesyonel şarkıcıymış. B: Angela mı? Öyle isimli biri var mıydı ki?',
-          ],
-          [
-            'うん。[[あんな]]{店|みせ}、もう{二度|にど}と{行|い}かない。',
-            'Evet. Öyle bir dükkâna bir daha asla gitmem.',
-          ],
+          ['A：これは『{風|かぜ}の{中|なか}のマリア』っていう{本|ほん}なんだけど、[[こんな]]おもしろい{本|ほん}、{今|いま}までに{読|よ}んだことがないよ。B：へえ。{私|わたし}も{読|よ}んでみたい。', 'A: Bu “Rüzgârdaki Maria” diye bir kitap; şimdiye kadar bu kadar ilginç bir kitap hiç okumadım. B: Vay, ben de okumak isterim.'],
+          ['A：{昨日|きのう}の{店|みせ}の{料理|りょうり}、おいしかったね。B：そうだね。[[あんな]]おいしい{料理|りょうり}、なかなか{他|ほか}では{食|た}べられないよね。', 'A: Dünkü dükkânın yemekleri lezzetliydi, değil mi? B: Evet. O kadar lezzetli yemek başka yerde pek yenmez.'],
+          ['A：この{間|あいだ}、パーティーに{来|き}ていたアンジェラさんって、{国|くに}ではプロの{歌手|かしゅ}なんだって。B：アンジェラさん？[[そんな]]{名前|なまえ}の{人|ひと}、いた？', 'A: Geçen gün partiye gelen Angela, kendi ülkesinde profesyonel şarkıcıymış. B: Angela mı? Öyle isimli biri var mıydı ki?'],
+          ['うん。[[あんな]]{店|みせ}、もう{二度|にど}と{行|い}かない。', 'Evet. Öyle bir dükkâna bir daha asla gitmem.'],
         ],
       },
       {
         title: '〜ふうに',
         form: 'こんな／そんな／あんな／どんな／こういう／そういう／ああいう／どういう ＋ ふうに',
-        meaning:
-          '<b>“böyle / öyle / nasıl (bir şekilde)”</b> — 〜ように／〜みたいに 〜する. Yöntem ve tarz. <span class="text-ink-soft">N2 ★</span>',
+        meaning: '<b>“böyle / öyle / nasıl (bir şekilde)”</b> — 〜ように／〜みたいに 〜する. Yöntem ve tarz. <span class="text-ink-soft">N2 ★</span>',
         examples: [
-          [
-            'A：{先生|せんせい}、トマトの{皮|かわ}が{上手|じょうず}にむけないんです。B：じゃあ、わたしのやり{方|かた}をよく{見|み}てて。こんな[[ふうに]]すればいいんですよ。',
-            'A: Hocam, domatesin kabuğunu güzelce soyamıyorum. B: O zaman benim yaptığıma iyi bak. Böyle yaparsan olur.',
-          ],
-          [
-            'どういう[[ふうに]]{説明|せつめい}すれば、{子|こ}どもにもわかりやすいだろう。',
-            'Nasıl açıklarsam çocuklar bile kolayca anlar acaba?',
-          ],
+          ['A：{先生|せんせい}、トマトの{皮|かわ}が{上手|じょうず}にむけないんです。B：じゃあ、わたしのやり{方|かた}をよく{見|み}てて。こんな[[ふうに]]すればいいんですよ。', 'A: Hocam, domatesin kabuğunu güzelce soyamıyorum. B: O zaman benim yaptığıma iyi bak. Böyle yaparsan olur.'],
+          ['どういう[[ふうに]]{説明|せつめい}すれば、{子|こ}どもにもわかりやすいだろう。', 'Nasıl açıklarsam çocuklar bile kolayca anlar acaba?'],
           ['{私|わたし}たちもあんな[[ふうに]]{上手|じょうず}になりたいね。', 'Biz de onun gibi iyi olmak isteriz.'],
         ],
       },
       {
         title: '〜ことで',
         form: '{普通形|ふつうけい}（V／イA／ナAな）＋ ことで',
-        meaning:
-          '<b>“~ yaparak / ~ yüzünden”</b> — 〜て (yöntem / araç / sebep). Arkasından bir sonuç gelir (後ろには結果がくる).',
+        meaning: '<b>“~ yaparak / ~ yüzünden”</b> — 〜て (yöntem / araç / sebep). Arkasından bir sonuç gelir (後ろには結果がくる).',
         examples: [
-          [
-            '{寝|ね}る{前|まえ}に{日記|にっき}を{書|か}く[[ことで]]、{毎日|まいにち}の{生活|せいかつ}を{見直|みなお}しています。',
-            'Yatmadan önce günlük yazarak her günümü gözden geçiriyorum.',
-          ],
-          [
-            '{私|わたし}が{遅刻|ちこく}した[[ことで]]、みんなの{出発|しゅっぱつ}が{遅|おく}れてしまった。',
-            'Ben geç kaldığım için herkesin hareketi gecikti.',
-          ],
+          ['{寝|ね}る{前|まえ}に{日記|にっき}を{書|か}く[[ことで]]、{毎日|まいにち}の{生活|せいかつ}を{見直|みなお}しています。', 'Yatmadan önce günlük yazarak her günümü gözden geçiriyorum.'],
+          ['{私|わたし}が{遅刻|ちこく}した[[ことで]]、みんなの{出発|しゅっぱつ}が{遅|おく}れてしまった。', 'Ben geç kaldığım için herkesin hareketi gecikti.'],
         ],
       },
     ],
@@ -3061,112 +1929,36 @@ export const LESSONS: Lesson[] = [
       {
         title: '30. こんな〜／そんな〜／あんな〜／どんな〜',
         items: [
-          {
-            q: '〈{芸能人|げいのうじん}の{写真|しゃしん}を{見|み}ながら〉A：あー、かわいい。{僕|ぼく}も［こんな・そんな・あんな］{彼女|かのじょ}がほしいな。B：それは…ちょっと{難|むずか}しいかも…。',
-            hint: 'Doğru olanı seç.',
-            a: 'こんな',
-            note: 'Fotoğraf elinde → こんな.',
-          },
-          {
-            q: 'A：{昨日|きのう}{行|い}ったお{店|みせ}、おいしくなくて{残念|ざんねん}だったね。B：うん。［こんな・そんな・あんな］{店|みせ}、もう{二度|にど}と{行|い}かない。',
-            hint: 'Doğru olanı seç.',
-            a: 'あんな',
-            note: 'İkisinin de bildiği geçmişteki dükkân → あんな.',
-          },
+          { q: '〈{芸能人|げいのうじん}の{写真|しゃしん}を{見|み}ながら〉A：あー、かわいい。{僕|ぼく}も［こんな・そんな・あんな］{彼女|かのじょ}がほしいな。B：それは…ちょっと{難|むずか}しいかも…。', hint: 'Doğru olanı seç.', a: 'こんな', note: 'Fotoğraf elinde → こんな.' },
+          { q: 'A：{昨日|きのう}{行|い}ったお{店|みせ}、おいしくなくて{残念|ざんねん}だったね。B：うん。［こんな・そんな・あんな］{店|みせ}、もう{二度|にど}と{行|い}かない。', hint: 'Doğru olanı seç.', a: 'あんな', note: 'İkisinin de bildiği geçmişteki dükkân → あんな.' },
         ],
       },
       {
         title: '31. 〜ふうに',
         items: [
-          {
-            q: 'A：お{休|やす}みの{日|ひ}は（　）ふうに{過|す}ごしていますか。B：{家|いえ}で{映画|えいが}を{見|み}たり{本|ほん}を{読|よ}んだり、{家|いえ}の{近|ちか}くを{散歩|さんぽ}したりして{過|す}ごしています。',
-            a: 'どんな',
-            note: 'どういう da olur.',
-          },
-          {
-            q: 'A：○○{先輩|せんぱい}、{日本語|にほんご}{上手|じょうず}だよね。B：そうだね。{私|わたし}たちも（　）ふうに{上手|じょうず}になりたいね。',
-            a: 'あんな',
-            note: 'Bahsi geçen kıdemli → あんな／ああいう.',
-          },
+          { q: 'A：お{休|やす}みの{日|ひ}は（　）ふうに{過|す}ごしていますか。B：{家|いえ}で{映画|えいが}を{見|み}たり{本|ほん}を{読|よ}んだり、{家|いえ}の{近|ちか}くを{散歩|さんぽ}したりして{過|す}ごしています。', a: 'どんな', note: 'どういう da olur.' },
+          { q: 'A：○○{先輩|せんぱい}、{日本語|にほんご}{上手|じょうず}だよね。B：そうだね。{私|わたし}たちも（　）ふうに{上手|じょうず}になりたいね。', a: 'あんな', note: 'Bahsi geçen kıdemli → あんな／ああいう.' },
         ],
       },
       {
         title: '32. 〜ことで',
         items: [
-          {
-            q: '{毎日|まいにち}、（　）ことで、{体|からだ}が{丈夫|じょうぶ}になります。',
-            a: 'エレベーターをやめて{階段|かいだん}を{使|つか}う',
-            note: 'Örnek: asansör yerine merdiven kullanarak. 運動する da olur.',
-          },
-          {
-            q: '{私|わたし}が（　）ことで、みんなの{出発|しゅっぱつ}が{遅|おく}れてしまった。',
-            a: 'パスポートを{家|いえ}に{忘|わす}れてきた',
-            note: 'Örnek: pasaportu evde unutmam yüzünden herkes gecikti. 遅刻した da olur.',
-          },
+          { q: '{毎日|まいにち}、（　）ことで、{体|からだ}が{丈夫|じょうぶ}になります。', a: 'エレベーターをやめて{階段|かいだん}を{使|つか}う', note: 'Örnek: asansör yerine merdiven kullanarak. 運動する da olur.' },
+          { q: '{私|わたし}が（　）ことで、みんなの{出発|しゅっぱつ}が{遅|おく}れてしまった。', a: 'パスポートを{家|いえ}に{忘|わす}れてきた', note: 'Örnek: pasaportu evde unutmam yüzünden herkes gecikti. 遅刻した da olur.' },
         ],
       },
     ],
     quiz: [
-      {
-        q: '（{本|ほん}を{見|み}せながら）（　）おもしろい{本|ほん}、{読|よ}んだことがないよ。',
-        opts: ['こんな', 'そんな', 'あんな', 'どんな'],
-        a: 0,
-        why: 'Elindeki → こんな.',
-      },
-      {
-        q: '（{昨日|きのう}の{店|みせ}のこと）（　）{店|みせ}、もう{二度|にど}と{行|い}かない。',
-        opts: ['あんな', 'こんな', 'どんな', 'そう'],
-        a: 0,
-        why: 'İkisinin bildiği geçmiş → あんな.',
-      },
-      {
-        q: 'どういう（　）{説明|せつめい}すれば、わかりやすいだろう。',
-        opts: ['ふうに', 'ことで', 'ように', 'わりに'],
-        a: 0,
-        why: 'Yöntem sormak → どういうふうに.',
-      },
-      {
-        q: 'お{休|やす}みの{日|ひ}は（　）ふうに{過|す}ごしていますか。',
-        opts: ['どんな', 'なに', 'どう', 'どれ'],
-        a: 0,
-        why: 'どんな + ふうに.',
-      },
-      {
-        q: '{日記|にっき}を{書|か}く（　）、{生活|せいかつ}を{見直|みなお}しています。',
-        opts: ['ことで', 'ふうに', 'なんて', 'ほど'],
-        a: 0,
-        why: 'Yöntem → ことで.',
-      },
-      {
-        q: '{私|わたし}が{遅刻|ちこく}した（　）、{出発|しゅっぱつ}が{遅|おく}れた。',
-        opts: ['ことで', 'ことだし', 'ことがある', 'ことに'],
-        a: 0,
-        why: 'Sebep → ことで + sonuç.',
-      },
-      {
-        q: '「{二度|にど}と{行|い}かない」の{意味|いみ}は？',
-        opts: ['bir daha asla gitmem', 'iki kez gittim', 'tekrar gideceğim', 'iki kişi gitmez'],
-        a: 0,
-        why: '二度と + olumsuz = bir daha asla.',
-      },
-      {
-        q: '1{週間|しゅうかん}って（　）に{過|す}ぎちゃうよね。',
-        opts: ['あっという{間|ま}', 'だらだら', 'ちゃんと', '{結構|けっこう}'],
-        a: 0,
-        why: 'Çok hızlı geçmek → あっという間に.',
-      },
-      {
-        q: '{金曜日|きんようび}に1{週間|しゅうかん}を（　）ことにしている。',
-        opts: ['{振|ふ}り{返|かえ}る', '{浮|う}かぶ', '{落|お}ち{着|つ}く', 'むく'],
-        a: 0,
-        why: 'Geçmişe dönüp bakmak → 振り返る.',
-      },
-      {
-        q: 'A：アンジェラさんってプロの{歌手|かしゅ}なんだって。B：（　）{名前|なまえ}の{人|ひと}、いた？',
-        opts: ['そんな', 'こんな', 'あんな', 'どんな'],
-        a: 0,
-        why: 'Karşının söylediği, B’nin bilmediği şey → そんな.',
-      },
+      { q: '（{本|ほん}を{見|み}せながら）（　）おもしろい{本|ほん}、{読|よ}んだことがないよ。', opts: ['こんな', 'そんな', 'あんな', 'どんな'], a: 0, why: 'Elindeki → こんな.' },
+      { q: '（{昨日|きのう}の{店|みせ}のこと）（　）{店|みせ}、もう{二度|にど}と{行|い}かない。', opts: ['あんな', 'こんな', 'どんな', 'そう'], a: 0, why: 'İkisinin bildiği geçmiş → あんな.' },
+      { q: 'どういう（　）{説明|せつめい}すれば、わかりやすいだろう。', opts: ['ふうに', 'ことで', 'ように', 'わりに'], a: 0, why: 'Yöntem sormak → どういうふうに.' },
+      { q: 'お{休|やす}みの{日|ひ}は（　）ふうに{過|す}ごしていますか。', opts: ['どんな', 'なに', 'どう', 'どれ'], a: 0, why: 'どんな + ふうに.' },
+      { q: '{日記|にっき}を{書|か}く（　）、{生活|せいかつ}を{見直|みなお}しています。', opts: ['ことで', 'ふうに', 'なんて', 'ほど'], a: 0, why: 'Yöntem → ことで.' },
+      { q: '{私|わたし}が{遅刻|ちこく}した（　）、{出発|しゅっぱつ}が{遅|おく}れた。', opts: ['ことで', 'ことだし', 'ことがある', 'ことに'], a: 0, why: 'Sebep → ことで + sonuç.' },
+      { q: '「{二度|にど}と{行|い}かない」の{意味|いみ}は？', opts: ['bir daha asla gitmem', 'iki kez gittim', 'tekrar gideceğim', 'iki kişi gitmez'], a: 0, why: '二度と + olumsuz = bir daha asla.' },
+      { q: '1{週間|しゅうかん}って（　）に{過|す}ぎちゃうよね。', opts: ['あっという{間|ま}', 'だらだら', 'ちゃんと', '{結構|けっこう}'], a: 0, why: 'Çok hızlı geçmek → あっという間に.' },
+      { q: '{金曜日|きんようび}に1{週間|しゅうかん}を（　）ことにしている。', opts: ['{振|ふ}り{返|かえ}る', '{浮|う}かぶ', '{落|お}ち{着|つ}く', 'むく'], a: 0, why: 'Geçmişe dönüp bakmak → 振り返る.' },
+      { q: 'A：アンジェラさんってプロの{歌手|かしゅ}なんだって。B：（　）{名前|なまえ}の{人|ひと}、いた？', opts: ['そんな', 'こんな', 'あんな', 'どんな'], a: 0, why: 'Karşının söylediği, B’nin bilmediği şey → そんな.' },
     ],
   },
   {
@@ -3183,32 +1975,21 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜なあ',
         form: '{文|ぶん}（{普通体|ふつうたい}）＋ なあ',
-        meaning:
-          '<b>“~ ya! / ~ (keşke)”</b> — tek başına duygunu ya da isteğini söylerken (一人で自分の気持ちや希望を話すときに使う).',
+        meaning: '<b>“~ ya! / ~ (keşke)”</b> — tek başına duygunu ya da isteğini söylerken (一人で自分の気持ちや希望を話すときに使う).',
         note: 'Tahmin / merak için かなあ: 明日、雨が降る<b>かなあ</b> (yağar mı acaba).',
         examples: [
-          [
-            'おなかがすいた[[なあ]]。{朝|あさ}からまだ{何|なに}も{食|た}べていないんだ。',
-            'Ne acıktım ya. Sabahtan beri hiçbir şey yemedim.',
-          ],
+          ['おなかがすいた[[なあ]]。{朝|あさ}からまだ{何|なに}も{食|た}べていないんだ。', 'Ne acıktım ya. Sabahtan beri hiçbir şey yemedim.'],
           ['のどがかわいた[[なあ]]。{何|なに}か{飲|の}もう。', 'Ne susadım. Bir şey içeyim.'],
         ],
       },
       {
         title: '〜ことがある',
         form: 'V {辞書形|じしょけい}・ナイ{形|けい} ＋ ことがある',
-        meaning:
-          '<b>“bazen ~ olur”</b> — ~ときがある. Her zaman değil ama ara sıra. <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“bazen ~ olur”</b> — ~ときがある. Her zaman değil ama ara sıra. <span class="text-ink-soft">N3 ★★★</span>',
         note: '〜た<b>ことがある</b> = deneyim (yaptım). 〜る<b>ことがある</b> = bazen yaparım. Karıştırma!',
         examples: [
-          [
-            '{毎朝|まいあさ}7{時|じ}のニュースを{見|み}ていますが、たまに{寝坊|ねぼう}して{見|み}ない[[こともあります]]。',
-            'Her sabah 7 haberlerini izlerim ama bazen uyuyakalıp izlemediğim de olur.',
-          ],
-          [
-            '{普段|ふだん}は{自転車|じてんしゃ}だけど、たまにバスで{来|く}る[[ことがある]]。',
-            'Genelde bisikletle gelirim ama bazen otobüsle geldiğim olur.',
-          ],
+          ['{毎朝|まいあさ}7{時|じ}のニュースを{見|み}ていますが、たまに{寝坊|ねぼう}して{見|み}ない[[こともあります]]。', 'Her sabah 7 haberlerini izlerim ama bazen uyuyakalıp izlemediğim de olur.'],
+          ['{普段|ふだん}は{自転車|じてんしゃ}だけど、たまにバスで{来|く}る[[ことがある]]。', 'Genelde bisikletle gelirim ama bazen otobüsle geldiğim olur.'],
         ],
       },
       {
@@ -3217,14 +1998,8 @@ export const LESSONS: Lesson[] = [
         meaning:
           '<b>“~ için, ~ açısından”</b> — ~の立場から言うと. Arkasından 大切, 大変, 便利, 簡単, 難しい, いい, 悪い gibi bir değerlendirme gelir. <span class="text-ink-soft">N3 ★★★</span>',
         examples: [
-          [
-            '{通勤電車|つうきんでんしゃ}に{乗|の}っている{時間|じかん}は、{私|わたし}[[にとって]]{本|ほん}を{読|よ}むための{貴重|きちょう}な{時間|じかん}です。',
-            'İşe giderken trende geçen süre benim için kitap okumak için değerli bir zaman.',
-          ],
-          [
-            'この{時計|とけい}は{古|ふる}いですが、{私|わたし}[[にとって]]{大切|たいせつ}なものです。',
-            'Bu saat eski ama benim için çok değerli.',
-          ],
+          ['{通勤電車|つうきんでんしゃ}に{乗|の}っている{時間|じかん}は、{私|わたし}[[にとって]]{本|ほん}を{読|よ}むための{貴重|きちょう}な{時間|じかん}です。', 'İşe giderken trende geçen süre benim için kitap okumak için değerli bir zaman.'],
+          ['この{時計|とけい}は{古|ふる}いですが、{私|わたし}[[にとって]]{大切|たいせつ}なものです。', 'Bu saat eski ama benim için çok değerli.'],
         ],
       },
     ],
@@ -3250,105 +2025,35 @@ export const LESSONS: Lesson[] = [
         title: '33. 〜なあ',
         items: [
           { q: 'のどが（　）なあ。{何|なに}か{飲|の}もう。', a: 'かわいた' },
-          {
-            q: '〈まだ{見|み}ていない{映画|えいが}のポスターを{見|み}ながら〉この{映画|えいが}、（　）なあ。',
-            a: '{公開|こうかい}されたらすぐ{見|み}に{行|い}きたい',
-            note: 'Örnek: “vizyona girer girmez gitmek istiyorum ya”. Kısaca 見たい.',
-          },
-          {
-            q: '{明日|あした}、{雨|あめ}が{降|ふ}る［なあ・かなあ］。',
-            hint: 'Doğru olanı seç.',
-            a: 'かなあ',
-            note: 'Henüz bilinmeyen tahmin / merak → かなあ.',
-          },
+          { q: '〈まだ{見|み}ていない{映画|えいが}のポスターを{見|み}ながら〉この{映画|えいが}、（　）なあ。', a: '{公開|こうかい}されたらすぐ{見|み}に{行|い}きたい', note: 'Örnek: “vizyona girer girmez gitmek istiyorum ya”. Kısaca 見たい.' },
+          { q: '{明日|あした}、{雨|あめ}が{降|ふ}る［なあ・かなあ］。', hint: 'Doğru olanı seç.', a: 'かなあ', note: 'Henüz bilinmeyen tahmin / merak → かなあ.' },
         ],
       },
       {
         title: '34. 〜ことがある',
         items: [
-          {
-            q: 'A：いつもどうやって{学校|がっこう}に{来|き}てるの？B：{普段|ふだん}は{自転車|じてんしゃ}だけど、たまに（　）。',
-            a: '{寝坊|ねぼう}して{駅|えき}から{走|はし}って{来|く}ることがある',
-            note: 'Örnek: bazen uyuyakalıp istasyondan koşarak geliyorum. バスで来ることがある da olur.',
-          },
-          {
-            q: 'A：いつもどこで{宿題|しゅくだい}している？B：たいてい（　）、（　）こともあるよ。',
-            a: '{家|いえ}でするけど／{朝|あさ}の{電車|でんしゃ}の{中|なか}で{急|いそ}いでする',
-            note: 'Örnek: genelde evde ama bazen sabah trende aceleyle yapıyorum. 図書館でする da olur.',
-          },
-          {
-            q: 'お{寿司|すし}を［{食|た}べる・{食|た}べた］ことがあります。',
-            hint: 'Bu dersin anlamıyla (bazen) seç.',
-            a: '{食|た}べる',
-            note: '食べることがある = bazen yerim. 食べたことがある = yemişliğim var (deneyim).',
-          },
+          { q: 'A：いつもどうやって{学校|がっこう}に{来|き}てるの？B：{普段|ふだん}は{自転車|じてんしゃ}だけど、たまに（　）。', a: '{寝坊|ねぼう}して{駅|えき}から{走|はし}って{来|く}ることがある', note: 'Örnek: bazen uyuyakalıp istasyondan koşarak geliyorum. バスで来ることがある da olur.' },
+          { q: 'A：いつもどこで{宿題|しゅくだい}している？B：たいてい（　）、（　）こともあるよ。', a: '{家|いえ}でするけど／{朝|あさ}の{電車|でんしゃ}の{中|なか}で{急|いそ}いでする', note: 'Örnek: genelde evde ama bazen sabah trende aceleyle yapıyorum. 図書館でする da olur.' },
+          { q: 'お{寿司|すし}を［{食|た}べる・{食|た}べた］ことがあります。', hint: 'Bu dersin anlamıyla (bazen) seç.', a: '{食|た}べる', note: '食べることがある = bazen yerim. 食べたことがある = yemişliğim var (deneyim).' },
         ],
       },
       {
         title: '35. 〜にとって',
         items: [
-          {
-            q: 'この{時計|とけい}は{古|ふる}いですが、{私|わたし}にとって（　）。',
-            a: '{祖父|そふ}からもらった{宝物|たからもの}です',
-            note: 'Örnek: dedemden kalma bir hazine. 大切なものです da olur.',
-          },
-          {
-            q: '{現代人|げんだいじん}にとって（　）はなくてはならないものです。',
-            a: 'スマホの{充電器|じゅうでんき}',
-            note: 'Örnek: telefon şarj aleti olmazsa olmaz! スマートフォン／インターネット da olur.',
-          },
+          { q: 'この{時計|とけい}は{古|ふる}いですが、{私|わたし}にとって（　）。', a: '{祖父|そふ}からもらった{宝物|たからもの}です', note: 'Örnek: dedemden kalma bir hazine. 大切なものです da olur.' },
+          { q: '{現代人|げんだいじん}にとって（　）はなくてはならないものです。', a: 'スマホの{充電器|じゅうでんき}', note: 'Örnek: telefon şarj aleti olmazsa olmaz! スマートフォン／インターネット da olur.' },
         ],
       },
     ],
     quiz: [
-      {
-        q: 'おなかがすいた（　）。（ひとりごと）',
-        opts: ['なあ', 'よね', 'でしょうか', 'ということだ'],
-        a: 0,
-        why: 'Kendi kendine duygu → なあ.',
-      },
-      {
-        q: '{明日|あした}、{雨|あめ}が{降|ふ}る（　）。（merak）',
-        opts: ['かなあ', 'なあ', 'よね', 'はずだ'],
-        a: 0,
-        why: 'Bilinmeyen için かなあ.',
-      },
-      {
-        q: 'たまに{寝坊|ねぼう}して{見|み}ない（　）あります。',
-        opts: ['ことも', 'ものも', 'はずも', 'ほども'],
-        a: 0,
-        why: 'Bazen → ことがある／こともある.',
-      },
-      {
-        q: '「{食|た}べることがある」の{意味|いみ}は？',
-        opts: ['bazen yerim', 'yemişliğim var', 'yemeye karar verdim', 'yemem gerekiyor'],
-        a: 0,
-        why: 'Sözlük hâli + ことがある = bazen.',
-      },
-      {
-        q: '「{食|た}べたことがある」の{意味|いみ}は？',
-        opts: ['yemişliğim var', 'bazen yerim', 'yiyeceğim', 'yemedim'],
-        a: 0,
-        why: 'た + ことがある = deneyim.',
-      },
-      {
-        q: 'この{時計|とけい}は{私|わたし}（　）{大切|たいせつ}なものです。',
-        opts: ['にとって', 'によって', 'において', 'について'],
-        a: 0,
-        why: 'Benim açımdan → にとって.',
-      },
-      {
-        q: '「にとって」の{後|うし}ろに{来|く}にくいのはどれ？',
-        opts: ['{行|い}きます', '{大切|たいせつ}だ', '{難|むずか}しい', '{便利|べんり}だ'],
-        a: 0,
-        why: 'Arkasından değerlendirme gelir, eylem değil.',
-      },
-      {
-        q: '「{貴重|きちょう}な{時間|じかん}」の{意味|いみ}は？',
-        opts: ['değerli zaman', 'boş zaman', 'kısa zaman', 'zor zaman'],
-        a: 0,
-        why: '貴重 = değerli, nadir.',
-      },
+      { q: 'おなかがすいた（　）。（ひとりごと）', opts: ['なあ', 'よね', 'でしょうか', 'ということだ'], a: 0, why: 'Kendi kendine duygu → なあ.' },
+      { q: '{明日|あした}、{雨|あめ}が{降|ふ}る（　）。（merak）', opts: ['かなあ', 'なあ', 'よね', 'はずだ'], a: 0, why: 'Bilinmeyen için かなあ.' },
+      { q: 'たまに{寝坊|ねぼう}して{見|み}ない（　）あります。', opts: ['ことも', 'ものも', 'はずも', 'ほども'], a: 0, why: 'Bazen → ことがある／こともある.' },
+      { q: '「{食|た}べることがある」の{意味|いみ}は？', opts: ['bazen yerim', 'yemişliğim var', 'yemeye karar verdim', 'yemem gerekiyor'], a: 0, why: 'Sözlük hâli + ことがある = bazen.' },
+      { q: '「{食|た}べたことがある」の{意味|いみ}は？', opts: ['yemişliğim var', 'bazen yerim', 'yiyeceğim', 'yemedim'], a: 0, why: 'た + ことがある = deneyim.' },
+      { q: 'この{時計|とけい}は{私|わたし}（　）{大切|たいせつ}なものです。', opts: ['にとって', 'によって', 'において', 'について'], a: 0, why: 'Benim açımdan → にとって.' },
+      { q: '「にとって」の{後|うし}ろに{来|く}にくいのはどれ？', opts: ['{行|い}きます', '{大切|たいせつ}だ', '{難|むずか}しい', '{便利|べんり}だ'], a: 0, why: 'Arkasından değerlendirme gelir, eylem değil.' },
+      { q: '「{貴重|きちょう}な{時間|じかん}」の{意味|いみ}は？', opts: ['değerli zaman', 'boş zaman', 'kısa zaman', 'zor zaman'], a: 0, why: '貴重 = değerli, nadir.' },
     ],
   },
   {
@@ -3368,44 +2073,27 @@ export const LESSONS: Lesson[] = [
         meaning:
           '<b>“~ olduğuna göre (hadi ~ yapalım)”</b> — 〜だから〜するのがいいと思っている. Yapmak istediğin ya da karar verdiğin şeyin, herkesin bildiği bir sebebini (事情) söylerken. <span class="text-ink-soft">N3 ★</span>',
         examples: [
-          [
-            'A：Bさん、{昼|ひる}ご{飯|はん}どうする？B：そうだね。お{天気|てんき}もいい[[ことだし]]、お{弁当|べんとう}を{持|も}って{行|い}って{公園|こうえん}で{食|た}べない？',
-            'A: B, öğle yemeği ne yapalım? B: Hava da güzel olduğuna göre, bento alıp parkta yemeyelim mi?',
-          ],
-          [
-            '{日本|にほん}の{生活|せいかつ}にも{慣|な}れた[[ことだし]]、アルバイトを{始|はじ}めようかな。',
-            'Japonya’daki hayata da alıştığıma göre, yarı zamanlı işe başlasam mı?',
-          ],
+          ['A：Bさん、{昼|ひる}ご{飯|はん}どうする？B：そうだね。お{天気|てんき}もいい[[ことだし]]、お{弁当|べんとう}を{持|も}って{行|い}って{公園|こうえん}で{食|た}べない？', 'A: B, öğle yemeği ne yapalım? B: Hava da güzel olduğuna göre, bento alıp parkta yemeyelim mi?'],
+          ['{日本|にほん}の{生活|せいかつ}にも{慣|な}れた[[ことだし]]、アルバイトを{始|はじ}めようかな。', 'Japonya’daki hayata da alıştığıma göre, yarı zamanlı işe başlasam mı?'],
         ],
       },
       {
         title: '〜くれない？／〜てくれる？',
         form: 'V テ{形|けい} ＋ くれない／くれる',
-        meaning:
-          '<b>“~ verir misin? / ~ yapar mısın?”</b> — 〜てもらえませんか’ın arkadaş dili (友達言葉). <span class="text-ink-soft">N4</span>',
+        meaning: '<b>“~ verir misin? / ~ yapar mısın?”</b> — 〜てもらえませんか’ın arkadaş dili (友達言葉). <span class="text-ink-soft">N4</span>',
         examples: [
-          [
-            '{筆箱|ふでばこ}、{忘|わす}れちゃったんだ。{悪|わる}いけど、ペン{貸|か}して[[くれない]]？',
-            'Kalem kutumu unuttum. Kusura bakma, bir kalem verir misin?',
-          ],
+          ['{筆箱|ふでばこ}、{忘|わす}れちゃったんだ。{悪|わる}いけど、ペン{貸|か}して[[くれない]]？', 'Kalem kutumu unuttum. Kusura bakma, bir kalem verir misin?'],
           ['メールアドレス、{教|おし}えて[[くれる]]？', 'E-posta adresini söyler misin?'],
         ],
       },
       {
         title: '〜じゃない？／〜んじゃない？',
         form: '{普通形|ふつうけい}（ナA・N（なん））＋ んじゃない？',
-        meaning:
-          '<b>“~ değil mi? / bence ~, sen ne dersin?”</b> — 私は〜と思うけど、どうですか？ Arkadaş dili. <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ değil mi? / bence ~, sen ne dersin?”</b> — 私は〜と思うけど、どうですか？ Arkadaş dili. <span class="text-ink-soft">N3 ★</span>',
         note: 'N ve ナA’da: N<b>なん</b>じゃない？ ya da kısa hâli N<b>じゃない</b>？',
         examples: [
-          [
-            'A：あそこにいる{人|ひと}、{大川先生|おおかわせんせい}[[じゃない]]？',
-            'A: Şuradaki kişi Ookawa hoca değil mi?',
-          ],
-          [
-            '{顔色|かおいろ}が{悪|わる}いけど、{大丈夫|だいじょうぶ}？{早|はや}く{帰|かえ}ったほうがいい[[んじゃない]]？',
-            'Rengin solgun, iyi misin? Erken eve gitsen iyi olmaz mı?',
-          ],
+          ['A：あそこにいる{人|ひと}、{大川先生|おおかわせんせい}[[じゃない]]？', 'A: Şuradaki kişi Ookawa hoca değil mi?'],
+          ['{顔色|かおいろ}が{悪|わる}いけど、{大丈夫|だいじょうぶ}？{早|はや}く{帰|かえ}ったほうがいい[[んじゃない]]？', 'Rengin solgun, iyi misin? Erken eve gitsen iyi olmaz mı?'],
         ],
       },
     ],
@@ -3429,90 +2117,33 @@ export const LESSONS: Lesson[] = [
       {
         title: '36. 〜ことだし',
         items: [
-          {
-            q: 'A：{今日|きょう}、これからどうする？B：そうだねえ。{天気|てんき}もいいことだし、（　）ない？',
-            a: '{自転車|じてんしゃ}で{海|うみ}まで{行|い}ってみ',
-            note: 'Örnek: “bisikletle denize kadar gitmeyi denemez miyiz?” 散歩に行か da olur.',
-          },
-          {
-            q: '{日本|にほん}の{生活|せいかつ}にも（　）ことだし、アルバイトを{始|はじ}めようかな。',
-            a: '{慣|な}れた',
-          },
+          { q: 'A：{今日|きょう}、これからどうする？B：そうだねえ。{天気|てんき}もいいことだし、（　）ない？', a: '{自転車|じてんしゃ}で{海|うみ}まで{行|い}ってみ', note: 'Örnek: “bisikletle denize kadar gitmeyi denemez miyiz?” 散歩に行か da olur.' },
+          { q: '{日本|にほん}の{生活|せいかつ}にも（　）ことだし、アルバイトを{始|はじ}めようかな。', a: '{慣|な}れた' },
         ],
       },
       {
         title: '37. 〜くれない？／〜てくれる？',
         items: [
-          {
-            q: 'こんなとき、{何|なん}と{言|い}ったらいいですか。〈{消|け}しゴムを{忘|わす}れた〉→（　）',
-            a: '{悪|わる}いけど、{消|け}しゴム{貸|か}してくれない？すぐ{返|かえ}すから。',
-            note: '“Hemen geri veririm” eklemek ricayı yumuşatır.',
-          },
-          {
-            q: 'こんなとき、{何|なん}と{言|い}ったらいいですか。〈メールアドレスを{知|し}りたい〉→（　）',
-            a: '{今日|きょう}の{写真|しゃしん}{送|おく}りたいから、メールアドレス、{教|おし}えてくれる？',
-            note: 'Sebebi önce söylemek doğal: “bugünkü fotoğrafları göndermek istiyorum”.',
-          },
+          { q: 'こんなとき、{何|なん}と{言|い}ったらいいですか。〈{消|け}しゴムを{忘|わす}れた〉→（　）', a: '{悪|わる}いけど、{消|け}しゴム{貸|か}してくれない？すぐ{返|かえ}すから。', note: '“Hemen geri veririm” eklemek ricayı yumuşatır.' },
+          { q: 'こんなとき、{何|なん}と{言|い}ったらいいですか。〈メールアドレスを{知|し}りたい〉→（　）', a: '{今日|きょう}の{写真|しゃしん}{送|おく}りたいから、メールアドレス、{教|おし}えてくれる？', note: 'Sebebi önce söylemek doğal: “bugünkü fotoğrafları göndermek istiyorum”.' },
         ],
       },
       {
         title: '38. 〜じゃない？／〜んじゃない？',
         items: [
-          {
-            q: 'A：{顔色|かおいろ}が{悪|わる}いけど、{大丈夫|だいじょうぶ}？（　）ほうがいいんじゃない？B：そうだね。そうする。',
-            a: '{今日|きょう}は{早退|そうたい}した',
-            note: 'Örnek: bugün erken çıksan (早退) iyi olur. 早く帰った／休んだ da olur.',
-          },
-          {
-            q: '〈{飲|の}み{会|かい}で〉A：えっ、{何杯目|なんばいめ}？ちょっと（　）じゃない？{大丈夫|だいじょうぶ}？B：{大丈夫|だいじょうぶ}、{大丈夫|だいじょうぶ}！',
-            a: '{飲|の}み{過|す}ぎ',
-          },
+          { q: 'A：{顔色|かおいろ}が{悪|わる}いけど、{大丈夫|だいじょうぶ}？（　）ほうがいいんじゃない？B：そうだね。そうする。', a: '{今日|きょう}は{早退|そうたい}した', note: 'Örnek: bugün erken çıksan (早退) iyi olur. 早く帰った／休んだ da olur.' },
+          { q: '〈{飲|の}み{会|かい}で〉A：えっ、{何杯目|なんばいめ}？ちょっと（　）じゃない？{大丈夫|だいじょうぶ}？B：{大丈夫|だいじょうぶ}、{大丈夫|だいじょうぶ}！', a: '{飲|の}み{過|す}ぎ' },
         ],
       },
     ],
     quiz: [
-      {
-        q: 'お{天気|てんき}もいい（　）、{公園|こうえん}で{食|た}べない？',
-        opts: ['ことだし', 'ことで', 'ことがある', 'ということ'],
-        a: 0,
-        why: 'Bilinen sebep + öneri → ことだし.',
-      },
-      {
-        q: '{生活|せいかつ}にも{慣|な}れた（　）、アルバイトを{始|はじ}めよう。',
-        opts: ['ことだし', 'わりに', 'うちに', 'なんて'],
-        a: 0,
-        why: 'Sebep + karar → ことだし.',
-      },
-      {
-        q: '{悪|わる}いけど、ペン{貸|か}して（　）？',
-        opts: ['くれない', 'あげない', 'もらわない', 'ほしい'],
-        a: 0,
-        why: 'Arkadaştan rica → 〜てくれない？',
-      },
-      {
-        q: '「〜てくれない？」の{丁寧|ていねい}な{言|い}い{方|かた}は？',
-        opts: ['〜てもらえませんか', '〜てあげます', '〜てほしいです', '〜たいです'],
-        a: 0,
-        why: '友達言葉 → 〜てもらえませんか.',
-      },
-      {
-        q: 'あそこにいる{人|ひと}、{大川先生|おおかわせんせい}（　）？',
-        opts: ['じゃない', 'ではない', 'ないの', 'なくて'],
-        a: 0,
-        why: 'Sanırım … değil mi? → じゃない？',
-      },
-      {
-        q: '{早|はや}く{帰|かえ}ったほうがいい（　）？',
-        opts: ['んじゃない', 'じゃなくて', 'ではないです', 'なかった'],
-        a: 0,
-        why: 'Fikir: 〜んじゃない？',
-      },
-      {
-        q: '「{顔色|かおいろ}が{悪|わる}い」の{意味|いみ}は？',
-        opts: ['rengi solgun (hasta görünüyor)', 'kötü bir yüz', 'yüzü kirli', 'kızgın'],
-        a: 0,
-        why: '顔色 = yüzün rengi.',
-      },
+      { q: 'お{天気|てんき}もいい（　）、{公園|こうえん}で{食|た}べない？', opts: ['ことだし', 'ことで', 'ことがある', 'ということ'], a: 0, why: 'Bilinen sebep + öneri → ことだし.' },
+      { q: '{生活|せいかつ}にも{慣|な}れた（　）、アルバイトを{始|はじ}めよう。', opts: ['ことだし', 'わりに', 'うちに', 'なんて'], a: 0, why: 'Sebep + karar → ことだし.' },
+      { q: '{悪|わる}いけど、ペン{貸|か}して（　）？', opts: ['くれない', 'あげない', 'もらわない', 'ほしい'], a: 0, why: 'Arkadaştan rica → 〜てくれない？' },
+      { q: '「〜てくれない？」の{丁寧|ていねい}な{言|い}い{方|かた}は？', opts: ['〜てもらえませんか', '〜てあげます', '〜てほしいです', '〜たいです'], a: 0, why: '友達言葉 → 〜てもらえませんか.' },
+      { q: 'あそこにいる{人|ひと}、{大川先生|おおかわせんせい}（　）？', opts: ['じゃない', 'ではない', 'ないの', 'なくて'], a: 0, why: 'Sanırım … değil mi? → じゃない？' },
+      { q: '{早|はや}く{帰|かえ}ったほうがいい（　）？', opts: ['んじゃない', 'じゃなくて', 'ではないです', 'なかった'], a: 0, why: 'Fikir: 〜んじゃない？' },
+      { q: '「{顔色|かおいろ}が{悪|わる}い」の{意味|いみ}は？', opts: ['rengi solgun (hasta görünüyor)', 'kötü bir yüz', 'yüzü kirli', 'kızgın'], a: 0, why: '顔色 = yüzün rengi.' },
     ],
   },
 ]

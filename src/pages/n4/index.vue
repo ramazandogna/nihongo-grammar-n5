@@ -21,7 +21,10 @@ usePage('/n4/')
       <h2 id="n4-1315" class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">
         Ders kitabı · 13–15. üniteler
       </h2>
-      <RouterLink to="/n4/13-15/" class="surface rounded-card focus-ring press lift group flex items-center gap-3 p-4">
+      <RouterLink
+        to="/n4/13-15/"
+        class="surface rounded-card focus-ring press lift group flex items-center gap-3 p-4"
+      >
         <span
           class="bg-primary/10 text-primary font-jp rounded-control grid size-11 shrink-0 place-items-center text-xl"
           aria-hidden="true"

@@ -12,7 +12,12 @@
       "reading": "いんしょく",
       "meaning_tr": "yeme içme",
       "sentence": "帰りに駅前の映画館の隣にある[[飲食]]店に入ると、犬を連れた飼い主がいた。",
-      "options": ["いんしょく", "いんじき", "おんしょく", "いんしょう"],
+      "options": [
+        "いんしょく",
+        "いんじき",
+        "おんしょく",
+        "いんしょう"
+      ],
       "explain_tr": "飲 イン + 食 ショク; 飲食店 = lokanta."
     },
     {
@@ -22,7 +27,12 @@
       "reading": "ゆうはん",
       "meaning_tr": "akşam yemeği",
       "sentence": "着いた日の[[夕飯]]は旅館の料理で、飲み物は地元のお茶だった。",
-      "options": ["ゆうはん", "ゆうばん", "ゆうめし", "ゆはん"],
+      "options": [
+        "ゆうはん",
+        "ゆうばん",
+        "ゆうめし",
+        "ゆはん"
+      ],
       "explain_tr": "夕 ゆう (uzun) + 飯 ハン; ばん'a dönüşmez."
     },
     {
@@ -32,7 +42,12 @@
       "reading": "そうしょく",
       "meaning_tr": "süsleme, dekorasyon",
       "sentence": "部屋の[[装飾]]はとても美しく、床の間には花の飾りもあった。",
-      "options": ["そうしょく", "そうじょく", "しょうしょく", "そうしき"],
+      "options": [
+        "そうしょく",
+        "そうじょく",
+        "しょうしょく",
+        "そうしき"
+      ],
       "explain_tr": "装 ソウ + 飾 ショク; そうしき (葬式) tuzaktır."
     },
     {
@@ -42,7 +57,12 @@
       "reading": "かいぬし",
       "meaning_tr": "hayvan sahibi",
       "sentence": "帰りに駅前の映画館の隣にある飲食店に入ると、犬を連れた[[飼い主]]がいた。",
-      "options": ["かいぬし", "かいしゅ", "しいぬし", "かいおも"],
+      "options": [
+        "かいぬし",
+        "かいしゅ",
+        "しいぬし",
+        "かいおも"
+      ],
       "explain_tr": "飼う か(う) + 主 ぬし (kun okunuş)."
     },
     {
@@ -52,7 +72,12 @@
       "reading": "びじゅつかん",
       "meaning_tr": "sanat müzesi",
       "sentence": "次の日は朝ご飯を食べてから、[[美術館]]で有名な絵を見た。",
-      "options": ["びじゅつかん", "びじゅっかん", "びしゅつかん", "びじゅつがん"],
+      "options": [
+        "びじゅつかん",
+        "びじゅっかん",
+        "びしゅつかん",
+        "びじゅつがん"
+      ],
       "explain_tr": "美 ビ + 術 ジュツ + 館 カン; っ ve ゛ eklenmez."
     },
     {
@@ -62,7 +87,12 @@
       "reading": "りょかん",
       "meaning_tr": "geleneksel Japon hanı",
       "sentence": "先週末、家族で京都へ行き、古い[[りょかん]]に泊まった。",
-      "options": ["旅館", "旅観", "族館", "旅管"],
+      "options": [
+        "旅館",
+        "旅観",
+        "族館",
+        "旅管"
+      ],
       "explain_tr": "旅 (yolculuk) + 館 (bina); 族 benzer görünür."
     },
     {
@@ -72,7 +102,12 @@
       "reading": "えいがかん",
       "meaning_tr": "sinema salonu",
       "sentence": "帰りに駅前の[[えいがかん]]の隣にある飲食店に入ると、犬を連れた飼い主がいた。",
-      "options": ["映画館", "英画館", "映画官", "映絵館"],
+      "options": [
+        "映画館",
+        "英画館",
+        "映画官",
+        "映絵館"
+      ],
       "explain_tr": "映 (yansıtmak) + 画 + 館; 英 aynı okunur ama 'İngiliz' demektir."
     },
     {
@@ -82,7 +117,12 @@
       "reading": "としょかん",
       "meaning_tr": "kütüphane",
       "sentence": "午後は雨が降ったので、近くの[[としょかん]]で休んだ。",
-      "options": ["図書館", "図書官", "図書観", "図書管"],
+      "options": [
+        "図書館",
+        "図書官",
+        "図書観",
+        "図書管"
+      ],
       "explain_tr": "Bina anlamı için 館 (食 radikali) kullanılır."
     },
     {
@@ -92,7 +132,12 @@
       "reading": "のみもの",
       "meaning_tr": "içecek",
       "sentence": "着いた日の夕飯は旅館の料理で、[[のみもの]]は地元のお茶だった。",
-      "options": ["飲み物", "飯み物", "飼み物", "欽み物"],
+      "options": [
+        "飲み物",
+        "飯み物",
+        "飼み物",
+        "欽み物"
+      ],
       "explain_tr": "飲む = içmek; 飯 ve 飼 aynı radikalli benzer kanjilerdir."
     },
     {
@@ -102,7 +147,12 @@
       "reading": "かう",
       "meaning_tr": "(hayvan) beslemek",
       "sentence": "その人は「犬を[[かう]]のは大変だけど楽しいですよ」と話してくれた。",
-      "options": ["飼う", "飾う", "飯う", "伺う"],
+      "options": [
+        "飼う",
+        "飾う",
+        "飯う",
+        "伺う"
+      ],
       "explain_tr": "飼う hayvan beslemek; 買う da かう okunur ama 'satın almak'tır."
     },
     {
@@ -112,7 +162,12 @@
       "reading": "たいいくかん",
       "meaning_tr": "spor salonu",
       "sentence": "夜、町の（　　）では子供たちがバスケットボールの試合をしていた。",
-      "options": ["体育館", "映画館", "大使館", "旅館"],
+      "options": [
+        "体育館",
+        "映画館",
+        "大使館",
+        "旅館"
+      ],
       "explain_tr": "Basketbol maçı yapılan yer spor salonudur."
     },
     {
@@ -122,7 +177,12 @@
       "reading": "あさごはん",
       "meaning_tr": "kahvaltı",
       "sentence": "次の日は（　　）を食べてから、美術館で有名な絵を見た。",
-      "options": ["朝ご飯", "夕飯", "飲み物", "飲酒"],
+      "options": [
+        "朝ご飯",
+        "夕飯",
+        "飲み物",
+        "飲酒"
+      ],
       "explain_tr": "Gezmeden önce, ertesi sabah yenen yemek kahvaltıdır."
     },
     {
@@ -132,7 +192,12 @@
       "reading": "いんしゅ",
       "meaning_tr": "alkol içme",
       "sentence": "父は運転するので、夕食のときに（　　）はしなかった。",
-      "options": ["飲酒", "飲食", "装飾", "飼育"],
+      "options": [
+        "飲酒",
+        "飲食",
+        "装飾",
+        "飼育"
+      ],
       "explain_tr": "Araba kullanan kişi alkol (飲酒) almaz."
     },
     {
@@ -142,7 +207,12 @@
       "reading": "はくぶつかん",
       "meaning_tr": "müze",
       "sentence": "恐竜の骨も見たかったので、（　　）にも行った。",
-      "options": ["博物館", "図書館", "旅館", "体育館"],
+      "options": [
+        "博物館",
+        "図書館",
+        "旅館",
+        "体育館"
+      ],
       "explain_tr": "Dinozor kemikleri müzede (博物館) sergilenir."
     },
     {
@@ -152,7 +222,12 @@
       "reading": "かざり",
       "meaning_tr": "süs",
       "sentence": "部屋の装飾はとても美しく、床の間には花の（　　）もあった。",
-      "options": ["飾り", "飼い", "飲み", "食べ"],
+      "options": [
+        "飾り",
+        "飼い",
+        "飲み",
+        "食べ"
+      ],
       "explain_tr": "花の飾り = çiçek süsü; 飾る (süslemek)."
     }
   ],

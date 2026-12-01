@@ -14,9 +14,7 @@ const { open = false } = defineProps<{ open?: boolean }>()
       <div>
         <p class="font-bold">Her gün (1–2 ünite)</p>
         <ol class="grid list-decimal gap-1 ps-5">
-          <li>
-            Üniteyi aç. Her kanjide önce <b>音 okunuşunu</b>, sonra <b>kelimeleri sesli oku</b> (病院 びょういん).
-          </li>
+          <li>Üniteyi aç. Her kanjide önce <b>音 okunuşunu</b>, sonra <b>kelimeleri sesli oku</b> (病院 びょういん).</li>
           <li>Okunuşu kelimeyle öğren, tek başına değil. Bildiğin kanjiyi <b>öğrendim</b> diye işaretle.</li>
           <li>Hepsi işaretlenince <b>çalıştım</b> kutusu açılır. Sonra ünitenin <b>testini</b> çöz.</li>
           <li><b>%75 altıysa</b> (kırmızı) hemen bir kez daha çöz. Geçtiysen sonraki üniteye geç.</li>
@@ -26,8 +24,8 @@ const { open = false } = defineProps<{ open?: boolean }>()
       <div>
         <p class="font-bold">Akşam (15 dk)</p>
         <p>
-          <b>Test</b> sekmesinden bir <b>karışık test</b> çöz (hepsi birlikte bütün kanjiler). Sonra <b>İstatistik</b>'e
-          bak: en çok hata yaptığın 10 kanjinin kelimelerini sesli oku ve 3'er kez yaz.
+          <b>Test</b> sekmesinden bir <b>karışık test</b> çöz (hepsi birlikte bütün kanjiler). Sonra
+          <b>İstatistik</b>'e bak: en çok hata yaptığın 10 kanjinin kelimelerini sesli oku ve 3'er kez yaz.
         </p>
       </div>
       <p class="text-ink-soft text-sm">
