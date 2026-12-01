@@ -252,6 +252,7 @@ function doSubmit() {
   audioRef.value?.pause()
   exam.submit(sitting.value)
   save()
+  requestSync(true)
   stage.value = 'result'
   toTop()
 }
@@ -273,6 +274,11 @@ onMounted(() => {
 onBeforeUnmount(() => clearInterval(tick))
 const left = computed(() => (sitting.value ? exam.timeLeft(sitting.value, now.value) : null))
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`
+/** Untimed sittings still get a stopwatch: seconds since the sitting started. */
+const elapsed = computed(() => {
+  const t = sitting.value ? Date.parse(sitting.value.startedAt) : NaN
+  return Number.isFinite(t) ? Math.max(0, Math.floor((now.value - t) / 1000)) : 0
+})
 
 /* ── Review ── */
 const reviewRows = computed(() => {
@@ -335,13 +341,13 @@ watch(stage, (st) => {
       <div class="flex items-center gap-2 text-sm">
         <span class="font-semibold">{{ L.q(sitting.current + 1, sitting.ids.length) }}</span>
         <span class="text-ink-soft">· {{ sitting.ids.length - blanks }} {{ L.answered }}</span>
+        <!-- Fixed and faint: always in sight while solving, never in the way. -->
         <span
-          v-if="left !== null"
-          class="ms-auto inline-flex items-center gap-1 font-semibold tabular-nums"
-          :class="left < 60 ? 'text-negative' : ''"
-          :aria-label="L.left"
+          class="bg-surface border-hair pointer-events-none fixed end-3 top-[calc(env(safe-area-inset-top)+4.25rem)] z-40 inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-semibold tabular-nums opacity-55 shadow-sm"
+          :class="left !== null && left < 60 ? 'text-negative opacity-90' : ''"
+          :aria-label="left !== null ? L.left : undefined"
           role="timer"
-          ><Clock class="size-4" aria-hidden="true" />{{ clock(left) }}</span
+          ><Clock class="size-3.5" aria-hidden="true" />{{ clock(left ?? elapsed) }}</span
         >
       </div>
 
