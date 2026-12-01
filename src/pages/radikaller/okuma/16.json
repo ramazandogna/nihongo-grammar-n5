@@ -12,7 +12,12 @@
       "reading": "しぜん",
       "meaning_tr": "doğa",
       "sentence": "[[自然]]の中で過ごすのは初めてだったが、キャンプ場は無料で使えた。",
-      "options": ["しぜん", "じぜん", "しねん", "しせん"],
+      "options": [
+        "しぜん",
+        "じぜん",
+        "しねん",
+        "しせん"
+      ],
       "explain_tr": "自 シ (ジ değil) + 然 ゼン."
     },
     {
@@ -22,7 +27,12 @@
       "reading": "ねんりょう",
       "meaning_tr": "yakıt",
       "sentence": "友達が持ってきた[[燃料]]を使うと、やっと火がついたが、煙がたくさん出た。",
-      "options": ["ねんりょう", "ねんりょ", "ぜんりょう", "ねんりょく"],
+      "options": [
+        "ねんりょう",
+        "ねんりょ",
+        "ぜんりょう",
+        "ねんりょく"
+      ],
       "explain_tr": "燃 ネン + 料 リョウ (uzun); 然 ゼン ile karıştırma."
     },
     {
@@ -32,7 +42,12 @@
       "reading": "ねっしん",
       "meaning_tr": "hevesli, gayretli",
       "sentence": "料理が得意な友達は[[熱心]]に肉を焼いてくれた。",
-      "options": ["ねっしん", "ねつしん", "ねしん", "ねっじん"],
+      "options": [
+        "ねっしん",
+        "ねつしん",
+        "ねしん",
+        "ねっじん"
+      ],
       "explain_tr": "熱 ネツ + 心 シン → ねっしん (küçük っ)."
     },
     {
@@ -42,7 +57,12 @@
       "reading": "しょうめい",
       "meaning_tr": "aydınlatma",
       "sentence": "夜中に[[照明]]を消すと、星が町とは全然違って見えた。",
-      "options": ["しょうめい", "しょめい", "しょうみょう", "てるめい"],
+      "options": [
+        "しょうめい",
+        "しょめい",
+        "しょうみょう",
+        "てるめい"
+      ],
       "explain_tr": "照 ショウ (uzun) + 明 メイ; しょめい = 署名 (imza)."
     },
     {
@@ -52,7 +72,12 @@
       "reading": "はつねつ",
       "meaning_tr": "ateşlenme",
       "sentence": "次の日、友達が少し[[発熱]]したので、無理をしないで早く帰ることにした。",
-      "options": ["はつねつ", "はっねつ", "はつれつ", "ほつねつ"],
+      "options": [
+        "はつねつ",
+        "はっねつ",
+        "はつれつ",
+        "ほつねつ"
+      ],
       "explain_tr": "発 ハツ + 熱 ネツ; ね önünde っ olmaz."
     },
     {
@@ -62,7 +87,12 @@
       "reading": "てんすう",
       "meaning_tr": "puan",
       "sentence": "帰りの電車で、今回のキャンプに[[てんすう]]をつけるなら八十点で、欠点は準備不足だったと話して笑った。",
-      "options": ["点数", "点教", "店数", "点類"],
+      "options": [
+        "点数",
+        "点教",
+        "店数",
+        "点類"
+      ],
       "explain_tr": "点 (nokta, puan) + 数 (sayı); 教 benzer görünür."
     },
     {
@@ -72,7 +102,12 @@
       "reading": "やきにく",
       "meaning_tr": "ızgara et",
       "sentence": "夜は[[やきにく]]をしようと思ったが、炭がなかなか燃えなかった。",
-      "options": ["焼肉", "焼内", "暁肉", "焼月"],
+      "options": [
+        "焼肉",
+        "焼内",
+        "暁肉",
+        "焼月"
+      ],
       "explain_tr": "焼く (pişirmek, 火 radikali) + 肉; 暁 benzer görünür."
     },
     {
@@ -82,7 +117,12 @@
       "reading": "もえ",
       "meaning_tr": "yanma (燃える)",
       "sentence": "夜は焼肉をしようと思ったが、炭がなかなか[[もえ]]なかった。",
-      "options": ["燃え", "然え", "焼え", "照え"],
+      "options": [
+        "燃え",
+        "然え",
+        "焼え",
+        "照え"
+      ],
       "explain_tr": "燃える = yanmak; 然 'öyle' anlamındadır, 火 eklenince 燃 olur."
     },
     {
@@ -92,7 +132,12 @@
       "reading": "けむり",
       "meaning_tr": "duman",
       "sentence": "友達が持ってきた燃料を使うと、やっと火がついたが、[[けむり]]がたくさん出た。",
-      "options": ["煙", "畑", "灰", "炎"],
+      "options": [
+        "煙",
+        "畑",
+        "灰",
+        "炎"
+      ],
       "explain_tr": "けむり = 煙; 灰 はい (kül), 炎 ほのお (alev)."
     },
     {
@@ -102,7 +147,12 @@
       "reading": "けってん",
       "meaning_tr": "kusur",
       "sentence": "帰りの電車で、今回のキャンプに点数をつけるなら八十点で、[[けってん]]は準備不足だったと話して笑った。",
-      "options": ["欠点", "欠店", "決点", "欠典"],
+      "options": [
+        "欠点",
+        "欠店",
+        "決点",
+        "欠典"
+      ],
       "explain_tr": "欠 (eksik) + 点; 決 aynı ケツ okunur ama 'karar' demektir."
     },
     {
@@ -112,7 +162,12 @@
       "reading": "むりょう",
       "meaning_tr": "ücretsiz",
       "sentence": "自然の中で過ごすのは初めてだったが、キャンプ場は（　　）で使えた。",
-      "options": ["無料", "無理", "無事", "無言"],
+      "options": [
+        "無料",
+        "無理",
+        "無事",
+        "無言"
+      ],
       "explain_tr": "Kamp alanı para ödemeden kullanılabiliyordu → 無料."
     },
     {
@@ -122,7 +177,12 @@
       "reading": "きんえん",
       "meaning_tr": "sigara içmek yasak",
       "sentence": "キャンプ場の中は（　　）なので、たばこを吸う人はいなかった。",
-      "options": ["禁煙", "喫煙", "発熱", "照明"],
+      "options": [
+        "禁煙",
+        "喫煙",
+        "発熱",
+        "照明"
+      ],
       "explain_tr": "Sigara içen yoktu → 禁煙; 喫煙 sigara içmek demektir."
     },
     {
@@ -132,7 +192,12 @@
       "reading": "ぜんぜん",
       "meaning_tr": "tamamen, hiç",
       "sentence": "夜中に照明を消すと、星が町とは（　　）違って見えた。",
-      "options": ["全然", "当然", "自然", "天然"],
+      "options": [
+        "全然",
+        "当然",
+        "自然",
+        "天然"
+      ],
       "explain_tr": "全然違う = bambaşka."
     },
     {
@@ -142,7 +207,12 @@
       "reading": "むり",
       "meaning_tr": "zorlama, imkânsız",
       "sentence": "次の日、友達が少し発熱したので、（　　）をしないで早く帰ることにした。",
-      "options": ["無理", "無事", "無料", "無言"],
+      "options": [
+        "無理",
+        "無事",
+        "無料",
+        "無言"
+      ],
       "explain_tr": "無理をしない = kendini zorlamamak."
     },
     {
@@ -152,7 +222,12 @@
       "reading": "とうぜん",
       "meaning_tr": "doğal, elbette",
       "sentence": "体調が悪いときに休むのは（　　）のことだ。",
-      "options": ["当然", "全然", "自然", "突然"],
+      "options": [
+        "当然",
+        "全然",
+        "自然",
+        "突然"
+      ],
       "explain_tr": "〜のは当然だ = ... çok doğaldır."
     }
   ],

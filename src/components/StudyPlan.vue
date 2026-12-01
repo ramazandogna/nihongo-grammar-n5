@@ -15,7 +15,9 @@ const { open = false } = defineProps<{ open?: boolean }>()
       <div>
         <p class="font-bold">Her gün (2 grup = 6 radikal)</p>
         <ol class="grid list-decimal gap-1 ps-5">
-          <li>Radikali aç, önce <b>radikal kartını</b> oku: anlamı ve akılda tutma cümlesi.</li>
+          <li>
+            Radikali aç, önce <b>radikal kartını</b> oku: anlamı ve akılda tutma cümlesi.
+          </li>
           <li>
             Her kanjide <b>kelimeleri sesli oku</b> (海外 かいがい). Okunuşu kelimeyle öğren, tek başına değil. Bildiğin
             kanjiyi <b>öğrendim</b> diye işaretle.
@@ -28,8 +30,8 @@ const { open = false } = defineProps<{ open?: boolean }>()
       <div>
         <p class="font-bold">Akşam (15 dk)</p>
         <p>
-          <b>Test</b> sekmesinden bir <b>uzun test</b> çöz (13 test, bütün kanjiler). Sonra <b>İstatistik</b>'e bak: en
-          çok hata yaptığın 10 kanjiyi kâğıda 3'er kez yaz ve kelimesini sesli söyle.
+          <b>Test</b> sekmesinden bir <b>uzun test</b> çöz (13 test, bütün kanjiler). Sonra
+          <b>İstatistik</b>'e bak: en çok hata yaptığın 10 kanjiyi kâğıda 3'er kez yaz ve kelimesini sesli söyle.
         </p>
       </div>
       <div>

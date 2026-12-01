@@ -78,12 +78,7 @@ function confetti(n: number) {
   const a = (n / 12) * Math.PI * 2
   const d = 50 + (n % 3) * 16
   const colors = ['var(--color-positive)', 'var(--color-primary)', 'var(--color-warning)', 'var(--color-accent)']
-  return {
-    '--x': `${Math.cos(a) * d}px`,
-    '--y': `${Math.sin(a) * d - 20}px`,
-    '--r': `${n * 47}deg`,
-    background: colors[n % 4],
-  }
+  return { '--x': `${Math.cos(a) * d}px`, '--y': `${Math.sin(a) * d - 20}px`, '--r': `${n * 47}deg`, background: colors[n % 4] }
 }
 const BASE = 72
 const H = 56
@@ -151,10 +146,11 @@ const barFill = (v: number) => (v >= 75 ? 'var(--color-positive)' : 'var(--color
           text-anchor="middle"
           class="res-val"
           :class="i === recent.length - 1 ? 'res-val-now' : ''"
+          >{{ v }}</text
         >
-          {{ v }}
-        </text>
-        <text :x="barX(i) + 7" :y="BASE + 10" text-anchor="middle" class="res-axis">{{ runNo(i) }}</text>
+        <text :x="barX(i) + 7" :y="BASE + 10" text-anchor="middle" class="res-axis">{{
+          runNo(i)
+        }}</text>
       </g>
     </svg>
 

@@ -66,11 +66,7 @@ const L = computed(() =>
 <template>
   <BaseCard class="okuma-card mb-3 min-w-0">
     <div class="flex items-center gap-2">
-      <span
-        class="okuma-seal jp grid size-9 shrink-0 rotate-[-8deg] place-items-center rounded-full text-base font-bold"
-        aria-hidden="true"
-        >読</span
-      >
+      <span class="okuma-seal jp grid size-9 shrink-0 rotate-[-8deg] place-items-center rounded-full text-base font-bold" aria-hidden="true">読</span>
       <div class="min-w-0 flex-1">
         <p class="jp truncate font-bold" lang="ja">{{ okuma.title }}</p>
         <p v-if="finished || showTr" class="text-ink-soft truncate text-xs">{{ okuma.title_tr }}</p>
@@ -86,25 +82,15 @@ const L = computed(() =>
       </button>
     </div>
     <div v-if="open" class="mt-3 grid gap-3">
-      <p
-        ref="body"
-        class="okuma-text jp relative max-h-[38vh] overflow-y-auto overscroll-contain pe-1 text-[1.15rem] leading-[2.1]"
-        lang="ja"
-        tabindex="0"
-      >
+      <p ref="body" class="okuma-text jp relative max-h-[38vh] overflow-y-auto overscroll-contain pe-1 text-[1.15rem] leading-[2.1]" lang="ja" tabindex="0">
         <template v-for="(s, i) in parts" :key="i">
-          <span v-if="'text' in s && rubyOn" v-html="notation(s.text)" /><template v-else-if="'text' in s">{{
-            s.text
-          }}</template>
+          <span v-if="'text' in s && rubyOn" v-html="notation(s.text)" /><template v-else-if="'text' in s">{{ s.text }}</template>
           <span
             v-else
             class="okuma-target"
             :class="s.n === current && !finished ? 'okuma-now' : ''"
             :aria-current="s.n === current && !finished ? 'true' : undefined"
-            ><sup class="okuma-num">{{ s.n }}</sup
-            ><span v-if="rubyOn" v-html="rubyWord(s.word, byN.get(s.n)?.reading ?? s.word)" /><template v-else>{{
-              shown(s.n, s.word)
-            }}</template></span
+            ><sup class="okuma-num">{{ s.n }}</sup><span v-if="rubyOn" v-html="rubyWord(s.word, byN.get(s.n)?.reading ?? s.word)" /><template v-else>{{ shown(s.n, s.word) }}</template></span
           >
         </template>
       </p>

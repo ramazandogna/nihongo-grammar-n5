@@ -4,16 +4,7 @@ import { BaseButton, BaseCard, BaseSheet } from 'rei-kit'
 import { Check, CircleX, Flame, History, Lightbulb, PartyPopper, X } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
-import {
-  accuracy,
-  addAttempt,
-  groupMisses,
-  loadHistory,
-  loadRun,
-  saveRun,
-  type Attempt,
-  type Miss,
-} from '@/lib/quiz-store'
+import { accuracy, addAttempt, groupMisses, loadHistory, loadRun, saveRun, type Attempt, type Miss } from '@/lib/quiz-store'
 import { notation, plain } from '@/lib/ruby'
 import * as engine from '@/engine/mastery'
 import MissList from './MissList.vue'
@@ -85,11 +76,8 @@ const lostStreak = ref(0)
 const heat = computed(() => Math.min(6, Math.floor(streak.value / 5)))
 /** 0–1 over the first 30 answers in a row, for effects that scale smoothly. */
 const fire = computed(() => Math.min(streak.value, 30) / 30)
-const hypeText = computed(
-  () =>
-    [t.value.hype1, t.value.hype1, t.value.hype2, t.value.hype3, t.value.hype4, t.value.hype5, t.value.hype6][
-      heat.value
-    ]!,
+const hypeText = computed(() =>
+  [t.value.hype1, t.value.hype1, t.value.hype2, t.value.hype3, t.value.hype4, t.value.hype5, t.value.hype6][heat.value]!,
 )
 const showHistory = ref(false)
 /** The explanation sheet, opened from the bar after answering. */
@@ -284,14 +272,8 @@ function confetti(n: number) {
 /** How the streak chip looks as the run heats up: 3+, 5+, 10+, 15+. */
 const streakTier = computed(() => {
   const n = streak.value
-  if (n >= 25)
-    return {
-      chip: 'quiz-fire quiz-blaze text-white quiz-ring quiz-inferno',
-      icon: 'size-8 quiz-flicker-fast',
-      text: 'text-2xl',
-    }
-  if (n >= 15)
-    return { chip: 'quiz-fire quiz-blaze text-white quiz-ring', icon: 'size-7 quiz-flicker-fast', text: 'text-xl' }
+  if (n >= 25) return { chip: 'quiz-fire quiz-blaze text-white quiz-ring quiz-inferno', icon: 'size-8 quiz-flicker-fast', text: 'text-2xl' }
+  if (n >= 15) return { chip: 'quiz-fire quiz-blaze text-white quiz-ring', icon: 'size-7 quiz-flicker-fast', text: 'text-xl' }
   if (n >= 10) return { chip: 'quiz-fire text-white quiz-glow-soft', icon: 'size-6 quiz-flicker-fast', text: 'text-lg' }
   if (n >= 5) return { chip: 'bg-warning/25 text-warning', icon: 'size-5 quiz-flicker', text: 'text-base' }
   return { chip: 'bg-warning/15 text-warning', icon: 'size-4', text: 'text-sm' }
@@ -389,78 +371,71 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
       </div>
 
       <div ref="shaker">
-        <BaseCard
-          :class="[heat >= 2 ? 'quiz-card-hot' : '', heat >= 3 ? 'quiz-card-blaze' : '']"
-          :style="{ '--fire': fire }"
-        >
-          <div class="text-ink-soft flex items-center gap-2 text-sm">
-            <span v-if="question.kind" v-html="notation(question.kind)" />
-            <span class="ms-auto flex gap-1" :aria-label="`${count}/2`">
-              <span
-                v-for="n in 2"
-                :key="`${n}-${count >= n}`"
-                class="border-positive size-3 rounded-full border-2"
-                :class="count >= n ? 'bg-positive quiz-pop' : ''"
-              />
-            </span>
-          </div>
-          <div
-            class="my-3"
-            :class="{
-              'jp py-3 text-center text-[3.4rem] leading-tight': question.size === 'big',
-              'jp text-[1.6rem] leading-[2.3]': (question.size ?? 'jp') === 'jp',
-              'py-3 text-center text-xl font-bold': question.size === 'text',
-            }"
-            :lang="question.size === 'text' ? undefined : 'ja'"
-            v-html="notation(question.prompt)"
-          />
-          <div class="grid gap-2.5" :class="wide ? 'grid-cols-1' : 'grid-cols-2'">
-            <button
-              v-for="i in order"
-              :key="i"
-              type="button"
-              class="control focus-ring rounded-control press jp relative px-3 py-2 text-[1.45rem] transition-[opacity,transform,filter] duration-200 [--control-border-width:2px]"
-              :class="[
-                question.options.length === 2 ? 'min-h-16' : 'min-h-12',
-                wide ? 'text-start' : 'text-center',
-                ruby ? 'leading-[2]' : 'leading-snug',
-                optState(i) === 'hit' ? 'quiz-glow opt-hit' : '',
-                optState(i) === 'miss' ? 'quiz-shake opt-miss' : '',
-                optState(i) === 'answer' ? 'opt-hit opt-pulse' : '',
-                optState(i) === 'other' ? 'opt-other' : '',
-              ]"
-              :aria-pressed="picked === i"
-              :disabled="picked !== null && i !== picked && i !== question.answer"
-              @click="pick(i)"
+      <BaseCard
+        :class="[heat >= 2 ? 'quiz-card-hot' : '', heat >= 3 ? 'quiz-card-blaze' : '']"
+        :style="{ '--fire': fire }"
+      >
+        <div class="text-ink-soft flex items-center gap-2 text-sm">
+          <span v-if="question.kind" v-html="notation(question.kind)" />
+          <span class="ms-auto flex gap-1" :aria-label="`${count}/2`">
+            <span
+              v-for="n in 2"
+              :key="`${n}-${count >= n}`"
+              class="border-positive size-3 rounded-full border-2"
+              :class="count >= n ? 'bg-positive quiz-pop' : ''"
+            />
+          </span>
+        </div>
+        <div
+          class="my-3"
+          :class="{
+            'jp py-3 text-center text-[3.4rem] leading-tight': question.size === 'big',
+            'jp text-[1.6rem] leading-[2.3]': (question.size ?? 'jp') === 'jp',
+            'py-3 text-center text-xl font-bold': question.size === 'text',
+          }"
+          :lang="question.size === 'text' ? undefined : 'ja'"
+          v-html="notation(question.prompt)"
+        />
+        <div class="grid gap-2.5" :class="wide ? 'grid-cols-1' : 'grid-cols-2'">
+          <button
+            v-for="i in order"
+            :key="i"
+            type="button"
+            class="control focus-ring rounded-control press jp relative px-3 py-2 text-[1.45rem] transition-[opacity,transform,filter] duration-200 [--control-border-width:2px]"
+            :class="[
+              question.options.length === 2 ? 'min-h-16' : 'min-h-12',
+              wide ? 'text-start' : 'text-center',
+              ruby ? 'leading-[2]' : 'leading-snug',
+              optState(i) === 'hit' ? 'quiz-glow opt-hit' : '',
+              optState(i) === 'miss' ? 'quiz-shake opt-miss' : '',
+              optState(i) === 'answer' ? 'opt-hit opt-pulse' : '',
+              optState(i) === 'other' ? 'opt-other' : '',
+            ]"
+            :aria-pressed="picked === i"
+            :disabled="picked !== null && i !== picked && i !== question.answer"
+            @click="pick(i)"
+          >
+            <span class="block" v-html="notation(question.options[i]!)" />
+            <span
+              v-if="optState(i) === 'hit' || optState(i) === 'answer' || optState(i) === 'miss'"
+              :key="`b${tries}`"
+              class="quiz-stamp absolute -end-2 -top-2 grid size-6 place-items-center rounded-full font-sans text-sm font-bold text-white shadow"
+              :class="optState(i) === 'miss' ? 'bg-negative' : 'bg-positive'"
+              role="img"
+              :aria-label="optState(i) === 'miss' ? 'yanlış' : 'doğru'"
+              >{{ optState(i) === 'miss' ? '✕' : '✓' }}</span
             >
-              <span class="block" v-html="notation(question.options[i]!)" />
-              <span
-                v-if="optState(i) === 'hit' || optState(i) === 'answer' || optState(i) === 'miss'"
-                :key="`b${tries}`"
-                class="quiz-stamp absolute -end-2 -top-2 grid size-6 place-items-center rounded-full font-sans text-sm font-bold text-white shadow"
-                :class="optState(i) === 'miss' ? 'bg-negative' : 'bg-positive'"
-                role="img"
-                :aria-label="optState(i) === 'miss' ? 'yanlış' : 'doğru'"
-                >{{ optState(i) === 'miss' ? '✕' : '✓' }}</span
-              >
-              <span v-if="optState(i) === 'hit'" :key="`p${tries}`" class="opt-burst" aria-hidden="true">
-                <i
-                  v-for="n in 8"
-                  :key="n"
-                  :style="{
-                    '--a': `${45 * n}deg`,
-                    background: n % 2 ? 'var(--color-positive)' : 'var(--color-warning)',
-                  }"
-                />
-              </span>
-              <span
-                v-if="picked !== null && (i === picked || i === question.answer) && question.glosses?.[i]"
-                class="mt-0.5 block font-sans text-sm leading-snug text-ink-soft break-words"
-                v-html="notation(question.glosses[i]!)"
-              />
-            </button>
-          </div>
-        </BaseCard>
+            <span v-if="optState(i) === 'hit'" :key="`p${tries}`" class="opt-burst" aria-hidden="true">
+              <i v-for="n in 8" :key="n" :style="{ '--a': `${45 * n}deg`, background: n % 2 ? 'var(--color-positive)' : 'var(--color-warning)' }" />
+            </span>
+            <span
+              v-if="picked !== null && (i === picked || i === question.answer) && question.glosses?.[i]"
+              class="mt-0.5 block font-sans text-sm leading-snug text-ink-soft break-words"
+              v-html="notation(question.glosses[i]!)"
+            />
+          </button>
+        </div>
+      </BaseCard>
       </div>
 
       <!-- After answering: the verdict and two buttons right under the
@@ -525,9 +500,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
       <dl class="mx-auto mt-4 grid max-w-md grid-cols-3 gap-2">
         <div class="surface rounded-card px-2 py-3">
           <dd class="text-2xl font-bold">%{{ accuracy({ tries, wrong }) }}</dd>
-          <dt class="text-ink-soft text-xs">
-            {{ lang === 'tr' ? 'isabet (doğru/cevap)' : 'hit rate (right/answers)' }}
-          </dt>
+          <dt class="text-ink-soft text-xs">{{ lang === 'tr' ? 'isabet (doğru/cevap)' : 'hit rate (right/answers)' }}</dt>
         </div>
         <div class="surface rounded-card px-2 py-3">
           <dd class="text-warning flex items-center justify-center gap-1 text-2xl font-bold">
@@ -543,8 +516,8 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
       <p class="text-ink-soft mt-2 text-sm">{{ t.doneStats(tries, wrong) }}</p>
       <div v-if="lastMisses.length" class="mx-auto mt-4 max-w-md text-start">
         <BaseButton variant="ghost" block :aria-expanded="showDetail" @click="showDetail = !showDetail"
-          ><CircleX class="text-negative size-4" aria-hidden="true" /> {{ lang === 'tr' ? 'Ayrıntı' : 'Details' }}
-          {{ showDetail ? '▴' : '▾' }}</BaseButton
+          ><CircleX class="text-negative size-4" aria-hidden="true" />
+          {{ lang === 'tr' ? 'Ayrıntı' : 'Details' }} {{ showDetail ? '▴' : '▾' }}</BaseButton
         >
         <BaseCard v-if="showDetail" class="mt-2">
           <p class="mb-2 font-bold">{{ t.runMisses }}</p>
