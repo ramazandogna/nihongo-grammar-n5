@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ResumePrompt from '@/components/ResumePrompt.vue'
 import { requestSync } from '@/lib/sync'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { BaseButton, BaseCard, CircularProgress, SegmentedControl } from 'rei-kit'
@@ -231,7 +232,8 @@ onMounted(() => {
   learned.value = s
 })
 
-/* ── Pick up where the reader left off ── */
+/* ── Pick up where the reader left off: offered, not forced ── */
+const resume = ref<{ label: string; go: () => void } | null>(null)
 onMounted(() => {
   readStates()
   if (testId.value || leftOnPurpose()) return
@@ -240,12 +242,14 @@ onMounted(() => {
     .filter(({ st }) => st.open !== null)
     .sort((a, b) => b.st.at.localeCompare(a.st.at))[0]
   if (open) {
-    openTest(open.x.id)
+    resume.value = { label: title(open.x), go: () => openTest(open.x.id) }
     return
   }
   try {
     const saved = localStorage.getItem(LAST_UNIT)
-    if (saved !== null && units[Number(saved)]) reading.value = Number(saved)
+    const i = Number(saved)
+    if (saved !== null && units[i])
+      resume.value = { label: `${i + 1}. ünite · ${units[i]!.title}`, go: () => (reading.value = i) }
   } catch {
     // No storage: start on the list.
   }
@@ -620,6 +624,7 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
 
     <!-- Home: units, tests, stats -->
     <template v-else>
+      <ResumePrompt v-if="resume" :label="resume.label" @go="(resume.go(), (resume = null))" @dismiss="resume = null" />
       <section class="py-6 text-center">
         <p class="font-jp text-primary text-6xl leading-none" aria-hidden="true">漢字 2</p>
         <p class="text-ink-soft mt-3">{{ units.length }} ünite · {{ all.length }} kanji · {{ wordCount }} kelime</p>

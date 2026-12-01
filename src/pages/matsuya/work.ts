@@ -27,26 +27,78 @@ export const EXTRA_CATEGORIES: WordCategory[] = [
     title: '🙇 Müşteriye söylenenler',
     note: 'Kasada ve teslimde en çok kullanılan kibar cümleler. お〜します／ご〜です kalıpları müşteriye hizmet dilidir.',
     words: [
-      W('ご飯の量はいかがなさいますか', 'ごはんのりょうはいかがなさいますか', 'gohan no ryō wa ikaga nasaimasu ka', 'Pilav miktarı nasıl olsun?', 'Kısa hâli: ご飯のサイズは？'),
-      W('並盛・大盛・特盛', 'なみもり・おおもり・とくもり', 'namimori / ōmori / tokumori', 'normal / büyük / ekstra büyük porsiyon'),
+      W(
+        'ご飯の量はいかがなさいますか',
+        'ごはんのりょうはいかがなさいますか',
+        'gohan no ryō wa ikaga nasaimasu ka',
+        'Pilav miktarı nasıl olsun?',
+        'Kısa hâli: ご飯のサイズは？',
+      ),
+      W(
+        '並盛・大盛・特盛',
+        'なみもり・おおもり・とくもり',
+        'namimori / ōmori / tokumori',
+        'normal / büyük / ekstra büyük porsiyon',
+      ),
       W('ご飯少なめ', 'ごはんすくなめ', 'gohan sukuname', 'az pilav'),
-      W('店内でお召し上がりですか', 'てんないでおめしあがりですか', 'tennai de omeshiagari desu ka', 'Burada mı yiyeceksiniz?'),
+      W(
+        '店内でお召し上がりですか',
+        'てんないでおめしあがりですか',
+        'tennai de omeshiagari desu ka',
+        'Burada mı yiyeceksiniz?',
+      ),
       W('お持ち帰りですか', 'おもちかえりですか', 'omochikaeri desu ka', 'Paket mi alacaksınız?'),
       W('食券をお預かりします', 'しょっけんをおあずかりします', 'shokken o oazukari shimasu', 'Fişinizi alıyorum'),
-      W('ご注文を繰り返します', 'ごちゅうもんをくりかえします', 'gochūmon o kurikaeshimasu', 'Siparişinizi tekrarlıyorum'),
+      W(
+        'ご注文を繰り返します',
+        'ごちゅうもんをくりかえします',
+        'gochūmon o kurikaeshimasu',
+        'Siparişinizi tekrarlıyorum',
+      ),
       W('以上でよろしいですか', 'いじょうでよろしいですか', 'ijō de yoroshii desu ka', 'Bu kadar mı? (başka bir şey?)'),
       W('番号でお呼びします', 'ばんごうでおよびします', 'bangō de oyobi shimasu', 'Numaranızla çağıracağız'),
-      W('183番のお客様', 'ひゃくはちじゅうさんばんのおきゃくさま', 'hyaku-hachijū-san ban no okyakusama', '183 numaralı müşteri'),
-      W('お待たせいたしました', 'おまたせいたしました', 'omatase itashimashita', 'Beklettiğim için kusura bakmayın (siparişiniz hazır)'),
+      W(
+        '183番のお客様',
+        'ひゃくはちじゅうさんばんのおきゃくさま',
+        'hyaku-hachijū-san ban no okyakusama',
+        '183 numaralı müşteri',
+      ),
+      W(
+        'お待たせいたしました',
+        'おまたせいたしました',
+        'omatase itashimashita',
+        'Beklettiğim için kusura bakmayın (siparişiniz hazır)',
+      ),
       W('お弁当のお客様', 'おべんとうのおきゃくさま', 'obentō no okyakusama', 'Paket (bento) siparişi olan müşteri'),
       W('お箸はこちらです', 'おはしはこちらです', 'ohashi wa kochira desu', 'Çubuklar burada'),
-      W('お箸は何膳お付けしますか', 'おはしはなんぜんおつけしますか', 'ohashi wa nanzen otsuke shimasu ka', 'Kaç çift çubuk koyayım?', '膳 = çubuk çifti sayacı'),
+      W(
+        'お箸は何膳お付けしますか',
+        'おはしはなんぜんおつけしますか',
+        'ohashi wa nanzen otsuke shimasu ka',
+        'Kaç çift çubuk koyayım?',
+        '膳 = çubuk çifti sayacı',
+      ),
       W('袋はご利用ですか', 'ふくろはごりようですか', 'fukuro wa goriyō desu ka', 'Poşet ister misiniz?'),
-      W('熱いのでお気をつけください', 'あついのでおきをつけください', 'atsui node oki o tsukete kudasai', 'Sıcak, dikkat edin'),
-      W('少々お時間いただきます', 'しょうしょうおじかんいただきます', 'shōshō ojikan itadakimasu', 'Biraz zaman alacak'),
+      W(
+        '熱いのでお気をつけください',
+        'あついのでおきをつけください',
+        'atsui node oki o tsukete kudasai',
+        'Sıcak, dikkat edin',
+      ),
+      W(
+        '少々お時間いただきます',
+        'しょうしょうおじかんいただきます',
+        'shōshō ojikan itadakimasu',
+        'Biraz zaman alacak',
+      ),
       W('ただいま品切れです', 'ただいましなぎれです', 'tadaima shinagire desu', 'Şu an tükendi'),
       W('申し訳ございません', 'もうしわけございません', 'mōshiwake gozaimasen', 'Çok özür dileriz'),
-      W('お下げしてもよろしいですか', 'おさげしてもよろしいですか', 'osage shite mo yoroshii desu ka', 'Tabağı alabilir miyim?'),
+      W(
+        'お下げしてもよろしいですか',
+        'おさげしてもよろしいですか',
+        'osage shite mo yoroshii desu ka',
+        'Tabağı alabilir miyim?',
+      ),
       W('またお越しくださいませ', 'またおこしくださいませ', 'mata okoshi kudasaimase', 'Yine bekleriz'),
     ],
   },
@@ -128,13 +180,29 @@ export const SCENES: Scene[] = [
     title: '{食券|しょっけん}を{受|う}け{取|と}る · ご{飯|はん}のサイズ',
     setting: 'Müşteri fişini (食券) uzatıyor. Pilav boyutunu ve nerede yiyeceğini sorman gerekiyor.',
     lines: [
-      { who: '店', jp: 'いらっしゃいませ。[[{食券|しょっけん}をお{預|あず}かりします]]。', tr: 'Hoş geldiniz. Fişinizi alıyorum.' },
+      {
+        who: '店',
+        jp: 'いらっしゃいませ。[[{食券|しょっけん}をお{預|あず}かりします]]。',
+        tr: 'Hoş geldiniz. Fişinizi alıyorum.',
+      },
       { who: '客', jp: 'お{願|ねが}いします。', tr: 'Buyurun.' },
-      { who: '店', jp: '{牛|ぎゅう}めしですね。[[ご{飯|はん}の{量|りょう}はいかがなさいますか]]。', tr: 'Gyūmeshi, değil mi? Pilav miktarı nasıl olsun?' },
+      {
+        who: '店',
+        jp: '{牛|ぎゅう}めしですね。[[ご{飯|はん}の{量|りょう}はいかがなさいますか]]。',
+        tr: 'Gyūmeshi, değil mi? Pilav miktarı nasıl olsun?',
+      },
       { who: '客', jp: '[[{大盛|おおも}り]]で。', tr: 'Büyük porsiyon.' },
-      { who: '店', jp: 'かしこまりました。[[{店内|てんない}でお{召|め}し{上|あ}がりですか]]。', tr: 'Anlaşıldı. Burada mı yiyeceksiniz?' },
+      {
+        who: '店',
+        jp: 'かしこまりました。[[{店内|てんない}でお{召|め}し{上|あ}がりですか]]。',
+        tr: 'Anlaşıldı. Burada mı yiyeceksiniz?',
+      },
       { who: '客', jp: 'いえ、{持|も}ち{帰|かえ}りで。', tr: 'Hayır, paket.' },
-      { who: '店', jp: 'かしこまりました。[[{番号|ばんごう}でお{呼|よ}びします]]ので、{少々|しょうしょう}お{待|ま}ちください。', tr: 'Anlaşıldı. Numaranızla çağıracağız, biraz bekleyin lütfen.' },
+      {
+        who: '店',
+        jp: 'かしこまりました。[[{番号|ばんごう}でお{呼|よ}びします]]ので、{少々|しょうしょう}お{待|ま}ちください。',
+        tr: 'Anlaşıldı. Numaranızla çağıracağız, biraz bekleyin lütfen.',
+      },
     ],
     tips: [
       'Müşteri sadece <b>大盛りで</b> / <b>並で</b> / <b>少なめで</b> der. 〜で = “~ olsun”.',
@@ -144,7 +212,10 @@ export const SCENES: Scene[] = [
     say: [
       ['Fişinizi alıyorum.', '{食券|しょっけん}をお{預|あず}かりします。'],
       ['Pilav miktarı nasıl olsun?', 'ご{飯|はん}の{量|りょう}はいかがなさいますか。'],
-      ['Burada mı yiyeceksiniz, paket mi?', '{店内|てんない}でお{召|め}し{上|あ}がりですか、お{持|も}ち{帰|かえ}りですか。'],
+      [
+        'Burada mı yiyeceksiniz, paket mi?',
+        '{店内|てんない}でお{召|め}し{上|あ}がりですか、お{持|も}ち{帰|かえ}りですか。',
+      ],
       ['Numaranızla çağıracağız.', '{番号|ばんごう}でお{呼|よ}びします。'],
     ],
   },
@@ -152,12 +223,28 @@ export const SCENES: Scene[] = [
     title: '{番号|ばんごう}で{呼|よ}ぶ · お{弁当|べんとう}を{渡|わた}す',
     setting: 'Paket sipariş hazır. Numarayı çağırıp siparişi teyit ederek teslim ediyorsun.',
     lines: [
-      { who: '店', jp: '[[183{番|ばん}のお{客様|きゃくさま}]]、[[お{待|ま}たせいたしました]]。', tr: '183 numara, siparişiniz hazır.' },
+      {
+        who: '店',
+        jp: '[[183{番|ばん}のお{客様|きゃくさま}]]、[[お{待|ま}たせいたしました]]。',
+        tr: '183 numara, siparişiniz hazır.',
+      },
       { who: '客', jp: 'はい。', tr: 'Evet.' },
-      { who: '店', jp: '{牛|ぎゅう}めしの{大盛|おおも}りと{豚汁|とんじる}で[[よろしいですか]]。', tr: 'Büyük gyūmeshi ve tonjiru, doğru mu?' },
+      {
+        who: '店',
+        jp: '{牛|ぎゅう}めしの{大盛|おおも}りと{豚汁|とんじる}で[[よろしいですか]]。',
+        tr: 'Büyük gyūmeshi ve tonjiru, doğru mu?',
+      },
       { who: '客', jp: 'はい、そうです。', tr: 'Evet, öyle.' },
-      { who: '店', jp: '[[お{箸|はし}はこちらです]]。{紅生姜|べにしょうが}と{七味|しちみ}もお{入|い}れしておきました。', tr: 'Çubuklar burada. Beni shōga ve shichimi’yi de koydum.' },
-      { who: '店', jp: '[[{熱|あつ}いのでお{気|き}をつけください]]。ありがとうございました。', tr: 'Sıcak, dikkat edin. Teşekkürler.' },
+      {
+        who: '店',
+        jp: '[[お{箸|はし}はこちらです]]。{紅生姜|べにしょうが}と{七味|しちみ}もお{入|い}れしておきました。',
+        tr: 'Çubuklar burada. Beni shōga ve shichimi’yi de koydum.',
+      },
+      {
+        who: '店',
+        jp: '[[{熱|あつ}いのでお{気|き}をつけください]]。ありがとうございました。',
+        tr: 'Sıcak, dikkat edin. Teşekkürler.',
+      },
     ],
     tips: [
       'Numara: 183 = <b>ひゃくはちじゅうさん</b>. 番 (ban) = numara. Yavaş ve net söyle.',
@@ -180,7 +267,11 @@ export const SCENES: Scene[] = [
       { who: '客', jp: 'あと、ドレッシングを2つもらえますか。', tr: 'Bir de iki salata sosu alabilir miyim?' },
       { who: '店', jp: 'ごまと{和風|わふう}、[[どちらになさいますか]]。', tr: 'Susamlı mı Japon usulü mü olsun?' },
       { who: '客', jp: 'ごまで。', tr: 'Susamlı.' },
-      { who: '店', jp: 'かしこまりました。[[{袋|ふくろ}はご{利用|りよう}ですか]]。', tr: 'Anlaşıldı. Poşet ister misiniz?' },
+      {
+        who: '店',
+        jp: 'かしこまりました。[[{袋|ふくろ}はご{利用|りよう}ですか]]。',
+        tr: 'Anlaşıldı. Poşet ister misiniz?',
+      },
       { who: '客', jp: 'いえ、{大丈夫|だいじょうぶ}です。', tr: 'Hayır, gerek yok.' },
     ],
     tips: [
@@ -198,10 +289,26 @@ export const SCENES: Scene[] = [
     title: '{変更|へんこう}・{品切|しなぎ}れ',
     setting: 'Müşteri çorbayı değiştirmek istiyor; bir ürün de bitmiş.',
     lines: [
-      { who: '客', jp: 'すみません、{味噌汁|みそしる}を{豚汁|とんじる}に{変|か}えられますか。', tr: 'Affedersiniz, miso çorbasını tonjiru ile değiştirebilir miyim?' },
-      { who: '店', jp: 'はい、[[{豚汁変更|とんじるへんこう}]]の{食券|しょっけん}をお{買|か}い{求|もと}めいただければ、お{作|つく}りできます。', tr: 'Evet, “tonjiru değişimi” fişini alırsanız hazırlayabiliriz.' },
-      { who: '客', jp: 'わかりました。あと、ハンバーグ{定食|ていしょく}も{一|ひと}つ。', tr: 'Tamam. Bir de hamburg set.' },
-      { who: '店', jp: '[[{申|もう}し{訳|わけ}ございません]]。[[ただいまハンバーグが{品切|しなぎ}れでございます]]。', tr: 'Çok özür dileriz. Hamburg şu an tükendi.' },
+      {
+        who: '客',
+        jp: 'すみません、{味噌汁|みそしる}を{豚汁|とんじる}に{変|か}えられますか。',
+        tr: 'Affedersiniz, miso çorbasını tonjiru ile değiştirebilir miyim?',
+      },
+      {
+        who: '店',
+        jp: 'はい、[[{豚汁変更|とんじるへんこう}]]の{食券|しょっけん}をお{買|か}い{求|もと}めいただければ、お{作|つく}りできます。',
+        tr: 'Evet, “tonjiru değişimi” fişini alırsanız hazırlayabiliriz.',
+      },
+      {
+        who: '客',
+        jp: 'わかりました。あと、ハンバーグ{定食|ていしょく}も{一|ひと}つ。',
+        tr: 'Tamam. Bir de hamburg set.',
+      },
+      {
+        who: '店',
+        jp: '[[{申|もう}し{訳|わけ}ございません]]。[[ただいまハンバーグが{品切|しなぎ}れでございます]]。',
+        tr: 'Çok özür dileriz. Hamburg şu an tükendi.',
+      },
       { who: '店', jp: 'ほかのメニューでもよろしいですか。', tr: 'Başka bir menü olur mu?' },
       { who: '客', jp: 'じゃあ、{唐揚|からあ}げ{定食|ていしょく}で。', tr: 'O zaman karaage set.' },
     ],
@@ -218,10 +325,22 @@ export const SCENES: Scene[] = [
     title: 'ミス · {作|つく}り{直|なお}し',
     setting: 'Müşteri yanlış ürün geldiğini söylüyor.',
     lines: [
-      { who: '客', jp: 'すみません、これ{頼|たの}んだのと{違|ちが}うんですけど。', tr: 'Affedersiniz, bu sipariş ettiğim şey değil.' },
-      { who: '店', jp: '[[{大変申|たいへんもう}し{訳|わけ}ございません]]。ご{注文|ちゅうもん}は{何|なん}でしたか。', tr: 'Çok çok özür dileriz. Siparişiniz neydi?' },
+      {
+        who: '客',
+        jp: 'すみません、これ{頼|たの}んだのと{違|ちが}うんですけど。',
+        tr: 'Affedersiniz, bu sipariş ettiğim şey değil.',
+      },
+      {
+        who: '店',
+        jp: '[[{大変申|たいへんもう}し{訳|わけ}ございません]]。ご{注文|ちゅうもん}は{何|なん}でしたか。',
+        tr: 'Çok çok özür dileriz. Siparişiniz neydi?',
+      },
       { who: '客', jp: '{牛|ぎゅう}めしの{並|なみ}で、ネギ{抜|ぬ}きです。', tr: 'Normal gyūmeshi, soğansız.' },
-      { who: '店', jp: '[[すぐにお{作|つく}り{直|なお}しいたします]]。{少々|しょうしょう}お{待|ま}ちください。', tr: 'Hemen yeniden hazırlıyorum. Biraz bekleyin lütfen.' },
+      {
+        who: '店',
+        jp: '[[すぐにお{作|つく}り{直|なお}しいたします]]。{少々|しょうしょう}お{待|ま}ちください。',
+        tr: 'Hemen yeniden hazırlıyorum. Biraz bekleyin lütfen.',
+      },
     ],
     tips: [
       'Hata olunca önce özür: <b>大変申し訳ございません</b>, sonra hemen çözüm: <b>すぐにお作り直しいたします</b>.',
@@ -253,13 +372,29 @@ export const SCENES: Scene[] = [
     title: '{店長|てんちょう}の{指示|しじ} · サラダ・ソース・{洗|あら}い{物|もの}',
     setting: 'Müdür (長) mutfakta iş veriyor: salata, sos doldurma, bulaşık.',
     lines: [
-      { who: '長', jp: 'ラマザンさん、[[{手|て}が{空|あ}いたら]]サラダを5つ{作|つく}っておいて。', tr: 'Ramazan, elin boşalınca 5 salata hazırlayıver.' },
+      {
+        who: '長',
+        jp: 'ラマザンさん、[[{手|て}が{空|あ}いたら]]サラダを5つ{作|つく}っておいて。',
+        tr: 'Ramazan, elin boşalınca 5 salata hazırlayıver.',
+      },
       { who: '店', jp: 'はい、わかりました。', tr: 'Tamam, anladım.' },
-      { who: '長', jp: 'それから、ドレッシングが[[{少|すく}なくなってる]]から[[{補充|ほじゅう}して]]。', tr: 'Bir de salata sosu azalmış, doldur.' },
+      {
+        who: '長',
+        jp: 'それから、ドレッシングが[[{少|すく}なくなってる]]から[[{補充|ほじゅう}して]]。',
+        tr: 'Bir de salata sosu azalmış, doldur.',
+      },
       { who: '店', jp: 'どのドレッシングですか。', tr: 'Hangi sos?' },
-      { who: '長', jp: 'ごまのほう。{終|お}わったら[[{洗|あら}い{物|もの}]]お{願|ねが}い。[[たまってる]]から。', tr: 'Susamlı olan. Bitince bulaşık lütfen, birikmiş.' },
+      {
+        who: '長',
+        jp: 'ごまのほう。{終|お}わったら[[{洗|あら}い{物|もの}]]お{願|ねが}い。[[たまってる]]から。',
+        tr: 'Susamlı olan. Bitince bulaşık lütfen, birikmiş.',
+      },
       { who: '店', jp: '{食洗機|しょくせんき}に{入|い}れていいですか。', tr: 'Bulaşık makinesine koyabilir miyim?' },
-      { who: '長', jp: 'うん、お{盆|ぼん}と{丼|どんぶり}は{食洗機|しょくせんき}で、{鍋|なべ}は{手|て}で{洗|あら}って。[[{終|お}わったら{声|こえ}かけてね]]。', tr: 'Evet, tepsi ve kâseler makinede, tencereler elde. Bitince haber ver.' },
+      {
+        who: '長',
+        jp: 'うん、お{盆|ぼん}と{丼|どんぶり}は{食洗機|しょくせんき}で、{鍋|なべ}は{手|て}で{洗|あら}って。[[{終|お}わったら{声|こえ}かけてね]]。',
+        tr: 'Evet, tepsi ve kâseler makinede, tencereler elde. Bitince haber ver.',
+      },
       { who: '店', jp: 'わかりました。', tr: 'Anladım.' },
     ],
     tips: [
@@ -289,7 +424,8 @@ export interface Slip {
 export const SLIPS: Slip[] = [
   {
     title: '{持|も}ち{帰|かえ}り · {牛皿|ぎゅうざら}3と{定食|ていしょく}',
-    setting: 'Mutfak yazıcısından çıkan paket sipariş fişi. Önce numara ve paket mi bak, sonra ürünler, en son poşete girecek ekstralar.',
+    setting:
+      'Mutfak yazıcısından çıkan paket sipariş fişi. Önce numara ve paket mi bak, sonra ürünler, en son poşete girecek ekstralar.',
     lines: [
       '【お{持|も}ち{帰|かえ}り】　{注文番号|ちゅうもんばんごう} 183',
       '{牛皿|ぎゅうざら}　{並盛|なみもり}　　　×3',
@@ -309,7 +445,10 @@ export const SLIPS: Slip[] = [
       ['Numara ne, nerede yiyecek?', '183 · paket (お持ち帰り)'],
       ['牛皿 nedir, kaç tane?', 'Pilavsız sığır eti tabağı, normal boy, 3 tane'],
       ['Set (定食) hangisi ve özel isteği ne?', 'Hamburg set, pilavı büyük (ご飯大盛)'],
-      ['Poşete hangi ekstralar girecek?', 'ketçap 1, susamlı sos 1 (salata için), shichimi 4, beni shōga 2, çubuk 4 çift'],
+      [
+        'Poşete hangi ekstralar girecek?',
+        'ketçap 1, susamlı sos 1 (salata için), shichimi 4, beni shōga 2, çubuk 4 çift',
+      ],
       ['袋 要 ne demek?', 'Poşet gerekli (要 = gerekli, 不要 = gereksiz)'],
     ],
   },

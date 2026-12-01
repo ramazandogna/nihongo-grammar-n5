@@ -61,8 +61,7 @@ function open(n: number | null) {
       <ul class="grid gap-1 sm:grid-cols-2">
         <li v-for="l in g.links" :key="l.id">
           <a :href="`#${l.id}`" class="focus-ring rounded-control hover:bg-muted flex gap-2 px-2 py-1 text-[15px]">
-            <span aria-hidden="true">{{ l.emoji }}</span
-            ><span class="jp">{{ l.label }}</span>
+            <span aria-hidden="true">{{ l.emoji }}</span><span class="jp">{{ l.label }}</span>
           </a>
         </li>
       </ul>

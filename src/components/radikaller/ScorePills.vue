@@ -16,7 +16,10 @@ defineProps<{
 </script>
 
 <template>
-  <span v-if="test !== null || okuma !== null" :class="row ? 'flex flex-wrap items-center gap-1' : 'flex shrink-0 flex-col items-end gap-1'">
+  <span
+    v-if="test !== null || okuma !== null"
+    :class="row ? 'flex flex-wrap items-center gap-1' : 'flex shrink-0 flex-col items-end gap-1'"
+  >
     <span
       v-if="test !== null"
       class="rounded-full px-2 py-0.5 text-xs font-bold whitespace-nowrap tabular-nums"

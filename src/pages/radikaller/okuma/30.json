@@ -12,12 +12,7 @@
       "reading": "きたい",
       "meaning_tr": "beklenti",
       "sentence": "人の前で話すのは得意ではないが、みんなが[[期待]]しているので、断れなかった。",
-      "options": [
-        "きたい",
-        "きだい",
-        "ぎたい",
-        "きいたい"
-      ],
+      "options": ["きたい", "きだい", "ぎたい", "きいたい"],
       "explain_tr": "期 キ + 待 タイ; ゛ eklenmez."
     },
     {
@@ -27,12 +22,7 @@
       "reading": "こうはい",
       "meaning_tr": "alt dönemden kişi",
       "sentence": "先輩の家族から、[[後輩]]の私にスピーチをしてほしいと頼まれた。",
-      "options": [
-        "こうはい",
-        "ごはい",
-        "こうばい",
-        "こはい"
-      ],
+      "options": ["こうはい", "ごはい", "こうばい", "こはい"],
       "explain_tr": "後 burada コウ (午後'daki ゴ değil) + 輩 ハイ."
     },
     {
@@ -42,12 +32,7 @@
       "reading": "とほ",
       "meaning_tr": "yürüyerek",
       "sentence": "式は土曜日の午後二時からで、駅から会場までは[[徒歩]]十分ぐらいだそうだ。",
-      "options": [
-        "とほ",
-        "とぼ",
-        "とうほ",
-        "とほう"
-      ],
+      "options": ["とほ", "とぼ", "とうほ", "とほう"],
       "explain_tr": "徒 ト + 歩 ホ; ゛ ve uzun ünlü yok."
     },
     {
@@ -57,12 +42,7 @@
       "reading": "ふくしゅう",
       "meaning_tr": "tekrar (ders)",
       "sentence": "家から会場までは往復で三時間かかるので、電車の中で原稿を[[復習]]するつもりだ。",
-      "options": [
-        "ふくしゅう",
-        "ふくしゅ",
-        "ふっしゅう",
-        "ふくじゅう"
-      ],
+      "options": ["ふくしゅう", "ふくしゅ", "ふっしゅう", "ふくじゅう"],
       "explain_tr": "復 フク + 習 シュウ (uzun)."
     },
     {
@@ -72,12 +52,7 @@
       "reading": "ほうりつ",
       "meaning_tr": "hukuk, kanun",
       "sentence": "先輩は大学で[[法律]]を勉強して、今は市の役所で働いている。",
-      "options": [
-        "ほうりつ",
-        "ほりつ",
-        "ほうれつ",
-        "ほうりち"
-      ],
+      "options": ["ほうりつ", "ほりつ", "ほうれつ", "ほうりち"],
       "explain_tr": "法 ホウ (uzun) + 律 リツ."
     },
     {
@@ -87,12 +62,7 @@
       "reading": "とくい",
       "meaning_tr": "iyi olunan şey",
       "sentence": "人の前で話すのは[[とくい]]ではないが、みんなが期待しているので、断れなかった。",
-      "options": [
-        "得意",
-        "徳意",
-        "特意",
-        "得衣"
-      ],
+      "options": ["得意", "徳意", "特意", "得衣"],
       "explain_tr": "得 (彳) kazanmak; 徳/特 aynı トク okunuşu."
     },
     {
@@ -102,12 +72,7 @@
       "reading": "せいと",
       "meaning_tr": "öğrenci",
       "sentence": "先輩は高校時代、[[せいと]]会の会長だったので、その話から始めることにした。",
-      "options": [
-        "生徒",
-        "生従",
-        "生途",
-        "性徒"
-      ],
+      "options": ["生徒", "生従", "生途", "性徒"],
       "explain_tr": "徒 ト öğrenci; 従 benzer görünüş, 途 aynı ト."
     },
     {
@@ -117,12 +82,7 @@
       "reading": "なっとく",
       "meaning_tr": "ikna olma, içine sinme",
       "sentence": "何度も書き直して、最後にやっと[[なっとく]]できる原稿ができた。",
-      "options": [
-        "納得",
-        "納徳",
-        "約得",
-        "納特"
-      ],
+      "options": ["納得", "納徳", "約得", "納特"],
       "explain_tr": "納 ナッ + 得 トク; 徳/特 tuzak."
     },
     {
@@ -132,12 +92,7 @@
       "reading": "やくしょ",
       "meaning_tr": "belediye, resmi daire",
       "sentence": "先輩は大学で法律を勉強して、今は市の[[やくしょ]]で働いている。",
-      "options": [
-        "役所",
-        "約所",
-        "投所",
-        "役書"
-      ],
+      "options": ["役所", "約所", "投所", "役書"],
       "explain_tr": "役 (彳) görev; 投 (扌) çok benzer görünür."
     },
     {
@@ -147,12 +102,7 @@
       "reading": "さいご",
       "meaning_tr": "son",
       "sentence": "何度も書き直して、[[さいご]]にやっと納得できる原稿ができた。",
-      "options": [
-        "最後",
-        "最御",
-        "再後",
-        "最語"
-      ],
+      "options": ["最後", "最御", "再後", "最語"],
       "explain_tr": "最 en + 後 ゴ; 再 (さい) tekrar."
     },
     {
@@ -162,12 +112,7 @@
       "reading": "しょうたい",
       "meaning_tr": "davet",
       "sentence": "来月、大学の先輩の結婚式に（　　）された。",
-      "options": [
-        "招待",
-        "期待",
-        "接待",
-        "待機"
-      ],
+      "options": ["招待", "期待", "接待", "待機"],
       "explain_tr": "結婚式に招待される: düğüne davet edilmek."
     },
     {
@@ -177,12 +122,7 @@
       "reading": "ごご",
       "meaning_tr": "öğleden sonra",
       "sentence": "式は土曜日の（　　）二時からで、駅から会場までは徒歩十分ぐらいだそうだ。",
-      "options": [
-        "午後",
-        "最後",
-        "前後",
-        "直後"
-      ],
+      "options": ["午後", "最後", "前後", "直後"],
       "explain_tr": "土曜日の午後二時: saat belirtir."
     },
     {
@@ -192,12 +132,7 @@
       "reading": "やくにたつ",
       "meaning_tr": "işe yaramak",
       "sentence": "私にとっては、いつも（　　）アドバイスをくれる大切な先輩だ。",
-      "options": [
-        "役に立つ",
-        "往復する",
-        "復習する",
-        "招待する"
-      ],
+      "options": ["役に立つ", "往復する", "復習する", "招待する"],
       "explain_tr": "役に立つアドバイス: faydalı tavsiye."
     },
     {
@@ -207,12 +142,7 @@
       "reading": "おうふく",
       "meaning_tr": "gidiş dönüş",
       "sentence": "家から会場までは（　　）で三時間かかるので、電車の中で原稿を復習するつもりだ。",
-      "options": [
-        "往復",
-        "復習",
-        "回復",
-        "反復"
-      ],
+      "options": ["往復", "復習", "回復", "反復"],
       "explain_tr": "往復で三時間: gidiş-dönüş üç saat."
     },
     {
@@ -222,12 +152,7 @@
       "reading": "えた",
       "meaning_tr": "kazandı, edindi",
       "sentence": "この経験から、私は多くのことを（　　）と思う。",
-      "options": [
-        "得た",
-        "待った",
-        "招いた",
-        "従った"
-      ],
+      "options": ["得た", "待った", "招いた", "従った"],
       "explain_tr": "経験から多くのことを得る: deneyimden çok şey edinmek."
     }
   ],

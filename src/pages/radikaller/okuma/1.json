@@ -12,12 +12,7 @@
       "reading": "かいがい",
       "meaning_tr": "yurt dışı",
       "sentence": "去年の夏、初めて[[海外]]へ旅行しました。",
-      "options": [
-        "かいがい",
-        "かいそと",
-        "うみがい",
-        "かいかい"
-      ],
+      "options": ["かいがい", "かいそと", "うみがい", "かいかい"],
       "explain_tr": "海 カイ + 外 ガイ; ゛ olan ガイ'ye dikkat."
     },
     {
@@ -27,12 +22,7 @@
       "reading": "くうこう",
       "meaning_tr": "havalimanı",
       "sentence": "[[空港]]に着いたとき、気温が三十五度もあって驚きました。",
-      "options": [
-        "くうこう",
-        "くうこ",
-        "そらこう",
-        "くこう"
-      ],
+      "options": ["くうこう", "くうこ", "そらこう", "くこう"],
       "explain_tr": "空 クウ + 港 コウ; iki uzun ünlü var."
     },
     {
@@ -42,12 +32,7 @@
       "reading": "きおん",
       "meaning_tr": "hava sıcaklığı",
       "sentence": "空港に着いたとき、[[気温]]が三十五度もあって驚きました。",
-      "options": [
-        "きおん",
-        "きいおん",
-        "きうん",
-        "けおん"
-      ],
+      "options": ["きおん", "きいおん", "きうん", "けおん"],
       "explain_tr": "気 キ + 温 オン; 'kii' diye uzatılmaz."
     },
     {
@@ -57,12 +42,7 @@
       "reading": "かいがん",
       "meaning_tr": "sahil",
       "sentence": "ホテルは[[海岸]]の近くにあり、毎朝水泳を楽しみました。",
-      "options": [
-        "かいがん",
-        "かいかん",
-        "うみぎし",
-        "かいがい"
-      ],
+      "options": ["かいがん", "かいかん", "うみぎし", "かいがい"],
       "explain_tr": "海 カイ + 岸 ガン; 海外 (かいがい) ile karıştırma."
     },
     {
@@ -72,12 +52,7 @@
       "reading": "すいえい",
       "meaning_tr": "yüzme",
       "sentence": "ホテルは海岸の近くにあり、毎朝[[水泳]]を楽しみました。",
-      "options": [
-        "すいえい",
-        "すいえ",
-        "みずえい",
-        "すいよう"
-      ],
+      "options": ["すいえい", "すいえ", "みずえい", "すいよう"],
       "explain_tr": "水 スイ + 泳 エイ (on okunuş)."
     },
     {
@@ -87,12 +62,7 @@
       "reading": "しんや",
       "meaning_tr": "gece yarısı",
       "sentence": "でも、[[しんや]]まで騒ぐ人がいて、少し不満もありました。",
-      "options": [
-        "深夜",
-        "探夜",
-        "深液",
-        "森夜"
-      ],
+      "options": ["深夜", "探夜", "深液", "森夜"],
       "explain_tr": "深 (derin) + 夜; 探 (aramak) benzer görünür."
     },
     {
@@ -102,12 +72,7 @@
       "reading": "ふまん",
       "meaning_tr": "memnuniyetsizlik",
       "sentence": "でも、深夜まで騒ぐ人がいて、少し[[ふまん]]もありました。",
-      "options": [
-        "不満",
-        "不漫",
-        "不万",
-        "府満"
-      ],
+      "options": ["不満", "不漫", "不万", "府満"],
       "explain_tr": "満 (dolu) memnuniyet anlamı taşır; 漫 farklı."
     },
     {
@@ -117,12 +82,7 @@
       "reading": "せんたく",
       "meaning_tr": "çamaşır yıkama",
       "sentence": "服が汚れたので、ホテルで[[せんたく]]をしましたが、洗剤は自分で買う必要がありました。",
-      "options": [
-        "洗濯",
-        "洗択",
-        "先濯",
-        "選択"
-      ],
+      "options": ["洗濯", "洗択", "先濯", "選択"],
       "explain_tr": "選択 de せんたく okunur ama 'seçim' demektir."
     },
     {
@@ -132,12 +92,7 @@
       "reading": "せんざい",
       "meaning_tr": "deterjan",
       "sentence": "服が汚れたので、ホテルで洗濯をしましたが、[[せんざい]]は自分で買う必要がありました。",
-      "options": [
-        "洗剤",
-        "洗済",
-        "先剤",
-        "洗材"
-      ],
+      "options": ["洗剤", "洗済", "先剤", "洗材"],
       "explain_tr": "剤 = ilaç/madde; 済 ve 材 aynı okunuşa yakın tuzaklar."
     },
     {
@@ -147,12 +102,7 @@
       "reading": "せいかつ",
       "meaning_tr": "yaşam",
       "sentence": "現地の[[せいかつ]]を見て、トラブルを解決する方法が日本とは違うことに気づきました。",
-      "options": [
-        "生活",
-        "生括",
-        "性活",
-        "生話"
-      ],
+      "options": ["生活", "生括", "性活", "生話"],
       "explain_tr": "活 (氵) canlılık; 括 (扌) bağlamak."
     },
     {
@@ -162,12 +112,7 @@
       "reading": "ほうほう",
       "meaning_tr": "yöntem",
       "sentence": "現地の生活を見て、トラブルを解決する（　　）が日本とは違うことに気づきました。",
-      "options": [
-        "方法",
-        "方角",
-        "寸法",
-        "文法"
-      ],
+      "options": ["方法", "方角", "寸法", "文法"],
       "explain_tr": "'Sorunu çözme yöntemi' → 方法."
     },
     {
@@ -177,12 +122,7 @@
       "reading": "かいけつ",
       "meaning_tr": "çözüm",
       "sentence": "現地の生活を見て、トラブルを（　　）する方法が日本とは違うことに気づきました。",
-      "options": [
-        "解決",
-        "決定",
-        "決心",
-        "解説"
-      ],
+      "options": ["解決", "決定", "決心", "解説"],
       "explain_tr": "トラブルを解決する: sorunu çözmek."
     },
     {
@@ -192,12 +132,7 @@
       "reading": "まんいん",
       "meaning_tr": "tıklım tıklım",
       "sentence": "帰りの飛行機は（　　）でしたが、旅行には十分満足しています。",
-      "options": [
-        "満員",
-        "満足",
-        "満点",
-        "不満"
-      ],
+      "options": ["満員", "満足", "満点", "不満"],
       "explain_tr": "Uçak/tren insanla dolu → 満員."
     },
     {
@@ -207,12 +142,7 @@
       "reading": "まんぞく",
       "meaning_tr": "memnuniyet",
       "sentence": "帰りの飛行機は満員でしたが、旅行には十分（　　）しています。",
-      "options": [
-        "満足",
-        "満員",
-        "満点",
-        "充満"
-      ],
+      "options": ["満足", "満員", "満点", "充満"],
       "explain_tr": "～に満足する: -den memnun olmak."
     },
     {
@@ -222,12 +152,7 @@
       "reading": "かつどう",
       "meaning_tr": "faaliyet",
       "sentence": "次はボランティア（　　）に参加するために、また行きたいと思っています。",
-      "options": [
-        "活動",
-        "活用",
-        "生活",
-        "活躍"
-      ],
+      "options": ["活動", "活用", "生活", "活躍"],
       "explain_tr": "ボランティア活動 kalıplaşmış ifade."
     }
   ],

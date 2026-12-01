@@ -17,6 +17,8 @@ export interface ExamQuestion {
   a: number
   /** Why — in Turkish; the traps too. */
   why: string
+  /** Per option, aligned with `opts`: why each wrong one is wrong (the correct one's entry is ignored). */
+  whyNot?: string[]
   /** Listening: where this question starts in the MP3, in seconds. */
   start?: number
 }

@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { Check, Headphones, Target } from 'lucide-vue-next'
+import { Check, Headphones, Target, X } from 'lucide-vue-next'
 import { BaseButton, BaseCard, SegmentedControl } from 'rei-kit'
 
 import JlptExam from '@/components/JlptExam.vue'
 import JpText from '@/components/JpText.vue'
-import MasteryQuiz, { type Question } from '@/components/MasteryQuiz.vue'
 import PagerNav from '@/components/PagerNav.vue'
 import RevealText from '@/components/RevealText.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
@@ -42,10 +41,15 @@ const PARTS = ['文字・語彙', '文法', '読解', '聴解'] as const
 type Part = (typeof PARTS)[number]
 const PART_TR: Record<Part, string> = { '文字・語彙': 'Kelime', 文法: 'Gramer', 読解: 'Okuma', 聴解: 'Dinleme' }
 
+/** Papers by year, newest first; inside a year July comes before December. */
+const MONTH_TR: Record<string, string> = { '07': 'Temmuz', '12': 'Aralık' }
+const years = [...new Set(exams.map((e) => e.id.slice(0, 4)))]
+const year = ref<string | null>(null)
+const examsOf = (y: string) => exams.filter((e) => e.id.startsWith(y)).sort((a, b) => a.id.localeCompare(b.id))
 const exam = ref<Exam | null>(null)
 const part = ref<Part>('文字・語彙')
 const section = ref<ExamSection | null>(null)
-const mode = ref<'learn' | 'test' | 'exam'>('learn')
+const mode = ref<'learn' | 'test'>('learn')
 const page = ref(0)
 /** Picks per question number, per section: `${section.id}:${no}`. */
 const picks = ref<Record<string, number>>({})
@@ -76,11 +80,10 @@ watch(page, toTop)
 
 const sections = computed(() => exam.value?.sections.filter((s) => s.part === part.value) ?? [])
 const partTabs = PARTS.map((p) => ({ value: p, label: PART_TR[p] }))
-const modeTabs = computed(() => [
+const modeTabs = [
   { value: 'learn' as const, label: 'Öğren' },
-  ...(testable.value ? [{ value: 'test' as const, label: 'Test' }] : []),
-  { value: 'exam' as const, label: 'Sınav' },
-])
+  { value: 'test' as const, label: 'Test' },
+]
 /**
  * A rough time for a sitting: about the real paper's pace per question.
  * Listening has none — the recording sets the pace.
@@ -112,13 +115,23 @@ const groupSolved = computed(() => {
   const pg = pages.value[page.value]
   return !!pg && pg.items.every(solved)
 })
-/** The engine drills single questions; reading and listening need their text, so they stay in learn mode. */
-const testable = computed(() => !!section.value && section.value.groups.every((g) => !g.passage && !g.script))
 const show = (s: string) => (groupSolved.value ? s : s.replace(/\[\[|\]\]/g, ''))
-const sectionScore = (s: ExamSection) => {
-  const items = s.groups.flatMap((g) => g.items)
-  return `${items.filter((q) => picks.value[`${s.id}:${q.no}`] === q.a).length}/${items.length}`
+const itemsOf = (s: ExamSection) => s.groups.flatMap((g) => g.items)
+const learnScore = (s: ExamSection) => {
+  const items = itemsOf(s)
+  return `${items.filter((q) => picks.value[`${s.id}:${q.no}`] !== undefined || shown.value[`${s.id}:${q.no}`]).length}/${items.length}`
 }
+/** The section's last submitted test (JlptExam's saved sitting), as "correct/total", or null. */
+type Sitting = { submitted?: boolean; answers?: Record<string, number> }
+function testScore(examId: string, s: ExamSection): string | null {
+  const v = read<Sitting>(`nihongo-exam:${examId}:${s.id}`)
+  if (!v?.submitted || !v.answers) return null
+  const items = itemsOf(s)
+  return `${items.filter((q) => v.answers![`${s.id}:${q.no}`] === q.a).length}/${items.length}`
+}
+const testsDone = (e: Exam) => e.sections.filter((s) => testScore(e.id, s) !== null).length
+/** Bumped on the way back to a list, so saved scores are read again. */
+const seen = ref(0)
 
 /** The section's player; each conversation and question can jump it to where it starts. */
 const player = ref<HTMLAudioElement | null>(null)
@@ -130,17 +143,11 @@ function playFrom(t: number) {
 }
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
 
-/* Test mode: the section's questions through the shared engine. */
-const testItems = computed(() => section.value?.groups.flatMap((g) => g.items) ?? [])
-const testPool = computed(() => testItems.value.map((_, i) => i))
-function build(i: number): Question {
-  const q = testItems.value[i]!
-  return { kind: `${section.value!.title} · ${q.no}`, prompt: q.q, options: q.opts, answer: q.a, explain: q.why }
-}
 /** Back to the exam's section list. */
 function closeSection() {
   section.value = null
   mode.value = 'learn'
+  seen.value++
 }
 </script>
 
@@ -156,16 +163,34 @@ function closeSection() {
       </p>
     </BaseCard>
 
-    <!-- Exam list -->
-    <template v-else-if="!exam">
+    <!-- Years -->
+    <template v-else-if="!year">
       <section class="py-6 text-center">
         <p class="font-jp text-primary text-6xl leading-none" aria-hidden="true">過去問</p>
-        <p class="text-ink-soft mt-3">Çıkmış N3 sınavları · her soru çözümüyle · dinleme sesli</p>
+        <p class="text-ink-soft mt-3">Çıkmış N3 sınavları · önce yılı, sonra Temmuz ya da Aralık'ı seç</p>
       </section>
+      <div class="grid grid-cols-2 gap-3">
+        <BaseCard v-for="y in years" :key="y" interactive as="button" class="text-center" @click="year = y">
+          <p class="text-2xl font-bold">{{ y }}</p>
+          <p :key="seen" class="text-ink-soft text-sm">
+            {{
+              examsOf(y)
+                .map((e) => MONTH_TR[e.id.slice(5)] ?? e.id.slice(5))
+                .join(' · ')
+            }}
+          </p>
+        </BaseCard>
+      </div>
+    </template>
+
+    <!-- Months of a year -->
+    <template v-else-if="!exam">
+      <StudyHeader :title="`${year} · N3`" sub="Temmuz mu Aralık mı?" @back="year = null" />
       <div class="grid gap-3">
-        <BaseCard v-for="e in exams" :key="e.id" interactive as="button" class="text-start" @click="exam = e">
-          <p class="jp text-lg font-bold">{{ e.title }}</p>
-          <p class="text-ink-soft text-sm">
+        <BaseCard v-for="e in examsOf(year)" :key="e.id" interactive as="button" class="text-start" @click="exam = e">
+          <p class="text-lg font-bold">{{ MONTH_TR[e.id.slice(5)] ?? e.title }}</p>
+          <p :key="seen" class="text-ink-soft text-sm">
+            {{ testsDone(e) }}/{{ e.sections.length }} test bitti ·
             {{ e.sections.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0) }} soru ·
             <template v-if="audioOf(e)"
               ><Headphones
@@ -180,7 +205,7 @@ function closeSection() {
 
     <!-- One exam: parts and their sections -->
     <template v-else-if="!section">
-      <StudyHeader :title="exam.title" sub="Bir bölüm seç" @back="exam = null" />
+      <StudyHeader :title="exam.title" sub="Bir bölüm seç" @back="((exam = null), seen++)" />
       <SegmentedControl v-model="part" :options="partTabs" class="mb-4" />
       <BaseCard v-if="part === '聴解' && audioOf(exam)" class="mb-4">
         <p class="mb-2 text-sm font-semibold">
@@ -194,8 +219,11 @@ function closeSection() {
       <div class="grid gap-3">
         <BaseCard v-for="s in sections" :key="s.id" interactive as="button" class="text-start" @click="section = s">
           <p class="jp font-bold">{{ s.title }}</p>
-          <p class="text-ink-soft text-sm">
-            {{ s.groups.reduce((m, g) => m + g.items.length, 0) }} soru · doğru {{ sectionScore(s) }}
+          <p :key="seen" class="text-ink-soft text-sm">
+            {{ itemsOf(s).length }} soru · öğrenilen {{ learnScore(s) }} ·
+            <span :class="testScore(exam.id, s) ? 'text-positive font-semibold' : ''">{{
+              testScore(exam.id, s) ? `test ${testScore(exam.id, s)}` : 'test yok'
+            }}</span>
           </p>
         </BaseCard>
       </div>
@@ -206,14 +234,14 @@ function closeSection() {
       <StudyHeader v-model="mode" :title="section.title" :sub="exam.title" :tabs="modeTabs" @back="closeSection" />
 
       <JlptExam
-        v-if="mode === 'exam'"
+        v-if="mode === 'test'"
         :key="`${exam.id}:${section.id}`"
         :exam-id="exam.id"
         :section="section"
         :audio="audioOf(exam)"
         :minutes="examMinutes"
       />
-      <template v-else-if="mode === 'learn' || !testable">
+      <template v-else>
         <BaseCard v-if="page === 0" class="mb-4">
           <p class="mb-1 text-sm font-semibold">
             <Target class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Bu soru
@@ -318,20 +346,19 @@ function closeSection() {
                 ><template v-else>Doğrusu {{ q.a + 1 }}</template>
               </p>
               <p v-html="notation(q.why)" />
+              <ul v-if="q.whyNot" class="mt-2 grid gap-1">
+                <li v-for="(w, wi) in q.whyNot" v-show="wi !== q.a && w" :key="wi" class="flex gap-1.5">
+                  <X class="text-negative mt-1 size-4 shrink-0" aria-hidden="true" /><span
+                    ><b class="jp">{{ wi + 1 }}. <span v-html="notation(q.opts[wi] ?? '')" /></b> —
+                    <span v-html="notation(w)"
+                  /></span>
+                </li>
+              </ul>
             </div>
           </BaseCard>
         </div>
         <PagerNav v-if="pages.length > 1" v-model="page" :count="pages.length" />
       </template>
-
-      <MasteryQuiz
-        v-else
-        :key="section.id"
-        :pool="testPool"
-        :build="build"
-        :storage-key="`past-n3:${exam.id}:${section.id}`"
-        :label="(i: number) => `${testItems[i]!.no}. ${testItems[i]!.q}`"
-      />
     </template>
   </SiteLayout>
 </template>

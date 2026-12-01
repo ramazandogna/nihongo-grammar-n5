@@ -7,7 +7,13 @@ import { ref, watch } from 'vue'
  * The press plays only on the change, never on mount; reduced motion just
  * swaps the look.
  */
-const { checked, disabled = false, glyph = '済', size = 'md', layout = 'row' } = defineProps<{
+const {
+  checked,
+  disabled = false,
+  glyph = '済',
+  size = 'md',
+  layout = 'row',
+} = defineProps<{
   checked: boolean
   label: string
   /** A short line under/next to the label, e.g. "3/11 kanji" while locked. */
@@ -50,8 +56,17 @@ function toggle() {
     ]"
     @click="toggle"
   >
-    <span class="stamp-seal jp relative grid shrink-0 place-items-center rounded-full" :class="size === 'sm' ? 'size-8 text-sm' : 'size-10 text-lg'" aria-hidden="true">
-      <span v-if="checked" class="stamp-ink grid size-full place-items-center rounded-full font-bold" :class="pressed ? 'stamp-press' : ''">{{ glyph }}</span>
+    <span
+      class="stamp-seal jp relative grid shrink-0 place-items-center rounded-full"
+      :class="size === 'sm' ? 'size-8 text-sm' : 'size-10 text-lg'"
+      aria-hidden="true"
+    >
+      <span
+        v-if="checked"
+        class="stamp-ink grid size-full place-items-center rounded-full font-bold"
+        :class="pressed ? 'stamp-press' : ''"
+        >{{ glyph }}</span
+      >
     </span>
     <span class="text-center">
       <span class="block">{{ label }}</span>
