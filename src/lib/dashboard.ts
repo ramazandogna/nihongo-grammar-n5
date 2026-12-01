@@ -1,3 +1,4 @@
+import { toDateKey } from 'rei-kit'
 import { GROUPS, PAGES, type Group, type SitePage } from '@/site'
 import { isAttempt, isSavedRun, runProgress, type Attempt, type Miss } from './quiz-store'
 
@@ -63,6 +64,8 @@ const day = (iso: string) => {
 export interface Summary {
   resume: { key: string; place: Place; percent: number; at: string } | null
   streakDays: number
+  /** Activity per local day (rei-kit date key → count of saved answers/runs/sittings). */
+  activity: Record<string, number>
   accuracy: number | null
   finished: number
   answers: number
@@ -72,9 +75,26 @@ export interface Summary {
 
 export function summarize(s: Store | null, now = new Date()): Summary {
   const groups = Object.fromEntries(GROUPS.map((g) => [g.id, { finished: 0, last: null }])) as Summary['groups']
-  const empty: Summary = { resume: null, streakDays: 0, accuracy: null, finished: 0, answers: 0, groups, weak: [] }
+  const empty: Summary = {
+    resume: null,
+    streakDays: 0,
+    activity: {},
+    accuracy: null,
+    finished: 0,
+    answers: 0,
+    groups,
+    weak: [],
+  }
   if (!s) return empty
   const days = new Set<string>()
+  const activity: Record<string, number> = {}
+  const mark = (at: string, n = 1) => {
+    const t = Date.parse(at)
+    if (!Number.isFinite(t)) return
+    days.add(day(at))
+    const k = toDateKey(new Date(t))
+    activity[k] = (activity[k] ?? 0) + n
+  }
 
   let resume: Summary['resume'] = null
   for (const k of all(s, 'nihongo-run:')) {
@@ -83,7 +103,7 @@ export function summarize(s: Store | null, now = new Date()): Summary {
     const key = k.slice('nihongo-run:'.length)
     const place = placeOf(key)
     const at = run.at ?? ''
-    if (at) days.add(day(at))
+    if (at) mark(at)
     if (place && (!resume || at > resume.at)) resume = { key, place, percent: runProgress(run), at }
   }
 
@@ -100,7 +120,7 @@ export function summarize(s: Store | null, now = new Date()): Summary {
       finished++
       tries += a.tries
       wrong += a.wrong
-      days.add(day(a.at))
+      mark(a.at, Math.max(1, a.tries))
       if (place) {
         const g = groups[place.page.group ?? 'grammar']
         g.finished++
@@ -113,6 +133,12 @@ export function summarize(s: Store | null, now = new Date()): Summary {
         misses.set(id, cur)
       }
     }
+  }
+
+  // JLPT sittings count as a study day too.
+  for (const k of all(s, 'nihongo-exam:')) {
+    const e = json(s, k) as { startedAt?: unknown; answers?: Record<string, unknown> } | null
+    if (typeof e?.startedAt === 'string') mark(e.startedAt, Math.max(1, Object.keys(e.answers ?? {}).length))
   }
 
   // Days in a row, ending today (or yesterday, so the streak survives until tonight).
@@ -131,6 +157,7 @@ export function summarize(s: Store | null, now = new Date()): Summary {
   return {
     resume,
     streakDays,
+    activity,
     accuracy: tries ? Math.round(((tries - wrong) / tries) * 100) : null,
     finished,
     answers: tries,
