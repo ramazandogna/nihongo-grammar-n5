@@ -1,0 +1,270 @@
+import type { ExamSection, ScriptLine } from '@/pages/past-n3/types'
+
+/** JLPT N3, Aralık 2022 — 聴解. Answers from the official answer table, checked against the script. */
+const L = (who: string, jp: string, tr: string): ScriptLine => ({ who, jp, tr })
+
+export const CHOUKAI: ExamSection[] = [
+  {
+    id: 'c1',
+    part: '聴解',
+    title: '問題1 · 課題理解',
+    how: 'Soru önce okunur: KİM, ŞİMDİ / İLK ne yapacak? Konuşmada birçok iş geçer; şunları ele: zaten yapılmış (もう〜てある), başkası yapacak (川野さんが買ってくれる), sonra yapılacak (〜たら, あとで), gerek yok (それは他の人に頼む). “まず”, “その前に”, “今から” duyduğun iş genelde cevaptır.',
+    groups: [
+      {
+        title: '1番 · {遊園地|ゆうえんち}のチケット',
+        script: [
+          L('', '男の学生と女の学生が話しています。女の学生は何をしなければなりませんか。', 'Bir erkek öğrenci ile bir kız öğrenci konuşuyor. Kız öğrenci ne yapmalı?'),
+          L('男', '{佐藤|さとう}さん。来週みんなで行く遊園地のチケットってまだ買ってないよね？', 'Satō, gelecek hafta hep beraber gideceğimiz lunaparkın biletini daha almadın, değil mi?'),
+          L('女', 'うん、まだだよ。{当日|とうじつ}、みんな入口のチケット売り場で買うって言ってたよね？', 'Evet, daha değil. O gün herkes girişteki gişeden alacak demiştik ya?'),
+          L('男', 'うん。でも当日、朝はたぶん{込|こ}むし、先にインターネットで買っておいたほうがいいねって話になったんだ。[[一緒に行く{川野|かわの}さんがみんなの分も買ってくれるって]]。', 'Evet. Ama o sabah büyük ihtimalle kalabalık olur, önceden internetten almak daha iyi diye konuştuk. Bizimle gelen Kawano herkesinkini alacakmış.'),
+          L('女', 'そうなんだ。', 'Öyle mi.'),
+          L('男', '[[チケット代は川野さんが払っておいてくれるから直接{渡|わた}してくれる？]]', 'Bilet parasını Kawano ödeyecek, ona doğrudan verir misin?'),
+          L('女', '[[うん、わかった]]。', 'Tamam, anladım.'),
+          L('男', '川野さん、遊園地のチケットを安く買える{割引券|わりびきけん}をもらったんだって。何人でも使えるらしいよ。', 'Kawano lunapark biletini ucuza alabileceği bir indirim kuponu almış. Kaç kişi olsa kullanılabiliyormuş.'),
+          L('女', 'そうなんだ。よかった。', 'Ne güzel.'),
+        ],
+        items: [{ no: 1, q: '女の学生は何をしなければなりませんか。', opts: ['チケット売り場にチケットを買いに行く', 'インターネットでチケットを買う', '川野さんにお金をわたす', 'わりびきけんをもらいに行く'], a: 2, why: 'Biletleri Kawano internetten alıp parasını ödeyecek; kızdan istenen: 直接渡してくれる？ → うん、わかった = Kawano’ya parayı vermek → 3.', whyNot: ['Gişeden alma planı iptal edildi; internetten önceden alınacak.', 'İnternetten Kawano alacak (みんなの分も買ってくれる), kız değil.', '', 'Kuponu Kawano zaten almış (もらったんだって).'] }],
+      },
+      {
+        title: '2番 · {奨学金|しょうがくきん}の{書類|しょるい}',
+        script: [
+          L('', '大学で男の{留学生|りゅうがくせい}と女の先生が話しています。男の留学生はこの後まず、何をしなければなりませんか。', 'Üniversitede erkek yabancı öğrenci ile kadın öğretmen konuşuyor. Öğrenci bundan sonra önce ne yapmalı?'),
+          L('男', '先生、すみません。私、奨学金の{申請|しんせい}をしたいと思っていて準備してるんです。申請の{理由|りゆう}を書く書類があって、書いてみたんですけど、日本語がちょっと{心配|しんぱい}なので見ていただけないでしょうか。', 'Hocam, affedersiniz. Burs başvurusu yapmak istiyorum, hazırlanıyorum. Başvuru sebebini yazdığım bir belge var, yazdım ama Japoncamdan biraz endişeliyim, bakabilir misiniz?'),
+          L('女', 'いいですよ。今、見ましょうか？', 'Olur. Şimdi bakayım mı?'),
+          L('男', 'あ、パソコンで書いたんですが、まずお願いをしてからと思っていたので[[{印刷|いんさつ}してきてないんです]]。', 'Ah, bilgisayarda yazdım ama önce sizden rica edeyim diye çıktısını almadım.'),
+          L('女', 'そう。[[じゃ、あとでメールで送ってください]]。チェックして{返信|へんしん}しますね。', 'Öyle mi. O zaman sonra e-postayla gönderin. Kontrol edip cevap yazarım.'),
+          L('男', 'ありがとうございます。よろしくお願いします。', 'Teşekkürler. Rica ederim.'),
+          L('女', 'それを見て、もし聞きたいことがあったらまた連絡をください。直接質問に答えますから会う時間を決めましょう。', 'Ona baktıktan sonra sormak istediğin bir şey olursa yine yaz. Sorularını yüz yüze cevaplarım, o zaman buluşma saati belirleriz.'),
+          L('男', 'わかりました。', 'Anladım.'),
+        ],
+        items: [{ no: 2, q: '男の留学生はこの後まず、何をしなければなりませんか。', opts: ['しょるいをいんさつする', '先生にメールでしょるいを送る', '先生のメールにへんしんする', '先生に会いに行く時間を決める'], a: 1, why: 'Öğretmen: あとでメールで送ってください → önce belgeyi e-postayla göndermek → 2. Diğerleri sonraki adımlar.', whyNot: ['Çıktı istenmiyor; öğretmen e-posta istedi.', '', 'Cevabı (返信) öğretmen yazacak; öğrenci sonra, sorusu olursa yazar.', 'Buluşma, ancak öğretmenin kontrolünden sonra soru olursa ayarlanacak.'] }],
+      },
+      {
+        title: '3番 · ケーキ屋のクッキー',
+        script: [
+          L('', 'ケーキ屋で男の{店長|てんちょう}とアルバイトの女の人が話しています。女の人はいつもの仕事の他に今日、何をしなければなりませんか。', 'Pastanede erkek müdür ile yarı zamanlı çalışan kadın konuşuyor. Kadın bugün her zamanki işinin dışında ne yapmalı?'),
+          L('男', '{山下|やました}さん。今日、いつもの仕事以外にお願いしたいことがあるんだけど、お客さんから{結婚式|けっこんしき}のお{祝|いわ}いで{招待客|しょうたいきゃく}に配るお{菓子|かし}の予約が入っているんだ。クッキーを箱に入れて50箱準備するの手伝ってもらえる？', 'Yamashita, bugün her zamanki işin dışında bir ricam var. Bir müşteri düğün davetlilerine dağıtmak için kurabiye siparişi verdi. Kurabiyeleri kutulara koyup 50 kutu hazırlamaya yardım eder misin?'),
+          L('女', 'はい。', 'Tabii.'),
+          L('男', 'クッキーはもうできてるから[[それを箱に{詰|つ}めてもらいたいんだ]]。見本があるからそれを見て詰めていって。あ、その前に[[箱をまず{組|く}み立ててから]]詰めてくれる？', 'Kurabiyeler hazır, onları kutulara yerleştirmeni istiyorum. Örnek var, ona bakarak yerleştir. Ah, ondan önce kutuları kurup sonra doldurur musun?'),
+          L('女', 'わかりました。その後、箱を{包|つつ}みますか？私、{自信|じしん}がないんですけど……', 'Anladım. Sonra kutuları paketleyecek miyim? Kendime pek güvenmiyorum ama…'),
+          L('男', 'あぁ、[[それは他の人に頼むよ]]。リボンはできる？', 'Ah, onu başkasına veririm. Kurdele bağlayabilir misin?'),
+          L('女', 'やったことないんですが……', 'Hiç yapmadım ama…'),
+          L('男', 'あぁ、そうか。わかった。[[また今度教えるよ]]。', 'Öyle mi, anladım. Bir dahaki sefere öğretirim.'),
+          L('女', 'お願いします。', 'Lütfen.'),
+        ],
+        items: [{ no: 3, q: '女の人はいつもの仕事の他に今日、何をしなければなりませんか。（ア 箱を組み立てる　イ クッキーを箱に詰める　ウ 箱を包む　エ リボンをかける）', opts: ['アイ', 'アエ', 'イウ', 'ウエ'], a: 0, why: 'Kutuyu kurmak (組み立てる = ア) + kurabiyeyi kutuya yerleştirmek (詰める = イ) ✓. Paketleme başkasına (他の人に頼む), kurdeleyi “bir dahakine öğretirim” → bugün değil → アイ.', whyNot: ['', 'Kurdele (エ) bugün yapılmıyor: また今度教える.', 'Paketleme (ウ) başkasına verildi.', 'Hem paketleme hem kurdele bugün kadının işi değil.'] }],
+      },
+      {
+        title: '4番 · セミナー室を借りる',
+        script: [
+          L('', '{市民|しみん}センターで女の人が{受付|うけつけ}の男の人と話しています。女の人はこの後まず、何をしなければなりませんか。', 'Halk merkezinde bir kadın danışmadaki adamla konuşuyor. Kadın bundan sonra önce ne yapmalı?'),
+          L('女', 'あの、来月、こちらのセミナー室を借りて10名のダンスのグループで練習したいんですけど、{申込用紙|もうしこみようし}書いてきました。', 'Şey, gelecek ay buradaki seminer odasını kiralayıp 10 kişilik dans grubumuzla prova yapmak istiyoruz, başvuru formunu doldurup getirdim.'),
+          L('男', 'はい。あ、[[{代表者|だいひょうしゃ}のお名前がないですね]]。', 'Tamam. Ah, temsilcinin adı yok.'),
+          L('女', 'あ、すみません。[[はい、書きました]]。', 'Ah, pardon. Buyurun, yazdım.'),
+          L('男', 'ありがとうございます。ご利用は初めてですか？', 'Teşekkürler. İlk kez mi kullanıyorsunuz?'),
+          L('女', 'はい。', 'Evet.'),
+          L('男', 'ではグループのメンバー{全員|ぜんいん}のお名前と{住所|じゅうしょ}のリストをいただく必要があるんですが、こちら、その用紙です。', 'O zaman grubun tüm üyelerinin ad ve adres listesini almamız gerekiyor; işte formu.'),
+          L('女', 'あ、そうなんですか。名前はわかるんですが、[[住所はみんなに聞かないと]]。', 'Öyle mi. İsimleri biliyorum ama adresleri herkese sormam lazım.'),
+          L('男', 'ではそうしていただけますか。[[リストを出していただきましたら]]、代表の方に利用の{注意点|ちゅういてん}と{使用料|しようりょう}についてご説明いたします。', 'O zaman öyle yapar mısınız? Listeyi verdikten sonra temsilciye kullanım kurallarını ve ücreti anlatacağız.'),
+          L('女', 'わかりました。また来ます。', 'Anladım. Yine gelirim.'),
+        ],
+        items: [{ no: 4, q: '女の人はこの後まず、何をしなければなりませんか。', opts: ['だいひょうしゃの名前を書く', 'メンバーぜんいんに住所を聞く', '利用の注意点をかくにんする', '使用料をはらう'], a: 1, why: 'Liste için adresler gerekiyor, kadın bilmiyor: 住所はみんなに聞かないと → önce üyelere adres sormak → 2.', whyNot: ['Temsilci adını konuşmada hemen yazdı (書きました); iş bitti.', '', 'Kurallar ancak liste verildikten SONRA anlatılacak.', 'Ücret de liste sonrası anlatılacak; henüz ödeme yok.'] }],
+      },
+      {
+        title: '5番 · 図書館で本を探す',
+        script: [
+          L('', '大学の図書館で男の学生と図書館の人が話しています。男の学生はこの後まず、何をしますか。', 'Üniversite kütüphanesinde erkek öğrenci ile kütüphane görevlisi konuşuyor. Öğrenci bundan sonra önce ne yapacak?'),
+          L('男', 'すみません。『二十世紀の文学』っていう本を探しているんですけど、ここにはないみたいで。調べたら、他の大学の図書館にはあるみたいなんですけど、ここで申請して送ってもらうことはできますか？', 'Affedersiniz. “20. Yüzyıl Edebiyatı” adlı kitabı arıyorum ama burada yok galiba. Baktım, başka bir üniversitenin kütüphanesinde varmış; buradan başvurup gönderilmesini sağlayabilir miyim?'),
+          L('女', 'はい、できますよ。必要なページがわかっていれば、そこだけコピーを送ってもらえる場合もあります。', 'Evet, olur. Gerekli sayfaları biliyorsanız sadece onların kopyası da gönderilebiliyor.'),
+          L('男', 'ああ、そうですか。全体を読みたいので本を借りたいですが、{届|とど}くまでにどのくらい時間がかかるんでしょうか。', 'Öyle mi. Tamamını okumak istediğim için kitabı ödünç almak istiyorum; gelmesi ne kadar sürer?'),
+          L('女', 'はっきり何日とは言えないんですが、1週間くらいかかることが多いですね。', 'Kesin gün söyleyemem ama çoğu zaman bir hafta kadar sürüyor.'),
+          L('男', '1週間もかかるんですね。', 'Bir hafta mı sürüyor.'),
+          L('女', 'あの、文学の本なら、もしかしたら[[{文学部|ぶんがくぶ}の{資料室|しりょうしつ}]]にあるかもしれません。こちらでは調べられないので[[行って聞いてみるのはどうですか？]]他の大学の図書館に申請する場合はまたこちらにきてください。', 'Şey, edebiyat kitabıysa belki edebiyat fakültesinin kaynak odasında vardır. Biz buradan bakamıyoruz, gidip sormaya ne dersiniz? Başka üniversiteye başvuracaksanız yine buraya gelin.'),
+          L('男', '[[わかりました。そうします]]。', 'Anladım. Öyle yaparım.'),
+        ],
+        items: [{ no: 5, q: '男の学生はこの後まず、何をしますか。', opts: ['ほかの大学のとしょかんに行く', '本のゆうそうをしんせいする', '本のコピーをしんせいする', 'ぶんがくぶのしりょうしつに行く'], a: 3, why: 'Görevli: 文学部の資料室に行って聞いてみるのはどう？ → そうします → önce edebiyat fakültesinin kaynak odasına gitmek → 4.', whyNot: ['Başka üniversiteye kendisi gitmiyor; posta yoluyla getirtme konuşuldu.', 'Postayla getirtme başvurusu ancak kaynak odasında yoksa yapılacak (またこちらにきてください).', 'Tamamını okumak istediği için kopya istemiyor.', ''] }],
+      },
+      {
+        title: '6番 · パーティーの準備',
+        script: [
+          L('', 'レストランで{店長|てんちょう}が{店員|てんいん}に話しています。店員はこれからまず、何をしますか。', 'Restoranda müdür çalışanlara konuşuyor. Çalışanlar şimdi önce ne yapacak?'),
+          L('女', '皆さん、今日は午後6時からパーティーの予約が入っていますので、今からテーブルの{位置|いち}を変えます。[[{椅子|いす}は使わないので全員で{倉庫|そうこ}に全部運んでください]]。[[その後]]、テーブルの{花瓶|かびん}を{片付|かたづ}けてから、テーブルを{壁|かべ}まで動かして{床|ゆか}を{掃除|そうじ}しましょう。掃除が終わったらテーブルは壁に{貼|は}った図を見て並べてください。では、始めてください。', 'Arkadaşlar, bugün akşam 6’dan itibaren parti rezervasyonu var, şimdi masaların yerini değiştireceğiz. Sandalyeleri kullanmayacağız, hep birlikte hepsini depoya taşıyın. Sonra masalardaki vazoları kaldırıp masaları duvara kadar itin ve yeri temizleyelim. Temizlik bitince masaları duvardaki şemaya bakarak dizin. Haydi başlayın.'),
+        ],
+        items: [{ no: 6, q: '店員はこれからまず、何をしますか。', opts: ['テーブルを動かす', 'いすを運ぶ', 'かびんをかたづける', 'ゆかをそうじする'], a: 1, why: 'Sıra: sandalyeleri depoya taşı → (その後) vazoları kaldır → masaları duvara it → yeri temizle → masaları diz. İlk iş = sandalyeleri taşımak → 2.', whyNot: ['Masaları itmek vazolardan sonra, üçüncü iş.', '', 'Vazolar “その後”, yani sandalyelerden sonra.', 'Temizlik masalar itildikten sonra.'] }],
+      },
+    ],
+  },
+  {
+    id: 'c2',
+    part: '聴解',
+    title: '問題2 · ポイント理解',
+    how: 'Soru (neden? ne? ne istiyor?) önce sorulur, sonra şıkları OKUMA süresi verilir — mutlaka oku. Konuşmada şıkların çoğu geçer ama bir “でも / ただ / いや / じゃないんだけど” ile düzeltilir. Asıl cevap düzeltmeden sonra gelir.',
+    groups: [
+      {
+        title: '1番 · スピーチの練習',
+        script: [
+          L('', '日本語学校で先生と男の留学生が話しています。先生は今回、男の留学生にどんなアドバイスをしていますか。', 'Japonca okulunda öğretmen ile erkek yabancı öğrenci konuşuyor. Öğretmen bu sefer öğrenciye ne tavsiye ediyor?'),
+          L('女', 'ジョンさん。スピーチ大会の練習、よかったですよ。前回、スピーチの紙を見ずに前を見て話すようにと言いましたが、今日はよくできていましたね。', 'John, konuşma yarışması provası iyiydi. Geçen sefer kâğıda bakmadan öne bakarak konuşmanı söylemiştim, bugün iyi yaptın.'),
+          L('男', 'ありがとうございます。', 'Teşekkür ederim.'),
+          L('女', '[[ただ、急いで話していて、少しわかりにくかったです。もうちょっとゆっくりのほうが聞きやすいですよ]]。', 'Yalnız hızlı konuşuyordun, biraz anlaşılmıyordu. Biraz daha yavaş olursa dinlemesi kolay olur.'),
+          L('男', '時間内に話し終わるか心配で……', 'Süre içinde bitirebilir miyim diye endişeliydim…'),
+          L('女', '練習して上手になりましたし、[[今の長さなら大丈夫ですよ]]。頑張ってください。', 'Prova yaparak geliştin, şimdiki uzunlukla sorun yok. Başarılar.'),
+          L('男', 'わかりました。ありがとうございます。', 'Anladım. Teşekkürler.'),
+        ],
+        items: [{ no: 7, q: '先生は今回、男の留学生にどんなアドバイスをしていますか。', opts: ['前を見て話す', 'もう少しゆっくり話す', '決められた時間内に話し終える', 'スピーチをみじかくする'], a: 1, why: '“ただ” sonrası asıl tavsiye: もうちょっとゆっくりのほうが聞きやすい → 2. 今回 (bu sefer) kelimesine dikkat.', whyNot: ['Öne bakarak konuşma GEÇEN seferin tavsiyesiydi; bugün iyi yapmış.', '', 'Süre endişesi öğrencinin; öğretmen “sorun yok” diyor.', '今の長さなら大丈夫 = bu uzunluk iyi; kısaltma istenmiyor.'] }],
+      },
+      {
+        title: '2番 · さくら{動物園|どうぶつえん}',
+        script: [
+          L('', '女の人と男の人が話しています。女の人はこの動物園の良いところは何だと言っていますか。', 'Bir kadın ile bir adam konuşuyor. Kadın bu hayvanat bahçesinin iyi yanının ne olduğunu söylüyor?'),
+          L('女', '先月できたさくら動物園、私、昨日家族で行ってきたんだ。', 'Geçen ay açılan Sakura Hayvanat Bahçesi’ne dün ailecek gittik.'),
+          L('男', '広くてきれいなんだってね。楽しかった？', 'Geniş ve temizmiş diyorlar. Eğlendiniz mi?'),
+          L('女', 'うん。[[{小型|こがた}の動物と自由に遊べるところがあって、近くで見られたり{触|さわ}れたり、すごくよかったよ]]。', 'Evet. Küçük hayvanlarla serbestçe oynayabileceğin bir yer var, yakından görüp dokunabiliyorsun, çok güzeldi.'),
+          L('男', 'そう。楽しめてよかったね。', 'Keyif almanıza sevindim.'),
+          L('女', '3歳の息子も喜んでだけど、私も楽しんじゃった。[[{珍|めずら}しい動物がいるとかたくさんの{種類|しゅるい}の動物が見られるとかじゃないんだけどね]]。', '3 yaşındaki oğlum da sevindi ama ben de çok eğlendim. Nadir hayvanlar var ya da çok çeşit hayvan görülüyor değil ama.'),
+          L('男', 'そうなんだ。', 'Öyle mi.'),
+        ],
+        items: [{ no: 8, q: '女の人はこの動物園の良いところは何だと言っていますか。', opts: ['広くてきれいなところ', '動物とあそべる場所があるところ', 'めずらしい動物がいるところ', '動物のしゅるいが多いところ'], a: 1, why: 'Kadının övdüğü: 小型の動物と自由に遊べるところ — hayvanlarla oynanacak yer → 2.', whyNot: ['“Geniş ve temiz” adamın duyduğu söylenti; kadın bunu söylemiyor.', '', 'Kadın açıkça “nadir hayvan var değil” diyor (じゃないんだけど).', 'Çok çeşit hayvan olduğunu da reddediyor.'] }],
+      },
+      {
+        title: '3番 · テニスの練習',
+        script: [
+          L('', '大学でテニスクラブの女の学生と男の学生が話しています。男の学生は女の学生にどんなアドバイスをしていますか。', 'Üniversitede tenis kulübünden bir kız ve bir erkek öğrenci konuşuyor. Erkek öğrenci kıza ne tavsiye ediyor?'),
+          L('女', '{先輩|せんぱい}、今度初めて{試合|しあい}に出るので頑張らなくちゃと思って、クラブがない日も大学に来て毎日練習してるんです。でもうまくなってるように思えなくて……', 'Abi, bu sefer ilk kez maça çıkacağım, çalışmalıyım diye kulübün olmadığı günler de üniversiteye gelip her gün çalışıyorum. Ama geliştiğimi hissetmiyorum…'),
+          L('男', '試合、2ヶ月後だったよね？', 'Maç iki ay sonraydı, değil mi?'),
+          L('女', 'はい。[[基本の練習をもっと増やしたほうがいいでしょうか？]]', 'Evet. Temel alıştırmaları daha mı artırsam?'),
+          L('男', '[[練習の内容は今のままでいいと思うよ]]。ただ、休まずに毎日練習すると{疲|つか}れが{溜|た}まって練習の{効果|こうか}が出にくいよ。', 'Alıştırma içeriği şimdiki gibi kalsın bence. Yalnız hiç dinlenmeden her gün çalışırsan yorgunluk birikir, çalışmanın etkisi görülmez.'),
+          L('女', 'じゃ、[[1日の練習時間を短くしてみます]]。練習しない日があるのは不安なので。', 'O zaman günlük çalışma süresini kısaltayım. Çalışmadığım gün olunca huzursuz oluyorum.'),
+          L('男', '[[いや、週に1日はテニスのことを忘れてしっかり休まなきゃ]]。練習しすぎて{肘|ひじ}や{肩|かた}を悪くする人もいるからね。', 'Hayır, haftada bir gün tenisi unutup iyice dinlenmen lazım. Fazla çalışıp dirseğini, omzunu sakatlayanlar da var.'),
+          L('女', 'わかりました。ありがとうございます。', 'Anladım. Teşekkürler.'),
+        ],
+        items: [{ no: 9, q: '男の学生は女の学生にどんなアドバイスをしていますか。', opts: ['毎日練習する', 'きほんの練習をふやす', '1日の練習時間をへらす', '週1日は練習を休む'], a: 3, why: 'Kız “süreyi kısaltayım” deyince erkek “いや” ile düzeltiyor: 週に1日は…しっかり休まなきゃ → 4. いや’dan sonrası asıl tavsiye.', whyNot: ['Her gün çalışmak zaten kızın yaptığı ve sorun olan şey.', 'Erkek: içerik şimdiki gibi kalsın; artırmaya gerek yok.', 'Kızın önerisi; erkek いや ile reddediyor.', ''] }],
+      },
+      {
+        title: '4番 · 船の{予約|よやく}',
+        script: [
+          L('', '電話の{自動|じどう}受付で船の予約をした後、{案内|あんない}を聞いています。予約した船が{出発|しゅっぱつ}するかどうか、いつ発表されますか。', 'Telefonun otomatik hattında gemi rezervasyonu yaptıktan sonra bilgilendirmeyi dinliyorsunuz. Rezerve edilen geminin kalkıp kalkmayacağı ne zaman açıklanır?'),
+          L('女', '{南大島|みなみおおしま}行きの船のご予約、ありがとうございます。船は天気や{波|なみ}の{状態|じょうたい}により、出発が{中止|ちゅうし}になる場合がございます。[[全ての船の出発は当日の午前6時以降]]、ホームページまたはお電話で確認していただけます。電話番号は03-4567-8901です。午前6時から午前8時までは自動応答で午前8時から午後8時までは{係員|かかりいん}がお答えいたします。', 'Minami-Ōshima gemisi rezervasyonunuz için teşekkürler. Gemiler hava ve dalga durumuna göre iptal olabilir. Tüm gemilerin kalkış durumu o günün sabah 6’sından itibaren web sitesinden ya da telefonla öğrenilebilir. Telefon 03-4567-8901. Sabah 6–8 arası otomatik yanıt, 8’den akşam 8’e kadar görevli cevap verir.'),
+        ],
+        items: [{ no: 10, q: '予約した船が出発するかどうか、いつ発表されますか。', opts: ['出発の前日の午後6時', '出発の前日の午後8時', '出発の日の午前6時', '出発の日の午前8時'], a: 2, why: '全ての船の出発は当日の午前6時以降…確認していただけます → kalkış günü sabah 6 → 3. 8 sadece görevlinin cevap vermeye başladığı saat.', whyNot: ['Önceki gün değil, aynı gün (当日).', 'Akşam 8 görevlilerin bitiş saati, önceki gün değil.', '', 'Sabah 8’de görevli başlar ama bilgi 6’dan itibaren otomatik hatta var.'] }],
+      },
+      {
+        title: '5番 · {水泳|すいえい}を習わせた理由',
+        script: [
+          L('', '男の人と女の人が話しています。女の人はどうして息子に水泳を習わせることにしましたか。', 'Bir adam ile bir kadın konuşuyor. Kadın oğluna neden yüzme öğretmeye karar verdi?'),
+          L('男', '息子さん、水泳を習ってるそうですね。うちの子にも何か習わせたいと思ってるんですけど、どうですか？', 'Oğlunuz yüzmeye gidiyormuş. Ben de çocuğuma bir şey öğretmek istiyorum, nasıl?'),
+          L('女', '楽しそうにやってますよ。今、小学生なんですが、{幼稚園|ようちえん}の時からやってます。', 'Keyifle yapıyor. Şimdi ilkokulda, anaokulundan beri gidiyor.'),
+          L('男', '息子さんがやりたいって言ったんですか？', 'Oğlunuz mu istedi?'),
+          L('女', '[[そうではなかったんですが、水泳は{体力|たいりょく}がつくと思って通わせ始めたんです]]。', 'Hayır, öyle değildi; yüzme dayanıklılık kazandırır diye göndermeye başladım.'),
+          L('男', 'そうなんですか。', 'Öyle mi.'),
+          L('女', '水泳を始めてからあまり{風邪|かぜ}を引かなくなりましたね。それから始めてから気がついたんですが、自分に{自信|じしん}がついたみたいです。どんどん泳げるようになって。', 'Yüzmeye başladığından beri pek nezle olmuyor. Bir de başladıktan sonra fark ettim, kendine güveni gelmiş gibi. Gittikçe daha iyi yüzüyor.'),
+          L('男', 'なるほど。', 'Anlıyorum.'),
+          L('女', '水泳を始めてから勉強も頑張るようになったっていう話も他のお母さんたちから最近聞きました。うちの子は{相変|あいか}わらずですけど。', 'Yüzmeye başlayınca derslere de daha çok çalışmaya başladıklarını başka annelerden duydum. Bizimki hep aynı ama.'),
+        ],
+        items: [{ no: 11, q: '女の人はどうして息子に水泳を習わせることにしましたか。', opts: ['むすこがやりたいと言ったから', '体力をつけさせたかったから', 'じしんをつけさせたかったから', '勉強をがんばるようになると聞いたから'], a: 1, why: 'Başlatma sebebi: 体力がつくと思って通わせ始めた → 2. Soru “neden başlattı” — sonradan fark edilenler sebep değil.', whyNot: ['そうではなかった: oğlu istememişti.', '', 'Özgüven başladıktan SONRA fark edildi (始めてから気がついた).', 'Ders konusu başka annelerden yeni duyuldu, sebep değil.'] }],
+      },
+      {
+        title: '6番 · 店へのインタビュー',
+        script: [
+          L('', '日本語学校の先生が話しています。どのグループもインタビューで必ず聞かなければならないことは何ですか。', 'Japonca okulunda öğretmen konuşuyor. Her grubun röportajda mutlaka sorması gereken şey ne?'),
+          L('男', 'この町の店を{紹介|しょうかい}する活動ですが、来週はグループに分かれて、先週決めた店にインタビューに行きます。[[商品を売るためにそれぞれの店で考えてやっていることを忘れずに聞いてください]]。その他の質問は先週グループで決めましたね。店で1番売れている商品とか{開店|かいてん}前の準備など、それぞれ用意した質問をしましょう。いつ店を始めたかという質問を考えたグループもありましたが、古い店も多いのでびっくりするような答えが返ってくるかもしれませんね。', 'Bu kasabanın dükkânlarını tanıtma etkinliğinde gelecek hafta gruplara ayrılıp geçen hafta seçtiğiniz dükkânlara röportaja gideceksiniz. Her dükkânın ürün satmak için düşünüp uyguladığı şeyleri sormayı unutmayın. Diğer soruları geçen hafta grup olarak belirlediniz: en çok satan ürün, açılış öncesi hazırlık gibi, herkes kendi hazırladığı soruyu sorsun. Dükkânın ne zaman açıldığını soracak gruplar da vardı; eski dükkânlar çok, şaşırtıcı cevaplar gelebilir.'),
+        ],
+        items: [{ no: 12, q: 'どのグループもインタビューで必ず聞かなければならないことは何ですか。', opts: ['しょうひんを売るためのくふう', '店でいちばん売れているもの', '開店前にじゅんびすること', '店を始めた年'], a: 0, why: '忘れずに聞いてください = mutlaka sorun: satış için uygulanan fikirler (くふう) → 1. Diğerleri gruplara göre değişen sorular.', whyNot: ['', 'En çok satan ürün, grupların kendi seçtiği soru (それぞれ用意した質問).', 'Açılış öncesi hazırlık da gruba göre değişen soru.', 'Açılış yılı sadece bazı grupların sorusu.'] }],
+      },
+    ],
+  },
+  {
+    id: 'c3',
+    part: '聴解',
+    title: '問題3 · 概要理解',
+    how: 'Kâğıtta hiçbir şey yazmaz; soru ve şıklar konuşmadan SONRA sesle okunur. Ayrıntıya takılma, “konuşmanın ana fikri ne?” diye dinle. Not al: konu + konuşanın vardığı sonuç. Ayrıntıdan bahseden şıklar (tek bir örnek) genelde tuzaktır.',
+    groups: [
+      {
+        title: '1番',
+        script: [
+          L('', '会社で男の人と女の人が話しています。', 'Şirkette bir adam ile bir kadın konuşuyor.'),
+          L('男', '最近、{出勤|しゅっきん}前に会社の近くのカフェで英語を勉強してるんだ。', 'Son zamanlarda işe gitmeden önce şirketin yakınındaki kafede İngilizce çalışıyorum.'),
+          L('女', '出勤前にですか？', 'İşten önce mi?'),
+          L('男', 'そう。込んでる電車に乗りたくなくて、[[早く起きて、前より1時間早く家を出るようにしたんだ]]。時間もあるし、朝は気分がいいからカフェで何か勉強しようと思ってね。[[集中できていいよ]]。', 'Evet. Kalabalık trene binmek istemediğim için erken kalkıp evden eskisinden bir saat erken çıkmaya başladım. Vakit de var, sabah keyfim de yerinde, kafede bir şeyler çalışayım dedim. Konsantre olabiliyorum, iyi.'),
+          L('女', 'なるほど。でも早く起きるのも大変なんじゃないですか？', 'Anlıyorum. Ama erken kalkmak da zor değil mi?'),
+          L('男', 'うん、最初はね。でも慣れてきたら、[[体の調子が前より良いような気がする。その後の仕事でも良いアイディアが出てくるんだ]]。', 'Evet, ilk başta. Ama alışınca vücudum eskisinden daha iyi gibi geliyor. Sonraki işte de iyi fikirler çıkıyor.'),
+          L('女', 'そうなんですね。私も朝、何かやってみよう。', 'Öyle mi. Ben de sabahları bir şey deneyeyim.'),
+          L('', '男の人は何について話していますか。1 勉強するのにいい場所　2 英語を習う目的　3 早起きをして感じた効果　4 朝1番初めにする仕事', 'Adam ne hakkında konuşuyor?'),
+        ],
+        items: [{ no: 13, q: '男の人は何について話していますか。', opts: ['勉強するのにいい場所', '英語を習う目的', '早起きをして感じた効果', '朝1番初めにする仕事'], a: 2, why: 'Erken kalkınca: konsantre olabiliyor, vücudu daha iyi, işte iyi fikirler → hepsi erken kalkmanın faydaları → 3.', whyNot: ['Kafe sadece bir ayrıntı; konu yer değil.', 'İngilizceyi neden öğrendiğinden hiç söz etmiyor.', '', 'İş yerindeki ilk görev anlatılmıyor.'] }],
+      },
+      {
+        title: '2番',
+        script: [
+          L('', 'ラジオで女の人が話しています。', 'Radyoda bir kadın konuşuyor.'),
+          L('女', '[[お腹が空いた状態で私はスーパーに買い物に行かないようにしているんです]]。なぜって、コロッケとかケーキとか目に入る食べ物がどれもおいしそうに見えて、ついたくさん買ってしまうんです。買い過ぎても全部食べられるならいいんですよ。けど、結局残してしまって、そのままごみ箱へという{失敗|しっぱい}を何度もしたんです。食べずに捨てられてしまう{食料品|しょくりょうひん}のことが問題になってますけど、[[買い物に行く前にお腹が空いていたらおやつを食べる、こうやって私は気をつけています]]。', 'Aç karnına markete alışverişe gitmemeye dikkat ediyorum. Çünkü kroket, pasta gibi gözüme çarpan her yiyecek lezzetli görünüyor ve elimde olmadan çok alıyorum. Fazla alsam da hepsini yiyebilsem sorun yok. Ama sonunda artırıp çöpe atma hatasını defalarca yaptım. Yenmeden atılan gıdalar sorun oluyor; ben alışverişten önce açsam bir şeyler atıştırıyorum, böyle dikkat ediyorum.'),
+          L('', '女の人は何について話していますか。1 スーパーに買い物に行かない理由　2 食べ物の買い過ぎを防ぐ工夫　3 ごみの正しい捨て方　4 おやつに食べるといいもの', 'Kadın ne hakkında konuşuyor?'),
+        ],
+        items: [{ no: 14, q: '女の人は何について話していますか。', opts: ['スーパーに買い物に行かない理由', '食べ物の買い過ぎを防ぐ工夫', 'ごみの正しい捨て方', 'おやつに食べるといいもの'], a: 1, why: 'Aç karnına markete gitmemek, önce atıştırmak → hepsi fazla almayı önleme yöntemi (工夫) → 2.', whyNot: ['Markete gitmiyor değil; AÇ KARNINA gitmiyor.', '', 'Çöpe atmak hatanın sonucu; doğru atma yöntemi anlatılmıyor.', 'Hangi atıştırmalığın iyi olduğu söylenmiyor.'] }],
+      },
+      {
+        title: '3番',
+        script: [
+          L('', '大学で先生が話しています。', 'Üniversitede bir öğretmen konuşuyor.'),
+          L('男', '来週から{専門|せんもん}{科目|かもく}の申し込みが始まります。[[資料に書かれているそれぞれの授業の目的や内容をしっかり読んで、自分の{興味|きょうみ}に近い授業を選択してください]]。授業の名前だけを見て、こんな内容だろうと{想像|そうぞう}して選ぶと授業が始まってから思っていたのと違ったということがよくあります。また、内容が{易|やさ}しそうだという理由で選択するのもよくありません。興味を持った授業の先生と話したり、先輩の経験を聞いたりして情報を集めるのもいいと思いますよ。', 'Gelecek haftadan itibaren uzmanlık derslerine başvuru başlıyor. Belgelerde yazan her dersin amacını ve içeriğini iyice okuyup ilgi alanınıza yakın dersi seçin. Sadece dersin adına bakıp içeriği tahmin ederek seçerseniz ders başlayınca beklediğinizden farklı çıktığı çok olur. Ayrıca içerik kolay görünüyor diye seçmek de iyi değil. İlgilendiğiniz dersin hocasıyla konuşmak, üst sınıfların deneyimini dinleyerek bilgi toplamak da iyi olur.'),
+          L('', '先生は専門科目の何について話していますか。1 申し込み方法　2 授業の内容　3 授業を選ぶ時の注意点　4 教える先生の情報', 'Öğretmen uzmanlık dersleriyle ilgili ne hakkında konuşuyor?'),
+        ],
+        items: [{ no: 15, q: '先生は専門科目の何について話していますか。', opts: ['申し込み方法', '授業の内容', '授業を選ぶ時の注意点', '教える先生の情報'], a: 2, why: 'İçeriği iyi oku, sadece ada bakma, kolay diye seçme, bilgi topla → hepsi ders seçerken dikkat edilecekler → 3.', whyNot: ['Başvurunun ne zaman başladığı söyleniyor ama nasıl yapılacağı anlatılmıyor.', 'Belirli derslerin içeriği anlatılmıyor; “içeriği oku” deniyor.', '', 'Hocalarla konuşmak sadece bir öneri; hocalar hakkında bilgi verilmiyor.'] }],
+      },
+    ],
+  },
+  {
+    id: 'c4',
+    part: '聴解',
+    title: '問題4 · 発話表現',
+    how: 'Resimdeki kişi ne söyler? Durum + 3 seçenek sesle gelir. Kim kime konuşuyor (üst, arkadaş, görevli) ve ne istiyor (rica, izin, veda)? Kalıp ifadeleri bil: お邪魔しました, 〜てくれる？, 〜させてほしいんですが.',
+    groups: [
+      {
+        script: [
+          L('1番', '{先輩|せんぱい}の家に遊びに来て、今、帰ります。先輩に帰る前の{挨拶|あいさつ}をします。何と言いますか。1 行ってまいります。 2 お{邪魔|じゃま}しました。 3 お気をつけてお帰りください。', 'Üst sınıftaki arkadaşının evine gelmiştin, şimdi gidiyorsun. Çıkarken ne dersin?'),
+          L('2番', '{荷物|にもつ}を持っていて、手が使えません。部屋に入りたいです。何と言いますか。1 あ、ドア、ちょっと{押|お}さえてくれる？ 2 あ、ドア、閉めてくれない？ 3 あ、ドア、開けようか？', 'Elinde eşya var, ellerini kullanamıyorsun. Odaya girmek istiyorsun. Ne dersin?'),
+          L('3番', '{用事|ようじ}があるので自分だけ早く店を出ます。友達に何と言いますか。1 先に行ってもいいよ。 2 ゆっくりしてっていい？ 3 ごめん、もう行かなきゃ。', 'İşin olduğu için kafeden yalnız sen erken çıkıyorsun. Arkadaşlarına ne dersin?'),
+          L('4番', 'スポーツクラブの{会員|かいいん}になりたいと思っています。その前に{見学|けんがく}したいです。何と言いますか。1 見学していただけますか？ 2 見学させてほしいんですが… 3 見学すればいいですか？', 'Spor kulübüne üye olmak istiyorsun. Önce gezip görmek istiyorsun. Ne dersin?'),
+        ],
+        items: [
+          { no: 16, q: '先輩の家から帰る。', opts: ['行ってまいります。', 'お邪魔しました。', 'お気をつけてお帰りください。'], a: 1, why: 'Birinin evinden ayrılırken kalıp: お邪魔しました (rahatsız ettim, teşekkürler). Girerken お邪魔します, çıkarken お邪魔しました.', whyNot: ['行ってまいります = (evden) çıkıyorum, döneceğim; kendi evinden çıkarken söylenir.', '', 'お気をつけてお帰りください = dikkatli dönün; ev sahibinin misafire sözü.'] },
+          { no: 17, q: '手が使えないので、ドアを押さえてほしい。', opts: ['あ、ドア、ちょっと押さえてくれる？', 'あ、ドア、閉めてくれない？', 'あ、ドア、開けようか？'], a: 0, why: 'Elleri dolu, girmek istiyor → kapıyı tutmasını rica eder: 押さえてくれる？ (tutar mısın?). 〜てくれる？ = samimi rica.', whyNot: ['', 'Kapıyı kapatmak girmesini engeller; ters.', '開けようか？ = açayım mı? teklif; elleri dolu olan kendisi, bu karşı tarafın sözü.'] },
+          { no: 18, q: '自分だけ早く店を出る。', opts: ['先に行ってもいいよ。', 'ゆっくりしてっていい？', 'ごめん、もう行かなきゃ。'], a: 2, why: 'Erken ayrılan kişi: ごめん、もう行かなきゃ (kusura bakmayın, gitmem lazım). 〜なきゃ = 〜なければならない’nın konuşma hâli.', whyNot: ['先に行ってもいいよ = önden gidebilirsin; kalan kişinin, giden arkadaşa sözü.', 'ゆっくりしてっていい？ = biraz daha kalabilir miyim? Tersine, gitmek istiyor.', ''] },
+          { no: 19, q: '入会の前に見学したい。', opts: ['見学していただけますか？', '見学させてほしいんですが…', '見学すればいいですか？'], a: 1, why: 'Kendisinin gezmesi için izin istemek: 〜させてほしいんですが (… yapmama izin verir misiniz). させて = bana yaptırın/izin verin.', whyNot: ['見学していただけますか = (siz) gezer misiniz; personelden gezmesini istemek gibi.', '', '見学すればいいですか = gezsem yeter mi? talimat sorusu; izin rica etmez.'] },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c5',
+    part: '聴解',
+    title: '問題5 · 即時応答',
+    how: 'Kısa bir cümle ve hemen 3 cevap. Hız önemli: cümle soru mu, rica mı, övgü mü, haber mi? Japonca tuzak: cümledeki kelimeyi tekrar eden cevap çoğu zaman yanlıştır (お目にかかれて → お目にかかりたいです ✗).',
+    groups: [
+      {
+        script: [
+          L('1番', 'リーさん。日本に来てからどっか旅行に行った？', 'Lee, Japonya’ya geldiğinden beri bir yere gezmeye gittin mi?'),
+          L('2番', '{西野|にしの}さん。西野さん、マラソン初めてだったのによく最後まで走ったね。', 'Nishino, maraton ilk seferindi ama sonuna kadar koştun, helal!'),
+          L('3番', 'ちょっとお{腹|なか}空いたな。お菓子か何か持ってない？', 'Biraz acıktım. Yanında şeker, atıştırmalık falan var mı?'),
+          L('4番', '林さん。今日はお目にかかれて本当によかったです。', 'Hayashi Bey, bugün sizinle görüşebildiğim için gerçekten çok memnun oldum.'),
+          L('5番', '森さん。{出張|しゅっちょう}の{書類|しょるい}のことでちょっと教えていただきたいことがあるんですが。', 'Mori Bey, iş seyahati belgeleriyle ilgili size sormak istediğim bir şey var.'),
+          L('6番', '{和田|わだ}さん。明日の映画の約束、できれば{明後日|あさって}に変えてもらいたいんだけど。', 'Wada, yarınki sinema buluşmasını mümkünse öbür güne alabilir miyiz?'),
+          L('7番', 'トムさん、昼ご飯できたよ。{冷|さ}めないうちにどうぞ。', 'Tom, öğle yemeği hazır. Soğumadan buyur.'),
+          L('8番', '山本さん。{社長|しゃちょう}が「社長室に来るように」って。', 'Yamamoto, müdür “odama gelsin” dedi.'),
+          L('9番', '{村上|むらかみ}さん。部長から資料、{預|あず}かってくれているよね？', 'Murakami, müdürden belgeleri teslim aldın, değil mi?'),
+        ],
+        items: [
+          { no: 20, q: '日本に来てからどっか旅行に行った？', opts: ['結構、いろんなとこ行ったよ。', 'そこはまだ行ってないんだ。', 'じゃ、温泉はどう。'], a: 0, why: '“Bir yere gittin mi?” → 結構、いろんなとこ行ったよ (epey farklı yere gittim). どっか = どこか (herhangi bir yer).', whyNot: ['', 'そこ = belli bir yer; soruda belli bir yer yok (どっか).', 'じゃ、温泉はどう = öneri; soruya cevap değil, soranın sözü gibi.'] },
+          { no: 21, q: 'マラソン初めてだったのによく最後まで走ったね。', opts: ['みんなの応援があったからだよ。', '最後まで走れなくて悔しいよ。', 'おめでとう。頑張ったね。'], a: 0, why: 'Övgüye alçakgönüllü cevap: başarıyı başkalarına bağlamak — みんなの応援があったからだよ (herkes destekledi ondan).', whyNot: ['', 'Sonuna kadar koştu; “koşamadım” ters.', 'おめでとう övülen kişi değil, öven kişinin sözü.'] },
+          { no: 22, q: 'お菓子か何か持ってない？', opts: ['お菓子は嫌なの？', 'あ、チョコレートあるよ。', 'ありがとう。食べたい。'], a: 1, why: 'Atıştırmalık var mı? → あ、チョコレートあるよ (çikolata var).', whyNot: ['“Şekerden hoşlanmıyor musun?” soruyu yanlış anlamak.', '', 'ありがとう。食べたい = bir şey teklif edilene verilen cevap; burada isteyen karşı taraf.'] },
+          { no: 23, q: '今日はお目にかかれて本当によかったです。', opts: ['こちらこそ、またお会いしましょう。', '是非、お目にかかりたいです。', 'もう見たんですか？'], a: 0, why: 'Görüşme sonunda nezaket: こちらこそ (asıl ben memnun oldum) + また会いましょう.', whyNot: ['', 'お目にかかりたい = görüşmek isterim; zaten görüştüler (かかれて).', 'お目にかかる = görüşmek (saygı); “gördünüz mü?” diye 見る anlamı tuzağı.'] },
+          { no: 24, q: '出張の書類のことでちょっと教えていただきたいことがあるんですが。', opts: ['是非、教えてください。', 'どんなことですか？', 'いただいたことがありますよ。'], a: 1, why: 'Bir şey sormak istiyorum → どんなことですか？ (ne hakkında?). 〜んですが ile açık bırakılan rica.', whyNot: ['Öğretmesini isteyen karşı taraf; “öğretin” demek ters.', '', 'いただく’yı “almak” anlamında tekrar eden tuzak; anlamsız.'] },
+          { no: 25, q: '明日の映画の約束、できれば明後日に変えてもらいたいんだけど。', opts: ['明後日はだめなんだね。', '明日に変えてくれるの？ありがとう。', '明後日？大丈夫だよ。'], a: 2, why: 'Öbür güne alalım mı? → 明後日？大丈夫だよ (olur). 〜てもらいたいんだけど = rica.', whyNot: ['Öbür gün olmuyor değil; tersine öbür güne almak istiyor.', 'Yarından öbür güne alınıyor; “yarına” ve teşekkür yön ters.', ''] },
+          { no: 26, q: '昼ご飯できたよ。冷めないうちにどうぞ。', opts: ['え？冷めてからのほうがいいですか。', 'じゃ、早速いただきます。', '熱いの苦手だからよかったです。'], a: 1, why: '〜ないうちに = ~ olmadan (soğumadan) → hemen yiyorum: じゃ、早速いただきます.', whyNot: ['Soğuduktan sonra mı? tam tersini sormak.', '', '“Sıcağı sevmem, iyi oldu” — yemek sıcak, soğumadan yemesi isteniyor.'] },
+          { no: 27, q: '社長が「社長室に来るように」って。', opts: ['あ、はい。すぐ行きます。', 'ここでお待ちすればいいんですね。', 'じゃ、社長にそうお伝えします。'], a: 0, why: '〜ように = (dolaylı emir) gelsin. Müdür çağırıyor → すぐ行きます.', whyNot: ['', 'Beklemek değil, müdürün odasına gitmesi isteniyor.', 'Mesajı ileten değil, çağrılan kendisi; aktaracak bir şey yok.'] },
+          { no: 28, q: '部長から資料、預かってくれているよね？', opts: ['資料、お受け取りになったんですね。', '部長に渡してくださったんですか？', 'あ、こちらの資料です。どうぞ。'], a: 2, why: '預かる = (birine verilmek üzere) emanet almak. “Müdürden belgeleri aldın değil mi?” → evet, buyurun: こちらの資料です。どうぞ.', whyNot: ['Belgeleri alan Murakami; karşıya “siz almışsınız” demek ters.', 'Belge müdürden alındı, müdüre verilmedi.', ''] },
+        ],
+      },
+    ],
+  },
+]
