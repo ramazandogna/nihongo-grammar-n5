@@ -172,6 +172,19 @@ export const PAGES: readonly SitePage[] = [
     },
   },
   {
+    path: '/n3-final/',
+    icon: '終',
+    title: 'N3 Final Gramer',
+    description: 'Sınavdan önceki son 5 gün: öncelikli gramer, benzer kalıpların karşılaştırması, strateji, 30 soruluk tanı testi ve zayıflık profili.',
+    palette: 'solarized',
+    langs: ['tr'],
+    group: 'reading',
+    en: {
+      title: 'N3 Final Grammar',
+      description: 'The last 5 days before the exam: priority grammar, look-alike comparisons, strategy, a 30-question diagnostic.',
+    },
+  },
+  {
     path: '/kanji-n3-book/',
     icon: '読',
     title: 'N3 Okuma · Dinleme',

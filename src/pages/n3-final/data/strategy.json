@@ -1,0 +1,128 @@
+[
+ {
+  "id": "keishiki",
+  "title": "文法形式の判断",
+  "asks": "Cümledeki （　） için doğru dilbilgisi kalıbını seçmek (13 soru civarı).",
+  "identify": "Tek boşluk, seçenekler kısa kalıplar (ように/ような, の/こと).",
+  "clue": "Boşluğun HEMEN sağındaki kelime: isim → ような/な; fiil → ように/に; です → こと; algı fiili → の.",
+  "eliminate": "Önce biçim olarak bağlanamayanları at (bağlantı formu), sonra anlamca kalanı seç.",
+  "trap": "Anlamca yakın ama bağlantısı yanlış seçenek (ように人 ×).",
+  "fastest": "Sağ taraf → bağlantı → anlam: 30 saniye/soru.",
+  "example": {
+   "q": "{彼|かれ}は{日本人|にほんじん}の（　）{上手|じょうず}に{日本語|にほんご}を{話|はな}す。",
+   "opts": [
+    "ように",
+    "ような",
+    "ようだ",
+    "ようで"
+   ],
+   "a": 0,
+   "why": "Ardından sıfat+fiil (上手に話す) → ように. ような isim ister; ようだ cümle sonu; ようで 'gibi görünüp' anlamı verir, uymaz."
+  }
+ },
+ {
+  "id": "kumitate",
+  "title": "文の組み立て",
+  "asks": "Dört parçayı sıraya koyup ★ yerindeki parçayı bulmak (5 soru).",
+  "identify": "＿＿ ＿＿ ★ ＿＿ biçimi.",
+  "clue": "Önce birbirine yapışan çiftleri bul (Vない＋ように, N＋によって, のは…).",
+  "eliminate": "Boşluktan önceki ve sonraki sabit kelimelere hangi parçanın bağlanabileceğine bak.",
+  "trap": "Doğru sırayı bulup yanlış yuvayı işaretlemek; ★ genelde 3. yuva ama her soruda kontrol et.",
+  "fastest": "Parçaları kâğıda 1-2-3-4 diye yaz, ★'ın numarasını işaretle.",
+  "example": {
+   "q": "{雨|あめ}が{降|ふ}って ＿＿ ＿＿ ★ ＿＿ {行|い}きます。",
+   "opts": [
+    "{試合|しあい}に",
+    "も",
+    "いて",
+    "サッカーの"
+   ],
+   "a": 3,
+   "why": "Doğru sıra: 降って いて(1) も(2) サッカーの(3★) 試合に(4) 行きます ('yağmur yağıyor olsa da futbol maçına gideceğim'). ★ = サッカーの."
+  }
+ },
+ {
+  "id": "bunsho",
+  "title": "文章の文法",
+  "asks": "Bir paragraftaki boşluklara bağlaç, zaman, bakış açısı, そ/こ gösterimi uygun ifadeyi seçmek.",
+  "identify": "Uzun metin + numaralı boşluklar.",
+  "clue": "Boşluğun önceki ve sonraki cümlesi arasındaki ilişki: zıtlık (しかし), ekleme (それに), sonuç (だから).",
+  "eliminate": "Yazarın bakış açısına ters düşen (てくれる/てあげる) ve zamanı tutmayan seçenekleri at.",
+  "trap": "Tek cümleye bakıp seçmek; bütün paragrafın akışını oku.",
+  "fastest": "Önce metni bir kez hızlı oku, sonra boşlukları sırayla çöz.",
+  "example": {
+   "q": "{私|わたし}は{毎朝|まいあさ}{走|はし}っている。（　）、{雨|あめ}の{日|ひ}は{家|いえ}で{体操|たいそう}をする。",
+   "opts": [
+    "ただし",
+    "だから",
+    "それで",
+    "すると"
+   ],
+   "a": 0,
+   "why": "Önceki kurala istisna ekleniyor → ただし. だから/それで sebep-sonuç; すると ardından gelen olay."
+  }
+ },
+ {
+  "id": "bunmyaku",
+  "title": "文脈から考える文法",
+  "asks": "Uzun bir cümlede anlam bağlamına göre (niyet, kural, tahmin) doğru kalıbı seçmek.",
+  "identify": "Cümlede ipucu kelimeler: 会社では (kural), 私は自分で (karar), たぶん (tahmin).",
+  "clue": "Kim karar verdi? Kim yapıyor? Ne zaman?",
+  "eliminate": "Özneyle çelişeni at (自分で → ことになった ×).",
+  "trap": "Dilbilgisel olarak doğru ama bağlama uymayan seçenek.",
+  "fastest": "İpucu kelimeyi daire içine al, sonra seç.",
+  "example": {
+   "q": "この{学校|がっこう}では、{授業中|じゅぎょうちゅう}に{携帯電話|けいたいでんわ}を{使|つか}ってはいけない（　）。",
+   "opts": [
+    "ことになっている",
+    "ことにしている",
+    "ようにしている",
+    "ことがある"
+   ],
+   "a": 0,
+   "why": "この学校では → kurum kuralı → ことになっている. ことにしている/ようにしている kişisel; ことがある 'bazen'."
+  }
+ },
+ {
+  "id": "kaiwa",
+  "title": "会話の完成",
+  "asks": "A–B diyaloğunda doğal cevabı/kalıbı seçmek.",
+  "identify": "A：… B：… biçimi.",
+  "clue": "A'nın sorusu ne istiyor (davet, rica, bilgi)? B'nin tonu (ごめん → ret).",
+  "eliminate": "Konuşma diline (んだ, じゃない) uymayan resmî kalıpları ve soruya cevap vermeyenleri at.",
+  "trap": "Kibar ama bağlama ters seçenek.",
+  "fastest": "B'nin ilk kelimesine bak: ごめん/いいね/えっ.",
+  "example": {
+   "q": "A：{明日|あした}の{飲|の}み{会|かい}、{来|く}る？\nB：{行|い}きたい（　）、{明日|あした}は{仕事|しごと}が{遅|おそ}くまであるんだ。",
+   "opts": [
+    "んだけど",
+    "から",
+    "ので",
+    "と"
+   ],
+   "a": 0,
+   "why": "İstek + engel → んだけど (yumuşak zıtlık). から/ので 'gitmek istediğim için iş var' mantıksız; と koşul."
+  }
+ },
+ {
+  "id": "keigo",
+  "title": "敬語",
+  "asks": "Saygı (尊敬語), alçakgönüllü (謙譲語) ve kibar (丁寧語) biçimleri doğru kişiye kullanmak.",
+  "identify": "Seçeneklerde いらっしゃる/まいる, お～になる/お～する.",
+  "clue": "Eylemi KİM yapıyor? Üst/müşteri → 尊敬語; ben/şirketim → 謙譲語.",
+  "eliminate": "Öznenin tarafına ters olan iki grubu birden at.",
+  "trap": "お待ちください (siz bekleyin) ↔ お待ちしております (ben bekliyorum).",
+  "fastest": "Özneyi bul → grup seç → biçimi kontrol et.",
+  "example": {
+   "q": "（{受付|うけつけ}で）{山本|やまもと}さま、こちらで{少々|しょうしょう}（　）。",
+   "opts": [
+    "お{待|ま}ちください",
+    "お{待|ま}ちしております",
+    "お{待|ま}ちします",
+    "{待|ま}っております"
+   ],
+   "a": 0,
+   "why": "Müşteriden rica → お待ちください. Diğer üçü konuşanın (personelin) bekleyişidir."
+  }
+ }
+]

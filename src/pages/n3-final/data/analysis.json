@@ -1,0 +1,103 @@
+{
+ "materials": [
+  {
+   "file": "ab7f477a-image.jpg",
+   "what": "Çalışma kâğıdı 2課-5 (s.11): 24 ～はずだ (N3 ★★), 25 ～向け (N3 ★). Boşluk doldurma.",
+   "readable": true,
+   "notes": "Boş; öğrenci cevabı ve öğretmen işareti yok. Sayfanın alt yarısı gölgeli ama metin okunuyor. 3) 勉強する[はず・つもり] → doğru cevap つもり (kendi niyet; はず konuşanın kendi eylemi için kullanılmaz, sayfadaki ※ notu da bunu söylüyor)."
+  },
+  {
+   "file": "ed1d3189-image.jpg",
+   "what": "Çalışma kâğıdı 3課-1 (s.13): 28 (～ば)～ほど, 29 ～でも (örnek verme).",
+   "readable": true,
+   "notes": "El yazısı cevaplar ve kırmızı ✓ işaretleri var: 1) 練習すればするほど上手になります ✓, 2) 給料は高ければ高いほどいいです ✓, 3) 安ければ安いほど ✓, でも: コーヒーでも ✓, 映画にでも ✓. Hepsini bağımsız kontrol ettim: dilbilgisel olarak doğru. Tek not: 'えいが' kanjisi el yazısında 央画 gibi yazılmış görünüyor (doğrusu 映画); dilbilgisi hatası değil."
+  },
+  {
+   "file": "dccfa159-image.jpg",
+   "what": "Çalışma kâğıdı 3課-2 (s.14): 30 こんな/そんな/あんな/どんな, 31 ～ふうに, 32 ～ことで.",
+   "readable": true,
+   "notes": "Boş, cevap yok. ～ふうに N2 olarak etiketlenmiş; aslında N4–N3 düzeyinde sık kullanılan bir yapıdır (küçük seviye etiketi sorunu)."
+  },
+  {
+   "file": "81ae7a5a-image.jpg",
+   "what": "Çalışma kâğıdı 3課-3 (s.15): 33 ～なあ, 34 ～ことがある, 35 ～にとって.",
+   "readable": true,
+   "notes": "Boş. 34-3) お寿司を[食べる・食べた]ことがあります: 'bazen yerim' anlamı istenirse 食べる, deneyim anlamında 食べた da dilbilgisel — soru bağlam vermediği için iki cevap savunulabilir (bkz. keyIssues)."
+  },
+  {
+   "file": "27d034cb-image.jpg",
+   "what": "Çalışma kâğıdı 3課-4 (s.16): 36 ～ことだし, 37 ～くれない？/～てくれる？ (N4), 38 ～じゃない？/～んじゃない？",
+   "readable": true,
+   "notes": "Boş, cevap yok."
+  },
+  {
+   "file": "390ee5da-image.jpg",
+   "what": "Ders kitabı sayfası (s.43): zaman kullanımı konulu diyalog (使ってみよう A09) ve dilbilgisi notları こんな～/そんな～, ～ふうに.",
+   "readable": true,
+   "notes": "Ders kitabı metni; öğrenci işareti yok. Kişi adları kaldırıldı."
+  },
+  {
+   "file": "60109164-1000116014.pdf",
+   "what": "8 sayfalık telefonla çekilmiş ders kitabı sayfaları: etkinlik ilanı okuma (ウェルカムパーティー), diyaloglar; dilbilgisi notları ～よね, ～とか, ～だけ/だけの, ～でしょう/だろう, ～から～にかけて, ～がきっかけで, ～っぽい, ～でも, ～ている, ～によって, ～ように, ～かわりに; okuma metni (おしゃべりのきっかけ).",
+   "readable": true,
+   "notes": "Düşük çözünürlükte kısmen okunuyor. İlan sayfasında kurşun kalemle yuvarlak içine alınmış numaralar/not var; işaretli test cevabı yok."
+  },
+  {
+   "file": "38b4097c-1000116038.pdf",
+   "what": "16 sayfalık aynı çalışma kâğıdı serisinin (2課〜3課) telefon fotoğrafları: ～はずだ/～はずがない, ～向け, ～なんて, ～ということだ, (～ば)～ほど, ～でも vb.",
+   "readable": false,
+   "notes": "Sayfaların çoğu yan çevrilmiş ve bulanık; başlıklar kısmen seçilebiliyor. Görülebilen sayfalarda el yazısı cevap/öğretmen işareti yok (s.13'ün işaretli hâli ed1d3189-image.jpg'de)."
+  }
+ ],
+ "missing": [
+  "として/について konulu ders kitabı sınav sayfaları",
+  "どうしても / せっかく / きっと sayfaları",
+  "～だけだ, ～行われる (受身), ～ておく, ～てしまう sayfaları",
+  "～ないと困る, ～ことになっている, ～たくても, ～てもよさそう, ～としたら sayfaları",
+  "敬語: 申します / お待ちください / お待ちしております sayfaları",
+  "Önceki 15 soruluk test (doğru: 1,3,5,6,13,15; yanlış: 2,4,7–12,14). Kâğıdın kendisi yüklenmemiş; zayıflık profili yalnızca kullanıcının bildirdiği konu listesine (ように/ような, のは, zıtlık が, な-sıfat, によって, にかけて) dayanıyor — soruların içeriği uydurulmadı."
+ ],
+ "weaknesses": [
+  {
+   "topic": "のは・のが・のを",
+   "evidence": "Önceki testte yanlış (kullanıcı beyanı). Materyallerde ～ことで, ～ことがある gibi こと yapıları da var; の/こと ayrımı karışıyor.",
+   "advice": "Kural: algı fiilleri (見る・聞こえる) → の; 'AはVことです' tanım → こと; 'Vたのは X だ' vurgu → の. Her gün 5 soru."
+  },
+  {
+   "topic": "ように・ような",
+   "evidence": "Önceki testte yanlış (beyan). Ders kitabında ～ように notu var.",
+   "advice": "Ardından İSİM varsa ような, FİİL/sıfat/virgül varsa ように. Vない/可能形 + ように = 'olsun/olmasın diye'; ようになる = değişim."
+  },
+  {
+   "topic": "逆接の が・のに",
+   "evidence": "'Zıtlık が' yanlış (beyan).",
+   "advice": "Nötr karşılaştırma ve kibar cümle → が; şikâyet/hayal kırıklığı → のに. のに'dan sonra rica/emir gelmez."
+  },
+  {
+   "topic": "な形容詞の接続",
+   "evidence": "Yanlış (beyan).",
+   "advice": "İsim önü な, bağlama で, zarf に, sonuç ～になる. 'N なのに / なので' biçimini de ezberle."
+  },
+  {
+   "topic": "によって・に対して・について・として",
+   "evidence": "によって yanlış (beyan); ders kitabında ～によって notu var; kullanıcı として/について sayfalarından da bahsetti.",
+   "advice": "によって: göre değişir/fail/araç; にとって: kimin için değerli; について: konu; に対して: hedef/karşıtlık; として: rol. Her birine bir 'anahtar kelime' bağla (違う→によって, 大切→にとって)."
+  },
+  {
+   "topic": "～から～にかけて",
+   "evidence": "Yanlış (beyan); ders kitabı PDF'inde ～から～にかけて notu görülüyor.",
+   "advice": "Geniş, sınırları bulanık zaman/alan aralığı: 九州から四国にかけて, 夜から朝にかけて. Kesin aralık için から～まで."
+  },
+  {
+   "topic": "Genel",
+   "evidence": "Çalışma kâğıdında ～ほど/～でも cevapları doğru → üretim becerisi iyi; sorun seçmeli sorularda benzer kalıpları ayırmakta.",
+   "advice": "Seçenekleri okumadan önce boşluktan sonraki kelimeye bak (isim mi, fiil mi, です mi?) — çoğu yanlış eleme orada."
+  }
+ ],
+ "keyIssues": [
+  "3課-3 34-3) 'お寿司を[食べる・食べた]ことがあります': bağlam yok; 食べることがある (bazen yerim) hedef kalıp ama 食べたことがある (deneyim) da dilbilgisel. Cevap anahtarında 食べる tek doğru sayılırsa belirsiz — bağlam ('たまに') eklenmeli.",
+  "3課-2 31 ～ふうに 'N2' olarak etiketlenmiş; yapı N4–N3 düzeyindedir. Önemli: sınavda çıkabilir, atlamayın.",
+  "2課-5 24-3) [はず・つもり]: doğru cevap つもり (konuşanın kendi planı). Öğrenci cevabı yok; sayfadaki ※ notu doğru.",
+  "Önceki 15 soruluk testin cevap anahtarı yüklenmediği için kontrol edilemedi."
+ ]
+}

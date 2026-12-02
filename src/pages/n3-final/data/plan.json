@@ -1,0 +1,255 @@
+{
+ "days": [
+  {
+   "day": 1,
+   "title": "の/こと・ように/ような・ために (temel taşlar)",
+   "study": [
+    "25 dk: Sheet A (の/こと) tablosunu oku; ‘algı = の, içerik/yapabilmek = こと’ kuralını yüksek sesle söyle",
+    "35 dk: no-wa, no-ga, no-o, koto-wa/ga/o, to-iu-koto, to-iu-no-wa kartları (her biri: formül + exam sorusu)",
+    "35 dk: Sheet C: ように / ような / ようになる / ようにする / ために — ‘sonraki kelime isim mi, fiil mi?’ testi",
+    "30 dk: ilgili uygulama soruları; yanlışları 3 sütunlu deftere yaz (soru – yanlış şık – neden yanlış)",
+    "15 dk: mini tekrar (Sheet A + C mini soruları)"
+   ],
+   "grammar": [
+    "no-wa",
+    "no-ga",
+    "no-o",
+    "koto-wa",
+    "koto-ga",
+    "koto-o",
+    "to-iu-koto",
+    "to-iu-no-wa",
+    "you-ni",
+    "you-na",
+    "you-ni-naru",
+    "you-ni-suru",
+    "tame-ni"
+   ],
+   "sheets": [
+    "A",
+    "C"
+   ],
+   "questions": 20,
+   "memorize": [
+    "{見|み}る・{聞|き}く・{待|ま}つ・{手伝|てつだ}う → の　／　できる・ある・{約束|やくそく}する・{決|き}める → こと",
+    "{後|うし}ろが{名詞|めいし} → ような　／　{後|うし}ろが{動詞|どうし}・{形容詞|けいようし} → ように",
+    "{意志|いし}{動詞|どうし}＋{同|おな}じ{主語|しゅご} → ために　／　{可能形|かのうけい}・ない{形|けい}・{別主語|べつしゅご} → ように",
+    "ようになる=değişim　ようにする=çaba　ことにする=karar"
+   ],
+   "beforeSleep": [
+    "Sheet A ve C'yi bir kez sessizce gözden geçir (10 dk)",
+    "Yanlış defterinden en zor 5 soruyu tekrar oku"
+   ]
+  },
+  {
+   "day": 2,
+   "title": "な-sıfat bağlantıları, sebep/zıtlık, に-lı kalıplar",
+   "study": [
+    "30 dk: な{形容詞|けいようし} の4{形|けい} (な/で/に/だが・なのに) — tabloyu kendi örneklerinle doldur",
+    "35 dk: Sheet E: が/けれども/のに/ので/ため/おかげで/せいで — ‘sonuç iyi mi kötü mü? beklentiye zıt mı?’ ağacı",
+    "40 dk: Sheet F: によって / に{対|たい}して / について / に{関|かん}して / にとって / として / によると — son kelimeye ({違|ちが}う・{大切|たいせつ}・そうだ) bakarak seç",
+    "20 dk: {接続詞|せつぞくし} (それで・したがって・ところが・すると・ところで) kartları",
+    "25 dk: uygulama soruları (E ve F ağırlıklı) + yanlış defteri"
+   ],
+   "grammar": [
+    "na-adj-na",
+    "na-adj-de",
+    "na-adj-ni",
+    "na-adj-nanoni",
+    "na-adj-daga",
+    "ga-contrast",
+    "keredomo",
+    "noni",
+    "node",
+    "tame-genin",
+    "okage-de",
+    "sei-de",
+    "kawari-ni",
+    "ni-yotte",
+    "to-shite",
+    "ni-tsuite",
+    "ni-taishite",
+    "ni-kurabete",
+    "ni-kanshite",
+    "ni-yoru-to",
+    "ni-totte",
+    "to-shite-wa",
+    "ni-shite-wa",
+    "conj-cause",
+    "conj-turn"
+   ],
+   "sheets": [
+    "E",
+    "F"
+   ],
+   "questions": 25,
+   "memorize": [
+    "{名詞|めいし}/ので/のに の{前|まえ} → な　／　{文|ぶん}をつなぐ → で　／　{動詞|どうし}を{修飾|しゅうしょく} → に　／　{逆接|ぎゃくせつ} → だが",
+    "{違|ちが}う・{変|か}わる → によって　／　{大切|たいせつ}・{難|むずか}しい → にとって　／　{伝聞|でんぶん} → によると",
+    "{良|よ}い{結果|けっか} → おかげで　／　{悪|わる}い{結果|けっか} → せいで　／　{予想外|よそうがい} → のに"
+   ],
+   "beforeSleep": [
+    "Sheet E ve F'nin ‘tuzaklar’ listesini oku (10 dk)",
+    "な-sıfat tablosunu bakmadan yaz"
+   ]
+  },
+  {
+   "day": 3,
+   "title": "Zaman, koşul, ておく/てある/てしまう, ことになっている",
+   "study": [
+    "35 dk: Sheet D: うちに / {間|あいだ}に / ところ / たばかり / てばかり / {最中|さいちゅう}に — zaman çizgisi çiz",
+    "35 dk: Sheet J: と / ば / たら / なら / ても — ‘sonraki cümle ne?’ (rica/niyet → たら) kuralıyla seç",
+    "30 dk: Sheet G: ておく / てある / てしまう / ている — kendi/başkasının eylemi, geçişli/geçişsiz",
+    "25 dk: Sheet H + ないと{困|こま}る・たくても・にかけて",
+    "25 dk: uygulama soruları + yanlış defteri"
+   ],
+   "grammar": [
+    "uchi-ni",
+    "aida-ni",
+    "tokoro",
+    "ta-bakari",
+    "bakari",
+    "saichuu-ni",
+    "ba-jouken",
+    "tara-jouken",
+    "nara-jouken",
+    "to-jouken",
+    "temo",
+    "te-oku",
+    "te-aru",
+    "te-shimau",
+    "te-iru",
+    "koto-ni-natte-iru",
+    "koto-ni-shite-iru",
+    "koto-ni-naru",
+    "koto-ni-suru",
+    "nai-to-komaru",
+    "takutemo",
+    "ni-kakete"
+   ],
+   "sheets": [
+    "D",
+    "G",
+    "H",
+    "J"
+   ],
+   "questions": 25,
+   "memorize": [
+    "ない{形|けい}＋うちに（{暗|くら}くならないうちに）　／　{期間内|きかんない}に{一回|いっかい} → {間|あいだ}に",
+    "たところ={直後|ちょくご}（{分|わ}）　たばかり={主観的|しゅかんてき}に{最近|さいきん}",
+    "{依頼|いらい}・{意志|いし}が{後|うし}ろ → たら　／　{相手|あいて}の{話|はなし}を{受|う}ける → なら　／　{必然|ひつぜん} → と",
+    "{他動詞|たどうし}＋てある　{自動詞|じどうし}＋ている　／　{外|そと}のルール → ことになっている　{私|わたし}が{決|き}めた → ことにしている"
+   ],
+   "beforeSleep": [
+    "Sheet D, G, H, J mini sorularını bir daha çöz (15 dk)",
+    "ことになっている ↔ ことにしている ayrımını 3 örnekle yaz"
+   ]
+  },
+  {
+   "day": 4,
+   "title": "{受身|うけみ}・{使役|しえき}・{敬語|けいご}, veriş-alış, sık çıkan N3 kalıpları",
+   "study": [
+    "30 dk: {受身|うけみ} / {使役|しえき} / {使役受身|しえきうけみ} — şekil tablosu + ‘kim özne?’ kuralı",
+    "30 dk: {尊敬語|そんけいご}・{謙譲語|けんじょうご}・{丁寧語|ていねいご} — özel fiiller listesi ({召|め}し{上|あ}がる・いらっしゃる・{伺|うかが}う・{申|もう}す・いただく)",
+    "20 dk: {可能形|かのうけい}・{自動詞|じどうし}/{他動詞|たどうし} çiftleri",
+    "25 dk: Sheet I (あげる/くれる/もらう/ほしい) ve Sheet B (よう/らしい/みたい/そうだ)",
+    "35 dk: hızlı tarama: はず・かもしれない・に{違|ちが}いない・ほど・くらい・さえ・しか・わけではない・つもり・{予定|よてい}・ことがある・ようとする",
+    "10 dk: yanlış defterini gözden geçir"
+   ],
+   "grammar": [
+    "ukemi",
+    "shieki",
+    "shieki-ukemi",
+    "sonkeigo",
+    "kenjougo",
+    "teineigo",
+    "keigo-kaiwa",
+    "potential",
+    "jidoushi-tadoushi",
+    "te-ageru",
+    "te-kureru",
+    "te-morau",
+    "te-hoshii",
+    "mitai",
+    "rashii",
+    "you-da",
+    "sou-youtai",
+    "sou-denbun",
+    "hazu-da",
+    "kamoshirenai",
+    "ni-chigainai",
+    "hodo",
+    "kurai",
+    "sae",
+    "koso",
+    "shika-nai",
+    "wake-dewa-nai",
+    "koto-ga-aru",
+    "you-to-suru",
+    "tsumori",
+    "yotei",
+    "jouken-matome"
+   ],
+   "sheets": [
+    "B",
+    "I"
+   ],
+   "questions": 25,
+   "memorize": [
+    "{自分|じぶん}の{動作|どうさ} → {謙譲語|けんじょうご}（{伺|うかが}う・{参|まい}る・{申|もう}す・いただく）　{相手|あいて}の{動作|どうさ} → {尊敬語|そんけいご}（いらっしゃる・おっしゃる・{召|め}し{上|あ}がる）",
+    "あげる {私|わたし}→{他人|たにん}　くれる {他人|たにん}→{私|わたし}　もらう {私|わたし}が{主語|しゅご}",
+    "{名詞|めいし}＋みたい/らしい（{直接|ちょくせつ}）　{名詞|めいし}＋の＋ようだ　{語幹|ごかん}＋そう（{様態|ようたい}）　{普通形|ふつうけい}＋そうだ（{伝聞|でんぶん}）"
+   ],
+   "beforeSleep": [
+    "{敬語|けいご}の{特別形|とくべつけい}の{表|ひょう}を 5 dk gözden geçir",
+    "Sheet B ve I'nin tuzak listesini oku"
+   ]
+  },
+  {
+   "day": 5,
+   "title": "Karışık deneme, hata analizi, kopya kağıdı",
+   "study": [
+    "40 dk: uygulamadaki 30 soruluk tanı testi (zaman tut: soru başına ≈ 45 sn, dil bilgisi bölümünde ilerle)",
+    "30 dk: yanlışların analizi — her yanlış için: konu, doğru kural, tuzak şık",
+    "30 dk: zayıf konulara hedefli uygulama (のは, な{形容詞|けいようし}, ように/ような, {逆接|ぎゃくせつ}のが, によって)",
+    "20 dk: Cheat sheet (kopya kağıdı) tek sayfa — öncelik 1 satırları",
+    "20 dk: {文|ぶん}の{組|く}み{立|た}て (★) ve uzun cümlelerde ‘yapıyı bul’ alıştırması"
+   ],
+   "grammar": [
+    "no-wa",
+    "you-ni",
+    "you-na",
+    "na-adj-na",
+    "na-adj-nanoni",
+    "ga-contrast",
+    "ni-yotte",
+    "te-oku",
+    "te-aru",
+    "koto-ni-natte-iru",
+    "jouken-matome"
+   ],
+   "sheets": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ],
+   "questions": 50,
+   "memorize": [
+    "Cheat sheet: öncelik 1 satırlarının tamamı",
+    "Sınav stratejisi: önce son kelime/bağlantı biçimine bak, sonra anlamı kontrol et, 3 yanlış şıkkı ele"
+   ],
+   "beforeSleep": [
+    "Cheat sheet'i bir kez oku (10 dk) — yeni konu açma",
+    "Erken yat; ertesi gün sadece 15 dk gözden geçirme"
+   ]
+  }
+ ],
+ "note": "Günlük süre ≈ 2–2,5 saat. Kanji okuma hızın zayıfsa, her gün 10 dk furigana'sız örnek cümle okuma ekle (zamandan çalma, mini tekrar süresinden ayır). JLPT 2010’dan beri resmî bir dilbilgisi listesi yayımlamıyor; burada ‘yaygın kabul gören N3 kapsamı’ esas alındı. Son gün yeni konu açma, hata defterini ve kopya kağıdını tekrar et."
+}
