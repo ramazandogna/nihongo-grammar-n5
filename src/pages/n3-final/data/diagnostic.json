@@ -1,0 +1,428 @@
+{
+ "id": "tani",
+ "part": "文法",
+ "title": "Tanı testi · 30 soru",
+ "how": "Her soruda （　） yerine en uygun seçeneği seç. 文の組み立て sorularında dört parçayı doğru sıraya koy ve ★ işaretli yere gelen parçayı seç. Süre hedefi: 30 soru için 25 dakika. Bitince konu başına puanına bak: %60'ın altındaki konular senin çalışma listendir.",
+ "groups": [
+  {
+   "title": "のは・のが・のを",
+   "items": [
+    {
+     "no": 1,
+     "q": "{私|わたし}の{趣味|しゅみ}は{古|ふる}い{映画|えいが}を{見|み}る（　）です。",
+     "opts": [
+      "の",
+      "こと",
+      "もの",
+      "ところ"
+     ],
+     "a": 1,
+     "why": "「NはVこと です」: tanım/hobi cümlesinde です'ten önce こと gelir. の bu kalıpta です'ten önce kullanılmaz (×見るのです 'açıklama' anlamına kayar). もの genel doğa/nesne bildirir; ところ 'tam o an' demektir."
+    },
+    {
+     "no": 2,
+     "q": "{駅|えき}の{前|まえ}で{誰|だれ}かが{歌|うた}っている（　）が{聞|き}こえた。",
+     "opts": [
+      "こと",
+      "もの",
+      "ところ",
+      "の"
+     ],
+     "a": 3,
+     "why": "聞こえる/見える/見る gibi algı fiillerinden önce sadece の kullanılır. こと soyut bilgi içindir, algıyla olmaz. もの nesne/genel gerçek; ところ 'tam o anı yakalamak' (見たところ) olur ama 聞こえる ile doğal değil."
+    },
+    {
+     "no": 3,
+     "q": "{昨日|きのう}{会議|かいぎ}に{遅|おく}れて{来|き}た（　）は、{山田|やまだ}さんではなく{部長|ぶちょう}です。",
+     "opts": [
+      "の",
+      "こと",
+      "もの",
+      "ため"
+     ],
+     "a": 0,
+     "why": "Vた＋のは…です vurgu (cleft) kalıbı: 'Geç gelen kişi … idi'. の burada 'kişi/şey' yerine geçer. こと olay soyutlar, kişi gösteremez; もの kişi için (者 hariç) kullanılmaz; ため sebep/amaçtır."
+    }
+   ]
+  },
+  {
+   "title": "ように・ような",
+   "items": [
+    {
+     "no": 4,
+     "q": "{風邪|かぜ}をひかない（　）、{毎日|まいにち}{手|て}を{洗|あら}っています。",
+     "opts": [
+      "ような",
+      "のに",
+      "ように",
+      "ためで"
+     ],
+     "a": 2,
+     "why": "Vない＋ように: 'olmasın diye' (kontrol dışı sonuç için amaç). ような isim niteler, ardından virgül+fiil gelemez. のに 'rağmen'; ためで dilbilgisel değil."
+    },
+    {
+     "no": 5,
+     "q": "{先生|せんせい}が{言|い}った（　）、レポートは{金曜日|きんようび}までに{出|だ}してください。",
+     "opts": [
+      "ような",
+      "そうに",
+      "ように",
+      "らしく"
+     ],
+     "a": 2,
+     "why": "'Söylediği gibi' = Vた＋ように (fiili niteler: 出してください). ような sonrasında isim ister. そうに görünüş (Vます形＋そう), 言ったそうに olmaz. らしく 'gibi davranarak' anlamında, burada anlamsız."
+    },
+    {
+     "no": 6,
+     "q": "{私|わたし}も{姉|あね}の（　）{人|ひと}になりたい。",
+     "opts": [
+      "ような",
+      "ように",
+      "みたいに",
+      "らしく"
+     ],
+     "a": 0,
+     "why": "Ardından isim (人) geliyor → N の ような N. ように/みたいに fiil-sıfat niteler, isimden önce gelmez (ように人 ×). らしく da zarf biçimidir."
+    }
+   ]
+  },
+  {
+   "title": "な形容詞の接続",
+   "items": [
+    {
+     "no": 7,
+     "q": "この{町|まち}は{静|しず}か（　）きれいなので、{住|す}みやすいです。",
+     "opts": [
+      "に",
+      "な",
+      "と",
+      "で"
+     ],
+     "a": 3,
+     "why": "な-sıfat bağlama biçimi 'te'si で: 静かで きれい. に zarf yapar (静かに話す). な isim önünde olur. と bağlama değil."
+    },
+    {
+     "no": 8,
+     "q": "{彼|かれ}は{有名|ゆうめい}（　）{歌手|かしゅ}になりたがっている。",
+     "opts": [
+      "の",
+      "な",
+      "に",
+      "だ"
+     ],
+     "a": 1,
+     "why": "な-sıfat + isim → 有名な歌手. の isimler için (有名の ×). に 'olmak/yapmak' önünde (有名になる). だ cümle sonu, isim önünde olmaz."
+    }
+   ]
+  },
+  {
+   "title": "逆接の が・のに",
+   "items": [
+    {
+     "no": 9,
+     "q": "{一生懸命|いっしょうけんめい}{勉強|べんきょう}した（　）、{試験|しけん}に{落|お}ちてしまった。",
+     "opts": [
+      "ので",
+      "から",
+      "ために",
+      "のに"
+     ],
+     "a": 3,
+     "why": "Beklentinin tersi + hayal kırıklığı (てしまった) → のに. ので/から sebep bildirir, 'çalıştığım için kaldım' mantıksız. ために amaç/sebep."
+    },
+    {
+     "no": 10,
+     "q": "A：{肉|にく}は{好|す}きですか。\nB：{肉|にく}はあまり{食|た}べません（　）、{魚|さかな}はよく{食|た}べます。",
+     "opts": [
+      "のに",
+      "が",
+      "ので",
+      "と"
+     ],
+     "a": 1,
+     "why": "İki şeyi karşılaştıran (Nは…が、Nは…) nötr zıtlık が'dır. のに şikâyet/şaşkınlık taşır ve kibar ません'e bağlanmaz. ので sebep; と koşul."
+    }
+   ]
+  },
+  {
+   "title": "によって・に対して・について・として",
+   "items": [
+    {
+     "no": 11,
+     "q": "この{薬|くすり}の{効|き}き{方|かた}は{人|ひと}（　）{違|ちが}います。",
+     "opts": [
+      "によって",
+      "にとって",
+      "について",
+      "として"
+     ],
+     "a": 0,
+     "why": "'Kişiye göre değişir' = Nによって違う. にとって 'birinin açısından' (+değer yargısı: 大切だ). について konu; として sıfat/rol."
+    },
+    {
+     "no": 12,
+     "q": "{父|ちち}は{医者|いしゃ}（　）30{年|ねん}{働|はたら}いてきた。",
+     "opts": [
+      "によって",
+      "にとって",
+      "として",
+      "に{対|たい}して"
+     ],
+     "a": 2,
+     "why": "Rol/sıfat: '…olarak' = として. によって araç/sebep/fail; にとって bakış açısı (+değerlendirme); に対して hedef/karşıtlık."
+    },
+    {
+     "no": 13,
+     "q": "{環境|かんきょう}{問題|もんだい}（　）レポートを{書|か}きました。",
+     "opts": [
+      "について",
+      "にとって",
+      "によって",
+      "として"
+     ],
+     "a": 0,
+     "why": "Konu: '…hakkında' = について. にとって değer yargısı ister; によって 'göre/tarafından'; として rol—'çevre sorunu olarak rapor' anlamsız."
+    }
+   ]
+  },
+  {
+   "title": "ておく・てある・てしまう",
+   "items": [
+    {
+     "no": 14,
+     "q": "{友達|ともだち}が{来|く}る{前|まえ}に、{部屋|へや}を{掃除|そうじ}して（　）。",
+     "opts": [
+      "しまった",
+      "ある",
+      "おこう",
+      "いる"
+     ],
+     "a": 2,
+     "why": "'…den önce hazırlık' = ておく (おこう: yapayım). しまった pişmanlık/tamamlanma, önceden hazırlık değil. てある sonuç durumu, 掃除してある olur ama 'yapayım' niyeti vermez ve cümle durum anlatmıyor. ている süreç."
+    },
+    {
+     "no": 15,
+     "q": "{大切|たいせつ}なデータを{間違|まちが}えて{消|け}して（　）。",
+     "opts": [
+      "おいた",
+      "しまった",
+      "あった",
+      "みた"
+     ],
+     "a": 1,
+     "why": "間違えて (yanlışlıkla) → istenmeyen sonuç = てしまった. ておいた bilinçli hazırlık; てあった kasıtlı yapılmış durum; てみた denemek."
+    }
+   ]
+  },
+  {
+   "title": "ことになっている・ことにしている",
+   "items": [
+    {
+     "no": 16,
+     "q": "この{会社|かいしゃ}では、{社員|しゃいん}は{朝|あさ}9{時|じ}までに{来|く}る（　）。",
+     "opts": [
+      "ことにしている",
+      "ようにする",
+      "ことがある",
+      "ことになっている"
+     ],
+     "a": 3,
+     "why": "Kurum kuralı (この会社では) = ことになっている. ことにしている kişisel karar/alışkanlık. ようにする çaba; ことがある 'bazen olur'."
+    },
+    {
+     "no": 17,
+     "q": "{健康|けんこう}のために、{私|わたし}は{毎晩|まいばん}{寝|ね}る{前|まえ}にお{菓子|かし}を{食|た}べない（　）。",
+     "opts": [
+      "ことになっている",
+      "ことにしている",
+      "ことがある",
+      "はずだ"
+     ],
+     "a": 1,
+     "why": "Kendi kararım ve sürdürdüğüm kural (私は、健康のために) = ことにしている. ことになっている dış kural; ことがある 'bazen'; はずだ tahmin, kendi davranış kararına uymaz."
+    }
+   ]
+  },
+  {
+   "title": "時間 うちに・間に・ところ",
+   "items": [
+    {
+     "no": 18,
+     "q": "{子|こ}どもが{寝|ね}ている（　）、{洗濯|せんたく}を{済|す}ませた。",
+     "opts": [
+      "ところ",
+      "までに",
+      "あとで",
+      "うちに"
+     ],
+     "a": 3,
+     "why": "'…durumu sürerken (fırsat)' = ている＋うちに. ところ 'tam o an' (ているところ) ve ardından virgülle iş yapılmaz. までに son tarih, ている ile olmaz. あとで Vた ile kullanılır."
+    },
+    {
+     "no": 19,
+     "q": "A：もしもし、{今|いま}{話|はな}せる？\nB：ごめん、ちょうど{今|いま}から{出|で}かける（　）なんだ。",
+     "opts": [
+      "うち",
+      "あいだ",
+      "ところ",
+      "まで"
+     ],
+     "a": 2,
+     "why": "V辞書形＋ところだ: 'tam …mak üzereyim'. うち/あいだ süre bildirir, なんだ ile 'üzere' anlamı vermez; まで bitiş noktası."
+    }
+   ]
+  },
+  {
+   "title": "条件 ば・たら・なら・と",
+   "items": [
+    {
+     "no": 20,
+     "q": "A：{京都|きょうと}へ{行|い}きたいんですが…。\nB：{京都|きょうと}へ（　）、{新幹線|しんかんせん}が{便利|べんり}ですよ。",
+     "opts": [
+      "{行|い}くなら",
+      "{行|い}くと",
+      "{行|い}ったら",
+      "{行|い}けば"
+     ],
+     "a": 0,
+     "why": "Karşı tarafın sözünü alıp tavsiye: なら ('gideceksen'). 行ったら 'vardıktan sonra' demek, ulaşım tavsiyesi varıştan önce. 行くと doğal sonuç bildirir, tavsiye değil. 行けば de 'gitme şartı' vurgular, tavsiye bağlamında doğal değil."
+    },
+    {
+     "no": 21,
+     "q": "この{道|みち}をまっすぐ{行|い}く（　）、{右|みぎ}に{郵便局|ゆうびんきょく}があります。",
+     "opts": [
+      "なら",
+      "のに",
+      "ても",
+      "と"
+     ],
+     "a": 3,
+     "why": "Yol tarifi/kaçınılmaz sonuç: V辞書形＋と. なら varsayım/tavsiye; のに 'rağmen'; ても 'bile' — anlam tutmaz."
+    }
+   ]
+  },
+  {
+   "title": "敬語",
+   "items": [
+    {
+     "no": 22,
+     "q": "（{会社|かいしゃ}の{電話|でんわ}で）「はい、ABC{商事|しょうじ}の{林|はやし}と（　）。」",
+     "opts": [
+      "{申|もう}します",
+      "おっしゃいます",
+      "いらっしゃいます",
+      "なさいます"
+     ],
+     "a": 0,
+     "why": "Kendi adını söylerken alçakgönüllü (謙譲語) 申します. おっしゃる 言う'nun saygı dili — kendin için kullanılmaz. いらっしゃる/なさる da başkasına saygıdır."
+    },
+    {
+     "no": 23,
+     "q": "{店員|てんいん}：{少々|しょうしょう}お{待|ま}ち（　）。",
+     "opts": [
+      "しております",
+      "ください",
+      "いたします",
+      "になります"
+     ],
+     "a": 1,
+     "why": "Müşteriden bekleme rica etmek: お待ちください. お待ちしております 'ben sizi bekliyorum' (personel bekler). お待ちいたします da personelin bekleyişidir. お待ちになります 'o bekliyor' tasviri, rica değil."
+    },
+    {
+     "no": 24,
+     "q": "{社長|しゃちょう}は{何時|なんじ}ごろ（　）か。",
+     "opts": [
+      "まいります",
+      "おります",
+      "いらっしゃいます",
+      "うかがいます"
+     ],
+     "a": 2,
+     "why": "Özne 社長 → saygı dili (尊敬語) いらっしゃる (来る/いる). まいる・おる・うかがう alçakgönüllü dildir, sadece kendi tarafın için."
+    }
+   ]
+  },
+  {
+   "title": "受身・使役",
+   "items": [
+    {
+     "no": 25,
+     "q": "{電車|でんしゃ}の{中|なか}で{隣|となり}の{人|ひと}に{足|あし}を（　）。",
+     "opts": [
+      "{踏|ふ}ませた",
+      "{踏|ふ}んだ",
+      "{踏|ふ}まれた",
+      "{踏|ふ}ませられた"
+     ],
+     "a": 2,
+     "why": "Zarar gören edilgen: 人に足を踏まれた. 踏ませた ettirgen (ben ona bastırdım) mantıksız; 踏んだ etken; 踏ませられた 'basmaya zorlandım'."
+    },
+    {
+     "no": 26,
+     "q": "{母|はは}は{弟|おとうと}に{毎日|まいにち}{野菜|やさい}を（　）。",
+     "opts": [
+      "{食|た}べられる",
+      "{食|た}べさせる",
+      "{食|た}べさせられる",
+      "{食|た}べたがる"
+     ],
+     "a": 1,
+     "why": "Anne kardeşe yedirir → ettirgen: Aは Bに Nを Vさせる. 食べられる edilgen/yeterlilik; させられる özne zorlanan olurdu (弟は); 食べたがる 'yemek istiyor' — に ile uyumsuz."
+    }
+   ]
+  },
+  {
+   "title": "文の組み立て",
+   "items": [
+    {
+     "no": 27,
+     "q": "{私|わたし}が{一番|いちばん}{驚|おどろ}いた ＿＿ ＿＿ ★ ＿＿ ことです。",
+     "opts": [
+      "{話|はな}せた",
+      "のは",
+      "{彼|かれ}が",
+      "{日本語|にほんご}を"
+     ],
+     "a": 3,
+     "why": "Doğru sıra: 驚いた のは 彼が 日本語を 話せた ことです. のは hemen Vた'ya bağlanır (vurgu kalıbı), sonra özne 彼が, nesne 日本語を, fiil 話せた → ★ = 日本語を. Seçenekler karışık verilir; ★ yerine gelen parçayı işaretle."
+    },
+    {
+     "no": 28,
+     "q": "{明日|あした}は{試験|しけん}なので、{遅刻|ちこく} ＿＿ ＿＿ ★ ＿＿ {寝|ね}ます。",
+     "opts": [
+      "{今日|きょう}は",
+      "{早|はや}く",
+      "しない",
+      "ように"
+     ],
+     "a": 0,
+     "why": "遅刻＋しない＋ように (olmasın diye) → 今日は 早く 寝ます. ★ = 今日は. ように'dan sonra zaman (今日は) gelir, 早く fiile bitişik durur. Seçenekler karışık verilir; ★ yerine gelen parçayı işaretle."
+    },
+    {
+     "no": 29,
+     "q": "この{地方|ちほう}の{料理|りょうり}は、{季節|きせつ} ＿＿ ＿＿ ★ ＿＿ {種類|しゅるい}が{違|ちが}う。",
+     "opts": [
+      "{使|つか}う",
+      "{野菜|やさい}",
+      "の",
+      "によって"
+     ],
+     "a": 1,
+     "why": "季節によって 使う 野菜 の 種類が違う ('mevsime göre kullanılan sebzenin türü değişir'). ★ = 野菜. Seçenekler karışık verilir; ★ yerine gelen parçayı işaretle."
+    },
+    {
+     "no": 30,
+     "q": "A：{日曜日|にちようび}、{暇|ひま}？\nB：ごめん、{日曜日|にちようび}は{友達|ともだち}と ＿＿ ＿＿ ★ ＿＿ んだ。",
+     "opts": [
+      "なっている",
+      "{映画|えいが}に",
+      "{行|い}く",
+      "ことに"
+     ],
+     "a": 3,
+     "why": "友達と 映画に 行く ことに なっている んだ ('gitmemiz kararlaştırıldı/planlı'). ★ = ことに. Seçenekler karışık verilir; ★ yerine gelen parçayı işaretle."
+    }
+   ]
+  }
+ ]
+}

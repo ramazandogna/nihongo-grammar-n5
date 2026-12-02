@@ -28,6 +28,7 @@ const {
   section,
   audio,
   minutes = null,
+  source,
 } = defineProps<{
   examId: string
   section: ExamSection
@@ -35,6 +36,8 @@ const {
   audio?: string
   /** Suggested time for this section; null = not timed (listening is paced by the audio). */
   minutes?: number | null
+  /** Replaces the "real past exam questions" note, e.g. for original practice sets. */
+  source?: string
 }>()
 const { lang } = usePageContext()
 const tr = computed(() => lang.value === 'tr')
@@ -296,7 +299,7 @@ watch(stage, (st) => {
 
 <template>
   <div class="grid gap-4">
-    <p class="text-ink-soft bg-muted rounded-control px-3 py-2 text-xs">{{ L.source }}</p>
+    <p class="text-ink-soft bg-muted rounded-control px-3 py-2 text-xs">{{ source ?? L.source }}</p>
 
     <!-- Intro -->
     <template v-if="stage === 'intro'">

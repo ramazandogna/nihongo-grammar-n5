@@ -26,7 +26,7 @@ const groupIcon = (name: MenuGroup['icon'], isOpen: boolean) =>
   ({ grammar: isOpen ? BookOpenText : BookOpen, jlpt: ClipboardCheck, reading: Newspaper, kanji: Brush, phrases: MessagesSquare })[name]
 /** A block's pages; hidden ones are reached from inside another page. */
 /** Higher level first (N3 → N4 → N5), so the current level sits on top. */
-const ORDER = ['/blue-book/', '/n4/', '/n5/', '/past-n3/', '/kanji-n3-book/', '/radikaller/', '/kanji-book-2/']
+const ORDER = ['/blue-book/', '/n4/', '/n5/', '/n3-final/', '/past-n3/', '/kanji-n3-book/', '/radikaller/', '/kanji-book-2/']
 const rank = (p: SitePage) => (ORDER.indexOf(p.path) + 1 || 99)
 const inGroup = (g: Group) =>
   PAGES.filter((p) => !p.hidden && (p.group ?? 'grammar') === g).sort((a, b) => rank(a) - rank(b))
