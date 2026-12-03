@@ -5,7 +5,7 @@ import { BaseSheet } from 'rei-kit'
 import HomeDashboard from '@/components/HomeDashboard.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
-import { ref } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import { BookOpen, BookOpenText, Brush, ChevronRight, ClipboardCheck, Mail, MessagesSquare, Newspaper, Scale } from 'lucide-vue-next'
 
 import { GROUPS, PAGES, type Group, type MenuGroup, type SitePage } from '@/site'
@@ -21,12 +21,23 @@ const open = ref<Group | null>(null)
 function toggle(g: Group) {
   open.value = open.value === g ? null : g
 }
+/* While the sheet is open the page behind it stays put; only the sheet scrolls. */
+watch(open, (g) => {
+  if (typeof document === 'undefined') return
+  document.documentElement.style.overflow = g ? 'hidden' : ''
+  document.body.style.overflow = g ? 'hidden' : ''
+})
+onBeforeUnmount(() => {
+  if (typeof document === 'undefined') return
+  document.documentElement.style.overflow = ''
+  document.body.style.overflow = ''
+})
 /** Each block's icon; the grammar book opens when expanded. */
 const groupIcon = (name: MenuGroup['icon'], isOpen: boolean) =>
   ({ grammar: isOpen ? BookOpenText : BookOpen, jlpt: ClipboardCheck, reading: Newspaper, kanji: Brush, phrases: MessagesSquare })[name]
 /** A block's pages; hidden ones are reached from inside another page. */
 /** Higher level first (N3 → N4 → N5), so the current level sits on top. */
-const ORDER = ['/blue-book/', '/n4/', '/n5/', '/n3-final/', '/past-n3/', '/kanji-n3-book/', '/radikaller/', '/kanji-book-2/']
+const ORDER = ['/n3-final/', '/blue-book/', '/n4/', '/n5/', '/n3-final/', '/past-n3/', '/kanji-n3-book/', '/radikaller/', '/kanji-book-2/']
 const rank = (p: SitePage) => (ORDER.indexOf(p.path) + 1 || 99)
 const inGroup = (g: Group) =>
   PAGES.filter((p) => !p.hidden && (p.group ?? 'grammar') === g).sort((a, b) => rank(a) - rank(b))
@@ -116,7 +127,7 @@ const hello = (() => {
       :close-label="pick(['Kapat', 'Close'])"
       @update:model-value="(v: boolean) => !v && toggle(open!)"
     >
-      <ul v-if="open" class="grid gap-2 pb-2">
+      <ul v-if="open" class="grid max-h-[65vh] gap-2 overflow-y-auto overscroll-contain pb-2">
         <li v-for="p in inGroup(open)" :key="p.path">
           <RouterLink
             :to="p.path"
