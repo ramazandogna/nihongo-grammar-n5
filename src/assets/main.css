@@ -5,6 +5,17 @@
 @import '@fontsource/klee-one/600.css';
 
 @import 'tailwindcss';
+
+/* The app always renders in a phone-width frame (max 430px), even on desktop.
+   Viewport breakpoints would switch to tablet layouts inside that frame, so
+   they are pushed out of reach; size-based tweaks use min-[400px] etc. */
+@theme {
+  --breakpoint-sm: 9999px;
+  --breakpoint-md: 9999px;
+  --breakpoint-lg: 9999px;
+  --breakpoint-xl: 9999px;
+  --breakpoint-2xl: 9999px;
+}
 @import 'rei-kit/web.css';
 /* The phone geometry BaseSheet reads (`shell-frame`), so a sheet lines up with the app frame. */
 @import 'rei-kit/shell/mobile.css';
