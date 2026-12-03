@@ -96,6 +96,20 @@ const hello = (() => {
     <HomeDashboard class="mb-8" />
 
     <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
+    <!-- Exam countdown shortcut: the final grammar revision, one tap from home. -->
+    <RouterLink
+      to="/n3-final/"
+      class="bg-primary text-on-primary rounded-card focus-ring press lift mb-3 flex items-center gap-3 p-4"
+    >
+      <span class="font-jp grid size-12 shrink-0 place-items-center rounded-full bg-white/20 text-2xl" aria-hidden="true"
+        >終</span
+      >
+      <span class="min-w-0 flex-1">
+        <span class="block font-bold">N3 Final Gramer · son 5 gün</span>
+        <span class="block text-sm opacity-90">Gramer notları, karşılaştırmalar, 30 soruluk tanı testi</span>
+      </span>
+      <ChevronRight class="size-5 shrink-0" aria-hidden="true" />
+    </RouterLink>
     <!-- Four square tiles; a tile opens its sections in a sheet, so nothing scrolls away. -->
     <nav aria-label="Nihongo" class="grid grid-cols-2 gap-3">
       <button
