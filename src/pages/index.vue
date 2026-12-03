@@ -6,7 +6,7 @@ import HomeDashboard from '@/components/HomeDashboard.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
 import { onBeforeUnmount, ref, watch } from 'vue'
-import { BookOpen, BookOpenText, Brush, ChevronRight, ClipboardCheck, Mail, MessagesSquare, Newspaper, Scale } from 'lucide-vue-next'
+import { BookOpen, BookOpenText, Flame, Brush, ChevronRight, ClipboardCheck, Mail, MessagesSquare, Newspaper, Scale } from 'lucide-vue-next'
 
 import { GROUPS, PAGES, type Group, type MenuGroup, type SitePage } from '@/site'
 
@@ -37,7 +37,7 @@ const groupIcon = (name: MenuGroup['icon'], isOpen: boolean) =>
   ({ grammar: isOpen ? BookOpenText : BookOpen, jlpt: ClipboardCheck, reading: Newspaper, kanji: Brush, phrases: MessagesSquare })[name]
 /** A block's pages; hidden ones are reached from inside another page. */
 /** Higher level first (N3 → N4 → N5), so the current level sits on top. */
-const ORDER = ['/n3-final/', '/blue-book/', '/n4/', '/n5/', '/n3-final/', '/past-n3/', '/kanji-n3-book/', '/radikaller/', '/kanji-book-2/']
+const ORDER = ['/blue-book/', '/n4/', '/n5/', '/n3-final/', '/past-n3/', '/kanji-n3-book/', '/radikaller/', '/kanji-book-2/']
 const rank = (p: SitePage) => (ORDER.indexOf(p.path) + 1 || 99)
 const inGroup = (g: Group) =>
   PAGES.filter((p) => !p.hidden && (p.group ?? 'grammar') === g).sort((a, b) => rank(a) - rank(b))
@@ -96,27 +96,41 @@ const hello = (() => {
     <HomeDashboard class="mb-8" />
 
     <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
-    <!-- Exam countdown shortcut: the final grammar revision, one tap from home. -->
-    <RouterLink
-      to="/n3-final/"
-      class="bg-primary text-on-primary rounded-card focus-ring press lift mb-3 flex items-center gap-3 p-4"
-    >
-      <span class="font-jp grid size-12 shrink-0 place-items-center rounded-full bg-white/20 text-2xl" aria-hidden="true"
-        >終</span
-      >
-      <span class="min-w-0 flex-1">
-        <span class="block font-bold">N3 Final Gramer · son 5 gün</span>
-        <span class="block text-sm opacity-90">Gramer notları, karşılaştırmalar, 30 soruluk tanı testi</span>
-      </span>
-      <ChevronRight class="size-5 shrink-0" aria-hidden="true" />
-    </RouterLink>
-    <!-- Four square tiles; a tile opens its sections in a sheet, so nothing scrolls away. -->
     <nav aria-label="Nihongo" class="grid grid-cols-2 gap-3">
+      <!-- Exam essentials first: the N3 key-vocabulary groups as a wide tile… -->
+      <RouterLink
+        to="/n3-kelime/"
+        class="bg-primary text-on-primary rounded-card rise-in focus-ring press lift col-span-2 flex aspect-[2/1] min-h-0 flex-col justify-between overflow-hidden p-4"
+      >
+        <span class="flex items-start justify-between gap-2">
+          <span class="flex gap-1.5 text-3xl leading-none" aria-hidden="true">👁️😠😊⭐</span>
+          <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">JLPT N3</span>
+        </span>
+        <span>
+          <span class="block text-lg font-bold">Temel Kelime Grupları</span>
+          <span class="block text-sm leading-snug opacity-90">Vücut · Duygular · Sık sıfatlar — görselli, testli</span>
+        </span>
+      </RouterLink>
+      <!-- …and the final grammar revision as its own square, flagged hot. -->
+      <RouterLink
+        to="/n3-final/"
+        class="surface rounded-card rise-in focus-ring press lift relative flex aspect-square min-h-0 flex-col items-start justify-between overflow-hidden p-4"
+      >
+        <Flame class="absolute end-3 top-3 size-7 text-[#ff5a1f] quiz-flicker" aria-label="önemli" />
+        <span class="bg-primary/10 font-jp text-primary rounded-control grid size-12 place-items-center text-2xl" aria-hidden="true"
+          >終</span
+        >
+        <span class="w-full">
+          <span class="block text-lg font-bold">N3 Final</span>
+          <span class="text-ink-soft line-clamp-2 block text-xs leading-snug">Son 5 gün gramer · tanı testi</span>
+        </span>
+      </RouterLink>
       <button
         v-for="(g, gi) in GROUPS"
         :key="g.id"
         type="button"
-        class="surface rounded-card rise-in focus-ring press lift flex aspect-square min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
+        class="surface rounded-card rise-in focus-ring press lift flex min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
+        :class="gi === GROUPS.length - 1 ? 'col-span-2 aspect-[2/1]' : 'aspect-square'"
         :style="{ '--stagger': gi }"
         :aria-haspopup="'dialog'"
         @click="toggle(g.id)"
