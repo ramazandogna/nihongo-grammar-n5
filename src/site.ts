@@ -172,6 +172,20 @@ export const PAGES: readonly SitePage[] = [
     },
   },
   {
+    path: '/n3-kelime/',
+    icon: '体',
+    title: 'Temel Kelime Grupları',
+    description: 'JLPT N3 için vücut uzuvları, duygular ve sık sıfatlar: görselli kartlar, sınav ipuçları ve testler.',
+    palette: 'rei',
+    langs: ['tr'],
+    group: 'grammar',
+    hidden: true,
+    en: {
+      title: 'Key Word Groups',
+      description: 'Body parts, feelings and common adjectives for JLPT N3, with pictures, exam tips and tests.',
+    },
+  },
+  {
     path: '/n3-final/',
     icon: '終',
     title: 'N3 Final Gramer',
@@ -179,6 +193,7 @@ export const PAGES: readonly SitePage[] = [
     palette: 'solarized',
     langs: ['tr'],
     group: 'grammar',
+    hidden: true,
     en: {
       title: 'N3 Final Grammar',
       description: 'The last 5 days before the exam: priority grammar, look-alike comparisons, strategy, a 30-question diagnostic.',
