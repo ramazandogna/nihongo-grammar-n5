@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter } from 'vue-router'
+
+import LeaveTestSheet from '@/components/LeaveTestSheet.vue'
 import { Check, Headphones, Target, X } from 'lucide-vue-next'
 import { BaseButton, BaseCard, SegmentedControl } from 'rei-kit'
 
@@ -44,12 +47,69 @@ const PART_TR: Record<Part, string> = { '文字・語彙': 'Kelime', 文法: 'Gr
 /** Papers by year, newest first; inside a year July comes before December. */
 const MONTH_TR: Record<string, string> = { '07': 'Temmuz', '12': 'Aralık' }
 const years = [...new Set(exams.map((e) => e.id.slice(0, 4)))]
-const year = ref<string | null>(null)
+/*
+ * Where the reader is lives in the URL (?y=2025&e=2025-12&p=文法&s=<section>&m=test),
+ * so the phone's back button steps up one level — section → paper → year — instead
+ * of leaving the page. Leaving an open section asks first.
+ */
+const route = useRoute()
+const router = useRouter()
+const qs = (k: string) => (typeof route.query[k] === 'string' ? (route.query[k] as string) : null)
+type Q = Partial<Record<'y' | 'e' | 'p' | 's' | 'm', string>>
+function go(q: Q, replace = false) {
+  const query = Object.fromEntries(Object.entries(q).filter(([, v]) => v))
+  // Going up to the level we came from: step back so history doesn't pile up.
+  const target = router.resolve({ query }).fullPath
+  if (!replace && window.history.state?.back === target) router.back()
+  else if (replace) router.replace({ query })
+  else router.push({ query })
+}
+const year = computed<string | null>({
+  get: () => qs('y'),
+  set: (v) => go({ y: v ?? undefined }),
+})
 const examsOf = (y: string) => exams.filter((e) => e.id.startsWith(y)).sort((a, b) => a.id.localeCompare(b.id))
-const exam = ref<Exam | null>(null)
-const part = ref<Part>('文字・語彙')
-const section = ref<ExamSection | null>(null)
-const mode = ref<'learn' | 'test'>('learn')
+const exam = computed<Exam | null>({
+  get: () => exams.find((e) => e.id === qs('e')) ?? null,
+  set: (v) => go({ y: qs('y') ?? undefined, e: v?.id }),
+})
+const part = computed<Part>({
+  get: () => (PARTS.includes(qs('p') as Part) ? (qs('p') as Part) : '文字・語彙'),
+  set: (v) => go({ y: qs('y') ?? undefined, e: qs('e') ?? undefined, p: v }, true),
+})
+const section = computed<ExamSection | null>({
+  get: () => exam.value?.sections.find((s) => s.id === qs('s')) ?? null,
+  set: (v) => go({ y: qs('y') ?? undefined, e: qs('e') ?? undefined, p: qs('p') ?? undefined, s: v?.id }),
+})
+const mode = computed<'learn' | 'test'>({
+  get: () => (qs('m') === 'test' ? 'test' : 'learn'),
+  set: (v) =>
+    go({ y: qs('y') ?? undefined, e: qs('e') ?? undefined, p: qs('p') ?? undefined, s: qs('s') ?? undefined, m: v === 'test' ? 'test' : undefined }, true),
+})
+
+/* Leaving an open section — back button, a link, or the page's own back — asks first. */
+const pendingLeave = ref<string | null>(null)
+let leaveOk = false
+function guard(to: { query: Record<string, unknown>; fullPath: string; path: string }) {
+  const inSection = !!qs('s')
+  const staysInSection = to.path === route.path && to.query.s === qs('s')
+  if (!inSection || staysInSection || leaveOk) {
+    leaveOk = false
+    return true
+  }
+  pendingLeave.value = to.fullPath
+  return false
+}
+onBeforeRouteUpdate(guard)
+onBeforeRouteLeave(guard)
+function confirmLeave() {
+  const to = pendingLeave.value
+  pendingLeave.value = null
+  if (!to) return
+  leaveOk = true
+  if (window.history.state?.back === to) router.back()
+  else void router.push(to)
+}
 const page = ref(0)
 /** Picks per question number, per section: `${section.id}:${no}`. */
 const picks = ref<Record<string, number>>({})
@@ -146,7 +206,6 @@ const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60))
 /** Back to the exam's section list. */
 function closeSection() {
   section.value = null
-  mode.value = 'learn'
   seen.value++
 }
 </script>
@@ -360,5 +419,6 @@ function closeSection() {
         <PagerNav v-if="pages.length > 1" v-model="page" :count="pages.length" />
       </template>
     </template>
+    <LeaveTestSheet :open="pendingLeave !== null" @leave="confirmLeave" @stay="pendingLeave = null" />
   </SiteLayout>
 </template>
