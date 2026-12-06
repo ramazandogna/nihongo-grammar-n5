@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router'
 import { BaseSheet } from 'rei-kit'
 
 import HomeDashboard from '@/components/HomeDashboard.vue'
+import ExamCram from '@/components/ExamCram.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
 import { onBeforeUnmount, ref, watch } from 'vue'
@@ -93,7 +94,8 @@ const hello = (() => {
       </div>
     </section>
 
-    <HomeDashboard class="mb-8" />
+    <HomeDashboard class="mb-4" />
+    <ExamCram />
 
     <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
     <nav aria-label="Nihongo" class="grid grid-cols-2 gap-3">
