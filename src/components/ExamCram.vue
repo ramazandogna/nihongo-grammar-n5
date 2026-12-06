@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import { Siren } from 'lucide-vue-next'
 
 /** Last-hours N3 grammar pills: each block teaches 3 points, then a 3-question check. */
 type Pill = { g: string; m: string; ex: string; tip: string }
@@ -202,11 +201,7 @@ const key = (b: number, q: number) => `${b}-${q}`
 </script>
 
 <template>
-  <details open class="surface rounded-card border-primary mb-8 border-2 p-3">
-    <summary class="cursor-pointer text-lg font-bold">
-      <Siren class="text-primary me-1 inline size-[1.1em] -translate-y-px align-middle" aria-hidden="true" />Acil durum
-      planı · N3 gramer hapları
-    </summary>
+  <div class="surface rounded-card border-primary border-2 p-3">
     <p class="text-ink-soft mt-2 text-sm">
       Her blok: 3 kalıp (ne anlam katar + tuzak) → 3 soruluk mini test. Şıkka bas, anında doğru/yanlış.
     </p>
@@ -256,5 +251,5 @@ const key = (b: number, q: number) => `${b}-${q}`
         </div>
       </div>
     </section>
-  </details>
+  </div>
 </template>
