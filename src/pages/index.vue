@@ -3,11 +3,10 @@ import { RouterLink } from 'vue-router'
 import { BaseSheet } from 'rei-kit'
 
 import HomeDashboard from '@/components/HomeDashboard.vue'
-import ExamCram from '@/components/ExamCram.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
 import { onBeforeUnmount, ref, watch } from 'vue'
-import { BookOpen, BookOpenText, Flame, Brush, ChevronRight, ClipboardCheck, Mail, MessagesSquare, Newspaper, Scale } from 'lucide-vue-next'
+import { BookOpen, BookOpenText, Flame, Siren, Brush, ChevronRight, ClipboardCheck, Mail, MessagesSquare, Newspaper, Scale } from 'lucide-vue-next'
 
 import { GROUPS, PAGES, type Group, type MenuGroup, type SitePage } from '@/site'
 
@@ -95,7 +94,6 @@ const hello = (() => {
     </section>
 
     <HomeDashboard class="mb-4" />
-    <ExamCram />
 
     <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
     <nav aria-label="Nihongo" class="grid grid-cols-2 gap-3">
@@ -125,6 +123,19 @@ const hello = (() => {
         <span class="w-full">
           <span class="block text-lg font-bold">N3 Final</span>
           <span class="text-ink-soft line-clamp-2 block text-xs leading-snug">Son 5 gün gramer · tanı testi</span>
+        </span>
+      </RouterLink>
+      <!-- Last-hours grammar pills, as their own square. -->
+      <RouterLink
+        to="/n3-acil/"
+        class="surface rounded-card rise-in focus-ring press lift relative flex aspect-square min-h-0 flex-col items-start justify-between overflow-hidden p-4"
+      >
+        <span class="bg-negative/10 rounded-control grid size-12 place-items-center" aria-hidden="true"
+          ><Siren class="text-negative size-7" aria-hidden="true"
+        /></span>
+        <span class="w-full">
+          <span class="block text-lg font-bold">Acil Durum</span>
+          <span class="text-ink-soft line-clamp-2 block text-xs leading-snug">N3 gramer hapları · göz at</span>
         </span>
       </RouterLink>
       <button

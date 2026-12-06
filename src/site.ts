@@ -186,6 +186,20 @@ export const PAGES: readonly SitePage[] = [
     },
   },
   {
+    path: '/n3-acil/',
+    icon: '急',
+    title: 'Acil Durum · N3 Gramer Hapları',
+    description: 'Sınavdan önceki son saatler: kesin çıkan gramerler, blok blok mini testler ve tek sayfada hepsine göz atma.',
+    palette: 'rei',
+    langs: ['tr'],
+    group: 'grammar',
+    hidden: true,
+    en: {
+      title: 'Emergency · N3 Grammar Pills',
+      description: 'The last hours before the exam: must-know grammar, mini tests per block and a one-page overview.',
+    },
+  },
+  {
     path: '/n3-final/',
     icon: '終',
     title: 'N3 Final Gramer',
