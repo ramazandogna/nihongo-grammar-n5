@@ -7,6 +7,24 @@ type Pill = { g: string; m: string; ex: string; tip: string }
 type Q = { q: string; opts: string[]; a: number; why: string }
 type Block = { title: string; pills: Pill[]; quiz: Q[] }
 
+const HOT: [string, string][] = [
+  ['〜ように (amaç / 言う)', 'fiil gelir · 〜ないように · 早く来るように言った'],
+  ['〜ような + isim', 'isim gelir · 夢のような話'],
+  ['〜たばかり / 〜たところ', 'daha yeni oldu · ところ = az önce, tam şimdi'],
+  ['〜はず / 〜わけ', 'はず = mantıkla öyle olmalı · わけではない = öyle değil aslında'],
+  ['〜によって', 'arkada 違う/変わる varsa · edilgende yapan kişi'],
+  ['〜ことになる / 〜ことにする', 'başkası karar verdi / ben karar verdim'],
+  ['〜てしまう / 〜ちゃう', 'tamamen bitti · istemeden oldu (pişmanlık)'],
+  ['〜ておく', 'önceden hazırlık: 予約しておく'],
+  ['〜ば〜ほど', 'ne kadar …se o kadar: 練習すればするほど'],
+  ['〜ないで / 〜なくて', 'ないで = yapmadan (eylem) · なくて = yapmadığı için (sebep/duygu)'],
+  ['〜そうだ (görünüş vs duyum)', '降りそう = yağacak gibi · 降るそうだ = yağacakmış (duydum)'],
+  ['なA + な / で / だが', 'isim önü な · bağla で · ama だが (なが ✗)'],
+  ['Keigo eşleri', 'いらっしゃる/参る · 召し上がる/いただく · ご覧になる/拝見する · おっしゃる/申す'],
+  ['〜させてください', 'izin ver de yapayım · させられる = zorla yaptırıldım'],
+  ['Cümle sıralama (★)', 'önce ★ kutusunu değil, kalıp çiftini bul: 〜ば＋〜ほど, 名詞＋のような gibi; sonra ★ işaretle'],
+]
+
 const BLOCKS: Block[] = [
   {
     title: '★ Senin zayıfların 1 · のは / ように / ような',
@@ -45,6 +63,32 @@ const BLOCKS: Block[] = [
       { q: '値段は店（　）違います。', opts: ['に対して', 'によって', 'について', 'にとって'], a: 1, why: '違う → によって.' },
       { q: '彼は学生（　）、もう会社を経営している。', opts: ['なが', 'だが', 'なので', 'で'], a: 1, why: 'İsim + だが (なが ✗).' },
       { q: '日本語は話せる（　）、書くのは苦手だ。', opts: ['ので', 'が', 'から', 'ように'], a: 1, why: 'Zıtlık → が.' },
+    ],
+  },
+  {
+    title: '★ Kesin çıkar · てしまう / ておく / ないで・なくて',
+    pills: [
+      { g: 'V-て しまう (ちゃう)', m: '“tamamen …dı” / “istemeden …dı, eyvah”', ex: '財布を忘れてしまった。', tip: 'Pişmanlık/bitirme. 食べちゃった = 食べてしまった.' },
+      { g: 'V-て おく (とく)', m: '“önceden …ıp hazır et / öyle bırak”', ex: '旅行の前にホテルを予約しておく。', tip: 'Hazırlık sinyali: 前に, 〜まで. 窓を開けておく = açık bırak.' },
+      { g: 'V-ないで / V-なくて', m: 'ないで: “…madan (yap)” · なくて: “…madığı için (duygu)”', ex: '朝ご飯を食べないで来た。/ 会えなくて残念だ。', tip: 'Arkada duygu (残念・困る・心配) → なくて. Eylem → ないで.' },
+    ],
+    quiz: [
+      { q: '電車に傘を忘れて（　）。', opts: ['おいた', 'しまった', 'みた', 'あった'], a: 1, why: 'İstemeden, eyvah → てしまった.' },
+      { q: 'お客さんが来る前に、部屋を掃除して（　）。', opts: ['しまう', 'おこう', 'いる', 'くる'], a: 1, why: 'Önceden hazırlık → ておく.' },
+      { q: '試験に合格でき（　）、がっかりした。', opts: ['ないで', 'なくて', 'ずに', 'ないように'], a: 1, why: 'Arkada duygu → なくて.' },
+    ],
+  },
+  {
+    title: '★ Kesin çıkar · そうだ / ば〜ほど / ことにする',
+    pills: [
+      { g: 'V-ます kökü + そうだ vs 普通形 + そうだ', m: '降りそう = “yağacak gibi (görüyorum)” · 降るそうだ = “yağacakmış (duydum)”', ex: '雨が降りそうだ。/ 明日は雨が降るそうだ。', tip: 'Kök + そう = gözlem. Tam fiil + そうだ = duyum (らしい gibi). いい→よさそう, ない→なさそう.' },
+      { g: '〜ば 〜ほど', m: '“ne kadar …se o kadar …”', ex: '練習すればするほど上手になる。', tip: 'Aynı kelime iki kez: 高ければ高いほど. Sıralama sorusunda çift olarak ara.' },
+      { g: 'V-る ことにする / ことにしている', m: 'kendi kararım / kendime kural edindim', ex: '毎朝走ることにしている。', tip: 'ことになっている = kural öyle (başkası koydu).' },
+    ],
+    quiz: [
+      { q: 'このケーキ、おいし（　）ですね。', opts: ['そう', 'いそう', 'らしい', 'よう'], a: 0, why: 'い-sıfat: い düşer + そう → おいしそう.' },
+      { q: '天気予報によると、明日は晴れる（　）。', opts: ['そうだ', 'ようにする', 'ことにする', 'ばかりだ'], a: 0, why: 'Duyum (haber) → 普通形 + そうだ.' },
+      { q: '考えれば考える（　）わからなくなる。', opts: ['だけ', 'ほど', 'ばかり', 'まで'], a: 1, why: '〜ば〜ほど.' },
     ],
   },
   {
@@ -166,6 +210,12 @@ const key = (b: number, q: number) => `${b}-${q}`
     <p class="text-ink-soft mt-2 text-sm">
       Her blok: 3 kalıp (ne anlam katar + tuzak) → 3 soruluk mini test. Şıkka bas, anında doğru/yanlış.
     </p>
+    <section class="mt-3">
+      <h3 class="text-primary mb-1 font-bold">🔥 Kesin çıkar · 30 saniyelik hap listesi</h3>
+      <ul class="grid gap-1 text-[15px] leading-snug">
+        <li v-for="[g, m] in HOT" :key="g"><b class="font-jp">{{ g }}</b> → <span class="font-jp">{{ m }}</span></li>
+      </ul>
+    </section>
     <section v-for="(b, bi) in BLOCKS" :key="b.title" class="mt-4">
       <h3 class="text-primary mb-2 font-bold">{{ b.title }}</h3>
       <ul class="grid gap-2">
