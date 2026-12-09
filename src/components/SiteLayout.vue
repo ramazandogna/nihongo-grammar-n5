@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, BaseSwitch, PageContainer, SegmentedControl, useTheme } from 'rei-kit'
 import { ChevronLeft, DatabaseBackup, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
@@ -26,6 +26,23 @@ const { furiganaSwitch = true, hideSwitch = true } = defineProps<{
 
 const { page, t } = usePageContext()
 const route = useRoute()
+const router = useRouter()
+/**
+ * Inside a page (a level kept in the URL query: a paper, an exam, a lesson…)
+ * the header's back arrow steps up one level, like the phone's back button;
+ * on a page's top level it goes home. The title takes you to the page's top.
+ */
+const inner = computed(() => Object.keys(route.query).length > 0)
+function goUp() {
+  if (!inner.value) return void router.push('/')
+  const back = typeof window !== 'undefined' ? (window.history.state?.back as string | null) : null
+  if (back && back.split('?')[0] === route.path) router.back()
+  else router.push(route.path)
+}
+function goTop() {
+  if (inner.value) router.push(route.path)
+  else window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 /** A test is open (`?test=`): the page becomes a game screen — no home link. */
 const playing = computed(() => typeof route.query.test === 'string')
 
@@ -144,19 +161,20 @@ function dismissReminder() {
   <div class="app-frame flex min-h-dvh flex-col">
     <header class="border-hair bg-surface/80 sticky top-0 z-20 border-b backdrop-blur">
       <PageContainer width="reading" class="relative flex h-12 items-center gap-2">
-        <RouterLink
+        <button
           v-if="page.path !== '/' && !playing"
-          to="/"
+          type="button"
           class="focus-ring text-ink-soft hover:text-ink rounded-control -ms-1 grid size-11 shrink-0 place-items-center"
-          :aria-label="t.home"
-          :title="t.home"
+          :aria-label="inner ? t.back : t.home"
+          :title="inner ? t.back : t.home"
+          @click="goUp"
         >
           <ChevronLeft class="size-5" aria-hidden="true" />
-        </RouterLink>
-        <span class="flex min-w-0 flex-1 items-center gap-2">
+        </button>
+        <RouterLink :to="page.path" class="focus-ring rounded-control flex min-w-0 flex-1 items-center gap-2" @click.prevent="goTop">
           <span class="font-jp text-primary text-xl leading-none" aria-hidden="true">{{ page.icon }}</span>
           <span class="truncate text-base font-bold">{{ page.title }}</span>
-        </span>
+        </RouterLink>
         <BaseButton
           variant="ghost"
           size="sm"
