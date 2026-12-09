@@ -229,7 +229,7 @@ function dismissReminder() {
           role="status"
           class="border-primary bg-muted rounded-control mb-4 flex flex-wrap items-center gap-2 border-s-4 px-3 py-2 text-sm"
         >
-          <span class="min-w-0 flex-1">{{ t.sync.tip }}</span>
+          <span class="min-w-0 basis-full">{{ t.sync.tip }}</span>
           <BaseButton size="sm" @click="openBackup">{{ t.sync.tipCta }}</BaseButton>
           <BaseButton size="sm" variant="ghost" @click="dismissSyncTip">{{ t.dismiss }}</BaseButton>
         </div>

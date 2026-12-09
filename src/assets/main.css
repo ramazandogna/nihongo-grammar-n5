@@ -1016,3 +1016,11 @@ u.target {
     rotate: 360deg;
   }
 }
+
+/* Study calendar month labels: a month whose column is a single week ("Dec")
+   must not break letter by letter; let it run over the empty space to its right. */
+tr:has(> .rk-activity-corner) th {
+  white-space: nowrap;
+  overflow: visible;
+  max-width: 0;
+}
