@@ -1,0 +1,2662 @@
+{
+  "meta": {
+    "title": "中級I 期末試験 — Dönem Sonu Sınavları",
+    "school": "ISI キャリア外語アカデミー (ISI Takadanobaba)",
+    "class": "【学生】中級1-4",
+    "teacher": "杉浦紀子 先生",
+    "announcement_posted": "2026-12-08T16:37+09:00",
+    "exam_week": {
+      "start": "2026-12-14",
+      "end": "2026-12-18"
+    },
+    "language_of_explanations": "tr",
+    "furigana_format": {
+      "notation": "漢字{よみ}",
+      "rule": "Süslü parantez içindeki okuma, hemen önündeki kesintisiz kanji bloğuna aittir. Örnek: 新入社員歓迎会{しんにゅうしゃいんかんげいかい}のお知{し}らせ",
+      "parse_regex": "([\\u4e00-\\u9fff々ヶ]+)\\{([^}]+)\\}",
+      "render": "<ruby>漢字<rt>よみ</rt></ruby>; furigana açık/kapalı düğmesi kapalıyken {..} kısmı gizlenir."
+    },
+    "data_status_legend": {
+      "verified": "Kullanıcının attığı fotoğraflardan/metinden birebir alındı.",
+      "inferred": "Fotoğraftaki boşluklar için ders içeriğine göre en olası cevap; öğretmenin anahtarından farklı olabilir.",
+      "missing": "Kullanıcı bu sınavın içeriğini vermedi. Sadece sınav biçimi anlatıldı, uygulamada kullanıcı kendisi ekleyebilmeli."
+    },
+    "important_notes": [
+      "11 Aralık Cuma günü sınav YOK. O günkü アチーブメントテスト ve ビジネス日本語 testi 18 Aralık Cuma'ya taşındı.",
+      "Hiçbir sınavda not, ders kitabı ya da kâğıda bakmak yasak (ロールプレイ ve 作文 için özellikle belirtildi).",
+      "Rol yapma sınavında konuşma A, B ve C arasından rastgele seçiliyor ve partner öğretmen oluyor."
+    ]
+  },
+  "calendar": [
+    {
+      "date": "2026-12-11",
+      "weekday_tr": "Cuma",
+      "weekday_jp": "金曜日",
+      "exams": [],
+      "note_tr": "Sınav yok (testler 18 Aralık'a ertelendi). Tekrar günü olarak kullan."
+    },
+    {
+      "date": "2026-12-14",
+      "weekday_tr": "Pazartesi",
+      "weekday_jp": "月曜日",
+      "day_theme_tr": "Tamamı İş Japoncası (ビジネス日本語)",
+      "exams": [
+        {
+          "id": "biz_roleplay",
+          "title_jp": "ビジネス日本語 ロールプレイテスト",
+          "title_tr": "İş Japoncası — Rol Yapma Sınavı",
+          "skill": "speaking",
+          "format_tr": "A, B ve C konuşmalarından rastgele biri seçilir ve öğretmenle karşılıklı oynanır. Ders kitabına bakmak yasak.",
+          "scope": [
+            {
+              "set": "A",
+              "textbook": "ビジネス日本語テキスト P4の内容 → P8の会話",
+              "lesson": "1課",
+              "topic_tr": "Kıdemli birini (先輩) yeni çalışan karşılama partisine davet etmek, 福利厚生費'nin ne olduğunu sormak",
+              "content_ref": "dialogues.d1_kangeikai",
+              "data_status": "verified"
+            },
+            {
+              "set": "B",
+              "textbook": "テキスト P13の内容 → P17の会話",
+              "lesson": "2課",
+              "topic_tr": "Müdürle (部長) müşteri yemeği için restoran seçmek, gereken bilgileri teyit etmek, rezervasyon yapmak",
+              "content_ref": "dialogues.d2_kaishoku + roleplays.rp_b_restaurant",
+              "data_status": "verified"
+            },
+            {
+              "set": "C",
+              "textbook": "テキスト P27の内容 → P27の会話",
+              "lesson": "3課?",
+              "topic_tr": "P27'nin fotoğrafı gönderilmedi.",
+              "content_ref": null,
+              "data_status": "missing"
+            }
+          ],
+          "pass_criteria_jp": [
+            "上司の希望を聞いて、適切な情報を紹介することができた。",
+            "上司からレストランの予約に必要な情報を聞き出すことができた。",
+            "聞き出した情報の中から適切なお店を紹介することができた。",
+            "敬語を使って話すことができた。"
+          ]
+        },
+        {
+          "id": "biz_kijutsu",
+          "title_jp": "ビジネス日本語 記述テスト",
+          "title_tr": "İş Japoncası — Yazılı Sınav",
+          "skill": "writing_vocab_keigo",
+          "format_tr": "Dün çıktı (プリント) üzerinde çalışılan iş Japoncası kelimeleri ve konuşma kalıpları yazılı olarak sorulur: kutudan kelime seçip boşluk doldurma, kanji okuma/yazma, cümleyi keigo'ya çevirme, kavram tanımı.",
+          "scope_refs": [
+            "vocab",
+            "keigo_verbs",
+            "teineigo",
+            "polite_words",
+            "keigo_rules",
+            "worksheets"
+          ],
+          "data_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "weekday_tr": "Salı",
+      "weekday_jp": "火曜日",
+      "exams": [
+        {
+          "id": "bunpo_goi_oct",
+          "title_jp": "文法・語彙テスト（10月期全範囲）",
+          "title_tr": "Dilbilgisi ve Kelime Sınavı (Ekim dönemi, tüm konular)",
+          "skill": "grammar_vocab",
+          "format_tr": "Ekim döneminde işlenen tüm dilbilgisi ve kelimeler. Beklenen biçim (tahmin): JLPT N3 tarzı çoktan seçmeli sorular. Boşluğa uygun dilbilgisini seçme, ★ sıralama (並べ替え), kelime anlamı/kullanımı, kanji okuma.",
+          "data_status": "missing",
+          "app_action_tr": "Kullanıcının Ekim dönemi dilbilgisi listesini ekleyebileceği boş bir alan göster. Mevcut N3 içeriğin varsa onunla tekrar yaptır."
+        },
+        {
+          "id": "sakubun_ikenbun",
+          "title_jp": "作文（意見文）",
+          "title_tr": "Kompozisyon — Görüş Yazısı",
+          "skill": "writing",
+          "format_tr": "45 dakika, en az 400 karakter. Sınavda 3 konu verilir, biri seçilir. Hiçbir şeye bakılamaz. Sınavdaki konu, alıştırma konusundan farklı olacak.",
+          "content_ref": "sakubun",
+          "data_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "weekday_tr": "Çarşamba",
+      "weekday_jp": "水曜日",
+      "exams": [
+        {
+          "id": "speech_jikan",
+          "title_jp": "スピーチテスト「じかんのつかいかた」",
+          "title_tr": "Konuşma Sınavı — \"Zamanımı nasıl kullanıyorum\"",
+          "skill": "speaking",
+          "format_tr": "Geçen hafta grupta sunulan notlardan yola çıkarak konuşma tamamlanır ve sunulur. Süre en fazla 3 dakika. Mevcut metin yaklaşık 2:15–2:30 sürüyor. Öğretmen yarın bu sınav hakkında tekrar bilgi verecek ve o bilgi buraya eklenmeli.",
+          "content_ref": "speech",
+          "data_status": "verified"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "weekday_tr": "Perşembe",
+      "weekday_jp": "木曜日",
+      "exams": [
+        {
+          "id": "dokkai_chokai",
+          "title_jp": "読解・聴解テスト",
+          "title_tr": "Okuma ve Dinleme Sınavı",
+          "skill": "reading_listening",
+          "format_tr": "İçerik verilmedi. Beklenen biçim (tahmin), JLPT N3 tarzı. Okumada kısa/orta metin, ilan ve bilgi arama soruları; dinlemede görev anlama, ana fikir, uygun karşılık seçme. Kitaba bakılamaz.",
+          "strategy_tr": [
+            "Okumada önce soruyu oku, sonra metinde cevabı ara.",
+            "Dinlemede soru başta sorulursa anahtar kelimeyi not al.",
+            "しかし・ところが・つまり gibi bağlaçlardan sonra gelen kısım genellikle cevaptır."
+          ],
+          "data_status": "missing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "weekday_tr": "Cuma",
+      "weekday_jp": "金曜日",
+      "exams": [
+        {
+          "id": "dekiru_3_4",
+          "title_jp": "できる日本語 中級 3課〜4課 文法テスト",
+          "title_tr": "Dekiru Nihongo Orta Seviye 3–4. Dersler Dilbilgisi Sınavı",
+          "skill": "grammar",
+          "format_tr": "3. ve 4. derslerin dilbilgisi konuları. İçerik verilmedi. Beklenen biçim (tahmin): boşluk doldurma, uygun kalıbı seçme, kalıpla cümle kurma.",
+          "data_status": "missing",
+          "app_action_tr": "3. ve 4. derslerin kalıplarını eklemek için boş bir alan göster."
+        },
+        {
+          "id": "biz_achievement",
+          "title_jp": "ビジネス日本語 アチーブメントテスト",
+          "title_tr": "İş Japoncası — Başarı Sınavı",
+          "skill": "writing_vocab_keigo",
+          "format_tr": "Pazartesi günkü yazılı sınava (記述) dayanıyor. Yani aynı kelime ve keigo havuzu. 14 Aralık'tan sonra yanlış yaptığın sorular burada öncelikli tekrar edilmeli.",
+          "scope_refs": [
+            "vocab",
+            "keigo_verbs",
+            "teineigo",
+            "polite_words",
+            "keigo_rules",
+            "worksheets",
+            "dialogues"
+          ],
+          "data_status": "verified"
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v01",
+      "word": "触れる",
+      "ruby": "触{ふ}れる",
+      "reading": "ふれる",
+      "meaning_tr": "dokunmak, temas etmek",
+      "example": "赤{あか}ちゃんの肌{はだ}に触{ふ}れる服{ふく}はやわらかいものがよい。",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v02",
+      "word": "提出",
+      "ruby": "提出{ていしゅつ}",
+      "reading": "ていしゅつ",
+      "meaning_tr": "teslim etmek (ödev, belge)",
+      "example": "来週{らいしゅう}の月曜日{げつようび}までに資料{しりょう}を提出{ていしゅつ}しなければならない。",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v03",
+      "word": "将来",
+      "ruby": "将来{しょうらい}",
+      "reading": "しょうらい",
+      "meaning_tr": "gelecek, ileride",
+      "example": "将来{しょうらい}は自分{じぶん}の会社{かいしゃ}を経営{けいえい}したいと思{おも}っています。",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v04",
+      "word": "直接",
+      "ruby": "直接{ちょくせつ}",
+      "reading": "ちょくせつ",
+      "meaning_tr": "doğrudan",
+      "example": "このイベントに興味{きょうみ}がある人{ひと}は、直接{ちょくせつ}問{と}い合{あ}わせ先{さき}に申{もう}し込{こ}んでください。",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v05",
+      "word": "扱い／取り扱い",
+      "ruby": "扱{あつか}い／取{と}り扱{あつか}い",
+      "reading": "あつかい／とりあつかい",
+      "meaning_tr": "kullanım, elleçleme, muamele",
+      "example": "これは危険物{きけんぶつ}なので、扱{あつか}いには注意{ちゅうい}してください。",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v06",
+      "word": "経営",
+      "ruby": "経営{けいえい}",
+      "reading": "けいえい",
+      "meaning_tr": "işletmek, yönetmek (şirket)",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v07",
+      "word": "問い合わせ先",
+      "ruby": "問{と}い合{あ}わせ先{さき}",
+      "reading": "といあわせさき",
+      "meaning_tr": "iletişim/başvuru adresi",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v08",
+      "word": "危険物",
+      "ruby": "危険物{きけんぶつ}",
+      "reading": "きけんぶつ",
+      "meaning_tr": "tehlikeli madde",
+      "source": "worksheet_A"
+    },
+    {
+      "id": "v09",
+      "word": "先方",
+      "ruby": "先方{せんぽう}",
+      "reading": "せんぽう",
+      "meaning_tr": "karşı taraf (muhatap firma ya da kişi)",
+      "example": "この件{けん}のスケジュールについては、まず先方{せんぽう}に確認{かくにん}します。",
+      "source": "worksheet_B"
+    },
+    {
+      "id": "v10",
+      "word": "宿泊先",
+      "ruby": "宿泊先{しゅくはくさき}",
+      "reading": "しゅくはくさき",
+      "meaning_tr": "konaklama yeri",
+      "example": "来週{らいしゅう}の出張{しゅっちょう}の宿泊先{しゅくはくさき}は、駅前{えきまえ}のホテルを予約{よやく}しておきました。",
+      "source": "worksheet_B"
+    },
+    {
+      "id": "v11",
+      "word": "人事部",
+      "ruby": "人事部{じんじぶ}",
+      "reading": "じんじぶ",
+      "meaning_tr": "insan kaynakları departmanı",
+      "example": "会社{かいしゃ}での人間関係{にんげんかんけい}や働{はたら}き方{かた}について問題{もんだい}があるときは人事部{じんじぶ}に相談{そうだん}してください。",
+      "source": "worksheet_B"
+    },
+    {
+      "id": "v12",
+      "word": "輸入品",
+      "ruby": "輸入品{ゆにゅうひん}",
+      "reading": "ゆにゅうひん",
+      "meaning_tr": "ithal ürün",
+      "example": "このお店{みせ}では、ワインやチーズなどヨーロッパからの輸入品{ゆにゅうひん}を売{う}っています。",
+      "source": "worksheet_B"
+    },
+    {
+      "id": "v13",
+      "word": "送り状",
+      "ruby": "送{おく}り状{じょう}",
+      "reading": "おくりじょう",
+      "meaning_tr": "belgeyle gönderilen ön yazı ya da sevk irsaliyesi",
+      "example": "取引先{とりひきさき}に書類{しょるい}を送{おく}るときには、必{かなら}ず送{おく}り状{じょう}を添{そ}えるようにしてください。",
+      "source": "worksheet_B"
+    },
+    {
+      "id": "v14",
+      "word": "添える",
+      "ruby": "添{そ}える",
+      "reading": "そえる",
+      "meaning_tr": "iliştirmek, eklemek",
+      "source": "worksheet_B"
+    },
+    {
+      "id": "v15",
+      "word": "取引先",
+      "ruby": "取引先{とりひきさき}",
+      "reading": "とりひきさき",
+      "meaning_tr": "iş ortağı firma, müşteri firma",
+      "source": "worksheet_B"
+    },
+    {
+      "id": "v16",
+      "word": "福利厚生費",
+      "ruby": "福利厚生費{ふくりこうせいひ}",
+      "reading": "ふくりこうせいひ",
+      "meaning_tr": "çalışan yan hakları gideri (şirketin çalışanın yaşamını, sağlığını ve çalışma ortamını desteklemek için ödediği masraf)",
+      "example": "参加費{さんかひ}が無料{むりょう}なんですよ。福利厚生費{ふくりこうせいひ}を使{つか}うみたいです。",
+      "source": "worksheet_B + dialogue_1"
+    },
+    {
+      "id": "v17",
+      "word": "親睦",
+      "ruby": "親睦{しんぼく}",
+      "reading": "しんぼく",
+      "meaning_tr": "kaynaşma, dostluk",
+      "example": "新入社員{しんにゅうしゃいん}との親睦{しんぼく}を深{ふか}める。",
+      "source": "worksheet_D"
+    },
+    {
+      "id": "v18",
+      "word": "参加費",
+      "ruby": "参加費{さんかひ}",
+      "reading": "さんかひ",
+      "meaning_tr": "katılım ücreti",
+      "example": "この飲{の}み会{かい}は参加費{さんかひ}が無料{むりょう}です。",
+      "source": "worksheet_D"
+    },
+    {
+      "id": "v19",
+      "word": "ささやかな",
+      "ruby": "ささやかな",
+      "reading": "ささやかな",
+      "meaning_tr": "küçük, mütevazı (hediye vb.)",
+      "example": "誕生日{たんじょうび}にはささやかな贈{おく}り物{もの}をします。",
+      "source": "worksheet_D"
+    },
+    {
+      "id": "v20",
+      "word": "定時",
+      "ruby": "定時{ていじ}",
+      "reading": "ていじ",
+      "meaning_tr": "mesai bitiş saati, belirli saat",
+      "example": "毎日{まいにち}定時{ていじ}に帰{かえ}れるように、仕事{しごと}をしています。",
+      "source": "worksheet_D"
+    },
+    {
+      "id": "v21",
+      "word": "幹事",
+      "ruby": "幹事{かんじ}",
+      "reading": "かんじ",
+      "meaning_tr": "organizatör (parti/yemek düzenleyen kişi)",
+      "example": "飲{の}み会{かい}の幹事{かんじ}に選{えら}ばれました。",
+      "source": "worksheet_D"
+    },
+    {
+      "id": "v22",
+      "word": "設ける（席を）",
+      "ruby": "設{もう}ける",
+      "reading": "もうける",
+      "meaning_tr": "(bir buluşma/yemek ortamı) ayarlamak, kurmak",
+      "example": "両社{りょうしゃ}の親睦{しんぼく}を深{ふか}めるために、席{せき}を設{もう}ける。",
+      "source": "worksheet_C"
+    },
+    {
+      "id": "v23",
+      "word": "懸ける（社運を）",
+      "ruby": "懸{か}ける",
+      "reading": "かける",
+      "meaning_tr": "(şirketin geleceğini) ortaya koymak, bağlamak",
+      "example": "このプロジェクトは我{わ}が社{しゃ}の社運{しゃうん}をかけたプロジェクトだ。",
+      "source": "worksheet_C"
+    },
+    {
+      "id": "v24",
+      "word": "社運",
+      "ruby": "社運{しゃうん}",
+      "reading": "しゃうん",
+      "meaning_tr": "şirketin kaderi",
+      "source": "worksheet_C"
+    },
+    {
+      "id": "v25",
+      "word": "両社",
+      "ruby": "両社{りょうしゃ}",
+      "reading": "りょうしゃ",
+      "meaning_tr": "iki şirket, her iki firma",
+      "source": "worksheet_C"
+    },
+    {
+      "id": "v26",
+      "word": "お見えになる",
+      "ruby": "お見{み}えになる",
+      "reading": "おみえになる",
+      "meaning_tr": "gelmek (来る'nın saygı dili)",
+      "example": "鈴木部長{すずきぶちょう}は何時{なんじ}ごろお見{み}えになりますか。",
+      "source": "worksheet_C"
+    },
+    {
+      "id": "v27",
+      "word": "召し上がる",
+      "ruby": "召{め}し上{あ}がる",
+      "reading": "めしあがる",
+      "meaning_tr": "yemek/içmek (saygı dili)",
+      "example": "アレルギーで召{め}し上{あ}がれない食{た}べ物{もの}はありますか。",
+      "source": "worksheet_C"
+    },
+    {
+      "id": "v28",
+      "word": "承知いたしました",
+      "ruby": "承知{しょうち}いたしました",
+      "reading": "しょうちいたしました",
+      "meaning_tr": "anlaşıldı, emredersiniz (わかりました'nın çok kibar hâli)",
+      "example": "A：これ、コピーお願{ねが}い。B：承知{しょうち}いたしました。",
+      "source": "worksheet_C"
+    },
+    {
+      "id": "v29",
+      "word": "新入社員歓迎会",
+      "ruby": "新入社員歓迎会{しんにゅうしゃいんかんげいかい}",
+      "reading": "しんにゅうしゃいんかんげいかい",
+      "meaning_tr": "yeni çalışanları karşılama partisi",
+      "source": "dialogue_1"
+    },
+    {
+      "id": "v30",
+      "word": "盛り上がる",
+      "ruby": "盛{も}り上{あ}がる",
+      "reading": "もりあがる",
+      "meaning_tr": "ortamın canlanması, eğlencenin artması",
+      "source": "dialogue_1"
+    },
+    {
+      "id": "v31",
+      "word": "申し込む",
+      "ruby": "申{もう}し込{こ}む",
+      "reading": "もうしこむ",
+      "meaning_tr": "başvurmak, kayıt olmak",
+      "source": "dialogue_1"
+    },
+    {
+      "id": "v32",
+      "word": "会食",
+      "ruby": "会食{かいしょく}",
+      "reading": "かいしょく",
+      "meaning_tr": "iş yemeği",
+      "source": "dialogue_2"
+    },
+    {
+      "id": "v33",
+      "word": "接待",
+      "ruby": "接待{せったい}",
+      "reading": "せったい",
+      "meaning_tr": "müşteri ağırlama",
+      "source": "dialogue_2"
+    },
+    {
+      "id": "v34",
+      "word": "宗教上の理由",
+      "ruby": "宗教上{しゅうきょうじょう}の理由{りゆう}",
+      "reading": "しゅうきょうじょうのりゆう",
+      "meaning_tr": "dini sebepler",
+      "source": "dialogue_2"
+    },
+    {
+      "id": "v35",
+      "word": "迷う",
+      "ruby": "迷{まよ}う",
+      "reading": "まよう",
+      "meaning_tr": "kararsız kalmak",
+      "source": "dialogue_2"
+    },
+    {
+      "id": "v36",
+      "word": "念のため",
+      "ruby": "念{ねん}のため",
+      "reading": "ねんのため",
+      "meaning_tr": "ne olur ne olmaz, garantiye almak için",
+      "example": "予約{よやく}がとれたら、念{ねん}のため報告{ほうこく}よろしくね。",
+      "source": "dialogue_2"
+    },
+    {
+      "id": "v37",
+      "word": "報告",
+      "ruby": "報告{ほうこく}",
+      "reading": "ほうこく",
+      "meaning_tr": "rapor vermek, bilgi vermek",
+      "source": "dialogue_2"
+    },
+    {
+      "id": "v38",
+      "word": "希望",
+      "ruby": "希望{きぼう}",
+      "reading": "きぼう",
+      "meaning_tr": "istek, tercih",
+      "source": "practice_6"
+    },
+    {
+      "id": "v39",
+      "word": "部下",
+      "ruby": "部下{ぶか}",
+      "reading": "ぶか",
+      "meaning_tr": "ast, emrindeki çalışan",
+      "source": "roleplay"
+    },
+    {
+      "id": "v40",
+      "word": "上司",
+      "ruby": "上司{じょうし}",
+      "reading": "じょうし",
+      "meaning_tr": "üst, amir",
+      "source": "roleplay"
+    }
+  ],
+  "keigo_verbs": [
+    {
+      "plain": "来る",
+      "sonkei": [
+        "いらっしゃる",
+        "おいでになる",
+        "お見{み}えになる"
+      ],
+      "kenjo": [
+        "伺{うかが}う",
+        "参{まい}る"
+      ],
+      "examples": [
+        "先生{せんせい}がいらっしゃいました。",
+        "すぐ伺{うかが}います。"
+      ]
+    },
+    {
+      "plain": "行く",
+      "sonkei": [
+        "いらっしゃる",
+        "おいでになる"
+      ],
+      "kenjo": [
+        "参{まい}る",
+        "伺{うかが}う"
+      ],
+      "examples": [
+        "明日{あした}会社{かいしゃ}へ伺{うかが}います。",
+        "先生{せんせい}は明日{あした}いらっしゃいますか。"
+      ]
+    },
+    {
+      "plain": "いる",
+      "sonkei": [
+        "いらっしゃる"
+      ],
+      "kenjo": [
+        "おる"
+      ],
+      "examples": [
+        "社長{しゃちょう}は部屋{へや}にいらっしゃいます。",
+        "私{わたし}は事務所{じむしょ}におります。"
+      ]
+    },
+    {
+      "plain": "言う",
+      "sonkei": [
+        "おっしゃる"
+      ],
+      "kenjo": [
+        "申{もう}す",
+        "申{もう}し上{あ}げる"
+      ],
+      "examples": [
+        "田中{たなか}と申{もう}します。",
+        "きのう、申{もう}しましたとおり…",
+        "先生{せんせい}がおっしゃいました。"
+      ]
+    },
+    {
+      "plain": "見る",
+      "sonkei": [
+        "ご覧{らん}になる"
+      ],
+      "kenjo": [
+        "拝見{はいけん}する"
+      ],
+      "examples": [
+        "資料{しりょう}をご覧{らん}ください。",
+        "メールを拝見{はいけん}しました。"
+      ]
+    },
+    {
+      "plain": "食べる／飲む",
+      "sonkei": [
+        "召{め}し上{あ}がる"
+      ],
+      "kenjo": [
+        "いただく"
+      ],
+      "examples": [
+        "どうぞ召{め}し上{あ}がってください。",
+        "おいしくいただきました。"
+      ]
+    },
+    {
+      "plain": "する",
+      "sonkei": [
+        "なさる",
+        "される"
+      ],
+      "kenjo": [
+        "いたす"
+      ],
+      "examples": [
+        "何{なに}をなさいますか。",
+        "私{わたし}が準備{じゅんび}いたします。"
+      ]
+    },
+    {
+      "plain": "あげる",
+      "sonkei": [],
+      "kenjo": [
+        "差{さ}し上{あ}げる"
+      ],
+      "examples": [
+        "資料{しりょう}を差{さ}し上{あ}げます。"
+      ]
+    },
+    {
+      "plain": "くれる",
+      "sonkei": [
+        "くださる"
+      ],
+      "kenjo": [],
+      "examples": [
+        "先生{せんせい}が本{ほん}をくださいました。"
+      ]
+    },
+    {
+      "plain": "聞く",
+      "sonkei": [
+        "お聞{き}きになる"
+      ],
+      "kenjo": [
+        "伺{うかが}う"
+      ],
+      "examples": [
+        "ご意見{いけん}を伺{うかが}いたいのですが。"
+      ]
+    },
+    {
+      "plain": "会う",
+      "sonkei": [
+        "お会{あ}いになる"
+      ],
+      "kenjo": [
+        "お目{め}にかかる"
+      ],
+      "examples": [
+        "社長{しゃちょう}にお目{め}にかかりました。"
+      ]
+    },
+    {
+      "plain": "知っている",
+      "sonkei": [
+        "ご存{ぞん}じだ"
+      ],
+      "kenjo": [
+        "存{ぞん}じております",
+        "(知らない＝存{ぞん}じません)"
+      ],
+      "examples": [
+        "ニュースをご存{ぞん}じですか。",
+        "はい、存{ぞん}じております。"
+      ]
+    }
+  ],
+  "teineigo": [
+    {
+      "plain": "ある",
+      "polite": "ございます",
+      "example": "お手洗{てあら}いはあちらにございます。"
+    },
+    {
+      "plain": "する",
+      "polite": "いたします",
+      "example": "準備{じゅんび}をいたします。"
+    },
+    {
+      "plain": "いる",
+      "polite": "おります",
+      "example": "私{わたし}は東京{とうきょう}におります。"
+    },
+    {
+      "plain": "〜ている",
+      "polite": "〜ております",
+      "example": "日本語{にほんご}を勉強{べんきょう}しております。"
+    }
+  ],
+  "polite_words": [
+    {
+      "plain": "ここ",
+      "polite": "こちら",
+      "example": "こちらへどうぞ。"
+    },
+    {
+      "plain": "そこ",
+      "polite": "そちら",
+      "example": "そちらをご覧{らん}ください。"
+    },
+    {
+      "plain": "あそこ",
+      "polite": "あちら",
+      "example": "受付{うけつけ}はあちらでございます。"
+    },
+    {
+      "plain": "どこ",
+      "polite": "どちら",
+      "example": "どちらからいらっしゃいましたか。"
+    },
+    {
+      "plain": "だれ",
+      "polite": "どなた／どちら様{さま}",
+      "example": "どなたですか。／どちら様{さま}でしょうか。"
+    },
+    {
+      "plain": "どう",
+      "polite": "いかが",
+      "example": "コーヒーはいかがですか。"
+    },
+    {
+      "plain": "さっき",
+      "polite": "先{さき}ほど",
+      "example": "先{さき}ほど、連絡{れんらく}がありました。"
+    },
+    {
+      "plain": "ちょっと",
+      "polite": "少々{しょうしょう}",
+      "example": "少々{しょうしょう}お待{ま}ちください。"
+    },
+    {
+      "plain": "いいですか",
+      "polite": "よろしいですか／よろしいでしょうか",
+      "example": "今{いま}、お時間{じかん}よろしいでしょうか。"
+    },
+    {
+      "plain": "ごめんなさい",
+      "polite": "申{もう}し訳{わけ}ございません",
+      "example": "遅{おく}れてしまい、申{もう}し訳{わけ}ございません。"
+    }
+  ],
+  "keigo_rules": [
+    {
+      "id": "r_kenjo",
+      "type": "謙譲語{けんじょうご} (kendi eylemin)",
+      "pattern": "お／ご ＋ Vます ＋ する",
+      "examples": [
+        "昨日{きのう}お話{はな}ししたことなんですが…",
+        "お荷物{にもつ}をお持{も}ちします。",
+        "明日{あした}ご連絡{れんらく}します。"
+      ],
+      "tip_tr": "Japonca kökenli fiil → お, Çince kökenli (漢語) isim+する → ご"
+    },
+    {
+      "id": "r_sonkei",
+      "type": "尊敬語{そんけいご} (karşı tarafın eylemi)",
+      "pattern": "お ＋ Vます ＋ です（か／でしょうか）／ ご ＋ 名詞 ＋ です（か／でしょうか）",
+      "examples": [
+        "どのようなお部屋{へや}をお探{さが}しでしょうか。",
+        "お箸{はし}をご利用{りよう}ですか。",
+        "もうお帰{かえ}りですか。"
+      ]
+    },
+    {
+      "id": "r_sonkei_ninaru",
+      "type": "尊敬語{そんけいご}",
+      "pattern": "お／ご ＋ Vます／名詞 ＋ になる",
+      "examples": [
+        "ご覧{らん}になりましたか。",
+        "勉強会{べんきょうかい}にご参加{さんか}になりますか。"
+      ]
+    },
+    {
+      "id": "r_irai",
+      "type": "Rica (依頼)",
+      "pattern": "〜てもらえませんか → 〜ていただけませんか ／ 〜てもらいたい → 〜ていただきたい",
+      "examples": [
+        "先輩{せんぱい}、来{き}ていただけませんか。",
+        "先輩{せんぱい}に来{き}ていただきたいです。"
+      ]
+    },
+    {
+      "id": "r_sasoi",
+      "type": "Davet (勧誘)",
+      "pattern": "よければ → よろしければ ／ どうですか → いかがですか ／ 一緒に → ご一緒{いっしょ}に",
+      "examples": [
+        "よろしければご一緒{いっしょ}にいかがですか。",
+        "ご都合{つごう}がよろしければ、いらっしゃいませんか。"
+      ]
+    }
+  ],
+  "business_patterns": [
+    {
+      "id": "p01",
+      "jp": "お時間{じかん}よろしいでしょうか。",
+      "tr": "Bir dakikanız var mı?",
+      "use_tr": "Üste konuşma açarken"
+    },
+    {
+      "id": "p02",
+      "jp": "〜の件{けん}なんですが…",
+      "tr": "…konusuyla ilgili olarak…",
+      "use_tr": "Konuyu açmak"
+    },
+    {
+      "id": "p03",
+      "jp": "〜を確認{かくにん}したいんですが。",
+      "tr": "…yı teyit etmek istiyorum.",
+      "use_tr": "Bilgi sormak"
+    },
+    {
+      "id": "p04",
+      "jp": "承知{しょうち}しました／承知{しょうち}いたしました。",
+      "tr": "Anlaşıldı.",
+      "use_tr": "Talimat alınca"
+    },
+    {
+      "id": "p05",
+      "jp": "ちなみに、〜はどちらですか。",
+      "tr": "Bu arada, … nerede?",
+      "use_tr": "Ek bilgi sormak"
+    },
+    {
+      "id": "p06",
+      "jp": "〜などはいかがでしょうか。",
+      "tr": "…gibi bir yer nasıl olur?",
+      "use_tr": "Öneri sunmak"
+    },
+    {
+      "id": "p07",
+      "jp": "〜を確認{かくにん}してから、予約{よやく}いたします。",
+      "tr": "…yı teyit ettikten sonra rezervasyon yapacağım.",
+      "use_tr": "Plan bildirmek"
+    },
+    {
+      "id": "p08",
+      "jp": "念{ねん}のため報告{ほうこく}します。",
+      "tr": "Garanti olsun diye bilgi vereceğim.",
+      "use_tr": "Kapanış"
+    },
+    {
+      "id": "p09",
+      "jp": "よろしければ、一緒{いっしょ}に申{もう}し込{こ}んでおきますが…",
+      "tr": "İsterseniz sizi de kaydedeyim…",
+      "use_tr": "Yardım teklif etmek"
+    },
+    {
+      "id": "p10",
+      "jp": "〜っていうのは、〜ために〜給料{きゅうりょう}以外{いがい}のサービスだよ。",
+      "tr": "…demek, … için verilen maaş dışı hizmet demek.",
+      "use_tr": "Bir terimi açıklamak (1課)"
+    }
+  ],
+  "worksheets": {
+    "worksheet_A": {
+      "instruction": "下{した}の［　］から言葉{ことば}を選{えら}んで、（　）に言葉{ことば}を書{か}きましょう。",
+      "box": [
+        "あつかい",
+        "ふれる",
+        "ちょくせつ",
+        "ていしゅつ",
+        "しょうらい"
+      ],
+      "items": [
+        {
+          "n": 1,
+          "q": "赤{あか}ちゃんの肌{はだ}に（　）服{ふく}はやわらかいものがよい。",
+          "answer": "ふれる",
+          "kanji": "触れる"
+        },
+        {
+          "n": 2,
+          "q": "来週{らいしゅう}の月曜日{げつようび}までに資料{しりょう}を（　）しなければならない。",
+          "answer": "ていしゅつ",
+          "kanji": "提出"
+        },
+        {
+          "n": 3,
+          "q": "（　）は自分{じぶん}の会社{かいしゃ}を経営{けいえい}したいと思{おも}っています。",
+          "answer": "しょうらい",
+          "kanji": "将来"
+        },
+        {
+          "n": 4,
+          "q": "このイベントに興味{きょうみ}がある人{ひと}は、（　）問{と}い合{あ}わせ先{さき}に申{もう}し込{こ}んでください。",
+          "answer": "ちょくせつ",
+          "kanji": "直接"
+        },
+        {
+          "n": 5,
+          "q": "これは危険物{きけんぶつ}なので、（　）には注意{ちゅうい}してください。",
+          "answer": "あつかい",
+          "accepted": [
+            "あつかい",
+            "とりあつかい",
+            "扱い",
+            "取り扱い"
+          ],
+          "kanji": "扱い"
+        }
+      ],
+      "data_status": "verified"
+    },
+    "worksheet_B": {
+      "instruction": "下{した}の（　）にことばをいれてください。",
+      "box": [
+        "宿泊先",
+        "先方",
+        "輸入品",
+        "送り状",
+        "人事部"
+      ],
+      "items": [
+        {
+          "n": 1,
+          "q": "この件{けん}のスケジュールについては、まず（　）に確認{かくにん}します。",
+          "answer": "先方",
+          "reading": "せんぽう"
+        },
+        {
+          "n": 2,
+          "q": "来週{らいしゅう}の出張{しゅっちょう}の（　）は、駅前{えきまえ}のホテルを予約{よやく}しておきました。",
+          "answer": "宿泊先",
+          "reading": "しゅくはくさき"
+        },
+        {
+          "n": 3,
+          "q": "会社{かいしゃ}での人間関係{にんげんかんけい}や働{はたら}き方{かた}について問題{もんだい}があるときは（　）に相談{そうだん}してください。",
+          "answer": "人事部",
+          "reading": "じんじぶ"
+        },
+        {
+          "n": 4,
+          "q": "このお店{みせ}では、ワインやチーズなどヨーロッパからの（　）を売{う}っています。",
+          "answer": "輸入品",
+          "reading": "ゆにゅうひん"
+        },
+        {
+          "n": 5,
+          "q": "取引先{とりひきさき}に書類{しょるい}を送{おく}るときには、必{かなら}ず（　）を添{そ}えるようにしてください。",
+          "answer": "送り状",
+          "reading": "おくりじょう"
+        }
+      ],
+      "data_status": "verified"
+    },
+    "worksheet_B_def": {
+      "q": "「福利厚生費{ふくりこうせいひ}」は、どれですか。",
+      "choices": {
+        "ア": "社員{しゃいん}の給料{きゅうりょう}やボーナスのこと。",
+        "イ": "社員{しゃいん}の生活{せいかつ}や健康{けんこう}をサポートし、働{はたら}きやすい環境{かんきょう}を整{ととの}えるために会社{かいしゃ}が支払{しはら}う費用{ひよう}のこと。",
+        "ウ": "新{あたら}しい商品{しょうひん}の開発{かいはつ}のために会社{かいしゃ}が使{つか}う費用{ひよう}のこと。",
+        "エ": "会社{かいしゃ}が国{くに}や市{し}などに納{おさ}める税金{ぜいきん}のこと。"
+      },
+      "answer": "イ",
+      "data_status": "verified"
+    },
+    "worksheet_C": {
+      "instruction": "下{した}の［　］から言葉{ことば}を選{えら}んで、（　）に言葉{ことば}を書{か}きましょう。",
+      "box": [
+        "かける",
+        "もうける",
+        "おみえになる",
+        "めしあがる",
+        "承知いたしました"
+      ],
+      "items": [
+        {
+          "n": 1,
+          "q": "A：これ、コピーお願{ねが}い。　B：（　）。",
+          "answer": "承知いたしました"
+        },
+        {
+          "n": 2,
+          "q": "アレルギーで（　）食{た}べ物{もの}はありますか。",
+          "answer": "めしあがれない",
+          "accepted": [
+            "めしあがれない",
+            "召し上がれない"
+          ],
+          "note_tr": "Kutudaki めしあがる olumsuz yeterlilik hâline çevrilir."
+        },
+        {
+          "n": 3,
+          "q": "両社{りょうしゃ}の親睦{しんぼく}を深{ふか}めるために、席{せき}を（　）。",
+          "answer": "もうける",
+          "accepted": [
+            "もうける",
+            "設ける",
+            "もうけます",
+            "設けます"
+          ]
+        },
+        {
+          "n": 4,
+          "q": "鈴木部長{すずきぶちょう}は何時{なんじ}ごろ（　）か。",
+          "answer": "おみえになります",
+          "accepted": [
+            "おみえになります",
+            "お見えになります"
+          ]
+        },
+        {
+          "n": 5,
+          "q": "このプロジェクトは我{わ}が社{しゃ}の社運{しゃうん}を（　）プロジェクトだ。",
+          "answer": "かけた",
+          "accepted": [
+            "かけた",
+            "懸けた",
+            "賭けた"
+          ]
+        }
+      ],
+      "data_status": "verified"
+    },
+    "worksheet_D": {
+      "instruction": "下{した}の［　］から言葉{ことば}を選{えら}んで、（　）に言葉{ことば}を書{か}きましょう。",
+      "box": [
+        "ていじ",
+        "しんぼく",
+        "かんじ",
+        "ささやかな",
+        "さんかひ"
+      ],
+      "items": [
+        {
+          "n": 1,
+          "q": "新入社員{しんにゅうしゃいん}との（　）を深{ふか}める。",
+          "answer": "しんぼく",
+          "kanji": "親睦"
+        },
+        {
+          "n": 2,
+          "q": "この飲{の}み会{かい}は（　）が無料{むりょう}です。",
+          "answer": "さんかひ",
+          "kanji": "参加費"
+        },
+        {
+          "n": 3,
+          "q": "誕生日{たんじょうび}には（　）贈{おく}り物{もの}をします。",
+          "answer": "ささやかな"
+        },
+        {
+          "n": 4,
+          "q": "毎日{まいにち}（　）に帰{かえ}れるように、仕事{しごと}をしています。",
+          "answer": "ていじ",
+          "kanji": "定時"
+        },
+        {
+          "n": 5,
+          "q": "飲{の}み会{かい}の（　）に選{えら}ばれました。",
+          "answer": "かんじ",
+          "kanji": "幹事"
+        }
+      ],
+      "data_status": "verified"
+    },
+    "keigo_practice_1ka": {
+      "instruction": "敬語{けいご}の練習{れんしゅう}（1課{か}）— 先輩{せんぱい}に丁寧{ていねい}に言{い}いましょう。",
+      "example": {
+        "q": "新入社員歓迎会{しんにゅうしゃいんかんげいかい}のお知{し}らせを見{み}ましたか。",
+        "answer": "新入社員歓迎会{しんにゅうしゃいんかんげいかい}のお知{し}らせをご覧{らん}になりましたか。"
+      },
+      "items": [
+        {
+          "n": 1,
+          "q": "昼{ひる}ご飯{はん}はもう食{た}べましたか。",
+          "answer": "昼ご飯はもう召し上がりましたか。",
+          "accepted": [
+            "昼ご飯はもう召し上がりましたか",
+            "昼ごはんはもうめしあがりましたか"
+          ],
+          "note_tr": "食べる → 召し上がる. (Senin kâğıdında 'ご参加になりますか' yazıyor, o yanlış.)"
+        },
+        {
+          "n": 2,
+          "q": "勉強会{べんきょうかい}に参加{さんか}しますか。",
+          "answer": "勉強会にご参加になりますか。",
+          "accepted": [
+            "勉強会にご参加になりますか",
+            "勉強会に参加されますか",
+            "勉強会にご参加ですか"
+          ]
+        },
+        {
+          "n": 3,
+          "q": "よければ一緒{いっしょ}にどうですか。",
+          "answer": "よろしければご一緒にいかがですか。",
+          "accepted": [
+            "よろしければご一緒にいかがですか",
+            "よろしければ、ご一緒にいかがですか"
+          ]
+        },
+        {
+          "n": 4,
+          "q": "都合{つごう}がよければ、行{い}きませんか。",
+          "answer": "ご都合がよろしければ、いらっしゃいませんか。",
+          "accepted": [
+            "ご都合がよろしければ、いらっしゃいませんか",
+            "ご都合がよろしければいらっしゃいませんか"
+          ],
+          "note_tr": "Davet olduğu için olumsuz soru: いらっしゃいませんか. (Kâğıtta 'いらっしゃいますか' yazıyor, düzelt.)"
+        },
+        {
+          "n": 5,
+          "q": "先輩{せんぱい}も来{き}ませんか。",
+          "answer": "先輩もいらっしゃいませんか。",
+          "accepted": [
+            "先輩もいらっしゃいませんか",
+            "先輩もおいでになりませんか"
+          ]
+        },
+        {
+          "n": 6,
+          "q": "先輩{せんぱい}に来{き}てもらいたいです。",
+          "answer": "先輩に来ていただきたいです。",
+          "accepted": [
+            "先輩に来ていただきたいです",
+            "先輩にいらしていただきたいです",
+            "先輩にいらっしゃっていただきたいです"
+          ]
+        },
+        {
+          "n": 7,
+          "q": "先輩{せんぱい}、来{き}てもらえませんか。",
+          "answer": "先輩、来ていただけませんか。",
+          "accepted": [
+            "先輩、来ていただけませんか",
+            "先輩、いらしていただけませんか",
+            "先輩、いらっしゃっていただけませんか"
+          ]
+        }
+      ],
+      "data_status": "verified"
+    },
+    "keigo_practice_2ka": {
+      "instruction": "練習{れんしゅう}しましょう（2課{か}）— 確認{かくにん}する時{とき}の表現{ひょうげん}を敬語{けいご}で言{い}いましょう。",
+      "items": [
+        {
+          "n": 1,
+          "q": "接待{せったい}の日{ひ}は決{き}まっていますか。",
+          "answer": "接待の日はお決まりでしょうか。",
+          "accepted": [
+            "接待の日はお決まりでしょうか",
+            "接待の日はお決まりですか",
+            "接待の日は決まっていらっしゃいますか"
+          ]
+        },
+        {
+          "n": 2,
+          "q": "何人{なんにん}ぐらい参加{さんか}しますか。",
+          "answer": "何名ぐらいご参加になりますか。",
+          "accepted": [
+            "何名ぐらいご参加になりますか",
+            "何名様ぐらいご参加でしょうか",
+            "何人ぐらい参加されますか"
+          ]
+        },
+        {
+          "n": 3,
+          "q": "食{た}べられないものはありますか。",
+          "answer": "召し上がれないものはございますか。",
+          "accepted": [
+            "召し上がれないものはございますか",
+            "召し上がれないものはありますか"
+          ]
+        },
+        {
+          "n": 4,
+          "q": "何{なに}か希望{きぼう}はありますか。",
+          "answer": "何かご希望はございますか。",
+          "accepted": [
+            "何かご希望はございますか",
+            "何かご希望はありますか"
+          ]
+        },
+        {
+          "n": 5,
+          "q": "相手{あいて}が泊{と}まる場所{ばしょ}はどこですか。",
+          "answer": "先方の宿泊先はどちらですか。",
+          "accepted": [
+            "先方の宿泊先はどちらですか",
+            "先方の宿泊先はどちらでしょうか"
+          ]
+        },
+        {
+          "n": 6,
+          "q": "新宿{しんじゅく}の焼肉屋{やきにくや}なんかどうですか。",
+          "answer": "新宿の焼肉屋などはいかがでしょうか。",
+          "accepted": [
+            "新宿の焼肉屋などはいかがでしょうか",
+            "新宿の焼肉屋などはいかがですか"
+          ]
+        },
+        {
+          "n": 7,
+          "q": "じゃあ、新宿{しんじゅく}の焼肉屋{やきにくや}を予約{よやく}しますね。",
+          "answer": "では、新宿の焼肉屋を予約いたします。",
+          "accepted": [
+            "では、新宿の焼肉屋を予約いたします",
+            "では新宿の焼肉屋を予約いたします"
+          ]
+        },
+        {
+          "n": 8,
+          "q": "わかりました。",
+          "answer": "承知しました。",
+          "accepted": [
+            "承知しました",
+            "承知いたしました",
+            "かしこまりました"
+          ]
+        }
+      ],
+      "data_status": "inferred",
+      "note_tr": "Kâğıtta cevaplar boştu. Cevaplar 2課 konuşmasındaki ifadelere göre yazıldı."
+    }
+  },
+  "dialogues": {
+    "d1_kangeikai": {
+      "title_jp": "1課{か} 会話{かいわ}：新入社員歓迎会{しんにゅうしゃいんかんげいかい}",
+      "roleplay_set": "A",
+      "roles": {
+        "A": "後輩{こうはい}（sen）",
+        "B": "先輩{せんぱい}（öğretmen）"
+      },
+      "lines": [
+        {
+          "s": "A",
+          "jp": "先輩{せんぱい}、新入社員歓迎会{しんにゅうしゃいんかんげいかい}のお知{し}らせを［ご覧{らん}になりましたか］。",
+          "blank": "ご覧になりましたか",
+          "inferred": true
+        },
+        {
+          "s": "B",
+          "jp": "ううん。まだ。いつあるの？"
+        },
+        {
+          "s": "A",
+          "jp": "5月{がつ}10日{とおか}の金曜日{きんようび}の18時{じ}からだそうです。"
+        },
+        {
+          "s": "B",
+          "jp": "へえ。5月{がつ}かぁ。"
+        },
+        {
+          "s": "A",
+          "jp": "先輩{せんぱい}、［よろしければご一緒{いっしょ}にいかがですか］。",
+          "blank": "よろしければご一緒にいかがですか",
+          "inferred": true
+        },
+        {
+          "s": "B",
+          "jp": "どうしようかなぁ。"
+        },
+        {
+          "s": "A",
+          "jp": "参加費{さんかひ}が無料{むりょう}なんですよ。［福利厚生費{ふくりこうせいひ}］を使{つか}うみたいです。",
+          "blank": "福利厚生費",
+          "inferred": true
+        },
+        {
+          "s": "B",
+          "jp": "そうなんだ。"
+        },
+        {
+          "s": "A",
+          "jp": "あの、先輩{せんぱい}、［福利厚生費{ふくりこうせいひ}］って何{なん}ですか。",
+          "blank": "福利厚生費",
+          "inferred": true
+        },
+        {
+          "s": "B",
+          "jp": "ああ、［福利厚生費{ふくりこうせいひ}］っていうのは、［社員{しゃいん}が働{はたら}きやすい環境{かんきょう}を整{ととの}える］ために、［会社{かいしゃ}が払{はら}う］給料{きゅうりょう}以外{いがい}のサービスだよ。",
+          "inferred": true
+        },
+        {
+          "s": "A",
+          "jp": "給料{きゅうりょう}以外{いがい}のサービス。…ああ、あの、無料{むりょう}で飲{の}めるコーヒーとかですか。"
+        },
+        {
+          "s": "B",
+          "jp": "そうそう。確{たし}かに無料{むりょう}なのはうれしいね。"
+        },
+        {
+          "s": "A",
+          "jp": "［先輩{せんぱい}もいらっしゃいませんか］。先輩{せんぱい}が来{く}ると盛{も}り上{あ}がるので、［ぜひ来{き}ていただきたいです］。",
+          "inferred": true
+        },
+        {
+          "s": "B",
+          "jp": "よし、じゃあ、私{わたし}も参加{さんか}しようかな。"
+        },
+        {
+          "s": "A",
+          "jp": "ありがとうございます。［よろしければ］、一緒{いっしょ}に申{もう}し込{こ}んでおきますが…。",
+          "blank": "よろしければ",
+          "inferred": true
+        },
+        {
+          "s": "B",
+          "jp": "お、ありがとう。じゃあ、頼{たの}むよ。"
+        }
+      ],
+      "data_status": "verified (metin) / inferred (köşeli parantez içindeki boşluklar)",
+      "note_tr": "Boşluklar dinleme kaydından doldurulacaktı. Cevaplar, aynı sayfadaki 敬語練習 maddeleriyle birebir örtüşecek şekilde tahmin edildi."
+    },
+    "d2_kaishoku": {
+      "title_jp": "2課{か} 会話{かいわ}2：イムさんと部長{ぶちょう}がレストランのことで話{はな}しています",
+      "roleplay_set": "B",
+      "roles": {
+        "A": "部長{ぶちょう}（öğretmen）",
+        "B": "イムさん・外国人社員{がいこくじんしゃいん}（sen）"
+      },
+      "lines": [
+        {
+          "s": "B",
+          "jp": "部長{ぶちょう}、今{いま}、お時間{じかん}よろしいでしょうか。ABC社{しゃ}の社長{しゃちょう}との会食{かいしょく}の件{けん}なんですが…"
+        },
+        {
+          "s": "A",
+          "jp": "うん。いいよ。"
+        },
+        {
+          "s": "B",
+          "jp": "宗教上{しゅうきょうじょう}の理由{りゆう}やアレルギーなどで［召{め}し上{あ}がれない］食{た}べ物{もの}を確認{かくにん}したいんですが。",
+          "blank": "召し上がれない",
+          "inferred": true
+        },
+        {
+          "s": "A",
+          "jp": "僕{ぼく}と鈴木{すずき}さんはないけど、ABC社{しゃ}の方{ほう}はちょっとわからないな。確認{かくにん}してもらえる？"
+        },
+        {
+          "s": "B",
+          "jp": "承知{しょうち}しました。それから、どのレストランがいいか、迷{まよ}っていて…。"
+        },
+        {
+          "s": "A",
+          "jp": "そうだなぁ…。日本{にほん}に来{き}た［んだから］、楽{たの}しめるようなものがいいんじゃないかな。",
+          "blank": "んだから",
+          "inferred": true,
+          "note_tr": "Boşluk dinlemeden; 'せっかく日本に来たんだから' anlamında."
+        },
+        {
+          "s": "B",
+          "jp": "そうですね…。ちなみに［先方{せんぽう}］の宿泊先{しゅくはくさき}はどちらですか。",
+          "blank": "先方",
+          "inferred": true
+        },
+        {
+          "s": "A",
+          "jp": "ああ、品川{しながわ}のISIホテルだよ。"
+        },
+        {
+          "s": "B",
+          "jp": "では、品川{しながわ}まで戻{もど}りやすい場所{ばしょ}…となると、新宿{しんじゅく}の焼肉屋{やきにくや}などはいかがでしょうか。"
+        },
+        {
+          "s": "A",
+          "jp": "お、いいんじゃない。確{たし}か先方{せんぽう}の社長{しゃちょう}は肉好{にくず}きだったはず。"
+        },
+        {
+          "s": "B",
+          "jp": "では、召{め}し上{あ}がれないものを確認{かくにん}してから、予約{よやく}いたします。"
+        },
+        {
+          "s": "A",
+          "jp": "うん頼{たの}むよ。予約{よやく}がとれたら、念{ねん}のため報告{ほうこく}よろしくね。"
+        },
+        {
+          "s": "B",
+          "jp": "承知{しょうち}しました。"
+        }
+      ],
+      "data_status": "verified (metin) / inferred (boşluklar)"
+    }
+  },
+  "roleplays": {
+    "rp_a_invite": {
+      "set": "A",
+      "situation_tr": "Sen genç çalışansın (後輩). Kıdemli çalışanı (先輩) yeni çalışan karşılama partisine davet et. Duyuruyu görüp görmediğini sor, tarih ve saati söyle, katılım ücretinin olmadığını ve 福利厚生費 ile karşılandığını anlat, gelmesini rica et, kaydı senin yapabileceğini teklif et.",
+      "must_use": [
+        "ご覧になりましたか",
+        "よろしければご一緒にいかがですか",
+        "いらっしゃいませんか",
+        "来ていただきたいです",
+        "申し込んでおきますが"
+      ],
+      "content_ref": "dialogues.d1_kangeikai"
+    },
+    "rp_b_restaurant": {
+      "set": "B",
+      "card_A_jp": "あなたは部長{ぶちょう}です。今度{こんど}大切{たいせつ}なお客様{きゃくさま}が部下{ぶか}の国{くに}から来{き}ます。部下{ぶか}におすすめのレストランを質問{しつもん}してください。いいレストランがあったら、予約{よやく}するように指示{しじ}をしてください。",
+      "card_B_jp": "あなたは外国人社員{がいこくじんしゃいん}です。部長{ぶちょう}の質問{しつもん}に答{こた}えてください。また、必要{ひつよう}なことを確認{かくにん}してください。",
+      "your_role": "B",
+      "checklist_to_confirm_tr": [
+        "Yemek günü belli mi? (お決まりでしょうか)",
+        "Kaç kişi katılacak? (何名ぐらいご参加になりますか)",
+        "Yiyemedikleri bir şey var mı? (召し上がれないものはございますか)",
+        "Başka bir isteği var mı? (何かご希望はございますか)",
+        "Karşı tarafın kaldığı yer neresi? (先方の宿泊先はどちらですか)",
+        "Öneri: 〜などはいかがでしょうか",
+        "Kapanış: 確認してから予約いたします／承知しました"
+      ],
+      "turkey_variant_tr": "Müşteri Türkiye'den geliyorsa: 宗教上の理由 (domuz eti/alkol) teyidi, 肉が好きなら焼肉, ya da Türk restoranı önerisi gibi örnekler hazırla.",
+      "self_check_jp": [
+        "上司{じょうし}からレストランの予約{よやく}に必要{ひつよう}な情報{じょうほう}を聞{き}き出{だ}すことができた。",
+        "聞{き}き出{だ}した情報{じょうほう}の中{なか}から適切{てきせつ}なお店{みせ}を紹介{しょうかい}することができた。",
+        "敬語{けいご}を使{つか}って話{はな}すことができた。"
+      ]
+    },
+    "rp_c": {
+      "set": "C",
+      "textbook": "P27",
+      "data_status": "missing",
+      "app_action_tr": "Kullanıcı P27'nin fotoğrafını ya da metnini ekleyene kadar boş kart olarak göster ve 'veri eksik' etiketi koy."
+    }
+  },
+  "sakubun": {
+    "rules_tr": "45 dakika, en az 400 karakter, 3 konudan biri seçilir, 意見文 yazılır, hiçbir şeye bakılamaz.",
+    "structure": [
+      {
+        "step": 1,
+        "item": "自分{じぶん}の意見{いけん}",
+        "pattern": "私{わたし}は〜より〜の方{ほう}がいいと思{おも}います。／私{わたし}は〜がいいと思{おも}います。"
+      },
+      {
+        "step": 2,
+        "item": "その理由{りゆう}",
+        "pattern": "なぜならば、〜からです。"
+      },
+      {
+        "step": 3,
+        "item": "具体的{ぐたいてき}な例{れい}",
+        "pattern": "たとえば、〜。／実際{じっさい}に、〜。"
+      },
+      {
+        "step": 4,
+        "item": "反対{はんたい}の意見{いけん}の良{よ}い所{ところ}",
+        "pattern": "確{たし}かに、〜は…です。／確{たし}かに、〜ければ〜です。"
+      },
+      {
+        "step": 5,
+        "item": "自分{じぶん}の意見{いけん}の良{よ}い所{ところ}",
+        "pattern": "しかし、〜です。"
+      },
+      {
+        "step": 6,
+        "item": "まとめ",
+        "pattern": "ですから、私{わたし}は〜。"
+      }
+    ],
+    "practice_theme": {
+      "theme": "留学{りゅうがく}はしたほうがいい？しない方{ほう}がいい？",
+      "rules": [
+        "あなたはどちらがいいと思{おも}いますか。",
+        "そう思{おも}った理由{りゆう}を書{か}いて下{くだ}さい。",
+        "あなたと反対{はんたい}の意見{いけん}の悪{わる}い所{ところ}を説明{せつめい}してください。"
+      ],
+      "note_tr": "Sınavdaki konu bundan farklı olacak. Bu konu sadece alıştırma için."
+    },
+    "model_essay": {
+      "theme": "留学{りゅうがく}はしたほうがいい？",
+      "text": "私{わたし}は留学{りゅうがく}したほうがいいと思{おも}います。なぜならば、その国{くに}の言葉{ことば}がもっと上手{じょうず}になるし、自分{じぶん}の生活{せいかつ}を自分{じぶん}でつくれるからです。\nたとえば、私{わたし}はトルコから日本{にほん}に来{き}ました。日本{にほん}では毎日{まいにち}日本語{にほんご}を使{つか}わなければなりません。学校{がっこう}でもアルバイトでも、日本人{にほんじん}と話{はな}すチャンスがたくさんあります。実際{じっさい}に、日本{にほん}に来{き}てから、私{わたし}の日本語{にほんご}は前{まえ}よりずっと上手{じょうず}になりました。また、いろいろな国{くに}の人{ひと}と友達{ともだち}になって、たくさんの文化{ぶんか}を知{し}ることができました。\n確{たし}かに、留学{りゅうがく}は寂{さび}しくて、ホームシックになることもあります。それに、日本{にほん}の生活{せいかつ}はお金{かね}がかかりますし、公的書類{こうてきしょるい}をつくるのも面倒{めんどう}です。\nしかし、友達{ともだち}を作{つく}れば、寂{さび}しくなくなります。困{こま}ったときは、日本{にほん}の友達{ともだち}や学校{がっこう}の先生{せんせい}が助{たす}けてくれます。お金{かね}の問題{もんだい}も、アルバイトをしたり、安{やす}いスーパーを探{さが}したりすれば、解決{かいけつ}できます。留学{りゅうがく}しなければ、このような大切{たいせつ}な経験{けいけん}はできないと思{おも}います。\nですから、私{わたし}は留学{りゅうがく}したほうがいいと思{おも}います。",
+      "note_tr": "Model metin; kendi cümlelerinle yeniden yaz. Ruby hariç yaklaşık 405 karakter (400 sınırının hemen üstü)."
+    },
+    "reusable_phrases": [
+      "〜し、〜からです",
+      "〜なければなりません",
+      "〜ことができました",
+      "〜ことがあります",
+      "それに、〜",
+      "〜たり〜たりすれば、〜",
+      "〜ば、〜なくなります"
+    ],
+    "drill_themes_tr": [
+      "Tahmini sınav konusu örnekleri (alıştırma için): 都会{とかい}と田舎{いなか}、どちらに住{す}みたいか",
+      "アルバイトは学生{がくせい}にとっていいか",
+      "スマホは子{こ}どもに必要{ひつよう}か",
+      "一人暮{ひとりぐ}らしと家族{かぞく}と住{す}むこと、どちらがいいか"
+    ]
+  },
+  "speech": {
+    "theme": "じかんのつかいかた",
+    "time_limit_sec": 180,
+    "estimated_duration_sec": [
+      135,
+      150
+    ],
+    "speaker": "ドガン・ラマザン",
+    "lines": [
+      {
+        "n": 1,
+        "section": "intro",
+        "jp": "みなさん、こんにちは。ドガン・ラマザンです。今日{きょう}は、最近{さいきん}の私{わたし}の時間{じかん}の使{つか}い方{かた}と、続{つづ}けたいこと・変{か}えたいことについて話{はな}します。",
+        "romaji": "Minasan, konnichiwa. Dogan Ramazan desu. Kyō wa, saikin no watashi no jikan no tsukaikata to, tsuzuketai koto・kaetai koto ni tsuite hanashimasu.",
+        "tr": "Herkese merhaba. Ben Dogan Ramazan. Bugün son zamanlardaki zaman kullanımımdan ve sürdürmek istediğim şeylerle değiştirmek istediğim şeylerden bahsedeceğim."
+      },
+      {
+        "n": 2,
+        "section": "routine",
+        "jp": "朝{あさ}起{お}きたら、まず散歩{さんぽ}をしてから朝{あさ}ごはんを作{つく}ります。そのあと、10時{じ}ごろに学校{がっこう}へ来{き}ます。",
+        "romaji": "Asa okitara, mazu sanpo o shite kara asagohan o tsukurimasu. Sono ato, jū-ji goro ni gakkō e kimasu.",
+        "tr": "Sabah kalkınca önce yürüyüş yapıp sonra kahvaltı hazırlıyorum. Ondan sonra saat 10 civarında okula geliyorum."
+      },
+      {
+        "n": 3,
+        "section": "routine",
+        "jp": "学校{がっこう}は13時{じ}に始{はじ}まりますが、始{はじ}まるまで勉強{べんきょう}しています。",
+        "romaji": "Gakkō wa jūsan-ji ni hajimarimasu ga, hajimaru made benkyō shite imasu.",
+        "tr": "Okul 13.00'te başlıyor ama başlayana kadar ders çalışıyorum."
+      },
+      {
+        "n": 4,
+        "section": "routine",
+        "jp": "学校{がっこう}が終{お}わったら、一度{いちど}家{いえ}に帰{かえ}って休{やす}みます。だいたい18時{じ}からアルバイトがあって、ごはんもそこで食{た}べます。",
+        "romaji": "Gakkō ga owattara, ichido ie ni kaette yasumimasu. Daitai jūhachi-ji kara arubaito ga atte, gohan mo soko de tabemasu.",
+        "tr": "Okul bitince bir kez eve dönüp dinleniyorum. Genelde 18.00'de part-time iş oluyor ve yemeğimi de orada yiyorum."
+      },
+      {
+        "n": 5,
+        "section": "routine",
+        "jp": "バイトのあとは家{いえ}に帰{かえ}って、シャワーを浴{あ}びてからプログラミングをします。コードを書{か}くことが趣味{しゅみ}なので、それで一日{いちにち}は終{お}わりです。",
+        "romaji": "Baito no ato wa ie ni kaette, shawā o abite kara puroguramingu o shimasu. Kōdo o kaku koto ga shumi na node, sore de ichinichi wa owari desu.",
+        "tr": "İşten sonra eve dönüp duş aldıktan sonra programlama yapıyorum. Kod yazmak hobim olduğu için günüm böylece bitiyor."
+      },
+      {
+        "n": 6,
+        "section": "keep",
+        "jp": "私{わたし}の時間{じかん}の使{つか}い方{かた}でいいと思{おも}うことは、日本語{にほんご}のコンテンツやポッドキャストを聞{き}くのが好{す}きで、毎日{まいにち}聞{き}いていることです。",
+        "romaji": "Watashi no jikan no tsukaikata de ī to omou koto wa, Nihongo no kontentsu ya poddokyasuto o kiku no ga suki de, mainichi kiite iru koto desu.",
+        "tr": "Zaman kullanımımda iyi olduğunu düşündüğüm şey, Japonca içerikleri ve podcast dinlemeyi sevdiğim için her gün dinliyor olmam."
+      },
+      {
+        "n": 7,
+        "section": "keep",
+        "jp": "好{す}きなものを聞{き}きながら過{す}ごすことで、自然{しぜん}に日本語{にほんご}が伸{の}びていると感{かん}じるので、これはこれからも続{つづ}けたいです。",
+        "romaji": "Suki na mono o kikinagara sugosu koto de, shizen ni Nihongo ga nobite iru to kanjiru no de, kore wa kore kara mo tsuzuketai desu.",
+        "tr": "Sevdiğim şeyleri dinleyerek vakit geçirdiğimde Japoncamın doğal olarak geliştiğini hissettiğim için bunu bundan sonra da sürdürmek istiyorum."
+      },
+      {
+        "n": 8,
+        "section": "change",
+        "jp": "一方{いっぽう}で変{か}えたいことは、5時間{じかん}ぐらいしか寝{ね}られないことと、漢字{かんじ}をあまり勉強{べんきょう}せずN3で苦労{くろう}した点{てん}なので、もっと寝{ね}て漢字{かんじ}も少{すこ}しずつやりたいです。",
+        "romaji": "Ippō de kaetai koto wa, go-jikan gurai shika nerarenai koto to, kanji o amari benkyō sezu Enu-surī de kurō shita ten na node, motto nete kanji mo sukoshi zutsu yaritai desu.",
+        "tr": "Öte yandan değiştirmek istediğim şey, 5 saat civarı uyuyabilmem ve kanjiyi pek çalışmayıp N3'te zorlanmam olduğu için daha fazla uyuyup kanji de azar azar yapmak istiyorum."
+      },
+      {
+        "n": 9,
+        "section": "closing",
+        "jp": "これからは自分{じぶん}のペースで生活{せいかつ}を整{ととの}えていきたいです。聞{き}いてくれてありがとうございました。",
+        "romaji": "Kore kara wa jibun no pēsu de seikatsu o totonoete ikitai desu. Kiite kurete arigatō gozaimashita.",
+        "tr": "Bundan sonra kendi tempomda yaşam düzenimi oturtmak istiyorum. Dinlediğiniz için teşekkür ederim."
+      }
+    ],
+    "key_grammar": [
+      {
+        "pattern": "〜たら",
+        "example": "朝{あさ}起{お}きたら"
+      },
+      {
+        "pattern": "〜てから",
+        "example": "散歩{さんぽ}をしてから"
+      },
+      {
+        "pattern": "〜まで",
+        "example": "始{はじ}まるまで勉強{べんきょう}しています"
+      },
+      {
+        "pattern": "〜ながら",
+        "example": "聞{き}きながら過{す}ごす"
+      },
+      {
+        "pattern": "〜ことで",
+        "example": "過{す}ごすことで"
+      },
+      {
+        "pattern": "〜しか〜ない",
+        "example": "5時間{じかん}ぐらいしか寝{ね}られない"
+      },
+      {
+        "pattern": "〜ず（に）",
+        "example": "勉強{べんきょう}せず"
+      },
+      {
+        "pattern": "一方{いっぽう}で",
+        "example": "一方{いっぽう}で変{か}えたいことは"
+      },
+      {
+        "pattern": "〜ていきたい",
+        "example": "整{ととの}えていきたい"
+      }
+    ],
+    "practice_modes_tr": [
+      "Satır satır ezber (önce JP, sonra TR ipucu, en son ipucusuz)",
+      "3 dakikalık zamanlayıcıyla tam prova",
+      "Boşluklu metin (anahtar kelimeleri gizle)"
+    ],
+    "update_note_tr": "Öğretmen 10 Aralık'ta bu sınavla ilgili tekrar bilgi verecek; yeni bilgi buraya eklenmeli."
+  },
+  "question_bank": [
+    {
+      "id": "q001",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "来週{らいしゅう}の月曜日{げつようび}までに資料{しりょう}を（　）しなければならない。",
+      "choices": [
+        "ていしゅつ",
+        "しょうらい",
+        "ちょくせつ",
+        "あつかい"
+      ],
+      "answer": "ていしゅつ"
+    },
+    {
+      "id": "q002",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "赤{あか}ちゃんの肌{はだ}に（　）服{ふく}はやわらかいものがよい。",
+      "choices": [
+        "ふれる",
+        "あつかう",
+        "そえる",
+        "もうける"
+      ],
+      "answer": "ふれる"
+    },
+    {
+      "id": "q003",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "（　）は自分{じぶん}の会社{かいしゃ}を経営{けいえい}したいと思{おも}っています。",
+      "choices": [
+        "しょうらい",
+        "ていじ",
+        "しんぼく",
+        "せんぽう"
+      ],
+      "answer": "しょうらい"
+    },
+    {
+      "id": "q004",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "このイベントに興味{きょうみ}がある人{ひと}は、（　）問{と}い合{あ}わせ先{さき}に申{もう}し込{こ}んでください。",
+      "choices": [
+        "ちょくせつ",
+        "ささやかに",
+        "ていじに",
+        "しょうらい"
+      ],
+      "answer": "ちょくせつ"
+    },
+    {
+      "id": "q005",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "これは危険物{きけんぶつ}なので、（　）には注意{ちゅうい}してください。",
+      "choices": [
+        "あつかい",
+        "ていしゅつ",
+        "かんじ",
+        "さんかひ"
+      ],
+      "answer": "あつかい"
+    },
+    {
+      "id": "q006",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "この件{けん}のスケジュールについては、まず（　）に確認{かくにん}します。",
+      "choices": [
+        "先方",
+        "宿泊先",
+        "輸入品",
+        "送り状"
+      ],
+      "answer": "先方"
+    },
+    {
+      "id": "q007",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "来週{らいしゅう}の出張{しゅっちょう}の（　）は、駅前{えきまえ}のホテルを予約{よやく}しておきました。",
+      "choices": [
+        "宿泊先",
+        "人事部",
+        "先方",
+        "取引先"
+      ],
+      "answer": "宿泊先"
+    },
+    {
+      "id": "q008",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "会社{かいしゃ}での人間関係{にんげんかんけい}や働{はたら}き方{かた}について問題{もんだい}があるときは（　）に相談{そうだん}してください。",
+      "choices": [
+        "人事部",
+        "先方",
+        "輸入品",
+        "幹事"
+      ],
+      "answer": "人事部"
+    },
+    {
+      "id": "q009",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "このお店{みせ}では、ワインやチーズなどヨーロッパからの（　）を売{う}っています。",
+      "choices": [
+        "輸入品",
+        "送り状",
+        "宿泊先",
+        "参加費"
+      ],
+      "answer": "輸入品"
+    },
+    {
+      "id": "q010",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "取引先{とりひきさき}に書類{しょるい}を送{おく}るときには、必{かなら}ず（　）を添{そ}えるようにしてください。",
+      "choices": [
+        "送り状",
+        "輸入品",
+        "人事部",
+        "先方"
+      ],
+      "answer": "送り状"
+    },
+    {
+      "id": "q011",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "kanji_reading",
+      "type": "reading_input",
+      "prompt": "先方",
+      "answer": "せんぽう"
+    },
+    {
+      "id": "q012",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "kanji_reading",
+      "type": "reading_input",
+      "prompt": "宿泊先",
+      "answer": "しゅくはくさき"
+    },
+    {
+      "id": "q013",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "kanji_reading",
+      "type": "reading_input",
+      "prompt": "人事部",
+      "answer": "じんじぶ"
+    },
+    {
+      "id": "q014",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "kanji_reading",
+      "type": "reading_input",
+      "prompt": "輸入品",
+      "answer": "ゆにゅうひん"
+    },
+    {
+      "id": "q015",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "kanji_reading",
+      "type": "reading_input",
+      "prompt": "送り状",
+      "answer": "おくりじょう"
+    },
+    {
+      "id": "q016",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "kanji_reading",
+      "type": "reading_input",
+      "prompt": "福利厚生費",
+      "answer": "ふくりこうせいひ"
+    },
+    {
+      "id": "q017",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "concept",
+      "type": "multiple_choice",
+      "prompt": "「福利厚生費{ふくりこうせいひ}」は、どれですか。",
+      "choices": [
+        "社員{しゃいん}の給料{きゅうりょう}やボーナスのこと。",
+        "社員{しゃいん}の生活{せいかつ}や健康{けんこう}をサポートし、働{はたら}きやすい環境{かんきょう}を整{ととの}えるために会社{かいしゃ}が支払{しはら}う費用{ひよう}のこと。",
+        "新{あたら}しい商品{しょうひん}の開発{かいはつ}のために会社{かいしゃ}が使{つか}う費用{ひよう}のこと。",
+        "会社{かいしゃ}が国{くに}や市{し}などに納{おさ}める税金{ぜいきん}のこと。"
+      ],
+      "answer_index": 1
+    },
+    {
+      "id": "q018",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_vocab",
+      "type": "fill_choice",
+      "prompt": "A：これ、コピーお願{ねが}い。　B：（　）。",
+      "choices": [
+        "承知いたしました",
+        "おみえになります",
+        "めしあがります",
+        "もうけます"
+      ],
+      "answer": "承知いたしました"
+    },
+    {
+      "id": "q019",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_vocab",
+      "type": "fill_choice",
+      "prompt": "アレルギーで（　）食{た}べ物{もの}はありますか。",
+      "choices": [
+        "めしあがれない",
+        "おみえにならない",
+        "もうけない",
+        "かけない"
+      ],
+      "answer": "めしあがれない"
+    },
+    {
+      "id": "q020",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "両社{りょうしゃ}の親睦{しんぼく}を深{ふか}めるために、席{せき}を（　）。",
+      "choices": [
+        "もうける",
+        "かける",
+        "ふれる",
+        "そえる"
+      ],
+      "answer": "もうける"
+    },
+    {
+      "id": "q021",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_vocab",
+      "type": "fill_choice",
+      "prompt": "鈴木部長{すずきぶちょう}は何時{なんじ}ごろ（　）か。",
+      "choices": [
+        "おみえになります",
+        "まいります",
+        "うかがいます",
+        "おります"
+      ],
+      "answer": "おみえになります",
+      "explanation_tr": "部長 gelecek, yani karşı tarafın eylemi → 尊敬語. 参る/伺う/おる 謙譲語'dür."
+    },
+    {
+      "id": "q022",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "このプロジェクトは我{わ}が社{しゃ}の社運{しゃうん}を（　）プロジェクトだ。",
+      "choices": [
+        "かけた",
+        "もうけた",
+        "ふれた",
+        "あつかった"
+      ],
+      "answer": "かけた"
+    },
+    {
+      "id": "q023",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "新入社員{しんにゅうしゃいん}との（　）を深{ふか}める。",
+      "choices": [
+        "しんぼく",
+        "さんかひ",
+        "かんじ",
+        "ていじ"
+      ],
+      "answer": "しんぼく"
+    },
+    {
+      "id": "q024",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "この飲{の}み会{かい}は（　）が無料{むりょう}です。",
+      "choices": [
+        "さんかひ",
+        "しんぼく",
+        "ていじ",
+        "かんじ"
+      ],
+      "answer": "さんかひ"
+    },
+    {
+      "id": "q025",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "誕生日{たんじょうび}には（　）贈{おく}り物{もの}をします。",
+      "choices": [
+        "ささやかな",
+        "ちょくせつ",
+        "ていじの",
+        "しょうらいの"
+      ],
+      "answer": "ささやかな"
+    },
+    {
+      "id": "q026",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "毎日{まいにち}（　）に帰{かえ}れるように、仕事{しごと}をしています。",
+      "choices": [
+        "ていじ",
+        "かんじ",
+        "しんぼく",
+        "さんかひ"
+      ],
+      "answer": "ていじ"
+    },
+    {
+      "id": "q027",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "vocab",
+      "type": "fill_choice",
+      "prompt": "飲{の}み会{かい}の（　）に選{えら}ばれました。",
+      "choices": [
+        "かんじ",
+        "ていじ",
+        "さんかひ",
+        "しんぼく"
+      ],
+      "answer": "かんじ"
+    },
+    {
+      "id": "q028",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：昼{ひる}ご飯{はん}はもう食{た}べましたか。",
+      "answer": "昼ご飯はもう召し上がりましたか。",
+      "accepted": [
+        "昼ご飯はもう召し上がりましたか",
+        "昼ごはんはもうめしあがりましたか"
+      ]
+    },
+    {
+      "id": "q029",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：勉強会{べんきょうかい}に参加{さんか}しますか。",
+      "answer": "勉強会にご参加になりますか。",
+      "accepted": [
+        "勉強会にご参加になりますか",
+        "勉強会に参加されますか",
+        "勉強会にご参加ですか"
+      ]
+    },
+    {
+      "id": "q030",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：よければ一緒{いっしょ}にどうですか。",
+      "answer": "よろしければご一緒にいかがですか。",
+      "accepted": [
+        "よろしければご一緒にいかがですか",
+        "よろしければ、ご一緒にいかがですか"
+      ]
+    },
+    {
+      "id": "q031",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：都合{つごう}がよければ、行{い}きませんか。",
+      "answer": "ご都合がよろしければ、いらっしゃいませんか。",
+      "accepted": [
+        "ご都合がよろしければ、いらっしゃいませんか",
+        "ご都合がよろしければいらっしゃいませんか"
+      ]
+    },
+    {
+      "id": "q032",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：先輩{せんぱい}も来{き}ませんか。",
+      "answer": "先輩もいらっしゃいませんか。",
+      "accepted": [
+        "先輩もいらっしゃいませんか",
+        "先輩もおいでになりませんか"
+      ]
+    },
+    {
+      "id": "q033",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：先輩{せんぱい}に来{き}てもらいたいです。",
+      "answer": "先輩に来ていただきたいです。",
+      "accepted": [
+        "先輩に来ていただきたいです",
+        "先輩にいらしていただきたいです"
+      ]
+    },
+    {
+      "id": "q034",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：先輩{せんぱい}、来{き}てもらえませんか。",
+      "answer": "先輩、来ていただけませんか。",
+      "accepted": [
+        "先輩、来ていただけませんか",
+        "先輩、いらしていただけませんか"
+      ]
+    },
+    {
+      "id": "q035",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：接待{せったい}の日{ひ}は決{き}まっていますか。",
+      "answer": "接待の日はお決まりでしょうか。",
+      "accepted": [
+        "接待の日はお決まりでしょうか",
+        "接待の日はお決まりですか"
+      ]
+    },
+    {
+      "id": "q036",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：食{た}べられないものはありますか。",
+      "answer": "召し上がれないものはございますか。",
+      "accepted": [
+        "召し上がれないものはございますか",
+        "召し上がれないものはありますか"
+      ]
+    },
+    {
+      "id": "q037",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：何{なに}か希望{きぼう}はありますか。",
+      "answer": "何かご希望はございますか。",
+      "accepted": [
+        "何かご希望はございますか",
+        "何かご希望はありますか"
+      ]
+    },
+    {
+      "id": "q038",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：相手{あいて}が泊{と}まる場所{ばしょ}はどこですか。",
+      "answer": "先方の宿泊先はどちらですか。",
+      "accepted": [
+        "先方の宿泊先はどちらですか",
+        "先方の宿泊先はどちらでしょうか"
+      ]
+    },
+    {
+      "id": "q039",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：新宿{しんじゅく}の焼肉屋{やきにくや}なんかどうですか。",
+      "answer": "新宿の焼肉屋などはいかがでしょうか。",
+      "accepted": [
+        "新宿の焼肉屋などはいかがでしょうか",
+        "新宿の焼肉屋などはいかがですか"
+      ]
+    },
+    {
+      "id": "q040",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement",
+        "biz_roleplay"
+      ],
+      "topic": "keigo_transform",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：じゃあ、新宿{しんじゅく}の焼肉屋{やきにくや}を予約{よやく}しますね。",
+      "answer": "では、新宿の焼肉屋を予約いたします。",
+      "accepted": [
+        "では、新宿の焼肉屋を予約いたします",
+        "では新宿の焼肉屋を予約いたします"
+      ]
+    },
+    {
+      "id": "q041",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「見{み}る」の尊敬語{そんけいご}は？",
+      "choices": [
+        "ご覧{らん}になる",
+        "拝見{はいけん}する",
+        "お目{め}にかかる",
+        "伺{うかが}う"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q042",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「見{み}る」の謙譲語{けんじょうご}は？",
+      "choices": [
+        "拝見{はいけん}する",
+        "ご覧{らん}になる",
+        "召{め}し上{あ}がる",
+        "なさる"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q043",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「言{い}う」の謙譲語{けんじょうご}は？",
+      "choices": [
+        "申{もう}す",
+        "おっしゃる",
+        "伺{うかが}う",
+        "いたす"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q044",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「会{あ}う」の謙譲語{けんじょうご}は？",
+      "choices": [
+        "お目{め}にかかる",
+        "お会{あ}いになる",
+        "参{まい}る",
+        "差{さ}し上{あ}げる"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q045",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「知{し}っている」の尊敬語{そんけいご}は？",
+      "choices": [
+        "ご存{ぞん}じだ",
+        "存{ぞん}じております",
+        "伺{うかが}っている",
+        "拝見{はいけん}している"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q046",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「聞{き}く」の謙譲語{けんじょうご}は？",
+      "choices": [
+        "伺{うかが}う",
+        "お聞{き}きになる",
+        "おっしゃる",
+        "申{もう}し上{あ}げる"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q047",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「する」の謙譲語{けんじょうご}は？",
+      "choices": [
+        "いたす",
+        "なさる",
+        "される",
+        "くださる"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q048",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_verbs",
+      "type": "multiple_choice",
+      "prompt": "「あげる」の謙譲語{けんじょうご}は？",
+      "choices": [
+        "差{さ}し上{あ}げる",
+        "くださる",
+        "いただく",
+        "申{もう}し上{あ}げる"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q049",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "polite_words",
+      "type": "multiple_choice",
+      "prompt": "「さっき」の丁寧{ていねい}な言{い}い方{かた}は？",
+      "choices": [
+        "先{さき}ほど",
+        "少々{しょうしょう}",
+        "のちほど",
+        "ただいま"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q050",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "polite_words",
+      "type": "multiple_choice",
+      "prompt": "「だれですか」の丁寧{ていねい}な言{い}い方{かた}は？",
+      "choices": [
+        "どちら様{さま}でしょうか",
+        "どちらでしょうか",
+        "いかがでしょうか",
+        "どうでしょうか"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q051",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "polite_words",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：ごめんなさい、遅{おく}れました。",
+      "answer": "遅れてしまい、申し訳ございません。",
+      "accepted": [
+        "遅れてしまい、申し訳ございません",
+        "遅れて申し訳ございません",
+        "申し訳ございません、遅れました"
+      ]
+    },
+    {
+      "id": "q052",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "teineigo",
+      "type": "text_input",
+      "prompt": "丁寧{ていねい}に：トイレはあそこにあります。",
+      "answer": "お手洗いはあちらにございます。",
+      "accepted": [
+        "お手洗いはあちらにございます",
+        "トイレはあちらにございます"
+      ]
+    },
+    {
+      "id": "q053",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_rules",
+      "type": "multiple_choice",
+      "prompt": "（荷物{にもつ}を持{も}ってあげる時{とき}）お荷物{にもつ}を（　）。",
+      "choices": [
+        "お持{も}ちします",
+        "お持{も}ちになります",
+        "お持{も}ちです",
+        "持{も}ってくださいます"
+      ],
+      "answer_index": 0,
+      "explanation_tr": "Kendi eylemin → 謙譲語: お＋Vます＋する"
+    },
+    {
+      "id": "q054",
+      "exam_ids": [
+        "biz_kijutsu",
+        "biz_achievement"
+      ],
+      "topic": "keigo_rules",
+      "type": "multiple_choice",
+      "prompt": "（お客様{きゃくさま}に）どのようなお部屋{へや}を（　）。",
+      "choices": [
+        "お探{さが}しでしょうか",
+        "お探{さが}しします",
+        "探{さが}しております",
+        "お探{さが}しいたします"
+      ],
+      "answer_index": 0,
+      "explanation_tr": "Müşterinin eylemi → 尊敬語: お＋Vます＋でしょうか"
+    },
+    {
+      "id": "q055",
+      "exam_ids": [
+        "biz_roleplay"
+      ],
+      "topic": "roleplay_phrase",
+      "type": "multiple_choice",
+      "prompt": "部長{ぶちょう}に話{はなし}を始{はじ}める時{とき}、一番{いちばん}いいのは？",
+      "choices": [
+        "部長{ぶちょう}、今{いま}、お時間{じかん}よろしいでしょうか。",
+        "部長{ぶちょう}、今{いま}、ひま？",
+        "部長{ぶちょう}、今{いま}、いいですか。",
+        "部長{ぶちょう}、ちょっと聞{き}いて。"
+      ],
+      "answer_index": 0
+    },
+    {
+      "id": "q056",
+      "exam_ids": [
+        "biz_roleplay"
+      ],
+      "topic": "roleplay_phrase",
+      "type": "order",
+      "prompt": "Sırala：「では／確認{かくにん}してから／召{め}し上{あ}がれないものを／予約{よやく}いたします」",
+      "answer": "では、召し上がれないものを確認してから、予約いたします。"
+    },
+    {
+      "id": "q057",
+      "exam_ids": [
+        "biz_roleplay"
+      ],
+      "topic": "dialogue_recall",
+      "type": "text_input",
+      "prompt": "1課{か}：「福利厚生費{ふくりこうせいひ}っていうのは、（　）ために、（　）給料{きゅうりょう}以外{いがい}のサービスだよ。」",
+      "answer": "社員が働きやすい環境を整えるために、会社が払う給料以外のサービスだよ。",
+      "self_grade": true
+    },
+    {
+      "id": "q058",
+      "exam_ids": [
+        "sakubun_ikenbun"
+      ],
+      "topic": "sakubun_structure",
+      "type": "order",
+      "prompt": "意見文{いけんぶん}の順番{じゅんばん}を並{なら}べてください：しかし〜／確{たし}かに〜／ですから〜／私{わたし}は〜と思{おも}います／なぜならば〜からです／たとえば〜",
+      "answer": "私は〜と思います → なぜならば〜からです → たとえば〜 → 確かに〜 → しかし〜 → ですから〜"
+    },
+    {
+      "id": "q059",
+      "exam_ids": [
+        "speech_jikan"
+      ],
+      "topic": "speech_recall",
+      "type": "text_input",
+      "prompt": "Konuşma 8. cümle: 一方{いっぽう}で変{か}えたいことは、5時間{じかん}ぐらい（　）寝{ね}られないこと…",
+      "answer": "しか"
+    },
+    {
+      "id": "q060",
+      "exam_ids": [
+        "speech_jikan"
+      ],
+      "topic": "speech_recall",
+      "type": "text_input",
+      "prompt": "Konuşma 7. cümle: 好{す}きなものを聞{き}き（　）過{す}ごすことで、自然{しぜん}に日本語{にほんご}が伸{の}びていると感{かん}じる…",
+      "answer": "ながら"
+    }
+  ],
+  "study_plan": [
+    {
+      "date": "2026-12-10",
+      "focus": [
+        "biz_kijutsu: worksheet A–D + keigo_verbs",
+        "speech: satır 1–5 ezber"
+      ],
+      "minutes": 60
+    },
+    {
+      "date": "2026-12-11",
+      "focus": [
+        "keigo_practice_1ka + 2ka (yazarak)",
+        "rp_a_invite ve rp_b_restaurant sesli prova",
+        "speech: satır 6–9"
+      ],
+      "minutes": 90
+    },
+    {
+      "date": "2026-12-12",
+      "focus": [
+        "Tüm business soru bankası (karışık)",
+        "sakubun: 45 dk zamanlayıcıyla 1 deneme",
+        "speech: 3 dk tam prova"
+      ],
+      "minutes": 120
+    },
+    {
+      "date": "2026-12-13",
+      "focus": [
+        "Yanlış yapılan business sorular",
+        "Rol yapma A/B ipucusuz",
+        "Ekim dönemi dilbilgisi tekrarı (15 Aralık için)"
+      ],
+      "minutes": 120
+    },
+    {
+      "date": "2026-12-14",
+      "focus": [
+        "Akşam: sakubun 1 deneme + dilbilgisi tekrarı"
+      ],
+      "minutes": 60
+    },
+    {
+      "date": "2026-12-15",
+      "focus": [
+        "Akşam: speech 2 tam prova"
+      ],
+      "minutes": 45
+    },
+    {
+      "date": "2026-12-16",
+      "focus": [
+        "Akşam: dokkai/chokai pratiği"
+      ],
+      "minutes": 45
+    },
+    {
+      "date": "2026-12-17",
+      "focus": [
+        "Akşam: business yanlışları + dekiru 3–4課"
+      ],
+      "minutes": 60
+    }
+  ],
+  "progress_schema": {
+    "storage_key": "chukyu1_final_progress",
+    "per_item": {
+      "item_id": "string",
+      "attempts": "int",
+      "correct": "int",
+      "last_seen": "ISO date",
+      "next_due": "ISO date (uygulamanın kendi tekrar algoritmasına göre)"
+    },
+    "per_day": {
+      "date": "YYYY-MM-DD",
+      "studied": "bool",
+      "minutes": "int",
+      "exam_ids_touched": "string[]",
+      "items_done": "int",
+      "accuracy": "float"
+    },
+    "per_exam": {
+      "exam_id": "string",
+      "readiness_percent": "int (0-100) = doğru cevaplanmış benzersiz soru / toplam soru",
+      "speech_rehearsals": "int (sadece speech_jikan)",
+      "roleplay_rehearsals": "{A:int,B:int,C:int}",
+      "sakubun_attempts": "int"
+    }
+  }
+}

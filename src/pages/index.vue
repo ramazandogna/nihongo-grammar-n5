@@ -5,9 +5,21 @@ import { BaseSheet } from 'rei-kit'
 import HomeDashboard from '@/components/HomeDashboard.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
-import { onBeforeUnmount, ref, watch } from 'vue'
-import { BookOpen, BookOpenText, Flame, Siren, Brush, ChevronRight, ClipboardCheck, Mail, MessagesSquare, Newspaper, Scale } from 'lucide-vue-next'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import {
+  BookOpen,
+  BookOpenText,
+  Brush,
+  CalendarClock,
+  ChevronRight,
+  ClipboardCheck,
+  Mail,
+  MessagesSquare,
+  Scale,
+} from 'lucide-vue-next'
 
+import { nextExam, trDay, type CalendarDay } from '@/lib/dashboard'
+import { calendar } from '@/pages/chukyu1/data.json'
 import { GROUPS, PAGES, type Group, type MenuGroup, type SitePage } from '@/site'
 
 const { pick, lang } = usePage('/')
@@ -34,11 +46,27 @@ onBeforeUnmount(() => {
 })
 /** Each block's icon; the grammar book opens when expanded. */
 const groupIcon = (name: MenuGroup['icon'], isOpen: boolean) =>
-  ({ grammar: isOpen ? BookOpenText : BookOpen, jlpt: ClipboardCheck, reading: Newspaper, kanji: Brush, phrases: MessagesSquare })[name]
-/** A block's pages; hidden ones are reached from inside another page. */
-/** Higher level first (N3 → N4 → N5), so the current level sits on top. */
-const ORDER = ['/blue-book/', '/n4/', '/n5/', '/n3-final/', '/past-n3/', '/kanji-n3-book/', '/radikaller/', '/kanji-book-2/']
-const rank = (p: SitePage) => (ORDER.indexOf(p.path) + 1 || 99)
+  ({ grammar: isOpen ? BookOpenText : BookOpen, jlpt: ClipboardCheck, kanji: Brush, phrases: MessagesSquare })[name]
+/**
+ * A block's pages, in this order; hidden ones are reached from inside another page.
+ * JLPT: grammar review → vocabulary → past papers → reading/listening. Grammar:
+ * higher level first (N3 → N4 → N5), so the current level sits on top.
+ */
+const ORDER = [
+  '/n3-final/',
+  '/n3-acil/',
+  '/n3-kelime/',
+  '/past-n3/',
+  '/kanji-n3-book/',
+  '/blue-book/',
+  '/n4/',
+  '/n5/',
+  '/radikaller/',
+  '/kanji-book-2/',
+  '/matsuya/',
+  '/business-nihongo/',
+]
+const rank = (p: SitePage) => ORDER.indexOf(p.path) + 1 || 99
 const inGroup = (g: Group) =>
   PAGES.filter((p) => !p.hidden && (p.group ?? 'grammar') === g).sort((a, b) => rank(a) - rank(b))
 
@@ -60,6 +88,28 @@ const ABOUT = {
   ],
   contact: ['Sorular ve izin talepleri için:', 'For questions and permission requests:'],
 }
+
+/**
+ * The term exams' countdown. Worked out after mount from the visitor's clock,
+ * so the prerendered page (built on another day) never disagrees with it.
+ */
+const TERM = { title: '中級I 期末試験', sub: 'Dönem sonu sınavları', en: 'Term exams' }
+const now = ref<Date | null>(null)
+onMounted(() => (now.value = new Date()))
+const termLine = computed<{ text: string; when: string }>(() => {
+  const plain = { text: pick(['Takvim · hazırlık · testler', 'Calendar · prep · tests']), when: '' }
+  if (!now.value) return plain
+  const x = nextExam(calendar as CalendarDay[], now.value)
+  if (x.state === 'done') return { text: pick(['Sınavlar bitti', 'Exams are over']), when: '' }
+  if (x.state === 'none') return plain
+  const when =
+    x.days === 0
+      ? pick(['bugün', 'today'])
+      : x.days === 1
+        ? pick(['yarın', 'tomorrow'])
+        : `${x.days} ${pick(['gün', 'days'])}`
+  return { text: `${pick(['Sıradaki', 'Next'])}: ${trDay(x.date)} · ${x.names.join(' + ')}`, when }
+})
 
 const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 const SECTIONS = ['Bölümler', 'Sections']
@@ -93,72 +143,58 @@ const hello = (() => {
       </div>
     </section>
 
+    <!-- The school term exams: the one thing on now, as a wide tile above everything. -->
+    <RouterLink
+      to="/chukyu1/"
+      class="bg-primary text-on-primary rounded-card rise-in focus-ring press lift mb-4 grid gap-3 p-4"
+    >
+      <span class="flex items-center gap-3">
+        <span
+          class="font-jp rounded-control grid size-12 shrink-0 place-items-center bg-white/20 text-2xl"
+          aria-hidden="true"
+          >期</span
+        >
+        <span class="min-w-0 flex-1">
+          <span class="font-jp block text-lg leading-tight font-bold">{{ TERM.title }}</span>
+          <span class="block text-sm opacity-90">{{ lang === 'en' ? TERM.en : TERM.sub }}</span>
+        </span>
+        <ChevronRight class="size-5 shrink-0 opacity-80" aria-hidden="true" />
+      </span>
+      <span
+        class="rounded-control flex items-center gap-2 bg-white/15 px-3 py-2 text-sm leading-snug"
+        data-allow-mismatch="text"
+      >
+        <CalendarClock class="size-4 shrink-0" aria-hidden="true" />
+        <span class="min-w-0 flex-1">{{ termLine.text }}</span>
+        <span v-if="termLine.when" class="shrink-0 font-bold tabular-nums">{{ termLine.when }}</span>
+      </span>
+    </RouterLink>
+
     <HomeDashboard class="mb-4" />
 
     <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
+    <!-- One square tile per block, two per row; each opens its pages in the sheet. -->
     <nav aria-label="Nihongo" class="grid grid-cols-2 gap-3">
-      <!-- Exam essentials first: the N3 key-vocabulary groups as a wide tile… -->
-      <RouterLink
-        to="/n3-kelime/"
-        class="bg-primary text-on-primary rounded-card rise-in focus-ring press lift col-span-2 flex aspect-[2/1] min-h-0 flex-col justify-between overflow-hidden p-4"
-      >
-        <span class="flex items-start justify-between gap-2">
-          <span class="flex gap-1.5 text-3xl leading-none" aria-hidden="true">👁️😠😊⭐</span>
-          <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold">JLPT N3</span>
-        </span>
-        <span>
-          <span class="block text-lg font-bold">Temel Kelime Grupları</span>
-          <span class="block text-sm leading-snug opacity-90">Vücut · Duygular · Sık sıfatlar — görselli, testli</span>
-        </span>
-      </RouterLink>
-      <!-- …and the final grammar revision as its own square, flagged hot. -->
-      <RouterLink
-        to="/n3-final/"
-        class="surface rounded-card rise-in focus-ring press lift relative flex aspect-square min-h-0 flex-col items-start justify-between overflow-hidden p-4"
-      >
-        <Flame class="absolute end-3 top-3 size-7 text-[#ff5a1f] quiz-flicker" aria-label="önemli" />
-        <span class="bg-primary/10 font-jp text-primary rounded-control grid size-12 place-items-center text-2xl" aria-hidden="true"
-          >終</span
-        >
-        <span class="w-full">
-          <span class="block text-lg font-bold">N3 Final</span>
-          <span class="text-ink-soft line-clamp-2 block text-xs leading-snug">Son 5 gün gramer · tanı testi</span>
-        </span>
-      </RouterLink>
-      <!-- Last-hours grammar pills, as their own square. -->
-      <RouterLink
-        to="/n3-acil/"
-        class="surface rounded-card rise-in focus-ring press lift relative flex aspect-square min-h-0 flex-col items-start justify-between overflow-hidden p-4"
-      >
-        <span class="bg-negative/10 rounded-control grid size-12 place-items-center" aria-hidden="true"
-          ><Siren class="text-negative size-7" aria-hidden="true"
-        /></span>
-        <span class="w-full">
-          <span class="block text-lg font-bold">Acil Durum</span>
-          <span class="text-ink-soft line-clamp-2 block text-xs leading-snug">N3 gramer hapları · göz at</span>
-        </span>
-      </RouterLink>
       <button
         v-for="(g, gi) in GROUPS"
         :key="g.id"
         type="button"
-        class="surface rounded-card rise-in focus-ring press lift flex min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
-        :class="gi === GROUPS.length - 1 ? 'col-span-2 aspect-[2/1]' : 'aspect-square'"
+        class="surface rounded-card rise-in focus-ring press lift flex aspect-square min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
         :style="{ '--stagger': gi }"
         :aria-haspopup="'dialog'"
         @click="toggle(g.id)"
       >
-        <span class="bg-primary/10 rounded-control grid size-12 place-items-center" aria-hidden="true"
-          ><component :is="groupIcon(g.icon, false)" class="text-primary size-7" aria-hidden="true"
-        /></span>
+        <span class="flex w-full items-start justify-between gap-2">
+          <span class="bg-primary/10 rounded-control grid size-12 place-items-center" aria-hidden="true"
+            ><component :is="groupIcon(g.icon, false)" class="text-primary size-7" aria-hidden="true"
+          /></span>
+          <span class="bg-muted text-ink-soft rounded-full px-2 py-0.5 text-xs font-bold tabular-nums">{{
+            inGroup(g.id).length
+          }}</span>
+        </span>
         <span class="w-full">
-          <span class="flex items-center justify-between gap-2">
-            <span class="text-lg font-bold">{{ text(g).title }}</span>
-            <span class="bg-muted text-ink-soft rounded-full px-2 py-0.5 text-xs font-bold tabular-nums">{{
-              inGroup(g.id).length
-            }}</span>
-          </span>
-          <span class="text-ink-soft line-clamp-2 block text-xs leading-snug">{{ text(g).description }}</span>
+          <span class="block text-lg leading-tight font-bold">{{ text(g).title }}</span>
+          <span class="text-ink-soft mt-0.5 line-clamp-2 text-xs leading-snug">{{ text(g).description }}</span>
         </span>
       </button>
     </nav>

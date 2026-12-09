@@ -42,53 +42,49 @@ export interface SitePage {
   en: { title: string; description: string }
 }
 
-export type Group = 'grammar' | 'jlpt' | 'reading' | 'kanji' | 'phrases'
+export type Group = 'jlpt' | 'grammar' | 'kanji' | 'phrases'
 
 export interface MenuGroup {
   id: Group
   /** Icon name, drawn by the home page (lucide). */
-  icon: 'grammar' | 'jlpt' | 'reading' | 'kanji' | 'phrases'
+  icon: 'grammar' | 'jlpt' | 'kanji' | 'phrases'
   title: string
   description: string
   en: { title: string; description: string }
 }
 
-/** The home menu's blocks, in order. */
+/** The home menu's blocks, in order: one square tile each, two per row (keep the count even). */
 export const GROUPS: readonly MenuGroup[] = [
+  {
+    id: 'jlpt',
+    icon: 'jlpt',
+    title: 'JLPT N3',
+    description: 'Gramer tekrarı, kelime, çıkmış sorular, okuma',
+    en: {
+      title: 'JLPT N3',
+      description: 'Grammar review, words, past papers, reading',
+    },
+  },
   {
     id: 'grammar',
     icon: 'grammar',
     title: 'Gramer',
-    description: 'N5, N4 ve N3 dilbilgisi',
-    en: { title: 'Grammar', description: 'N5, N4 and N3 grammar' },
-  },
-  {
-    id: 'jlpt',
-    icon: 'jlpt',
-    title: 'JLPT',
-    description: 'Çıkmış N3 sınavları: kelime, gramer, okuma, dinleme',
-    en: { title: 'JLPT', description: 'Past N3 papers: vocabulary, grammar, reading, listening' },
-  },
-  {
-    id: 'reading',
-    icon: 'reading',
-    title: 'Okuma',
-    description: 'Okuma ve dinleme',
-    en: { title: 'Reading', description: 'Reading and listening' },
+    description: 'Blue Book (N3), N4 ve N5',
+    en: { title: 'Grammar', description: 'Blue Book (N3), N4 and N5' },
   },
   {
     id: 'kanji',
     icon: 'kanji',
     title: 'Kanji',
-    description: 'Kanji kitabı ve radikaller',
-    en: { title: 'Kanji', description: 'The kanji book and radicals' },
+    description: 'Radikaller ve Kanji Book 2',
+    en: { title: 'Kanji', description: 'Radicals and Kanji Book 2' },
   },
   {
     id: 'phrases',
     icon: 'phrases',
-    title: 'İfadeler',
-    description: 'İş yeri ve iş Japoncası: müşteri, sipariş, yazışma',
-    en: { title: 'Expressions', description: 'Workplace and business Japanese: customers, orders, writing' },
+    title: 'İş · İfadeler',
+    description: 'Matsuya ve Business Nihongo',
+    en: { title: 'Work · Expressions', description: 'Matsuya and Business Nihongo' },
   },
 ]
 
@@ -107,6 +103,22 @@ export const HOME: SitePage = {
 
 export const PAGES: readonly SitePage[] = [
   {
+    path: '/chukyu1/',
+    icon: '期',
+    title: '中級I 期末試験',
+    description:
+      'Okulun dönem sonu sınavları (14–18 Aralık): takvim, her sınavın hazırlık sayfası, kelime ve keigo testleri, rol yapma, kompozisyon ve konuşma provası.',
+    palette: 'rei',
+    langs: ['tr'],
+    group: 'phrases',
+    hidden: true,
+    en: {
+      title: 'Intermediate I Term Exams',
+      description:
+        'The school term-end exams: calendar, a prep page per exam, vocab and keigo tests, role-play, essay and speech practice.',
+    },
+  },
+  {
     path: '/n5/',
     icon: '五',
     title: 'N5 Gramer',
@@ -123,13 +135,15 @@ export const PAGES: readonly SitePage[] = [
     path: '/n4/',
     icon: '四',
     title: 'N4 Gramer',
-    description: 'JLPT N4 dilbilgisinin tamamı: 46 konu, N4 kanji ve kelime, quizler; ayrıca 13・14・15課 dersleri ve testleri.',
+    description:
+      'JLPT N4 dilbilgisinin tamamı: 46 konu, N4 kanji ve kelime, quizler; ayrıca 13・14・15課 dersleri ve testleri.',
     palette: 'gruvbox',
     langs: ['tr'],
     group: 'grammar',
     en: {
       title: 'N4 Grammar',
-      description: 'All of JLPT N4 grammar: 46 topics, N4 kanji and vocabulary, quizzes; plus lessons 13・14・15 and their tests.',
+      description:
+        'All of JLPT N4 grammar: 46 topics, N4 kanji and vocabulary, quizzes; plus lessons 13・14・15 and their tests.',
     },
   },
   {
@@ -178,8 +192,7 @@ export const PAGES: readonly SitePage[] = [
     description: 'JLPT N3 için vücut uzuvları, duygular ve sık sıfatlar: görselli kartlar, sınav ipuçları ve testler.',
     palette: 'rei',
     langs: ['tr'],
-    group: 'grammar',
-    hidden: true,
+    group: 'jlpt',
     en: {
       title: 'Key Word Groups',
       description: 'Body parts, feelings and common adjectives for JLPT N3, with pictures, exam tips and tests.',
@@ -189,11 +202,11 @@ export const PAGES: readonly SitePage[] = [
     path: '/n3-acil/',
     icon: '急',
     title: 'Acil Durum · N3 Gramer Hapları',
-    description: 'Sınavdan önceki son saatler: kesin çıkan gramerler, blok blok mini testler ve tek sayfada hepsine göz atma.',
+    description:
+      'Sınavdan önceki son saatler: kesin çıkan gramerler, blok blok mini testler ve tek sayfada hepsine göz atma.',
     palette: 'rei',
     langs: ['tr'],
-    group: 'grammar',
-    hidden: true,
+    group: 'jlpt',
     en: {
       title: 'Emergency · N3 Grammar Pills',
       description: 'The last hours before the exam: must-know grammar, mini tests per block and a one-page overview.',
@@ -203,14 +216,15 @@ export const PAGES: readonly SitePage[] = [
     path: '/n3-final/',
     icon: '終',
     title: 'N3 Final Gramer',
-    description: 'Sınavdan önceki son 5 gün: öncelikli gramer, benzer kalıpların karşılaştırması, strateji, 30 soruluk tanı testi ve zayıflık profili.',
+    description:
+      'Sınavdan önceki son 5 gün: öncelikli gramer, benzer kalıpların karşılaştırması, strateji, 30 soruluk tanı testi ve zayıflık profili.',
     palette: 'solarized',
     langs: ['tr'],
-    group: 'grammar',
-    hidden: true,
+    group: 'jlpt',
     en: {
       title: 'N3 Final Grammar',
-      description: 'The last 5 days before the exam: priority grammar, look-alike comparisons, strategy, a 30-question diagnostic.',
+      description:
+        'The last 5 days before the exam: priority grammar, look-alike comparisons, strategy, a 30-question diagnostic.',
     },
   },
   {
@@ -220,7 +234,7 @@ export const PAGES: readonly SitePage[] = [
     description: 'N3 okuma (問題4・5) metinleri ve soruları, dinleme (聴解) dersleri: adım adım, nedenleriyle.',
     palette: 'sakura',
     langs: ['tr'],
-    group: 'reading',
+    group: 'jlpt',
     en: {
       title: 'N3 Reading · Listening',
       description: 'N3 reading (問題4・5) passages and questions, listening (聴解) lessons, step by step.',
