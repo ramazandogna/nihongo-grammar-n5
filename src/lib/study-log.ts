@@ -1,0 +1,77 @@
+import { toDateKey } from 'rei-kit'
+
+/**
+ * The study diary: what was studied on which local day, beyond the tests the
+ * quiz engine already records. Monoxer (an outside app) is a manual tick; the
+ * term-exam module logs its sessions here. The home calendar adds these to the
+ * finished tests to colour each day — more things studied, darker square.
+ *
+ * Browser storage only, every access guarded.
+ */
+export const STUDY_LOG = 'nihongo-studylog'
+
+export interface Session {
+  /** ISO time it ended. */
+  at: string
+  /** What kind of study: 'exam-prep', 'roleplay', 'sakubun', 'speech', 'quiz', … */
+  kind: string
+  minutes?: number
+  /** Term-exam id it was for (chukyu1 exam ids). */
+  exam?: string
+  correct?: number
+  total?: number
+}
+export interface DayLog {
+  monoxer?: boolean
+  sessions: Session[]
+}
+export type StudyLog = Record<string, DayLog>
+
+type Store = Pick<Storage, 'getItem' | 'setItem'>
+const store = (): Store | null => {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage
+  } catch {
+    return null
+  }
+}
+
+export function readLog(s: Pick<Storage, 'getItem'> | null = store()): StudyLog {
+  try {
+    const v = JSON.parse(s?.getItem(STUDY_LOG) ?? 'null') as unknown
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as StudyLog) : {}
+  } catch {
+    return {}
+  }
+}
+function write(log: StudyLog, s: Store | null = store()) {
+  try {
+    s?.setItem(STUDY_LOG, JSON.stringify(log))
+  } catch {
+    // Not kept: storage full or blocked.
+  }
+}
+export const dayKey = (d = new Date()) => toDateKey(d)
+
+/** Record one study session today. */
+export function logSession(x: Omit<Session, 'at'> & { at?: string }, s: Store | null = store()) {
+  const at = x.at ?? new Date().toISOString()
+  const k = dayKey(new Date(at))
+  const log = readLog(s)
+  const d = log[k] ?? { sessions: [] }
+  d.sessions = [...(d.sessions ?? []), { ...x, at }]
+  log[k] = d
+  write(log, s)
+}
+
+/** Tick / untick "I studied on Monoxer" for a day (today by default). */
+export function setMonoxer(on: boolean, key = dayKey(), s: Store | null = store()) {
+  const log = readLog(s)
+  const d = log[key] ?? { sessions: [] }
+  d.monoxer = on
+  log[key] = d
+  write(log, s)
+}
+
+/** How many things were studied that day from the diary: Monoxer counts 1, each session 1. */
+export const diaryCount = (d: DayLog | undefined) => (d ? (d.monoxer ? 1 : 0) + (d.sessions?.length ?? 0) : 0)

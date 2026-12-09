@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { Flame, Play, Trophy } from 'lucide-vue-next'
+import { CalendarCheck, Flame, Play, Trophy } from 'lucide-vue-next'
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
-import { summarize, type Summary } from '@/lib/dashboard'
+import { examShort, summarize, type Summary } from '@/lib/dashboard'
+import { setMonoxer } from '@/lib/study-log'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
 import { GROUPS } from '@/site'
 
 /**
- * The top of the home page: continue where you stopped, how the study is
- * going, what to review, and the way into JLPT practice by level.
+ * The top of the home page: the study calendar (with the Monoxer tick), what
+ * was done today, continue where you stopped, how the study is going and
+ * what to review.
  *
  * Browser-only data, read after mount; the prerendered page shows the JLPT
  * links and nothing else, so it never disagrees with the hydrated one.
@@ -31,6 +33,14 @@ const S = {
     'Your most missed items; tap to open their test.',
   ],
   folders: ['Bölümlere göre', 'By section'],
+  today: ['Bugün', 'Today'],
+  things: ['çalışma', 'things'],
+  minutes: ['dakika', 'minutes'],
+  exams: ['sınav', 'exams'],
+  todayNone: [
+    'Bugün henüz bir şey yok — bir test bitir ya da Monoxer’ı işaretle.',
+    'Nothing yet today — finish a test or tick Monoxer.',
+  ],
   last: ['son', 'last'],
   jlpt: ['JLPT çalışması', 'JLPT practice'],
   jlptHint: [
@@ -56,6 +66,12 @@ onMounted(() => {
   window.addEventListener('nihongo-synced', refresh)
 })
 onBeforeUnmount(() => window.removeEventListener('nihongo-synced', refresh))
+function tickMonoxer(key: string, on: boolean) {
+  setMonoxer(on, key)
+  refresh()
+}
+const num = (v: number) =>
+  Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', lang.value === 'tr' ? ',' : '.')
 const hasStats = computed(() => !!sum.value && (sum.value.finished > 0 || !!sum.value.resume))
 const pageTitle = (p: { title: string; en: { title: string } }) => (lang.value === 'en' ? p.en.title : p.title)
 const date = (iso: string) =>
@@ -64,7 +80,54 @@ const date = (iso: string) =>
 
 <template>
   <div class="grid gap-3">
-    <ActivityStreak v-if="sum" :activity="sum.activity" :streak="sum.streakDays" :tr="lang === 'tr'" />
+    <ActivityStreak
+      v-if="sum"
+      :activity="sum.activity"
+      :streak="sum.streakDays"
+      :monoxer="sum.monoxer"
+      :tr="lang === 'tr'"
+      @monoxer="tickMonoxer"
+    />
+
+    <!-- Today at a glance -->
+    <section v-if="sum" class="surface rounded-card grid gap-2 p-4" aria-labelledby="today-title">
+      <h2 id="today-title" class="flex items-center gap-2 font-bold">
+        <CalendarCheck class="text-primary size-5" aria-hidden="true" />{{ pick(S.today) }}
+      </h2>
+      <p v-if="!sum.today.count" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
+      <template v-else>
+        <dl class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-muted rounded-control px-1 py-2">
+            <dd class="text-xl font-bold tabular-nums">{{ num(sum.today.count) }}</dd>
+            <dt class="text-ink-soft text-xs">{{ pick(S.things) }}</dt>
+          </div>
+          <div class="bg-muted rounded-control px-1 py-2">
+            <dd class="text-xl font-bold tabular-nums">{{ sum.today.minutes || '–' }}</dd>
+            <dt class="text-ink-soft text-xs">{{ pick(S.minutes) }}</dt>
+          </div>
+          <div class="bg-muted rounded-control px-1 py-2">
+            <dd class="text-xl font-bold tabular-nums">
+              {{ sum.today.accuracy ?? '–' }}<span v-if="sum.today.accuracy !== null">%</span>
+            </dd>
+            <dt class="text-ink-soft text-xs">{{ pick(S.accuracy) }}</dt>
+          </div>
+        </dl>
+        <p v-if="sum.today.exams.length || sum.today.monoxer" class="flex flex-wrap gap-1.5 text-xs">
+          <span
+            v-for="e in sum.today.exams"
+            :key="e"
+            class="bg-primary/10 text-primary font-jp rounded-full px-2 py-0.5 font-semibold"
+            >{{ examShort(e) }}</span
+          >
+          <span v-if="sum.today.monoxer" class="bg-positive/15 text-positive rounded-full px-2 py-0.5 font-semibold"
+            >Monoxer ✓</span
+          >
+          <span v-if="sum.today.exams.length" class="text-ink-soft self-center"
+            >{{ sum.today.exams.length }} {{ pick(S.exams) }}</span
+          >
+        </p>
+      </template>
+    </section>
 
     <!-- Continue -->
     <RouterLink
