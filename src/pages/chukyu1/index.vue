@@ -7,6 +7,7 @@ import { CalendarDays, Check, ChevronRight, CircleAlert, Hourglass, Info, ListCh
 import JpText from '@/components/JpText.vue'
 import LeaveTestSheet from '@/components/LeaveTestSheet.vue'
 import MasteryQuiz from '@/components/MasteryQuiz.vue'
+import RevealText from '@/components/RevealText.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import StudyHeader from '@/components/StudyHeader.vue'
 import MissingCard from '@/components/chukyu/MissingCard.vue'
@@ -218,6 +219,7 @@ const rolePlaySets = computed(() => {
     }
   })
 })
+const rpcQuestions = ((DATA.roleplays.rp_c as { listening_questions?: { q: string; a: string; status: string }[] } | undefined)?.listening_questions ?? [])
 const selfCheck = (DATA.roleplays.rp_b_restaurant?.self_check_jp as string[] | undefined) ?? []
 
 /* ── Exam page: paper mode ── */
@@ -445,6 +447,18 @@ const statusBadge = (s: string | undefined) =>
           :pass-criteria="exam.pass_criteria_jp ?? []"
           :self-check="selfCheck"
         />
+        <!-- P27 listening questions (set C) -->
+        <BaseCard v-if="exam.id === 'biz_roleplay' && rpcQuestions.length" class="mt-4">
+          <p class="mb-2 font-bold">C · P27 聞いて答えましょう</p>
+          <ol class="grid gap-2">
+            <li v-for="(q, i) in rpcQuestions" :key="i" class="bg-muted rounded-control px-3 py-2">
+              <JpText :text="`${i + 1}. ${q.q}`" as="p" class="leading-[2]" />
+              <p class="text-[15px]">→ <RevealText :text="q.a" />
+                <BaseBadge v-if="q.status === 'inferred'" tone="warning" class="ms-1">tahmini cevap</BaseBadge>
+              </p>
+            </li>
+          </ol>
+        </BaseCard>
         <Sakubun v-else-if="exam.id === 'sakubun_ikenbun'" :sakubun="DATA.sakubun" />
         <Speech v-else-if="exam.id === 'speech_jikan'" :speech="DATA.speech" />
       </template>

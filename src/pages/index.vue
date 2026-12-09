@@ -53,12 +53,12 @@ const groupIcon = (name: MenuGroup['icon'], isOpen: boolean) =>
  * higher level first (N3 → N4 → N5), so the current level sits on top.
  */
 const ORDER = [
+  '/blue-book/',
   '/n3-final/',
   '/n3-acil/',
   '/n3-kelime/',
   '/past-n3/',
   '/kanji-n3-book/',
-  '/blue-book/',
   '/n4/',
   '/n5/',
   '/radikaller/',
@@ -179,7 +179,8 @@ const hello = (() => {
         v-for="(g, gi) in GROUPS"
         :key="g.id"
         type="button"
-        class="surface rounded-card rise-in focus-ring press lift flex aspect-square min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
+        class="surface rounded-card rise-in focus-ring press lift flex min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
+        :class="GROUPS.length % 2 && gi === GROUPS.length - 1 ? 'col-span-2 aspect-[2/1]' : 'aspect-square'"
         :style="{ '--stagger': gi }"
         :aria-haspopup="'dialog'"
         @click="toggle(g.id)"

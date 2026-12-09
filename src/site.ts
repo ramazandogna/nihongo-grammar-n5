@@ -53,24 +53,14 @@ export interface MenuGroup {
   en: { title: string; description: string }
 }
 
-/** The home menu's blocks, in order: one square tile each, two per row (keep the count even). */
+/** The home menu's blocks, in order: one square tile each, two per row (an odd last one spans the row). */
 export const GROUPS: readonly MenuGroup[] = [
-  {
-    id: 'jlpt',
-    icon: 'jlpt',
-    title: 'JLPT N3',
-    description: 'Gramer tekrarı, kelime, çıkmış sorular, okuma',
-    en: {
-      title: 'JLPT N3',
-      description: 'Grammar review, words, past papers, reading',
-    },
-  },
   {
     id: 'grammar',
     icon: 'grammar',
     title: 'Gramer',
-    description: 'Blue Book (N3), N4 ve N5',
-    en: { title: 'Grammar', description: 'Blue Book (N3), N4 and N5' },
+    description: 'N3 (Blue Book, final tekrar, çıkmış sorular), N4 ve N5',
+    en: { title: 'Grammar', description: 'N3 (Blue Book, final review, past papers), N4 and N5' },
   },
   {
     id: 'kanji',
@@ -178,7 +168,7 @@ export const PAGES: readonly SitePage[] = [
     description: 'Çıkmış JLPT N3 sınavları: her soru çözümüyle, okuma metinleri satır satır, dinleme sesli ve metinli.',
     palette: 'solarized',
     langs: ['tr'],
-    group: 'jlpt',
+    group: 'grammar',
     en: {
       title: 'Past N3 Papers',
       description:
@@ -192,7 +182,7 @@ export const PAGES: readonly SitePage[] = [
     description: 'JLPT N3 için vücut uzuvları, duygular ve sık sıfatlar: görselli kartlar, sınav ipuçları ve testler.',
     palette: 'rei',
     langs: ['tr'],
-    group: 'jlpt',
+    group: 'grammar',
     en: {
       title: 'Key Word Groups',
       description: 'Body parts, feelings and common adjectives for JLPT N3, with pictures, exam tips and tests.',
@@ -206,7 +196,7 @@ export const PAGES: readonly SitePage[] = [
       'Sınavdan önceki son saatler: kesin çıkan gramerler, blok blok mini testler ve tek sayfada hepsine göz atma.',
     palette: 'rei',
     langs: ['tr'],
-    group: 'jlpt',
+    group: 'grammar',
     en: {
       title: 'Emergency · N3 Grammar Pills',
       description: 'The last hours before the exam: must-know grammar, mini tests per block and a one-page overview.',
@@ -220,7 +210,7 @@ export const PAGES: readonly SitePage[] = [
       'Sınavdan önceki son 5 gün: öncelikli gramer, benzer kalıpların karşılaştırması, strateji, 30 soruluk tanı testi ve zayıflık profili.',
     palette: 'solarized',
     langs: ['tr'],
-    group: 'jlpt',
+    group: 'grammar',
     en: {
       title: 'N3 Final Grammar',
       description:
@@ -234,7 +224,7 @@ export const PAGES: readonly SitePage[] = [
     description: 'N3 okuma (問題4・5) metinleri ve soruları, dinleme (聴解) dersleri: adım adım, nedenleriyle.',
     palette: 'sakura',
     langs: ['tr'],
-    group: 'jlpt',
+    group: 'grammar',
     en: {
       title: 'N3 Reading · Listening',
       description: 'N3 reading (問題4・5) passages and questions, listening (聴解) lessons, step by step.',
