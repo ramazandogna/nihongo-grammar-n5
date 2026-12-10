@@ -118,7 +118,7 @@ export const TEST_TOTALS: Record<string, number> = {
   '/n5/': 14,
   '/n4/': 15,
   '/n4/13-15/': 2,
-  '/blue-book/': 26,
+  '/blue-book/': 36,
   '/business-nihongo/': 2,
   '/kanji-book-2/': 30,
   '/matsuya/': 8,

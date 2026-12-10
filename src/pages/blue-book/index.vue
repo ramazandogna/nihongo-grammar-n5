@@ -9,6 +9,11 @@ usePage('/blue-book/')
 
 <template>
   <SiteLayout>
-    <CoursePage :lessons="LESSONS" hero="青い本" lead="Okuldaki mavi kitap · ders ders okuma, gramer, kelime ve test" />
+    <CoursePage
+      :lessons="LESSONS"
+      units
+      hero="青い本"
+      lead="Okuldaki mavi kitap · できる日本語 中級 · önce 課’ı, sonra dersi seç"
+    />
   </SiteLayout>
 </template>
