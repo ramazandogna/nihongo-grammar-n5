@@ -12,6 +12,7 @@ import { daysSinceExport, needsBackup } from '@/lib/backup'
 import { storageError } from '@/lib/quiz-store'
 import { bootSync, syncCode } from '@/lib/sync'
 import BackupSheet from './BackupSheet.vue'
+import BrandMark from './BrandMark.vue'
 
 /**
  * The frame every page shares: one column width, one header, one set of
@@ -173,8 +174,14 @@ function dismissReminder() {
           <ChevronLeft class="size-5" aria-hidden="true" />
         </button>
         <RouterLink :to="page.path" class="focus-ring rounded-control flex min-w-0 flex-1 items-center gap-2" @click.prevent="goTop">
-          <span class="font-jp text-primary text-xl leading-none" aria-hidden="true">{{ page.icon }}</span>
-          <span class="truncate text-base font-bold">{{ page.title }}</span>
+          <!-- Home: the wordmark beside the name; elsewhere the page's own kanji. -->
+          <BrandMark v-if="page.path === '/'" :size="30" />
+          <span v-else class="font-jp text-primary text-xl leading-none" aria-hidden="true">{{ page.icon }}</span>
+          <span
+            class="truncate font-bold"
+            :class="page.path === '/' ? '-my-1.5 -translate-y-0.5 text-[32px] leading-[42px] tracking-tight' : 'text-base'"
+            >{{ page.title }}</span
+          >
         </RouterLink>
         <BaseButton
           variant="ghost"

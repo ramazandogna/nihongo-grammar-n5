@@ -64,7 +64,16 @@
          the workflow) still forwards, to the new home page. Elsewhere it is
          empty (.env), and browsers ignore an empty refresh. -->
     <noscript><meta http-equiv="refresh" content="%VITE_NOSCRIPT_REFRESH%" /></noscript>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+    <!-- The レイ icon (public/). Root-absolute paths: Vite prefixes the base
+         (VITE_BASE) at build time. og:image and the JSON-LD are in lib/page.ts. -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="reinihongo" />
+    <meta name="application-name" content="reinihongo" />
     <script>
       // Before the first paint: the prerendered HTML carries no theme, so a
       // stored dark choice would otherwise flash white on every load.

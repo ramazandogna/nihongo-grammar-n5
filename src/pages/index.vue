@@ -2,6 +2,7 @@
 import { RouterLink } from 'vue-router'
 import { BaseSheet } from 'rei-kit'
 
+import BrandMark from '@/components/BrandMark.vue'
 import HomeDashboard from '@/components/HomeDashboard.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
@@ -140,11 +141,7 @@ const hello = (() => {
   <SiteLayout :furigana-switch="false" :hide-switch="false">
     <!-- Compact welcome: the brand mark and one question, so the first screen is the study itself. -->
     <section class="rise-in mb-5 flex items-center gap-4 pt-1">
-      <span
-        class="bg-primary text-on-primary font-jp rounded-card grid size-16 shrink-0 place-items-center text-3xl shadow-sm"
-        aria-hidden="true"
-        >日</span
-      >
+      <BrandMark :size="64" />
       <div class="min-w-0">
         <p class="text-ink-soft text-sm" data-allow-mismatch="text">
           {{ pick(hello) }} · <span class="font-jp">こんにちは</span>

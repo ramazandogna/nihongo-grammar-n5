@@ -1272,7 +1272,7 @@ export const LESSONS: Lesson[] = [
         examples: [
           ['{今|いま}、3{時|じ}だから、5{時|じ}になる[[ということ]]ですね。', 'Şimdi saat üç, yani beş olacak demek. (metinden)'],
           ['A：{土曜日|どようび}なので、あいにくキャンセル{待|ま}ちの{方|かた}が{多|おお}くて……。B：そうですか。{今|いま}からでは{予約|よやく}できない[[ということ]]ですね。', 'A: Cumartesi olduğu için iptal bekleyen çok kişi var… B: Öyle mi. Yani şu andan itibaren rezervasyon yapılamıyor demek.'],
-          ['じゃ、{雨|あめ}が{降|ふ}ったら、{日曜日|にちようび}になるっていうこと？', 'Yani yağmur yağarsa pazara mı kalıyor?'],
+          ['じゃ、{雨|あめ}が{降|ふ}ったら、{日曜日|にちようび}になる[[っていうこと]]？', 'Yani yağmur yağarsa pazara mı kalıyor?'],
         ],
       },
       {
@@ -1745,7 +1745,7 @@ export const LESSONS: Lesson[] = [
         form: 'N（＋{助詞|じょし}）＋ でも',
         meaning: '<b>“~ falan, mesela ~”</b> — örnek verirken, öneriyi yumuşatırken (例を出すときに使う). 1課-4’teki “~ bile” でも’den farklı.',
         examples: [
-          ['{明日|あした}からでも{自分|じぶん}に{合|あ}った{朝活|あさかつ}を{始|はじ}めてみましょう。', 'Mesela yarından itibaren sana uygun bir sabah aktivitesine başlayalım.'],
+          ['{明日|あした}から[[でも]]{自分|じぶん}に{合|あ}った{朝活|あさかつ}を{始|はじ}めてみましょう。', 'Mesela yarından itibaren sana uygun bir sabah aktivitesine başlayalım.'],
           ['ちょっと{休|やす}みたいですね。あそこでコーヒー[[でも]]{飲|の}みませんか。', 'Biraz dinlenmek istiyorum. Şurada bir kahve falan içmez miyiz?'],
         ],
       },
@@ -1963,11 +1963,11 @@ export const LESSONS: Lesson[] = [
   },
   {
     id: '3-3',
-    title: '3課－3 · 〜なあ · 〜ことがある · 〜にとって',
+    title: '3課－3 · 〜なあ · 〜ことがある／〜こともある · 〜にとって',
     sub: 'Kendi kendine söylemek, “bazen”, bakış açısı',
     goals: [
       'Duygu ve isteği kendi kendine söylemek: 〜なあ.',
-      '“Bazen ~ olur”: 〜ことがある.',
+      '“Bazen ~ olur”: 〜ことがある／〜こともある.',
       'Birinin açısından değerlendirmek: 〜にとって.',
     ],
     readings: [],
@@ -1983,10 +1983,10 @@ export const LESSONS: Lesson[] = [
         ],
       },
       {
-        title: '〜ことがある',
-        form: 'V {辞書形|じしょけい}・ナイ{形|けい} ＋ ことがある',
+        title: '〜ことがある／〜こともある',
+        form: 'V {辞書形|じしょけい}・ナイ{形|けい} ＋ ことがある／こともある',
         meaning: '<b>“bazen ~ olur”</b> — ~ときがある. Her zaman değil ama ara sıra. <span class="text-ink-soft">N3 ★★★</span>',
-        note: '〜た<b>ことがある</b> = deneyim (yaptım). 〜る<b>ことがある</b> = bazen yaparım. Karıştırma!',
+        note: '〜た<b>ことがある</b> = deneyim (yaptım). 〜る<b>ことがある</b> = bazen yaparım. Karıştırma! <b>こともある</b> (も ile) “~ olduğu da olur” der: genel durumu söyledikten sonra istisnayı eklerken (普段は〜けど、〜<b>こともある</b>).',
         examples: [
           ['{毎朝|まいあさ}7{時|じ}のニュースを{見|み}ていますが、たまに{寝坊|ねぼう}して{見|み}ない[[こともあります]]。', 'Her sabah 7 haberlerini izlerim ama bazen uyuyakalıp izlemediğim de olur.'],
           ['{普段|ふだん}は{自転車|じてんしゃ}だけど、たまにバスで{来|く}る[[ことがある]]。', 'Genelde bisikletle gelirim ama bazen otobüsle geldiğim olur.'],
@@ -2030,11 +2030,12 @@ export const LESSONS: Lesson[] = [
         ],
       },
       {
-        title: '34. 〜ことがある',
+        title: '34. 〜ことがある／〜こともある',
         items: [
           { q: 'A：いつもどうやって{学校|がっこう}に{来|き}てるの？B：{普段|ふだん}は{自転車|じてんしゃ}だけど、たまに（　）。', a: '{寝坊|ねぼう}して{駅|えき}から{走|はし}って{来|く}ることがある', note: 'Örnek: bazen uyuyakalıp istasyondan koşarak geliyorum. バスで来ることがある da olur.' },
           { q: 'A：いつもどこで{宿題|しゅくだい}している？B：たいてい（　）、（　）こともあるよ。', a: '{家|いえ}でするけど／{朝|あさ}の{電車|でんしゃ}の{中|なか}で{急|いそ}いでする', note: 'Örnek: genelde evde ama bazen sabah trende aceleyle yapıyorum. 図書館でする da olur.' },
           { q: 'お{寿司|すし}を［{食|た}べる・{食|た}べた］ことがあります。', hint: 'Bu dersin anlamıyla (bazen) seç.', a: '{食|た}べる', note: '食べることがある = bazen yerim. 食べたことがある = yemişliğim var (deneyim).' },
+          { q: '{普段|ふだん}は{電車|でんしゃ}で{通|かよ}っていますが、{雪|ゆき}の{日|ひ}は{電車|でんしゃ}が{止|と}まって、{学校|がっこう}まで2{時間|じかん}（　）。', hint: 'こともある ile bitir.', a: '{歩|ある}くこともあります', note: '“Normalde trenle ama karlı günlerde okula kadar 2 saat yürüdüğüm de oluyor.” Genel durum + istisna → こともある.' },
         ],
       },
       {
@@ -2054,6 +2055,7 @@ export const LESSONS: Lesson[] = [
       { q: 'この{時計|とけい}は{私|わたし}（　）{大切|たいせつ}なものです。', opts: ['にとって', 'によって', 'において', 'について'], a: 0, why: 'Benim açımdan → にとって.' },
       { q: '「にとって」の{後|うし}ろに{来|く}にくいのはどれ？', opts: ['{行|い}きます', '{大切|たいせつ}だ', '{難|むずか}しい', '{便利|べんり}だ'], a: 0, why: 'Arkasından değerlendirme gelir, eylem değil.' },
       { q: '「{貴重|きちょう}な{時間|じかん}」の{意味|いみ}は？', opts: ['değerli zaman', 'boş zaman', 'kısa zaman', 'zor zaman'], a: 0, why: '貴重 = değerli, nadir.' },
+      { q: '{普段|ふだん}は{家|いえ}で{宿題|しゅくだい}をするけど、{電車|でんしゃ}の{中|なか}でする（　）よ。', opts: ['こともある', 'ことにする', 'ことだし', 'ことで'], a: 0, why: 'Genel durum + istisna (bazen) → こともある.' },
     ],
   },
   {
@@ -2078,8 +2080,8 @@ export const LESSONS: Lesson[] = [
         ],
       },
       {
-        title: '〜くれない？／〜てくれる？',
-        form: 'V テ{形|けい} ＋ くれない／くれる',
+        title: '〜てくれない？／〜てくれる？',
+        form: 'V テ{形|けい} ＋ くれない？／くれる？',
         meaning: '<b>“~ verir misin? / ~ yapar mısın?”</b> — 〜てもらえませんか’ın arkadaş dili (友達言葉). <span class="text-ink-soft">N4</span>',
         examples: [
           ['{筆箱|ふでばこ}、{忘|わす}れちゃったんだ。{悪|わる}いけど、ペン{貸|か}して[[くれない]]？', 'Kalem kutumu unuttum. Kusura bakma, bir kalem verir misin?'],
@@ -2122,7 +2124,7 @@ export const LESSONS: Lesson[] = [
         ],
       },
       {
-        title: '37. 〜くれない？／〜てくれる？',
+        title: '37. 〜てくれない？／〜てくれる？',
         items: [
           { q: 'こんなとき、{何|なん}と{言|い}ったらいいですか。〈{消|け}しゴムを{忘|わす}れた〉→（　）', a: '{悪|わる}いけど、{消|け}しゴム{貸|か}してくれない？すぐ{返|かえ}すから。', note: '“Hemen geri veririm” eklemek ricayı yumuşatır.' },
           { q: 'こんなとき、{何|なん}と{言|い}ったらいいですか。〈メールアドレスを{知|し}りたい〉→（　）', a: '{今日|きょう}の{写真|しゃしん}{送|おく}りたいから、メールアドレス、{教|おし}えてくれる？', note: 'Sebebi önce söylemek doğal: “bugünkü fotoğrafları göndermek istiyorum”.' },
@@ -2144,6 +2146,488 @@ export const LESSONS: Lesson[] = [
       { q: 'あそこにいる{人|ひと}、{大川先生|おおかわせんせい}（　）？', opts: ['じゃない', 'ではない', 'ないの', 'なくて'], a: 0, why: 'Sanırım … değil mi? → じゃない？' },
       { q: '{早|はや}く{帰|かえ}ったほうがいい（　）？', opts: ['んじゃない', 'じゃなくて', 'ではないです', 'なかった'], a: 0, why: 'Fikir: 〜んじゃない？' },
       { q: '「{顔色|かおいろ}が{悪|わる}い」の{意味|いみ}は？', opts: ['rengi solgun (hasta görünüyor)', 'kötü bir yüz', 'yüzü kirli', 'kızgın'], a: 0, why: '顔色 = yüzün rengi.' },
+    ],
+  },
+  {
+    id: '4-1',
+    title: '4課－1 · お・ご〜です · 〜{場合|ばあい} · 〜ないことには',
+    sub: 'Saygı dili, “~ durumunda” ve “~ yapmadan olmaz”',
+    goals: [
+      'Karşıdakinin hâlini saygıyla söylemek: お・ご〜です／お・ご〜でしょう.',
+      'Kural ve duyurularda koşul: 〜場合.',
+      '“Önce ~ yapmadan ~ olmaz”: 〜ないことには〜ない.',
+    ],
+    readings: [],
+    grammar: [
+      {
+        title: 'お・ご〜です／お・ご〜でしょう',
+        form: 'お ＋ V マス{形|けい} ＋ です／ご ＋ N（{漢語|かんご}）＋ です・でしょう',
+        meaning:
+          '<b>“(siz) ~ yorsunuz / ~ misiniz? · herhâlde ~sınızdır”</b> — 尊敬語: karşıdakinin ya da üst konumdaki birinin <b>şu anki hâlini</b> (〜ている) saygıyla söyler. お待ちです = 待っていらっしゃいます. 〜でしょう ile kibar tahmin: お疲れでしょう. <span class="text-ink-soft">N3 ★</span>',
+        note: 'Kendi hareketin için kullanılmaz (×私はお待ちです). Kalıplaşmış olanlar: ご{存|ぞん}じです (bilmek), お{越|こ}しです (gelmek), お{休|やす}みです (izinli / uyuyor).',
+        examples: [
+          ['{社長|しゃちょう}は{応接室|おうせつしつ}で[[お{待|ま}ちです]]。', 'Müdür bey misafir odasında sizi bekliyor.'],
+          ['すみません、{会員|かいいん}カードは[[お{持|も}ちですか]]。', 'Affedersiniz, üyelik kartınız var mı?'],
+          ['{長旅|ながたび}で[[お{疲|つか}れでしょう]]。{今日|きょう}はゆっくりお{休|やす}みください。', 'Uzun yolculuktan yorulmuşsunuzdur. Bugün güzelce dinlenin.'],
+          ['{何|なに}か[[お{困|こま}りですか]]。', 'Bir sorununuz mu var? (yardım edebilir miyim?)'],
+        ],
+      },
+      {
+        title: '〜{場合|ばあい}',
+        form: 'V {辞書形|じしょけい}・タ{形|けい}・ナイ{形|けい}／イAい／ナAな／Nの ＋ {場合|ばあい}（は）',
+        meaning:
+          '<b>“~ durumunda, ~ olursa”</b> — 〜たら／〜ときの resmî hâli. Her zaman olmayan, “olursa” denen durumlar için; kurallarda, duyurularda, kılavuzlarda çok geçer. <span class="text-ink-soft">N3 ★★</span>',
+        note: 'Kesin olacak şeyler için kullanılmaz: ×{明日|あした}になった{場合|ばあい} → ◯明日になったら. Sonrasında genelde talimat ya da kural gelir (〜てください, 〜ません).',
+        examples: [
+          ['{雨|あめ}の[[{場合|ばあい}は]]、{運動会|うんどうかい}は{来週|らいしゅう}に{延期|えんき}します。', 'Yağmur durumunda spor şenliği haftaya ertelenir.'],
+          ['{遅|おく}れる[[{場合|ばあい}は]]、{必|かなら}ず{連絡|れんらく}してください。', 'Gecikecek olursanız mutlaka haber verin.'],
+          ['{地震|じしん}が{起|お}きた[[{場合|ばあい}]]、エレベーターは{使|つか}わないでください。', 'Deprem olması durumunda asansörü kullanmayın.'],
+        ],
+      },
+      {
+        title: '〜ないことには〜ない',
+        form: 'V ナイ{形|けい}／イAく／ナAで／Nで ＋ ないことには ＋ {否定|ひてい}',
+        meaning:
+          '<b>“~ yapmadıkça ~ olmaz, ~ yapmadan ~ bilinmez”</b> — önce A gerçekleşmeli; A olmadan B mümkün değil. Arkasından <b>olumsuz</b> bir sonuç gelir (分からない, 始められない, 決められない). <span class="text-ink-soft">N2 ★★</span>',
+        note: 'Listede “N4?” diye geçiyor ama JLPT kaynaklarında genelde N2 kalıbı. 〜なければ〜ない ile aynı anlamda, ama “önce şu şart” vurgusu daha güçlü.',
+        examples: [
+          ['{実際|じっさい}に{着|き}てみ[[ないことには]]、サイズが{合|あ}うかどうか{分|わ}からない。', 'Gerçekten giyip denemeden bedenin uyup uymadığı bilinmez.'],
+          ['{本人|ほんにん}に{聞|き}か[[ないことには]]、{本当|ほんとう}の{理由|りゆう}は{分|わ}からないよ。', 'Kendisine sormadıkça gerçek sebebi bilemeyiz.'],
+          ['{部長|ぶちょう}の{許可|きょか}が[[ないことには]]、{工事|こうじ}を{始|はじ}められません。', 'Bölüm müdürünün izni olmadan inşaata başlanamaz.'],
+        ],
+      },
+    ],
+    words: [
+      ['{尊敬語|そんけいご}', 'saygı dili'],
+      ['{社長|しゃちょう}', 'şirket müdürü'],
+      ['{応接室|おうせつしつ}', 'misafir odası'],
+      ['{会員|かいいん}', 'üye'],
+      ['{長旅|ながたび}', 'uzun yolculuk'],
+      ['{困|こま}る', 'zor durumda kalmak'],
+      ['ご{存|ぞん}じ', '(saygı) bilmek'],
+      ['{運動会|うんどうかい}', 'spor şenliği'],
+      ['{延期|えんき}する', 'ertelemek'],
+      ['{必|かなら}ず', 'mutlaka'],
+      ['{連絡|れんらく}する', 'haber vermek'],
+      ['{地震|じしん}', 'deprem'],
+      ['{実際|じっさい}に', 'gerçekten, fiilen'],
+      ['{本人|ほんにん}', 'kişinin kendisi'],
+      ['{理由|りゆう}', 'sebep'],
+      ['{許可|きょか}', 'izin'],
+      ['{工事|こうじ}', 'inşaat, yapım işi'],
+    ],
+    exercises: [
+      {
+        title: '39. お・ご〜です／お・ご〜でしょう',
+        items: [
+          { q: '〈ホテルのフロントで〉{予約|よやく}を（　）か。', hint: '予約している → saygı dili.', a: 'ご{予約|よやく}です', note: 'お{名前|なまえ}を{伺|うかが}ってもよろしいですか, diye devam eder.' },
+          { q: '〈{駅|えき}で{地図|ちず}を{見|み}ている{外国人|がいこくじん}に〉{何|なに}か（　）か。{英語|えいご}も{少|すこ}し{話|はな}せますよ。', a: 'お{困|こま}り', note: '“Bir sorununuz mu var?” — yardım teklifinin en doğal açılışı.' },
+          { q: '〈{出張|しゅっちょう}から{戻|もど}った{課長|かちょう}に〉{課長|かちょう}、{朝|あさ}5{時|じ}の{飛行機|ひこうき}だったんですか。（　）。', a: 'それはお{疲|つか}れでしょう', note: 'Kibar tahmin + empati. Ardından コーヒー、いれましょうか da çok yakışır.' },
+        ],
+      },
+      {
+        title: '40. 〜場合',
+        items: [
+          { q: '〈{図書館|としょかん}の{貼|は}り{紙|がみ}〉{本|ほん}を（　）{場合|ばあい}は、{同|おな}じ{本|ほん}を{買|か}って{返|かえ}していただきます。', a: 'なくした', note: '“Kitabı kaybetmeniz durumunda aynısını alıp iade etmeniz gerekir.” 汚した／破った da olur.' },
+          { q: '〈{旅行|りょこう}の{案内|あんない}〉{集合時間|しゅうごうじかん}に{遅|おく}れた{場合|ばあい}、（　）。', a: 'バスは{待|ま}たずに{出発|しゅっぱつ}しますので、ご{注意|ちゅうい}ください', note: 'Kural cümlesi: “otobüs beklemeden kalkar”. Duyuru dili 〜ますので、ご注意ください ile biter.' },
+          { q: '{明日|あした}、{朝|あさ}になった{場合|ばあい}、{出発|しゅっぱつ}しましょう。', hint: 'Yanlışı düzelt.', a: '{朝|あさ}になったら', note: 'Sabahın olması kesin → 場合 olmaz, 〜たら kullanılır.' },
+        ],
+      },
+      {
+        title: '41. 〜ないことには〜ない',
+        items: [
+          { q: 'A：この{店|みせ}のラーメン、おいしいって{本当|ほんとう}？B：さあ、（　）ないことには{分|わ}からないよ。{今度|こんど}{一緒|いっしょ}に{行|い}こう。', a: '{自分|じぶん}で{食|た}べてみ', note: '“Kendin tatmadıkça bilemezsin.” Davetle bitmesi doğal.' },
+          { q: 'いくら{計画|けいかく}を{立|た}てても、（　）ないことには{何|なに}も{始|はじ}まらない。', a: '{一歩|いっぽ}{踏|ふ}み{出|だ}さ', note: '“İlk adımı atmadıkça hiçbir şey başlamaz.” やってみ da olur.' },
+        ],
+      },
+    ],
+    quiz: [
+      { q: '{社長|しゃちょう}は{会議室|かいぎしつ}で（　）。', opts: ['お{待|ま}ちです', 'お{待|ま}ちします', '{待|ま}たれます', '{待|ま}っております'], a: 0, why: 'Müdürün hâli (待っている) → saygı dili お待ちです. お待ちします / 待っております alçakgönüllü (kendin).' },
+      { q: '{会員|かいいん}カードは（　）か。', opts: ['お{持|も}ちです', 'お{持|も}ちします', 'お{持|も}ちいたします', '{持|も}っております'], a: 0, why: '“Kartınız var mı?” — karşıdakinin hâli → お持ちですか.' },
+      { q: '{長旅|ながたび}で（　）。ゆっくり{休|やす}んでください。', opts: ['お{疲|つか}れでしょう', 'お{疲|つか}れします', '{疲|つか}れましょう', 'お{疲|つか}れになります'], a: 0, why: 'Kibar tahmin → お〜でしょう.' },
+      { q: '「お・ご〜です」を{使|つか}えないのはどれ？', opts: ['{自分|じぶん}がしていること', '{先生|せんせい}がしていること', 'お{客様|きゃくさま}の{今|いま}の{様子|ようす}', '{社長|しゃちょう}の{予定|よてい}'], a: 0, why: 'Saygı dili kendine kullanılmaz.' },
+      { q: '{雨|あめ}の（　）は、{試合|しあい}は{中止|ちゅうし}です。', opts: ['{場合|ばあい}', 'うちに', 'わりに', 'ことで'], a: 0, why: 'Duyuru dilinde koşul → Nの場合.' },
+      { q: '{遅|おく}れる（　）、{必|かなら}ず{連絡|れんらく}してください。', opts: ['{場合|ばあい}は', 'ことだし', 'にとって', 'ほど'], a: 0, why: 'V辞書形 + 場合は + talimat.' },
+      { q: '〜{場合|ばあい}が{不自然|ふしぜん}なのはどれ？', opts: ['{夏|なつ}になった{場合|ばあい}、{海|うみ}に{行|い}こう。', '{火事|かじ}の{場合|ばあい}は119{番|ばん}へ。', '{合|あ}わない{場合|ばあい}は{返品|へんぴん}できます。', '{不明|ふめい}な{場合|ばあい}はお{問|と}い{合|あ}わせください。'], a: 0, why: 'Yazın gelmesi kesin → 夏になったら.' },
+      { q: '{実際|じっさい}に{使|つか}ってみ（　）、いいかどうか{分|わ}からない。', opts: ['ないことには', 'ないうちに', 'ないように', 'ないわりに'], a: 0, why: 'Önce A olmadan B olmaz → 〜ないことには〜ない.' },
+      { q: '{許可|きょか}がないことには、（　）。', opts: ['{始|はじ}められません', 'すぐ{始|はじ}めます', '{始|はじ}めましょう', '{始|はじ}めてもいいです'], a: 0, why: '〜ないことには’in arkası olumsuz olur.' },
+    ],
+  },
+  {
+    id: '4-2',
+    title: '4課－2 · 〜たいことがあるんですが · 〜（よ）うとする · 〜みたいなんですが · 〜ていただきたいんですが',
+    sub: 'Söze girmek, sorun bildirmek, kibar rica',
+    goals: [
+      'Konuşmaya kibarca girmek: 〜たいことがあるんですが.',
+      '“Tam ~ yapacakken / ~ yapmaya çalışmak”: 〜（よ）うとする.',
+      'Sorunu yumuşakça bildirmek: 〜みたいなんですが／〜ようなんですが.',
+      'Üst konumdakinden rica etmek: 〜ていただきたいんですが.',
+    ],
+    readings: [],
+    grammar: [
+      {
+        title: '〜たいことがあるんですが',
+        form: 'V マス{形|けい} ＋ たいことがあるんですが（、…）',
+        meaning:
+          '<b>“~ (istediğim) bir şey var da…”</b> — asıl konuya geçmeden önce ön söz (前置き). Karşıdakinin vaktini almadan önce “sorabilir miyim?” havası verir. <span class="text-ink-soft">N2 ★★★</span>',
+        note: 'Çoğu zaman 今よろしいですか／お時間ありますか ile devam eder. Saygı dilinde: お{聞|き}き<b>したいことがあるんですが</b>, ご{相談|そうだん}<b>したいことがあるんですが</b>.',
+        examples: [
+          ['{先生|せんせい}、ちょっとお{聞|き}きし[[たいことがあるんですが]]、{今|いま}よろしいですか。', 'Hocam, size sormak istediğim bir şey var, şimdi müsait misiniz?'],
+          ['{課長|かちょう}、ご{相談|そうだん}し[[たいことがあるんですが]]、{少|すこ}しお{時間|じかん}いただけますか。', 'Şefim, danışmak istediğim bir konu var, biraz vaktinizi alabilir miyim?'],
+        ],
+      },
+      {
+        title: '〜（よ）うとする',
+        form: 'V {意向形|いこうけい} ＋ とする',
+        meaning:
+          '<b>① “tam ~ yapacakken”</b> (〜ようとしたとき／ところ) <b>② “~ yapmaya çalışmak”</b> (努力). <b>〜ようとしない</b> = ~ yapmaya hiç yanaşmamak (başkası için). <span class="text-ink-soft">N3 ★★</span>',
+        note: '①’de arkadan beklenmedik bir olay gelir: 出ようとしたとき、電話が鳴った. ②’de çoğu zaman sonuç olumsuz: 思い出そうとしても思い出せない.',
+        examples: [
+          ['{家|いえ}を{出|で}[[ようとした]]とき、{雨|あめ}が{降|ふ}り{出|だ}した。', 'Tam evden çıkacakken yağmur başladı.'],
+          ['{名前|なまえ}を{思|おも}い{出|だ}[[そうとして]]も、どうしても{出|で}てこない。', 'Adını hatırlamaya çalışsam da bir türlü aklıma gelmiyor.'],
+          ['{弟|おとうと}は{野菜|やさい}を{全然|ぜんぜん}{食|た}べ[[ようとしない]]。', 'Küçük kardeşim sebzeye hiç el sürmüyor.'],
+        ],
+      },
+      {
+        title: '〜みたいなんですが／〜ようなんですが',
+        form: '{普通形|ふつうけい}（ナA・N）＋ みたいなんですが／{普通形|ふつうけい}（ナAな・Nの）＋ ようなんですが',
+        meaning:
+          '<b>“galiba ~ (de)…”</b> — bir sorunu, şikâyeti kesin konuşmadan, yumuşakça bildirirken. Cümleyi が ile yarım bırakmak “ne yapabiliriz?” anlamı taşır. <span class="text-ink-soft">N3 ★★★</span>',
+        note: 'ようなんですが biraz daha resmî, みたいなんですが konuşma dili. Ardından どうしたらいいでしょうか／見ていただけませんか gelebilir.',
+        examples: [
+          ['すみません、{部屋|へや}のエアコンが{壊|こわ}れている[[みたいなんですが]]…。', 'Affedersiniz, odadaki klima galiba bozuk da…'],
+          ['{注文|ちゅうもん}した{料理|りょうり}がまだ{来|き}ていない[[ようなんですが]]。', 'Sipariş ettiğim yemek galiba hâlâ gelmedi de.'],
+          ['{切符|きっぷ}をなくしてしまった[[みたいなんですが]]、どうしたらいいでしょうか。', 'Biletimi kaybetmişim galiba, ne yapmam gerekir?'],
+        ],
+      },
+      {
+        title: '〜ていただきたいんですが',
+        form: 'V テ{形|けい} ＋ いただきたいんですが',
+        meaning:
+          '<b>“~ yapmanızı rica ediyorum (mümkün mü?)”</b> — 〜てもらいたい’nın kibar hâli. Üst konumdakine, müşteriye, hocaya rica ederken. <span class="text-ink-soft">N4</span>',
+        note: 'Daha da yumuşak: 〜ていただけませんか／〜ていただけないでしょうか. Arkadaşa: 〜てくれない？',
+        examples: [
+          ['この{書類|しょるい}に{目|め}を{通|とお}して[[いただきたいんですが]]。', 'Bu belgeye bir göz atmanızı rica ediyorum.'],
+          ['{推薦状|すいせんじょう}を{書|か}いて[[いただきたいんですが]]、お{願|ねが}いできますか。', 'Bana bir tavsiye mektubu yazmanızı rica etsem, mümkün mü?'],
+        ],
+      },
+    ],
+    words: [
+      ['{前置|まえお}き', 'ön söz'],
+      ['{相談|そうだん}する', 'danışmak'],
+      ['{課長|かちょう}', 'şef, bölüm şefi'],
+      ['{降|ふ}り{出|だ}す', '(yağmur) başlamak'],
+      ['{思|おも}い{出|だ}す', 'hatırlamak'],
+      ['どうしても', 'bir türlü, ne yapsam'],
+      ['{野菜|やさい}', 'sebze'],
+      ['{壊|こわ}れる', 'bozulmak'],
+      ['{注文|ちゅうもん}する', 'sipariş etmek'],
+      ['{切符|きっぷ}', 'bilet'],
+      ['{書類|しょるい}', 'belge'],
+      ['{目|め}を{通|とお}す', 'göz atmak'],
+      ['{推薦状|すいせんじょう}', 'tavsiye mektubu'],
+      ['{締|し}め{切|き}り', 'son teslim tarihi'],
+      ['{延|の}ばす', 'uzatmak, ertelemek'],
+    ],
+    exercises: [
+      {
+        title: '42. 〜たいことがあるんですが',
+        items: [
+          { q: '〈{大家|おおや}さんに〉あのう、（　）たいことがあるんですが、{今|いま}ちょっとよろしいですか。', a: 'お{願|ねが}いし', note: 'Ardından: 来月から猫を飼ってもいいでしょうか — “gelecek aydan itibaren kedi besleyebilir miyim?”' },
+          { q: '〈{先輩|せんぱい}に〉{先輩|せんぱい}、（　）。{就職活動|しゅうしょくかつどう}のことなんですけど。', a: 'ちょっと{相談|そうだん}したいことがあるんですが', note: 'Önce ön söz, sonra konu: “İş arama hakkında…”' },
+        ],
+      },
+      {
+        title: '43. 〜（よ）うとする',
+        items: [
+          { q: '{電車|でんしゃ}に（　）とき、{目|め}の{前|まえ}でドアが{閉|し}まってしまった。', a: '{乗|の}ろうとした', note: '“Tam trene binecekken kapı gözümün önünde kapandı.” — herkesin yaşadığı an.' },
+          { q: '{猫|ねこ}に{薬|くすり}を{飲|の}ませようとしたが、（　）。', a: '{口|くち}を{固|かた}く{閉|と}じて{絶対|ぜったい}に{飲|の}もうとしない', note: '“Ağzını sımsıkı kapattı, asla içmeye yanaşmıyor.” 〜ようとしない = yanaşmamak.' },
+        ],
+      },
+      {
+        title: '44. 〜みたいなんですが／〜ようなんですが',
+        items: [
+          { q: '〈ホテルのフロントに{電話|でんわ}で〉すみません、{部屋|へや}の（　）ようなんですが、{見|み}ていただけませんか。', a: 'シャワーからお{湯|ゆ}が{出|で}ない', note: '“Duştan sıcak su gelmiyor galiba.” Sorunu yumuşakça söyleyip rica et.' },
+          { q: '〈{店員|てんいん}に〉あのう、おつりが（　）みたいなんですが…。', a: '100{円|えん}{足|た}りない', note: '“Para üstü galiba 100 yen eksik de…” Suçlamadan, みたい ile yumuşatma.' },
+        ],
+      },
+      {
+        title: '45. 〜ていただきたいんですが',
+        items: [
+          { q: '〈{先生|せんせい}に〉レポートの{締|し}め{切|き}りを（　）いただきたいんですが、{難|むずか}しいでしょうか。', a: '{一日|いちにち}だけ{延|の}ばして', note: '“Teslim tarihini sadece bir gün uzatmanızı rica etsem, zor mu?” 難しいでしょうか ile karşıya kibarca hayır deme fırsatı verilir.' },
+          { q: '〈{取引先|とりひきさき}に〉{来週|らいしゅう}の{会議|かいぎ}ですが、（　）いただきたいんですが。', a: '{時間|じかん}を{午後|ごご}に{変更|へんこう}して', note: '“Saati öğleden sonraya almanızı rica ediyorum.”' },
+        ],
+      },
+    ],
+    quiz: [
+      { q: '{先生|せんせい}、ちょっとお{聞|き}きしたい（　）、{今|いま}よろしいですか。', opts: ['ことがあるんですが', 'ことにするんですが', 'ことだし', 'ことになって'], a: 0, why: 'Ön söz → 〜たいことがあるんですが.' },
+      { q: '「〜たいことがあるんですが」の{後|あと}に{来|く}るのに{一番|いちばん}いいのは？', opts: ['{今|いま}よろしいですか', 'ありがとうございました', 'お{先|さき}に{失礼|しつれい}します', 'いただきます'], a: 0, why: 'Ön sözden sonra müsaitlik sorulur.' },
+      { q: '{家|いえ}を{出|で}（　）とき、{電話|でんわ}が{鳴|な}った。', opts: ['ようとした', 'ようにした', 'ることにした', 'たことがある'], a: 0, why: 'Tam ~ yapacakken → 意向形 + とした.' },
+      { q: '{弟|おとうと}は{野菜|やさい}を{食|た}べ（　）。', opts: ['ようとしない', 'ようとしたい', 'ないようだ', 'ようになる'], a: 0, why: 'Yapmaya hiç yanaşmamak → 〜ようとしない.' },
+      { q: '「{思|おも}い{出|だ}そうとしても{出|で}てこない」の{意味|いみ}は？', opts: ['hatırlamaya çalışsam da gelmiyor', 'hatırlamak istemiyorum', 'hatırlayınca çıkıyor', 'hemen hatırladım'], a: 0, why: '〜ようとする = çaba; arkası olumsuz.' },
+      { q: 'すみません、エアコンが{壊|こわ}れている（　）。', opts: ['みたいなんですが', 'みたいにしますが', 'ことにしますが', 'はずがないですが'], a: 0, why: 'Sorunu yumuşakça bildirme → 〜みたいなんですが.' },
+      { q: '{注文|ちゅうもん}した{料理|りょうり}がまだ{来|き}ていない（　）。', opts: ['ようなんですが', 'ようにするんですが', 'ようとするんですが', 'ことになるんですが'], a: 0, why: '普通形 + ようなんですが = galiba ~ de…' },
+      { q: 'この{書類|しょるい}に{目|め}を{通|とお}して（　）。', opts: ['いただきたいんですが', 'さしあげたいんですが', 'あげたいんですが', 'くださりたいんですが'], a: 0, why: 'Üst konumdakinden rica → 〜ていただきたいんですが.' },
+      { q: '{友達|ともだち}に{言|い}うなら「〜ていただきたいんですが」はどうなる？', opts: ['〜てくれない？', '〜てあげない？', '〜てさしあげる？', '〜ていただく？'], a: 0, why: 'Arkadaş dili → 〜てくれない？' },
+      { q: '「{目|め}を{通|とお}す」の{意味|いみ}は？', opts: ['göz atmak', 'göz kırpmak', 'göz yummak', 'gözden kaçırmak'], a: 0, why: '目を通す = baştan sona hızlıca okumak.' },
+    ],
+  },
+  {
+    id: '4-3',
+    title: '4課－3 · 〜には · 〜にかかわらず · 〜{次第|しだい}',
+    sub: 'Amaç, “fark etmeksizin” ve “olur olmaz / -e bağlı”',
+    goals: [
+      'Amaç bildirmek: 〜には.',
+      '“Ne olursa olsun”: 〜にかかわらず／〜にかかわりなく.',
+      '“~ olur olmaz hemen” ve “~ e bağlı”: 〜次第.',
+    ],
+    readings: [],
+    grammar: [
+      {
+        title: '〜には',
+        form: 'V {辞書形|じしょけい} ＋ には',
+        meaning:
+          '<b>“~ yapmak için”</b> — 〜するためには (目的). Arkasından gerekli olan, yapılması iyi olan şey gelir (必要だ, 〜なければならない, 〜がいい, 〜かかる). <span class="text-ink-soft">N3 ★★</span>',
+        note: 'N + には ise “~ için (açısından)”: この{本|ほん}は{子|こ}ども<b>には</b>{難|むずか}しい. 〜ために ile fark: 〜には’nin arkası çoğu zaman bir değerlendirme ya da gereklilik, irade cümlesi değil.',
+        examples: [
+          ['{空港|くうこう}へ{行|い}く[[には]]、どのバスに{乗|の}ればいいですか。', 'Havalimanına gitmek için hangi otobüse binmeliyim?'],
+          ['N3に{合格|ごうかく}する[[には]]、{毎日|まいにち}の{積|つ}み{重|かさ}ねが{大切|たいせつ}だ。', 'N3’ü geçmek için her günkü birikim önemlidir.'],
+          ['この{靴|くつ}は{山|やま}を{歩|ある}く[[には]]{向|む}いていない。', 'Bu ayakkabı dağda yürümek için uygun değil.'],
+        ],
+      },
+      {
+        title: '〜にかかわらず／〜にかかわりなく',
+        form: 'N ＋ にかかわらず・にかかわりなく／V {辞書形|じしょけい}＋V ナイ{形|けい}／イAい＋イAくない ＋ にかかわらず',
+        meaning:
+          '<b>“~ ne olursa olsun, ~ fark etmeksizin”</b> — 〜に関係なく. Önce gelen şeyin farklı olması sonucu değiştirmez. <span class="text-ink-soft">N3 ★</span>',
+        note: 'Önüne zıtlık / aralık içeren kelimeler gelir: {年齢|ねんれい}, {性別|せいべつ}, {国籍|こくせき}, {天気|てんき}, {結果|けっか}, {経験|けいけん}の{有無|うむ}, {好|す}き{嫌|きら}い, 行く行かない. 〜にかかわりなく biraz daha yumuşak ve konuşmaya yakın.',
+        examples: [
+          ['{年齢|ねんれい}[[にかかわらず]]、どなたでも{参加|さんか}できます。', 'Yaş fark etmeksizin herkes katılabilir.'],
+          ['{天気|てんき}[[にかかわらず]]、{試合|しあい}は{予定|よてい}どおり{行|おこな}われます。', 'Hava ne olursa olsun maç planlandığı gibi yapılacak.'],
+          ['{参加|さんか}するしない[[にかかわりなく]]、{返事|へんじ}をください。', 'Katılsanız da katılmasanız da lütfen cevap verin.'],
+        ],
+      },
+      {
+        title: '〜{次第|しだい}',
+        form: '① V マス{形|けい} ＋ {次第|しだい}　② N ＋ {次第|しだい}だ／{次第|しだい}で',
+        meaning:
+          '<b>① “~ olur olmaz (hemen)”</b> — 〜したらすぐに. İş dilinde, duyurularda. <b>② “~ e bağlı”</b> — sonucu belirleyen şey o. <span class="text-ink-soft">N2 ★★</span>',
+        note: '①’in arkasına geçmiş ya da kendiliğinden olan olay gelmez; konuşanın niyeti ya da ricası gelir: ×{駅|えき}に{着|つ}き{次第|しだい}、{雨|あめ}が{降|ふ}った → ◯着き次第、ご連絡します.',
+        examples: [
+          ['{結果|けっか}が{分|わ}かり[[{次第|しだい}]]、ご{連絡|れんらく}いたします。', 'Sonuç belli olur olmaz size haber vereceğim.'],
+          ['{準備|じゅんび}ができ[[{次第|しだい}]]、{出発|しゅっぱつ}しましょう。', 'Hazırlık biter bitmez yola çıkalım.'],
+          ['{合格|ごうかく}できるかどうかは、これからの{努力|どりょく}[[{次第|しだい}だ]]。', 'Geçip geçemeyeceğin bundan sonraki çabana bağlı.'],
+        ],
+      },
+    ],
+    words: [
+      ['{目的|もくてき}', 'amaç'],
+      ['{空港|くうこう}', 'havalimanı'],
+      ['{合格|ごうかく}する', 'sınavı geçmek'],
+      ['{積|つ}み{重|かさ}ね', 'birikim'],
+      ['{向|む}いている', 'uygun olmak'],
+      ['{年齢|ねんれい}', 'yaş'],
+      ['{性別|せいべつ}', 'cinsiyet'],
+      ['{国籍|こくせき}', 'uyruk'],
+      ['{参加|さんか}する', 'katılmak'],
+      ['{予定|よてい}どおり', 'planlandığı gibi'],
+      ['{行|おこな}う', 'yapmak, düzenlemek'],
+      ['{返事|へんじ}', 'cevap'],
+      ['{結果|けっか}', 'sonuç'],
+      ['{準備|じゅんび}', 'hazırlık'],
+      ['{出発|しゅっぱつ}する', 'yola çıkmak'],
+      ['{努力|どりょく}', 'çaba'],
+    ],
+    exercises: [
+      {
+        title: '46. 〜には',
+        items: [
+          { q: '{富士山|ふじさん}の{頂上|ちょうじょう}で{日|ひ}の{出|で}を{見|み}るには、（　）。', a: '{夜中|よなか}から{登|のぼ}り{始|はじ}めなければなりません', note: '“Fuji’nin zirvesinde gün doğumunu görmek için gece yarısından tırmanmaya başlamak gerekir.”' },
+          { q: '{日本|にほん}で{部屋|へや}を{借|か}りるには、（　）が{必要|ひつよう}な{場合|ばあい}が{多|おお}い。', a: '{保証人|ほしょうにん}', note: '“Japonya’da ev kiralamak için çoğu zaman kefil gerekir.” 礼金・敷金 da olur.' },
+        ],
+      },
+      {
+        title: '47. 〜にかかわらず／〜にかかわりなく',
+        items: [
+          { q: 'この{店|みせ}のランチは、（　）にかかわらず、{全品|ぜんぴん}800{円|えん}です。', a: 'ご{飯|はん}の{量|りょう}', note: '“Pilav miktarı ne olursa olsun tüm menü 800 yen.” 大盛り無料 tabelalarındaki mantık.' },
+          { q: '{試合|しあい}に（　）にかかわらず、{最後|さいご}まで{全力|ぜんりょく}で{戦|たたか}おう。', a: '{勝|か}つか{負|ま}けるか', note: '“Kazansak da kaybetsek de sonuna kadar tüm gücümüzle savaşalım.” 勝つ負ける da olur.' },
+        ],
+      },
+      {
+        title: '48. 〜次第',
+        items: [
+          { q: '〈{会社|かいしゃ}の{電話|でんわ}で〉{田中|たなか}はただいま{外出|がいしゅつ}しております。（　）{次第|しだい}、お{電話|でんわ}させます。', a: '{戻|もど}り', note: '“Döner dönmez sizi aratırım.” 戻る → マス形 戻り + 次第. İş telefonunun klasik cümlesi.' },
+          { q: '{同|おな}じ{材料|ざいりょう}でも、{料理|りょうり}の{味|あじ}は（　）{次第|しだい}だ。', a: '{作|つく}る{人|ひと}の{腕|うで}', note: '“Aynı malzemeyle de olsa yemeğin tadı yapanın ustalığına bağlı.”' },
+        ],
+      },
+    ],
+    quiz: [
+      { q: '{空港|くうこう}へ{行|い}く（　）、どのバスに{乗|の}ればいいですか。', opts: ['には', 'のに', 'ので', 'から'], a: 0, why: 'Amaç → V辞書形 + には.' },
+      { q: 'N3に{合格|ごうかく}する（　）、{毎日|まいにち}の{勉強|べんきょう}が{必要|ひつよう}だ。', opts: ['には', 'わりに', 'ことだし', 'うちに'], a: 0, why: 'Amaç + gereklilik → 〜には.' },
+      { q: '{年齢|ねんれい}（　）、どなたでも{参加|さんか}できます。', opts: ['にかかわらず', 'にとって', 'によって', 'において'], a: 0, why: 'Yaş fark etmeksizin → にかかわらず.' },
+      { q: '{参加|さんか}する（　）にかかわりなく、{返事|へんじ}をください。', opts: ['しない', 'したい', 'すれば', 'しよう'], a: 0, why: 'V辞書形 + Vない + にかかわりなく.' },
+      { q: '「にかかわらず」の{前|まえ}に{来|き}にくいのはどれ？', opts: ['{田中|たなか}さん', '{天気|てんき}', '{性別|せいべつ}', '{結果|けっか}'], a: 0, why: 'Aralık/zıtlık içeren kelime gerekir; tek bir kişi olmaz.' },
+      { q: '{結果|けっか}が{分|わ}かり（　）、ご{連絡|れんらく}いたします。', opts: ['{次第|しだい}', 'ながら', 'たら', 'ところ'], a: 0, why: 'マス形 + 次第 = olur olmaz.' },
+      { q: '{成功|せいこう}するかどうかは{努力|どりょく}（　）。', opts: ['{次第|しだい}だ', '{次第|しだい}に', 'だけだ', 'ほどだ'], a: 0, why: 'N + 次第だ = ~ e bağlı.' },
+      { q: '「〜{次第|しだい}」の{使|つか}い{方|かた}が{正|ただ}しいのはどれ？', opts: ['{着|つ}き{次第|しだい}、{電話|でんわ}します。', '{着|つ}き{次第|しだい}、{雨|あめ}が{降|ふ}った。', '{着|つ}いた{次第|しだい}、{寝|ね}た。', '{着|つ}く{次第|しだい}、{疲|つか}れていた。'], a: 0, why: 'マス形 + 次第 ve arkasında niyet/rica; geçmiş olay olmaz.' },
+      { q: '「{予定|よてい}どおり」の{意味|いみ}は？', opts: ['planlandığı gibi', 'plansız', 'plandan önce', 'planı iptal edip'], a: 0, why: '〜どおり = ~ gibi, ~ e uygun.' },
+    ],
+  },
+  {
+    id: '4-4',
+    title: '4課－4 · 〜{途中|とちゅう}（で／に） · 〜を〜として',
+    sub: 'Yolun ortasında olanlar ve “~yı ~ olarak”',
+    goals: [
+      '“~ yolunda / ~ yarısında” demek: 〜途中で／〜途中に.',
+      'Bir şeyi bir rolde, bir amaçla göstermek: 〜を〜として.',
+    ],
+    readings: [],
+    grammar: [
+      {
+        title: '〜{途中|とちゅう}（で）／〜{途中|とちゅう}（に）',
+        form: 'V {辞書形|じしょけい}／Nの ＋ {途中|とちゅう}で・{途中|とちゅう}に',
+        meaning:
+          '<b>“~ yolunda, ~ yarısında”</b> — bir hareket ya da iş bitmeden, ortasında. <b>途中で</b>: o sırada bir şey <b>olur</b> / yapılır. <b>途中に</b>: yolun üstünde bir şey <b>vardır</b> (yer). <span class="text-ink-soft">N2 ★★★</span>',
+        note: '途中で + olay (気づいた, 寝てしまった, やめた); 途中に + ある／いる／できた. 途中で tek başına “yarıda” da olur: {話|はなし}を<b>途中で</b>やめる.',
+        examples: [
+          ['{会社|かいしゃ}へ{行|い}く[[{途中|とちゅう}で]]、{財布|さいふ}を{忘|わす}れたことに{気|き}づいた。', 'İşe giderken yolda cüzdanımı unuttuğumu fark ettim.'],
+          ['{駅|えき}から{家|いえ}に{帰|かえ}る[[{途中|とちゅう}に]]、{新|あたら}しいパン{屋|や}ができた。', 'İstasyondan eve dönüş yolunun üstünde yeni bir fırın açıldı.'],
+          ['{映画|えいが}の[[{途中|とちゅう}で]]{寝|ね}てしまって、{結末|けつまつ}が{分|わ}からない。', 'Filmin ortasında uyuyakaldım, sonunu bilmiyorum.'],
+        ],
+      },
+      {
+        title: '〜を〜として',
+        form: 'N1 を N2 として／N1 を N2 とする・とした N',
+        meaning:
+          '<b>“N1’i N2 olarak (kabul edip)”</b> — bir şeye bir rol, amaç ya da konum vererek. Duyuru, haber, iş dilinde sık. <span class="text-ink-soft">N3 ★</span>',
+        note: 'Sık kalıplar: 〜を{対象|たいしょう}として (hedef kitle), 〜を{目的|もくてき}として, 〜を{中心|ちゅうしん}として, 〜を{趣味|しゅみ}として. Sadece “Nとして” = N olarak (留学生として来日した).',
+        examples: [
+          ['{留学生|りゅうがくせい}[[を]]{対象|たいしょう}[[として]]、{生活|せいかつ}についてのアンケートを{行|おこな}った。', 'Yabancı öğrencileri hedef alarak yaşamları hakkında bir anket yapıldı.'],
+          ['{山田|やまだ}さん[[を]]リーダー[[として]]、{新|あたら}しいチームができた。', 'Yamada’yı lider yaparak yeni bir ekip kuruldu.'],
+          ['3{月|がつ}31{日|にち}[[を]]{締|し}め{切|き}り[[として]]、{作品|さくひん}を{募集|ぼしゅう}します。', 'Son başvuru 31 Mart olmak üzere eser kabul ediyoruz.'],
+        ],
+      },
+    ],
+    words: [
+      ['{途中|とちゅう}', 'yol üstü, yarısı'],
+      ['{財布|さいふ}', 'cüzdan'],
+      ['{気|き}づく', 'fark etmek'],
+      ['パン{屋|や}', 'fırın'],
+      ['{結末|けつまつ}', 'son (hikâyenin)'],
+      ['{留学生|りゅうがくせい}', 'yabancı öğrenci'],
+      ['{対象|たいしょう}', 'hedef (kitle)'],
+      ['アンケート', 'anket'],
+      ['{中心|ちゅうしん}', 'merkez'],
+      ['{締|し}め{切|き}り', 'son tarih'],
+      ['{作品|さくひん}', 'eser'],
+      ['{募集|ぼしゅう}する', 'başvuru toplamak'],
+      ['{趣味|しゅみ}', 'hobi'],
+    ],
+    exercises: [
+      {
+        title: '49. 〜途中（で）／〜途中（に）',
+        items: [
+          { q: '{学校|がっこう}に{来|く}る{途中|とちゅう}［で・に］、{道|みち}に{迷|まよ}っているおばあさんを{助|たす}けた。', hint: 'Doğru olanı seç.', a: 'で', note: 'Yolda bir olay oldu (yardım ettim) → 途中で.' },
+          { q: '{駅|えき}から{大学|だいがく}までの{途中|とちゅう}［で・に］、{安|やす}くておいしい{定食屋|ていしょくや}がある。', hint: 'Doğru olanı seç.', a: 'に', note: 'Yol üstünde bir şey var → 途中に.' },
+          { q: 'マラソン{大会|たいかい}で、{途中|とちゅう}で（　）けど、{最後|さいご}まで{歩|ある}いてゴールした。', a: '{足|あし}が{痛|いた}くなって{走|はし}れなくなった', note: '“Yarıda ayağım ağrıyıp koşamaz oldum ama sonuna kadar yürüyerek bitirdim.”' },
+        ],
+      },
+      {
+        title: '50. 〜を〜として',
+        items: [
+          { q: 'この{絵本|えほん}は、（　）を{対象|たいしょう}として{作|つく}られています。', a: '3{歳|さい}から6{歳|さい}までの{子|こ}ども', note: '“3-6 yaş arası çocuklar hedef alınarak yapıldı.” Kitap arkalarında görülen ifade.' },
+          { q: '{祖父|そふ}は{退職|たいしょく}してから、（　）を{趣味|しゅみ}として{楽|たの}しんでいる。', a: 'そば{打|う}ち', note: '“Dedem emekli olduktan sonra el yapımı soba eriştesi yapmayı hobi edindi.” 盆栽 da olur.' },
+        ],
+      },
+    ],
+    quiz: [
+      { q: '{会社|かいしゃ}へ{行|い}く{途中|とちゅう}（　）、{財布|さいふ}を{忘|わす}れたことに{気|き}づいた。', opts: ['で', 'に', 'を', 'が'], a: 0, why: 'Yolda olay → 途中で.' },
+      { q: '{家|いえ}に{帰|かえ}る{途中|とちゅう}（　）、コンビニがある。', opts: ['に', 'で', 'を', 'へ'], a: 0, why: 'Yol üstünde var (yer) → 途中に.' },
+      { q: '{映画|えいが}の（　）で{寝|ね}てしまった。', opts: ['{途中|とちゅう}', 'うち', 'あいだ', 'ところ'], a: 0, why: 'Filmin ortasında → 映画の途中で.' },
+      { q: '「{話|はなし}を{途中|とちゅう}でやめる」の{意味|いみ}は？', opts: ['sözü yarıda kesmek', 'yolda konuşmak', 'konuşmayı uzatmak', 'yolda durmak'], a: 0, why: '途中で = yarıda, bitmeden.' },
+      { q: '{留学生|りゅうがくせい}（　）{対象|たいしょう}として、アンケートを{行|おこな}った。', opts: ['を', 'に', 'が', 'で'], a: 0, why: 'N1をN2として.' },
+      { q: '{山田|やまだ}さんをリーダー（　）、チームを{作|つく}った。', opts: ['として', 'にとって', 'について', 'によって'], a: 0, why: 'Rol vermek → 〜を〜として.' },
+      { q: '3{月|がつ}31{日|にち}を{締|し}め{切|き}り（　）、{作品|さくひん}を{募集|ぼしゅう}します。', opts: ['として', 'にして', 'にかけて', 'ほど'], a: 0, why: 'Son tarih olarak → 〜を締め切りとして.' },
+      { q: '「{対象|たいしょう}」の{意味|いみ}は？', opts: ['hedef (kitle)', 'karşılaştırma', 'sonuç', 'amaç'], a: 0, why: '対象 = hedef alınan kişi / şey.' },
+    ],
+  },
+  {
+    id: '4-5',
+    title: '4課－5 · 〜を{背|せ}にして · 〜に{沿|そ}って',
+    sub: 'Arkasına almak, boyunca gitmek, plana uymak',
+    goals: [
+      'Bir şeyi arkasına alarak durmak / yapmak: 〜を背にして.',
+      '“~ boyunca” ve “~ e uygun olarak”: 〜に沿って／〜に沿う／〜に沿った.',
+    ],
+    readings: [],
+    grammar: [
+      {
+        title: '〜を{背|せ}にして',
+        form: 'N ＋ を{背|せ}にして（を{背|せ}に）',
+        meaning:
+          '<b>“~ yı arkasına alarak, sırtını ~ e vererek”</b> — bir şey konuşanın / kişinin arkasında kalacak şekilde. Fotoğraf, manzara, yazılı anlatımda sık. <span class="text-ink-soft">N2 ★★★</span>',
+        note: 'Kısaca 〜を{背|せ}に de denir. Benzer: 〜を{背景|はいけい}に (arka plan olarak). Mecaz: {期待|きたい}を{背|せ}に (beklentiyi sırtlanarak).',
+        examples: [
+          ['{富士山|ふじさん}[[を{背|せ}にして]]、{家族|かぞく}で{記念写真|きねんしゃしん}を{撮|と}った。', 'Fuji Dağı’nı arkamıza alarak aile olarak hatıra fotoğrafı çektik.'],
+          ['{夕日|ゆうひ}[[を{背|せ}にして]]{立|た}つ{彼|かれ}の{顔|かお}は、よく{見|み}えなかった。', 'Batan güneşi arkasına almış duran onun yüzü pek görünmüyordu.'],
+          ['このホテルは{山|やま}[[を{背|せ}にして]]{建|た}っていて、{目|め}の{前|まえ}は{海|うみ}だ。', 'Bu otel arkasını dağa vermiş, önü deniz.'],
+        ],
+      },
+      {
+        title: '〜に{沿|そ}って／〜に{沿|そ}う／〜に{沿|そ}った',
+        form: 'N ＋ に{沿|そ}って／に{沿|そ}う N・に{沿|そ}った N',
+        meaning:
+          '<b>① “~ boyunca”</b> — nehir, yol gibi uzun bir şeyi takip ederek. <b>② “~ e uygun olarak, ~ doğrultusunda”</b> — plan, kural, istek, beklentiden ayrılmadan. <span class="text-ink-soft">N2 ★★</span>',
+        note: 'İsimden önce: 〜に沿った／沿う N. İş dilinde kalıp: ご{希望|きぼう}に<b>沿えず</b>{申|もう}し{訳|わけ}ありません (isteğinizi karşılayamadığımız için özür dileriz).',
+        examples: [
+          ['{川|かわ}[[に{沿|そ}って]]{桜並木|さくらなみき}が{続|つづ}いている。', 'Nehir boyunca kiraz ağaçları dizili.'],
+          ['マニュアル[[に{沿|そ}って]]{作業|さぎょう}を{進|すす}めてください。', 'İşi kılavuza uygun olarak ilerletin.'],
+          ['お{客様|きゃくさま}のご{希望|きぼう}[[に{沿|そ}った]]プランをご{提案|ていあん}します。', 'Müşterimizin isteğine uygun bir plan öneriyoruz.'],
+        ],
+      },
+    ],
+    words: [
+      ['{背|せ}', 'sırt'],
+      ['{記念写真|きねんしゃしん}', 'hatıra fotoğrafı'],
+      ['{夕日|ゆうひ}', 'batan güneş'],
+      ['{建|た}つ', '(bina) durmak, inşa edilmiş olmak'],
+      ['{背景|はいけい}', 'arka plan'],
+      ['{期待|きたい}', 'beklenti'],
+      ['{桜並木|さくらなみき}', 'kiraz ağaçlı yol'],
+      ['{続|つづ}く', 'devam etmek'],
+      ['マニュアル', 'kılavuz'],
+      ['{作業|さぎょう}', 'iş, çalışma'],
+      ['{進|すす}める', 'ilerletmek'],
+      ['{希望|きぼう}', 'istek'],
+      ['{提案|ていあん}する', 'önermek'],
+      ['{方針|ほうしん}', 'politika, yön'],
+    ],
+    exercises: [
+      {
+        title: '51. 〜を背にして',
+        items: [
+          { q: '〈{観光地|かんこうち}で{写真|しゃしん}を{頼|たの}む〉すみません、（　）を{背|せ}にして{撮|と}っていただけませんか。', a: 'あの{五重塔|ごじゅうのとう}', note: '“Şu beş katlı pagodayı arkamıza alarak çekebilir misiniz?” 富士山／お城 da olur.' },
+          { q: '{選手|せんしゅ}たちは、{国中|くにじゅう}の（　）を{背|せ}に、オリンピックの{舞台|ぶたい}に{立|た}った。', a: '{期待|きたい}', note: 'Mecaz: “tüm ülkenin beklentisini sırtlanarak”.' },
+        ],
+      },
+      {
+        title: '52. 〜に沿って／〜に沿う／〜に沿った',
+        items: [
+          { q: '{地図|ちず}がなくても{大丈夫|だいじょうぶ}。この（　）に{沿|そ}って{歩|ある}けば、{海|うみ}に{出|で}ますよ。', a: '{川|かわ}', note: '“Bu nehri takip ederek yürürsen denize çıkarsın.” 線路 da olur.' },
+          { q: '〈{旅行会社|りょこうがいしゃ}で〉A：{予算|よさん}は5{万円|まんえん}で、{温泉|おんせん}がいいです。B：かしこまりました。（　）に{沿|そ}ったプランをいくつかお{探|さが}しします。', a: 'ご{希望|きぼう}', note: 'İş dilinde kalıp: ご希望に沿ったプラン.' },
+          { q: '〈{断|ことわ}りのメール〉{大変|たいへん}{申|もう}し{訳|わけ}ございませんが、（　）。', a: '{今回|こんかい}はご{期待|きたい}に{沿|そ}えない{結果|けっか}となりました', note: 'Kibar ret: “bu sefer beklentinizi karşılayamayan bir sonuç oldu.” İş başvurusu cevaplarında sık.' },
+        ],
+      },
+    ],
+    quiz: [
+      { q: '{富士山|ふじさん}を（　）、{記念写真|きねんしゃしん}を{撮|と}った。', opts: ['{背|せ}にして', '{前|まえ}にして', '{中心|ちゅうしん}に', '{向|む}けに'], a: 0, why: 'Arkaya almak → 〜を背にして.' },
+      { q: '「{夕日|ゆうひ}を{背|せ}にして{立|た}つ」の{意味|いみ}は？', opts: ['güneş arkasında kalacak şekilde durmak', 'güneşe doğru durmak', 'güneşten kaçmak', 'güneşi izlemek'], a: 0, why: '背 = sırt; sırtı güneşe dönük.' },
+      { q: '{国中|くにじゅう}の{期待|きたい}（　）{背|せ}に、{試合|しあい}に{出|で}た。', opts: ['を', 'に', 'が', 'で'], a: 0, why: 'Nを背に(して).' },
+      { q: '{川|かわ}（　）{桜並木|さくらなみき}が{続|つづ}いている。', opts: ['に{沿|そ}って', 'をこめて', 'にかけて', 'について'], a: 0, why: 'Uzun bir şey boyunca → に沿って.' },
+      { q: 'マニュアルに（　）{作業|さぎょう}を{進|すす}めてください。', opts: ['{沿|そ}って', '{向|む}けて', 'とって', '{限|かぎ}って'], a: 0, why: 'Kurala uygun → に沿って.' },
+      { q: 'ご{希望|きぼう}に（　）プランをご{提案|ていあん}します。', opts: ['{沿|そ}った', '{沿|そ}って', '{沿|そ}い', '{沿|そ}うて'], a: 0, why: 'İsimden önce → に沿った N.' },
+      { q: '「ご{期待|きたい}に{沿|そ}えず{申|もう}し{訳|わけ}ありません」の{意味|いみ}は？', opts: ['beklentinizi karşılayamadığımız için özür dileriz', 'beklentinizi aştığımız için mutluyuz', 'beklemenizi rica ederiz', 'beklentiniz yanlış'], a: 0, why: '沿えず = 沿えなくて (uyamayarak).' },
+      { q: '「{作業|さぎょう}」の{意味|いみ}は？', opts: ['iş, çalışma', 'eser', 'sanayi', 'deneme'], a: 0, why: '作業 = bir işi yapmak, çalışma.' },
     ],
   },
 ]
