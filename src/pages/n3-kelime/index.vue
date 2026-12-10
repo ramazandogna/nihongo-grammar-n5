@@ -4,6 +4,7 @@ import { BaseButton, BaseCard, BaseSheet } from 'rei-kit'
 import { Lightbulb, Target } from 'lucide-vue-next'
 
 import JpText from '@/components/JpText.vue'
+import LearnedStamp from '@/components/LearnedStamp.vue'
 import MasteryQuiz, { type Question } from '@/components/MasteryQuiz.vue'
 import RevealText from '@/components/RevealText.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
@@ -234,6 +235,7 @@ const label = (key: string) => {
             </div>
           </BaseCard>
 
+          <LearnedStamp :section-id="g.id" />
           <BaseButton @click="start(g)"><Target class="size-4" /> {{ g.title }} testi</BaseButton>
         </div>
       </template>

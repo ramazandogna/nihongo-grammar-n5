@@ -6,6 +6,64 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16161d" media="(prefers-color-scheme: dark)" />
+    <script>
+      // The site moved from GitHub Pages to https://reinihongo.vercel.app.
+      // GitHub Pages cannot send an HTTP 301 (no server config, no redirect
+      // rules), so this is the closest thing: on the github.io host, before
+      // the app starts, replace the page with the same page on the new site
+      // (path without the /nihongo-grammar-n5 base, query and fragment kept).
+      // The GitHub Pages build also carries <meta name="robots" noindex>, a
+      // canonical link to the new address (lib/page.ts) and a <noscript>
+      // meta refresh (below).
+      //
+      // localStorage is per origin, so the progress (`nihongo-*` keys, the
+      // same set as backup.ts collect()) travels in the fragment, gzipped and
+      // base64url: #rn-transfer=<data>[&rn-hash=<old fragment>]. The new site
+      // merges it (lib/transfer.ts). Too large or no CompressionStream:
+      // #rn-transfer=skip, and the new site suggests cloud sync / a backup
+      // file. ?rn-stay=1 keeps this tab on the old site for that.
+      ;(function () {
+        if (!/(^|\.)github\.io$/.test(location.hostname)) return
+        try {
+          if (/[?&]rn-stay=1/.test(location.search)) sessionStorage.setItem('rn-stay', '1')
+          if (sessionStorage.getItem('rn-stay')) return
+        } catch (e) {}
+        var to = 'https://reinihongo.vercel.app' + (location.pathname.replace(/^\/nihongo-grammar-n5(?=\/|$)/, '') || '/') + location.search
+        var hash = location.hash
+        var tail = hash.length > 1 ? '&rn-hash=' + encodeURIComponent(hash.slice(1)) : ''
+        var go = function (frag) { location.replace(to + frag) }
+        var skip = function () { go('#rn-transfer=skip' + tail) }
+        var data = {}, n = 0
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i)
+            if (k && /^nihongo-[\w./:-]{1,200}$/.test(k) && k.indexOf('nihongo-backup') !== 0) {
+              data[k] = localStorage.getItem(k) || ''
+              n++
+            }
+          }
+        } catch (e) {}
+        if (!n) return go(hash)
+        try {
+          if (typeof CompressionStream === 'undefined') return skip()
+          var json = JSON.stringify({ format: 'nihongo-progress', v: 1, at: new Date().toISOString(), data: data })
+          new Response(new Blob([json]).stream().pipeThrough(new CompressionStream('gzip')))
+            .arrayBuffer()
+            .then(function (buf) {
+              var u = new Uint8Array(buf), s = ''
+              for (var j = 0; j < u.length; j += 0x8000) s += String.fromCharCode.apply(null, u.subarray(j, j + 0x8000))
+              var b = btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+              b.length > 1500000 ? skip() : go('#rn-transfer=' + b + tail)
+            }, skip)
+        } catch (e) {
+          skip()
+        }
+      })()
+    </script>
+    <!-- Without JavaScript, the GitHub Pages build (VITE_NOSCRIPT_REFRESH set by
+         the workflow) still forwards, to the new home page. Elsewhere it is
+         empty (.env), and browsers ignore an empty refresh. -->
+    <noscript><meta http-equiv="refresh" content="%VITE_NOSCRIPT_REFRESH%" /></noscript>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
     <script>
       // Before the first paint: the prerendered HTML carries no theme, so a

@@ -1036,3 +1036,60 @@ tr:has(> .rk-activity-corner) th {
 .dark .gh-3 { background-color: #006d32 !important; }
 .dark .gh-4 { background-color: #26a641 !important; }
 .dark .gh-5 { background-color: #39d353 !important; }
+
+/* Study calendar badges: a small emoji sitting ON a day's square like a hat
+   (above it, never over it). ⭐ two of the three extras, 🌟 all three (glow),
+   👑 all three and 15+ points — a perfect day (stronger glow). */
+.day-badge {
+  position: relative;
+  overflow: visible;
+}
+.day-badge::after {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 2px);
+  transform: translateX(-50%);
+  font-size: 9px;
+  line-height: 1;
+  pointer-events: none;
+}
+.day-badge-star::after { content: '⭐'; }
+.day-badge-shine::after {
+  content: '🌟';
+  filter: drop-shadow(0 0 2px #facc15);
+}
+.day-badge-shine { box-shadow: 0 0 4px 0 rgb(250 204 21 / 0.7); }
+.day-badge-crown::after {
+  content: '👑';
+  font-size: 10px;
+  filter: drop-shadow(0 0 2px #fbbf24) drop-shadow(0 0 5px #f59e0b);
+}
+.day-badge-crown { box-shadow: 0 0 0 1px #fbbf24, 0 0 8px 2px rgb(245 158 11 / 0.75); }
+/* The same badge as a chip (legend, today card). */
+.badge-chip { display: inline-block; line-height: 1; }
+.badge-glow-shine { filter: drop-shadow(0 0 3px #facc15); }
+.badge-glow-crown { filter: drop-shadow(0 0 3px #fbbf24) drop-shadow(0 0 8px #f59e0b); }
+@media (prefers-reduced-motion: no-preference) {
+  .day-badge-crown::after,
+  .badge-glow-crown { animation: crown-glow 2.4s ease-in-out infinite; }
+}
+@keyframes crown-glow {
+  50% { filter: drop-shadow(0 0 1px #fbbf24) drop-shadow(0 0 3px #f59e0b); }
+}
+
+/* Text on a card tinted with a calendar green (.gh-1 … .gh-5): dark on the
+   light greens, white on the deep ones; chips and tracks follow the text. */
+.gh-ink-1, .gh-ink-2, .gh-ink-3 { color: #0b2e17; }
+.gh-ink-4, .gh-ink-5 { color: #fff; }
+.dark .gh-ink-1, .dark .gh-ink-2, .dark .gh-ink-3 { color: #f0fff4; }
+.dark .gh-ink-4, .dark .gh-ink-5 { color: #04260f; }
+.tint-chip { background: color-mix(in oklab, currentColor 14%, transparent); }
+.tint-soft { opacity: 0.8; }
+
+/* Home: a block's tests finished at least once, as a ring in the tile's corner. */
+.group-ring { width: 3.4rem; height: 3.4rem; }
+.group-ring-track { stroke: var(--color-hair); }
+.group-ring-bar { stroke: var(--color-positive); transition: stroke-dasharray 0.6s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .group-ring-bar { transition: none; }
+}

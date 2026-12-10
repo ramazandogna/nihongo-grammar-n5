@@ -10,6 +10,14 @@
  */
 export type Lang = 'tr' | 'en' | 'zh'
 
+/** The app's name, shown in titles, the header and the footer. */
+export const BRAND = 'reinihongo'
+/**
+ * Where the site lives: canonical links, og:url and the sitemap point here.
+ * The old GitHub Pages copy redirects to it (see index.html).
+ */
+export const SITE_ORIGIN = 'https://reinihongo.vercel.app'
+
 /** rei-kit's palettes. Each page picks one; the shared layout does the rest. */
 export type Palette =
   | 'rei'
@@ -81,13 +89,15 @@ export const GROUPS: readonly MenuGroup[] = [
 export const HOME: SitePage = {
   path: '/',
   icon: '日',
-  title: 'Nihongo',
-  description: 'Kişisel Japonca çalışma sitesi: gramer, okuma, kanji ve iş yeri ifadeleri, JLPT N5–N3 hazırlığı.',
+  title: BRAND,
+  description:
+    'reinihongo, ücretsiz Japonca öğrenme uygulaması: gramer, okuma, kanji, iş yeri ifadeleri ve JLPT N5–N3 hazırlığı; furigana ve tekrar eden testlerle.',
   palette: 'nord',
   langs: ['tr', 'en'],
   en: {
-    title: 'Nihongo',
-    description: 'Personal Japanese study site: grammar, reading, kanji and workplace expressions, JLPT N5–N3 prep.',
+    title: BRAND,
+    description:
+      'reinihongo, a free Japanese learning app: grammar, reading, kanji, workplace expressions and JLPT N5–N3 prep.',
   },
 }
 

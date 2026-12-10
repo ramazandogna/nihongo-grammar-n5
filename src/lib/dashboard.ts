@@ -1,20 +1,77 @@
 import { toDateKey } from 'rei-kit'
 import { GROUPS, PAGES, type Group, type SitePage } from '@/site'
 import { isAttempt, isSavedRun, runProgress, type Attempt, type Miss } from './quiz-store'
-import { diaryCount, readLog } from './study-log'
+import { extrasOf, readLog, type Extras } from './study-log'
 
 /**
  * What the home page shows about this browser's study: the test to continue,
- * day streak, accuracy, finished tests per menu block, the items missed most
- * and what was done today. Read-only over the existing storage keys and the
- * study diary (`study-log.ts`).
+ * day streak, points per day, accuracy, how much of each menu block's tests
+ * have been finished, the items still missed and what was done today.
+ * Read-only over the existing storage keys and the study diary
+ * (`study-log.ts`).
  *
- * The calendar counts THINGS studied per day, not answers: a finished test,
- * a diary session (term-exam module) and the Monoxer tick are 1 each, a
- * started-but-unfinished test is 0.5.
+ * The calendar counts POINTS per day (see POINTS), not answers.
  */
 
 type Store = Pick<Storage, 'getItem' | 'key' | 'length'>
+
+/**
+ * What one thing studied is worth. A finished app test (or handed-in JLPT
+ * sitting) 1, a started-but-unfinished one 0.5, a term-exam diary session 1,
+ * a "learned" section 1; each Monoxer test, reading unit and listening unit
+ * done outside the site is a full session of its own, so 3.
+ */
+export const POINTS = {
+  test: 1,
+  run: 0.5,
+  exam: 1,
+  learned: 1,
+  monoxer: 3,
+  reading: 3,
+  listening: 3,
+} as const
+
+/** Points for the outside-the-site counts of one day. */
+export const extrasPoints = (e: Extras) =>
+  e.monoxer * POINTS.monoxer + e.reading * POINTS.reading + e.listening * POINTS.listening
+
+/** What one day's points are made of. */
+export interface DayParts {
+  tests: number
+  runs: number
+  /** Term-exam (and other non-'learned') diary sessions. */
+  examSessions: number
+  learned: number
+  extras: Extras
+}
+export const dayPoints = (p: DayParts) =>
+  p.tests * POINTS.test + p.runs * POINTS.run + p.examSessions * POINTS.exam + p.learned * POINTS.learned + extrasPoints(p.extras)
+
+/** Calendar shade for a day's points: >0 L1, ≥3 L2, ≥6 L3, ≥10 L4, ≥15 L5 (darkest). */
+export function pointsLevel(points: number): 0 | 1 | 2 | 3 | 4 | 5 {
+  if (!(points > 0)) return 0
+  if (points < 3) return 1
+  if (points < 6) return 2
+  if (points < 10) return 3
+  if (points < 15) return 4
+  return 5
+}
+/** @deprecated The same as pointsLevel; the calendar shades by points now. */
+export const activityLevel = pointsLevel
+
+/** Points that make a perfect day (with all three extras done). */
+export const PERFECT_POINTS = 15
+/**
+ * A day's badge: two of the three extras (Monoxer, reading, listening) done → 'star' ⭐,
+ * all three → 'shine' 🌟, all three and PERFECT_POINTS or more → 'crown' 👑 (perfect day).
+ */
+export type Badge = 'star' | 'shine' | 'crown' | null
+export function badgeOf(e: Extras, points: number): Badge {
+  const done = [e.monoxer, e.reading, e.listening].filter((n) => n > 0).length
+  if (done === 3) return points >= PERFECT_POINTS ? 'crown' : 'shine'
+  return done === 2 ? 'star' : null
+}
+export const BADGE_ICON: Record<Exclude<Badge, null>, string> = { star: '⭐', shine: '🌟', crown: '👑' }
 
 export interface Place {
   page: SitePage
@@ -33,6 +90,9 @@ export function placeOf(key: string): Place | null {
     ['kanji-n3:', '/kanji-n3-book/'],
     ['kb2:', '/kanji-book-2/'],
     ['1315:', '/n4/13-15/'],
+    ['kelime:', '/n3-kelime/'],
+    ['n3final:', '/n3-final/'],
+    ['chukyu1:', '/chukyu1/'],
   ]
   if (key.startsWith('radikaller:')) {
     const page = by('/radikaller/')
@@ -45,6 +105,95 @@ export function placeOf(key: string): Place | null {
   // Textbook and guide pages key their tests by their own path.
   const page = [...PAGES].sort((a, b) => b.path.length - a.path.length).find((p) => key.startsWith(p.path))
   return page ? { page, to: { path: page.path }, exact: false } : null
+}
+
+/**
+ * How many tests a page offers, where that is fixed and cheap to know
+ * (counted from the pages' data, Dec 2026): guides one per quiz, textbooks a
+ * word test and a quiz per lesson, Kanji Book 2 its unit + block + 7 mixed
+ * tests, Matsuya one per category. Pages not listed (tests made from
+ * filters, past papers, radicals…) count only the tests seen in storage.
+ */
+export const TEST_TOTALS: Record<string, number> = {
+  '/n5/': 14,
+  '/n4/': 15,
+  '/n4/13-15/': 2,
+  '/blue-book/': 26,
+  '/business-nihongo/': 2,
+  '/kanji-book-2/': 30,
+  '/matsuya/': 8,
+}
+
+export interface GroupProgress {
+  /** Distinct tests finished at least once. */
+  done: number
+  /** Tests known for the block (see groupProgress). */
+  total: number
+  /** done / total, 0–100, rounded. */
+  percent: number
+}
+
+/**
+ * Share of a menu block's tests finished at least once. Per page of the block
+ * (hidden pages included): total = max(TEST_TOTALS[page] ?? 0, tests of that
+ * page seen in storage — finished or started); the block's total is the sum.
+ * done = distinct test keys with at least one finished attempt.
+ */
+export function groupProgress(finishedKeys: Iterable<string>, startedKeys: Iterable<string>): Record<Group, GroupProgress> {
+  const seen = new Map<string, { done: Set<string>; known: Set<string> }>()
+  const at = (key: string) => {
+    const path = placeOf(key)?.page.path
+    if (!path) return null
+    const x = seen.get(path) ?? { done: new Set<string>(), known: new Set<string>() }
+    seen.set(path, x)
+    return x
+  }
+  for (const k of finishedKeys) {
+    const x = at(k)
+    x?.done.add(k)
+    x?.known.add(k)
+  }
+  for (const k of startedKeys) at(k)?.known.add(k)
+  const out = Object.fromEntries(GROUPS.map((g) => [g.id, { done: 0, total: 0, percent: 0 }])) as Record<
+    Group,
+    GroupProgress
+  >
+  for (const p of PAGES) {
+    const g = p.group ? out[p.group] : undefined
+    if (!g) continue
+    const x = seen.get(p.path)
+    g.done += x?.done.size ?? 0
+    g.total += Math.max(TEST_TOTALS[p.path] ?? 0, x?.known.size ?? 0)
+  }
+  for (const g of Object.values(out)) g.percent = g.total ? Math.min(100, Math.round((g.done / g.total) * 100)) : 0
+  return out
+}
+
+/**
+ * Items worth reviewing: misses counted over each test's finished attempts,
+ * but an item drops out once the test's most recent attempt had no miss for
+ * it (it was solved again). Most missed first.
+ */
+export function weakItems(histories: Iterable<[key: string, attempts: Attempt[]]>, top = 6) {
+  const misses = new Map<string, { label: string; n: number; key: string }>()
+  for (const [key, attempts] of histories) {
+    if (!attempts.length) continue
+    const latest = attempts.reduce((a, b) => (b.at > a.at ? b : a))
+    const still = new Set((latest.misses as Miss[]).map((m) => m.label))
+    for (const a of attempts) {
+      for (const m of a.misses as Miss[]) {
+        if (!still.has(m.label)) continue
+        const id = `${key}|${m.label}`
+        const cur = misses.get(id) ?? { label: m.label, n: 0, key }
+        cur.n += m.n
+        misses.set(id, cur)
+      }
+    }
+  }
+  return [...misses.values()]
+    .sort((a, b) => b.n - a.n)
+    .slice(0, top)
+    .map((m) => ({ label: m.label, n: m.n, place: placeOf(m.key) }))
 }
 
 function json(s: Store, k: string): unknown {
@@ -63,17 +212,7 @@ function all(s: Store, prefix: string): string[] {
   return out
 }
 
-/** Calendar shade for a day's count: 0 none, 1 a started test only, 2 one thing, 3 two, 4 three–four, 5 five or more. */
-export function activityLevel(n: number): 0 | 1 | 2 | 3 | 4 | 5 {
-  if (!(n > 0)) return 0
-  if (n < 1) return 1
-  if (n < 2) return 2
-  if (n < 3) return 3
-  if (n < 5) return 4
-  return 5
-}
-
-/** Days in a row with anything studied, ending today (or yesterday, so the streak survives until tonight). */
+/** Days in a row with any points, ending today (or yesterday, so the streak survives until tonight). */
 export function streakOf(activity: Record<string, number>, now = new Date()): number {
   const on = (d: Date) => (activity[toDateKey(d)] ?? 0) > 0
   const d = new Date(now)
@@ -86,9 +225,17 @@ export function streakOf(activity: Record<string, number>, now = new Date()): nu
   return n
 }
 
-export interface Today {
+/** One calendar day. */
+export interface DayStat {
+  points: number
+  level: 0 | 1 | 2 | 3 | 4 | 5
+  extras: Extras
+  badge: Badge
+}
+
+export interface Today extends DayStat, Omit<DayParts, 'extras'> {
   key: string
-  /** Things studied today (same count as the calendar). */
+  /** Points today (same as `points`; the older name). */
   count: number
   /** Minutes from the study diary. */
   minutes: number
@@ -96,110 +243,151 @@ export interface Today {
   exams: string[]
   /** Today's answers (finished tests + diary sessions with a score), or null. */
   accuracy: number | null
+  /** Any Monoxer test today. */
   monoxer: boolean
 }
 
 export interface Summary {
   resume: { key: string; place: Place; percent: number; at: string } | null
   streakDays: number
-  /** Things studied per local day (rei-kit date key → count; 0.5 for an unfinished test). */
+  /** Points per local day (rei-kit date key → points). */
   activity: Record<string, number>
-  /** Days ticked as studied on Monoxer. */
+  /** Each day with anything on it: points, shade, outside counts, badge. */
+  days: Record<string, DayStat>
+  /** Days with at least one Monoxer test. */
   monoxer: Record<string, true>
   today: Today
   accuracy: number | null
   finished: number
   answers: number
   groups: Record<Group, { finished: number; last: string | null }>
+  /** Share of each block's tests finished at least once (groupProgress). */
+  progress: Record<Group, GroupProgress>
   weak: { label: string; n: number; place: Place | null }[]
+}
+
+const NO_EXTRAS: Extras = { monoxer: 0, reading: 0, listening: 0 }
+const emptyParts = (): DayParts => ({ tests: 0, runs: 0, examSessions: 0, learned: 0, extras: { ...NO_EXTRAS } })
+function statOf(p: DayParts): DayStat {
+  const points = dayPoints(p)
+  return { points, level: pointsLevel(points), extras: p.extras, badge: badgeOf(p.extras, points) }
 }
 
 export function summarize(s: Store | null, now = new Date()): Summary {
   const groups = Object.fromEntries(GROUPS.map((g) => [g.id, { finished: 0, last: null }])) as Summary['groups']
+  const todayKey = toDateKey(now)
+  const blankToday: Today = {
+    key: todayKey,
+    ...emptyParts(),
+    ...statOf(emptyParts()),
+    count: 0,
+    minutes: 0,
+    exams: [],
+    accuracy: null,
+    monoxer: false,
+  }
   const empty: Summary = {
     resume: null,
     streakDays: 0,
     activity: {},
+    days: {},
     monoxer: {},
-    today: { key: toDateKey(now), count: 0, minutes: 0, exams: [], accuracy: null, monoxer: false },
+    today: blankToday,
     accuracy: null,
     finished: 0,
     answers: 0,
     groups,
+    progress: groupProgress([], []),
     weak: [],
   }
   if (!s) return empty
-  const activity: Record<string, number> = {}
+  const parts: Record<string, DayParts> = {}
   const keyOf = (at: string) => {
     const t = Date.parse(at)
     return Number.isFinite(t) ? toDateKey(new Date(t)) : null
   }
-  const mark = (at: string, n = 1) => {
+  const partsOf = (k: string) => (parts[k] ??= emptyParts())
+  const add = (at: string, field: 'tests' | 'runs') => {
     const k = keyOf(at)
-    if (k) activity[k] = (activity[k] ?? 0) + n
+    if (k) partsOf(k)[field]++
   }
-  const todayKey = toDateKey(now)
   let todayTries = 0
   let todayWrong = 0
 
   let resume: Summary['resume'] = null
+  const started: string[] = []
   for (const k of all(s, 'nihongo-run:')) {
     const run = json(s, k)
     if (!isSavedRun(run) || run.current === null) continue
     const key = k.slice('nihongo-run:'.length)
+    started.push(key)
     const place = placeOf(key)
     const at = run.at ?? ''
-    if (at) mark(at, 0.5)
+    if (at) add(at, 'runs')
     if (place && (!resume || at > resume.at)) resume = { key, place, percent: runProgress(run), at }
   }
 
   let tries = 0
   let wrong = 0
   let finished = 0
-  const misses = new Map<string, { label: string; n: number; key: string }>()
+  const finishedKeys: string[] = []
+  const histories: [string, Attempt[]][] = []
   for (const k of all(s, 'nihongo-history:')) {
     const h = json(s, k)
     if (!Array.isArray(h)) continue
     const key = k.slice('nihongo-history:'.length)
+    const attempts = h.filter(isAttempt) as Attempt[]
+    if (!attempts.length) continue
+    finishedKeys.push(key)
+    histories.push([key, attempts])
     const place = placeOf(key)
-    for (const a of h.filter(isAttempt) as Attempt[]) {
+    for (const a of attempts) {
       finished++
       tries += a.tries
       wrong += a.wrong
-      mark(a.at)
+      add(a.at, 'tests')
       if (keyOf(a.at) === todayKey) {
         todayTries += a.tries
         todayWrong += a.wrong
       }
       if (place) {
         const g = groups[place.page.group ?? 'grammar']
+        if (!g) continue
         g.finished++
         if (!g.last || a.at > g.last) g.last = a.at
-      }
-      for (const m of a.misses as Miss[]) {
-        const id = `${key}|${m.label}`
-        const cur = misses.get(id) ?? { label: m.label, n: 0, key }
-        cur.n += m.n
-        misses.set(id, cur)
       }
     }
   }
 
-  // A JLPT sitting is one thing studied once handed in, half while still open.
+  // A JLPT sitting counts as a test once handed in, as an unfinished run while still open.
   for (const k of all(s, 'nihongo-exam:')) {
     const e = json(s, k) as { startedAt?: unknown; submitted?: unknown } | null
-    if (typeof e?.startedAt === 'string') mark(e.startedAt, e.submitted ? 1 : 0.5)
+    if (typeof e?.startedAt === 'string') add(e.startedAt, e.submitted ? 'tests' : 'runs')
   }
 
-  // The study diary: term-exam sessions 1 each, the Monoxer tick MONOXER_WEIGHT.
+  // The study diary: 'learned' sections and term-exam sessions, and the outside counts.
   const log = readLog(s)
   const monoxer: Summary['monoxer'] = {}
   for (const [k, d] of Object.entries(log)) {
     if (!d || typeof d !== 'object') continue
-    const n = diaryCount({ ...d, sessions: Array.isArray(d.sessions) ? d.sessions : [] })
-    if (n) activity[k] = (activity[k] ?? 0) + n
-    if (d.monoxer) monoxer[k] = true
+    const p = partsOf(k)
+    for (const x of Array.isArray(d.sessions) ? d.sessions : []) {
+      if (x?.kind === 'learned') p.learned++
+      else p.examSessions++
+    }
+    p.extras = extrasOf(d)
+    if (p.extras.monoxer > 0) monoxer[k] = true
   }
+
+  const days: Summary['days'] = {}
+  const activity: Summary['activity'] = {}
+  for (const [k, p] of Object.entries(parts)) {
+    const st = statOf(p)
+    if (!st.points) continue
+    days[k] = st
+    activity[k] = st.points
+  }
+
   const dl = log[todayKey]
   const sessions = Array.isArray(dl?.sessions) ? dl.sessions : []
   let minutes = 0
@@ -212,30 +400,32 @@ export function summarize(s: Store | null, now = new Date()): Summary {
       todayWrong += Math.max(0, x.total - x.correct)
     }
   }
+  const tp = parts[todayKey] ?? emptyParts()
+  const ts = statOf(tp)
   const today: Today = {
     key: todayKey,
-    count: activity[todayKey] ?? 0,
+    ...tp,
+    ...ts,
+    count: ts.points,
     minutes: Math.round(minutes),
     exams: [...exams],
     accuracy: todayTries ? Math.round(((todayTries - todayWrong) / todayTries) * 100) : null,
-    monoxer: !!dl?.monoxer,
+    monoxer: ts.extras.monoxer > 0,
   }
 
-  const weak = [...misses.values()]
-    .sort((a, b) => b.n - a.n)
-    .slice(0, 6)
-    .map((m) => ({ label: m.label, n: m.n, place: placeOf(m.key) }))
   return {
     resume,
     streakDays: streakOf(activity, now),
     activity,
+    days,
     monoxer,
     today,
     accuracy: tries ? Math.round(((tries - wrong) / tries) * 100) : null,
     finished,
     answers: tries,
     groups,
-    weak,
+    progress: groupProgress(finishedKeys, started),
+    weak: weakItems(histories),
   }
 }
 

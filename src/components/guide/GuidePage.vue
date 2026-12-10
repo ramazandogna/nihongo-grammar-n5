@@ -5,6 +5,7 @@ import { BaseButton, BaseCard } from 'rei-kit'
 
 import { usePageContext } from '@/lib/page'
 import { usePaged } from '@/lib/paged'
+import LearnedStamp from '../LearnedStamp.vue'
 import PagerNav from '../PagerNav.vue'
 import MasteryQuiz, { type Question } from '../MasteryQuiz.vue'
 import GuideBlocks from './GuideBlocks.vue'
@@ -79,6 +80,7 @@ function open(n: number | null) {
   >
   <section v-for="(s, i) in sections" v-show="page === i + 1" :key="s.id" class="lesson py-2">
     <GuideBlocks :blocks="s.blocks" />
+    <LearnedStamp :section-id="s.id" />
   </section>
 
   <section v-show="page === ids.length - 1" class="py-2">

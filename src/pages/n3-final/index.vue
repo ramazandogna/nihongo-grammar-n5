@@ -5,6 +5,7 @@ import { CalendarDays, Moon, ScrollText, Target, TriangleAlert } from 'lucide-vu
 
 import JlptExam from '@/components/JlptExam.vue'
 import JpText from '@/components/JpText.vue'
+import LearnedStamp from '@/components/LearnedStamp.vue'
 import MasteryQuiz, { type Question } from '@/components/MasteryQuiz.vue'
 import QuizHistory from '@/components/QuizHistory.vue'
 import RevealText from '@/components/RevealText.vue'
@@ -197,6 +198,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
           </table>
         </div>
       </BaseCard>
+      <LearnedStamp section-id="plan" />
     </div>
 
     <!-- Grammar entries -->
@@ -258,6 +260,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
           <p class="border-positive border-s-4 ps-3"><b>Akılda tut:</b> <JpText :text="g.memory" /></p>
         </div>
       </details>
+      <LearnedStamp section-id="grammar" />
     </div>
 
     <!-- Comparison sheets -->
@@ -297,6 +300,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
           <MasteryQuiz :pool="[0]" :build="() => miniQ(s.mini)" />
         </div>
       </details>
+      <LearnedStamp section-id="compare" />
     </div>
 
     <!-- Strategies -->
@@ -319,6 +323,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
           <p class="text-sm">→ <RevealText :text="`${s.example.a + 1}. ${s.example.opts[s.example.a]} — ${s.example.why}`" /></p>
         </div>
       </BaseCard>
+      <LearnedStamp section-id="strategy" />
     </div>
 
     <!-- Test: diagnostic, profile, targeted practice -->

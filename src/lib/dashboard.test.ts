@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest'
 
-import { activityLevel, nextExam, placeOf, summarize, trDay } from './dashboard'
-import { STUDY_LOG } from './study-log'
+import {
+  activityLevel,
+  badgeOf,
+  dayPoints,
+  groupProgress,
+  nextExam,
+  placeOf,
+  pointsLevel,
+  POINTS,
+  summarize,
+  TEST_TOTALS,
+  trDay,
+  weakItems,
+} from './dashboard'
+import { extrasOf, readLog, setCount, setMonoxer, STUDY_LOG } from './study-log'
 
 class Mem {
   m = new Map<string, string>()
@@ -67,7 +80,8 @@ describe('dashboard', () => {
     expect(r.finished).toBe(2)
     expect(r.groups.kanji.finished).toBe(2)
     expect(r.streakDays).toBe(3) // 12, 13, 14
-    expect(r.weak[0]).toMatchObject({ label: '洗', n: 2 })
+    // 洗 was solved again in the latest attempt, so it is no longer worth reviewing.
+    expect(r.weak).toEqual([])
   })
 
   it('calendar counts things studied, not answers; diary and Monoxer count too', () => {
@@ -119,8 +133,100 @@ describe('dashboard', () => {
     expect(r.today.accuracy).toBeNull()
   })
 
-  it('shades: 0.5 lightest, 1, 2, 3–4, 5+', () => {
-    expect([0, 0.5, 1, 2, 3, 4, 5, 9].map(activityLevel)).toEqual([0, 1, 2, 3, 4, 4, 5, 5])
+  it('shades by points: >0, 3, 6, 10, 15+', () => {
+    expect([0, 0.5, 2.5, 3, 5.5, 6, 9.5, 10, 14.5, 15, 40].map(pointsLevel)).toEqual([0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5])
+    expect(activityLevel).toBe(pointsLevel)
+  })
+
+  it('points model', () => {
+    expect(POINTS).toEqual({ test: 1, run: 0.5, exam: 1, learned: 1, monoxer: 3, reading: 3, listening: 3 })
+    expect(
+      dayPoints({
+        tests: 2,
+        runs: 1,
+        examSessions: 1,
+        learned: 2,
+        extras: { monoxer: 2, reading: 1, listening: 0 },
+      }),
+    ).toBe(2 + 0.5 + 1 + 2 + 6 + 3)
+  })
+
+  it('badges: two extras ⭐, three 🌟, three and 15+ points 👑', () => {
+    expect(badgeOf({ monoxer: 1, reading: 0, listening: 0 }, 20)).toBeNull()
+    expect(badgeOf({ monoxer: 1, reading: 1, listening: 0 }, 6)).toBe('star')
+    expect(badgeOf({ monoxer: 1, reading: 1, listening: 1 }, 9)).toBe('shine')
+    expect(badgeOf({ monoxer: 2, reading: 2, listening: 1 }, 15)).toBe('crown')
+  })
+
+  it('diary: old monoxer:true is one Monoxer test; counts, learned sessions and badges', () => {
+    const s = new Mem()
+    s.setItem(
+      STUDY_LOG,
+      JSON.stringify({
+        '2026-12-08': { monoxer: true, sessions: [] },
+        '2026-12-09': {
+          counts: { monoxer: 2, reading: 1, listening: 1 },
+          sessions: [
+            { at: '2026-12-09T11:00:00', kind: 'learned' },
+            { at: '2026-12-09T12:00:00', kind: 'roleplay', exam: 'biz_roleplay' },
+          ],
+        },
+      }),
+    )
+    const r = summarize(s, new Date('2026-12-09T20:00:00'))
+    expect(r.days['2026-12-08']).toMatchObject({ points: 3, level: 2, badge: null })
+    expect(r.days['2026-12-08']!.extras.monoxer).toBe(1)
+    // 6 + 3 + 3 + 1 learned + 1 exam session
+    expect(r.today).toMatchObject({ points: 14, level: 4, badge: 'shine', learned: 1, examSessions: 1 })
+    expect(r.monoxer).toEqual({ '2026-12-08': true, '2026-12-09': true })
+  })
+
+  it('study log: steppers keep the old tick readable and in step', () => {
+    const s = new Mem()
+    s.setItem(STUDY_LOG, JSON.stringify({ '2026-12-01': { monoxer: true, sessions: [{ at: 'x', kind: 'quiz' }] } }))
+    expect(extrasOf(readLog(s)['2026-12-01'])).toEqual({ monoxer: 1, reading: 0, listening: 0 })
+    setCount('reading', 3, '2026-12-01', s)
+    let d = readLog(s)['2026-12-01']!
+    expect(d.counts).toEqual({ monoxer: 1, reading: 3, listening: 0 })
+    expect(d.monoxer).toBe(true)
+    expect(d.sessions).toHaveLength(1)
+    setCount('monoxer', 0, '2026-12-01', s)
+    setCount('listening', 99, '2026-12-01', s)
+    d = readLog(s)['2026-12-01']!
+    expect(d.monoxer).toBe(false)
+    expect(extrasOf(d)).toEqual({ monoxer: 0, reading: 3, listening: 20 })
+    setMonoxer(true, '2026-12-02', s)
+    expect(extrasOf(readLog(s)['2026-12-02'])).toMatchObject({ monoxer: 1 })
+  })
+
+  it('review list: misses drop out once the latest attempt solved them', () => {
+    const a = (at: string, misses: { label: string; n: number }[]) => ({ at, tries: 5, wrong: misses.length, misses })
+    const w = weakItems([
+      [
+        'kb2:u1',
+        [
+          a('2026-12-01T10:00:00', [
+            { label: '洗', n: 2 },
+            { label: '港', n: 1 },
+          ]),
+          a('2026-12-02T10:00:00', [{ label: '港', n: 2 }]),
+        ],
+      ],
+      ['kb2:u2', [a('2026-12-03T10:00:00', [{ label: '湖', n: 1 }])]],
+    ])
+    expect(w.map((x) => [x.label, x.n])).toEqual([
+      ['港', 3],
+      ['湖', 1],
+    ])
+  })
+
+  it('block progress: finished tests over known tests per page', () => {
+    const p = groupProgress(['kb2:u1', 'kb2:u2', 'radikaller:a'], ['radikaller:b', 'kb2:u2'])
+    // kanji: Kanji Book 2 counts its 30 tests, radikaller the 2 seen
+    expect(p.kanji.done).toBe(3)
+    expect(p.kanji.total).toBe(TEST_TOTALS['/kanji-book-2/']! + 2)
+    expect(p.kanji.percent).toBe(Math.round((3 / p.kanji.total) * 100))
+    expect(p.phrases.done).toBe(0)
   })
 
   it('term exam countdown', () => {

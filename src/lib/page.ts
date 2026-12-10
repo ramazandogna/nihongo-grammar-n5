@@ -1,7 +1,7 @@
 import { computed, inject, provide, type ComputedRef, type InjectionKey } from 'vue'
 import { useHead } from '@unhead/vue'
 
-import { HOME, PAGES, type Lang, type SitePage } from '@/site'
+import { BRAND, HOME, PAGES, SITE_ORIGIN, type Lang, type SitePage } from '@/site'
 import { DICT, uiLang } from './i18n'
 import { lang } from './prefs'
 
@@ -34,9 +34,28 @@ export function usePage(path: string): PageContext {
     pick: (v) => (typeof v === 'string' ? v : (v[idx.value] ?? v[0] ?? '')),
   }
 
+  const title = page.path === '/' ? `${BRAND} — Japonca öğrenme uygulaması` : `${page.title} · ${BRAND}`
+  // Every copy of a page (the old GitHub Pages one included) names the
+  // Vercel address as the original.
+  const url = `${SITE_ORIGIN}${page.path}`
+  // The GitHub Pages build (VITE_REDIRECT=1) only forwards to the new site:
+  // kept out of search results. (Its no-JavaScript refresh is in index.html:
+  // a <noscript> written here comes out escaped by the prerender.)
+  const oldCopy = import.meta.env.VITE_REDIRECT === '1'
   useHead({
-    title: page.path === '/' ? `${page.title} — Japonca çalışma` : `${page.title} · Nihongo`,
-    meta: [{ name: 'description', content: page.description }],
+    title,
+    meta: [
+      { name: 'description', content: page.description },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: BRAND },
+      { property: 'og:locale', content: 'tr_TR' },
+      { property: 'og:title', content: title },
+      { property: 'og:description', content: page.description },
+      { property: 'og:url', content: url },
+      { name: 'twitter:card', content: 'summary' },
+      ...(oldCopy ? [{ name: 'robots', content: 'noindex' }] : []),
+    ],
+    link: [{ rel: 'canonical', href: url }],
     htmlAttrs: {
       lang: computed(() => (shown.value === 'zh' ? 'zh-CN' : shown.value)),
       'data-palette': page.palette,

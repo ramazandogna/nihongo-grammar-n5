@@ -4,6 +4,7 @@ import { Siren } from 'lucide-vue-next'
 
 import ExamCram from '@/components/ExamCram.vue'
 import JpText from '@/components/JpText.vue'
+import LearnedStamp from '@/components/LearnedStamp.vue'
 import RevealText from '@/components/RevealText.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import StudyTabs from '@/components/StudyTabs.vue'
@@ -75,6 +76,7 @@ watch(tab, toTop)
         </ul>
       </section>
       <p v-if="!glance.length" class="text-ink-soft">Liste hazırlanıyor.</p>
+      <LearnedStamp v-if="glance.length" section-id="glance" />
     </div>
 
     <!-- Çalış: the blocks with their mini tests -->

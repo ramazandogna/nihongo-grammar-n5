@@ -88,7 +88,7 @@ function home() {
         :sub="readPart === 4 ? 'Kısa metinler' : 'Orta metinler'"
         @back="home"
       />
-      <ReadingLesson :groups="readGroups" :how="readHow" />
+      <ReadingLesson :groups="readGroups" :how="readHow" :learn-id="`reading-${readPart}`" />
     </template>
 
     <!-- Listening -->

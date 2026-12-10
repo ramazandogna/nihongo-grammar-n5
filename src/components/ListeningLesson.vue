@@ -7,6 +7,7 @@ import type { ListeningPart } from '@/pages/kanji-n3-book/listening'
 import { notation } from '@/lib/ruby'
 import { toTop } from '@/lib/scroll'
 import JpText from './JpText.vue'
+import LearnedStamp from './LearnedStamp.vue'
 import PagerNav from './PagerNav.vue'
 import RevealText from './RevealText.vue'
 
@@ -200,6 +201,7 @@ const SPEAKER = { M: '男', F: '女' } as const
         </li>
       </ul>
     </BaseCard>
+    <LearnedStamp :section-id="`${part.id}-${at}`" />
   </div>
 
   <PagerNav v-model="page" :count="part.items.length + 1" :label="part.title" />

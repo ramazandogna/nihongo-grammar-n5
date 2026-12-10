@@ -108,7 +108,7 @@ const tr = {
   importError: {
     size: 'Dosya çok büyük (en fazla 2 MB).',
     json: 'Bu bir JSON dosyası değil.',
-    format: 'Bu bir Nihongo yedek dosyası değil.',
+    format: 'Bu bir reinihongo yedek dosyası değil.',
     version: 'Bu yedek daha yeni bir sürümden; yüklenemez.',
     key: 'Dosyada tanınmayan anahtarlar var; güvenlik için yüklenmedi.',
     value: 'Dosyadaki bir kayıt bozuk ya da güvenli değil; hiçbir şey değiştirilmedi.',
@@ -226,7 +226,7 @@ const en: Dict = {
   importError: {
     size: 'The file is too large (2 MB at most).',
     json: 'This is not a JSON file.',
-    format: 'This is not a Nihongo backup file.',
+    format: 'This is not a reinihongo backup file.',
     version: 'This backup is from a newer version and cannot be loaded.',
     key: 'The file has unknown keys; not loaded, for safety.',
     value: 'A record in the file is broken or unsafe; nothing was changed.',

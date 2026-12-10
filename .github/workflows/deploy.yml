@@ -1,5 +1,10 @@
 name: Deploy to GitHub Pages
 
+# The site lives at https://reinihongo.vercel.app (Vercel builds it from this
+# repo itself). GitHub Pages keeps the old address working: every page
+# forwards to the same page on Vercel and carries the saved progress along
+# (index.html). GitHub Pages cannot send a real HTTP 301.
+
 on:
   push:
     branches: [main]
@@ -29,15 +34,21 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm content:validate
-      # The site lives under /<repo>/ on GitHub Pages.
+      # The site lives under /<repo>/ on GitHub Pages. VITE_REDIRECT marks this
+      # copy as the old address: noindex, canonical to Vercel, and a no-JS refresh.
       - run: pnpm build
         env:
           VITE_BASE: /${{ github.event.repository.name }}/
+          VITE_REDIRECT: '1'
+          VITE_NOSCRIPT_REFRESH: '0; url=https://reinihongo.vercel.app/'
       # Build-only manifests, not part of the site.
       - run: rm -rf dist/.vite
       # Guards for past incidents: wrong base path, and copyrighted exam files
       # (gitignored, so they must never appear in a CI build).
       - run: grep -q "/${{ github.event.repository.name }}/assets/" dist/index.html
+      # The old copy must stay out of search results and point at the new site.
+      - run: grep -q '<meta name="robots" content="noindex">' dist/index.html
+      - run: grep -q 'rel="canonical" href="https://reinihongo.vercel.app/"' dist/index.html
       # - run: '! find dist -name "*.mp3" -o -name "*.pdf" | grep -q .'
       # Without this file Pages runs Jekyll, which drops folders starting with _.
       - run: touch dist/.nojekyll

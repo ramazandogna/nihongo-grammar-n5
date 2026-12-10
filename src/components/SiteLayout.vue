@@ -4,6 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, BaseSwitch, PageContainer, SegmentedControl, useTheme } from 'rei-kit'
 import { ChevronLeft, DatabaseBackup, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
+import { BRAND } from '@/site'
 import { LANG_LABEL } from '@/lib/i18n'
 import { usePageContext } from '@/lib/page'
 import { furigana, hideAnswers, lang } from '@/lib/prefs'
@@ -271,7 +272,7 @@ function dismissReminder() {
         class="text-ink-soft flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4 text-sm"
       >
         <span class="flex items-center gap-2">
-          <span class="font-jp text-primary text-base leading-none" aria-hidden="true">日本語</span>
+          <span class="text-primary text-base leading-none font-bold">{{ BRAND }}</span>
           <span>© 2026 Ramazan Doğan</span>
         </span>
         <span class="flex items-center gap-1">

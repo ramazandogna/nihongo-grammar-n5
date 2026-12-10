@@ -8,6 +8,7 @@ import { BaseButton, BaseCard, SegmentedControl } from 'rei-kit'
 
 import JlptExam from '@/components/JlptExam.vue'
 import JpText from '@/components/JpText.vue'
+import LearnedStamp from '@/components/LearnedStamp.vue'
 import PagerNav from '@/components/PagerNav.vue'
 import RevealText from '@/components/RevealText.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
@@ -416,6 +417,8 @@ function closeSection() {
             </div>
           </BaseCard>
         </div>
+        <!-- One stamp per section, once its last page is reached -->
+        <LearnedStamp v-if="page === pages.length - 1" :section-id="`${exam.id}:${section.id}`" />
         <PagerNav v-if="pages.length > 1" v-model="page" :count="pages.length" />
       </template>
     </template>

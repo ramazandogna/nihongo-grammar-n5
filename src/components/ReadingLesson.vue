@@ -6,6 +6,7 @@ import { BaseCard } from 'rei-kit'
 import type { ExamGroup } from '@/pages/past-n3/types'
 import { toTop } from '@/lib/scroll'
 import JpText from './JpText.vue'
+import LearnedStamp from './LearnedStamp.vue'
 import PagerNav from './PagerNav.vue'
 import RevealAll from './RevealAll.vue'
 import RevealText from './RevealText.vue'
@@ -15,7 +16,12 @@ import RevealText from './RevealText.vue'
  * behind the blur, then the questions — pick an option, see why. The
  * [[marks]] showing where the answer sits appear only after answering.
  */
-const { groups, how } = defineProps<{ groups: ExamGroup[]; how?: (g: ExamGroup) => string | undefined }>()
+const { groups, how, learnId } = defineProps<{
+  groups: ExamGroup[]
+  how?: (g: ExamGroup) => string | undefined
+  /** When set, each passage ends with a "learned" stamp, id `<learnId>-<passage index>`. */
+  learnId?: string
+}>()
 const page = ref(0)
 watch(page, toTop)
 const chosen = reactive<Record<number, number>>({})
@@ -77,6 +83,7 @@ const unmark = (s: string) => s.replace(/\[\[([^\]]+)\]\]/g, '$1')
           />{{ chosen[q.no] === q.a ? 'Doğru.' : `Doğrusu ${q.a + 1}.` }} {{ q.why }}
         </p>
       </BaseCard>
+      <LearnedStamp v-if="learnId" :section-id="`${learnId}-${i}`" />
     </div>
   </template>
   <PagerNav v-if="groups.length > 1" v-model="page" :count="groups.length" />

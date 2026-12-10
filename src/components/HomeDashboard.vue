@@ -1,64 +1,72 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { CalendarCheck, Flame, Play, Trophy } from 'lucide-vue-next'
+import { CalendarCheck, ChevronDown, Flame, Play, Trophy } from 'lucide-vue-next'
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
-import { examShort, summarize, type Summary } from '@/lib/dashboard'
-import { setMonoxer } from '@/lib/study-log'
+import { BADGE_ICON, examShort, summarize, type Summary } from '@/lib/dashboard'
+import { setCount, type Extra } from '@/lib/study-log'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
-import { GROUPS } from '@/site'
 
 /**
- * The top of the home page: the study calendar (with the Monoxer tick), what
- * was done today, continue where you stopped, how the study is going and
- * what to review.
+ * The top of the home page: the study calendar (with the Monoxer, reading and
+ * listening counters), what was done today, continue where you stopped, how
+ * the study is going and what to review. The summary is also handed to the
+ * page (`summary` event) so its block tiles can show their progress rings.
  *
- * Browser-only data, read after mount; the prerendered page shows the JLPT
- * links and nothing else, so it never disagrees with the hydrated one.
+ * Browser-only data, read after mount; the prerendered page shows nothing of
+ * it, so it never disagrees with the hydrated one.
  */
+const emit = defineEmits<{ summary: [sum: Summary] }>()
 const { lang, pick } = usePageContext()
 const S = {
   resume: ['Kaldığın yerden devam et', 'Continue where you left off'],
   exact: ['Aynı sorudan açılır', 'Opens on the same question'],
   page: ['Sayfası açılır; testi seçince aynı sorudan devam eder', 'Opens its page; pick the test to resume'],
-  done: ['tamam', 'done'],
   streak: ['gün üst üste', 'days in a row'],
-  accuracy: ['doğru oranı', 'accuracy'],
+  accuracy: ['Doğruluk', 'Accuracy'],
+  accuracyAll: ['doğru oranı', 'accuracy'],
   finished: ['bitirilen test', 'tests finished'],
   weak: ['Tekrar etmen gerekenler', 'Worth reviewing'],
   weakHint: [
-    'En çok yanlış yaptıkların; dokununca testinin sayfası açılır.',
-    'Your most missed items; tap to open their test.',
+    'En çok yanlış yaptıkların; testin son çözümünde doğru yaptığın listeden düşer. Dokununca testinin sayfası açılır.',
+    'Your most missed items; one drops off once its test’s latest run got it right. Tap to open its test.',
   ],
-  folders: ['Bölümlere göre', 'By section'],
   today: ['Bugün', 'Today'],
-  things: ['çalışma', 'things'],
-  minutes: ['dakika', 'minutes'],
-  exams: ['sınav', 'exams'],
+  points: ['Puan', 'Points'],
+  did: ['Neler yaptım', 'What I did'],
+  nothing: ['Henüz yok', 'Nothing yet'],
   todayNone: [
-    'Bugün henüz bir şey yok — bir test bitir ya da Monoxer’ı işaretle.',
-    'Nothing yet today — finish a test or tick Monoxer.',
+    'Bir test bitir, bir bölümü öğrendim diye işaretle ya da takvimin altından Monoxer, okuma, dinleme ekle.',
+    'Finish a test, mark a section learned, or add Monoxer, reading or listening under the calendar.',
   ],
-  last: ['son', 'last'],
-  jlpt: ['JLPT çalışması', 'JLPT practice'],
-  jlptHint: [
-    'Dinleme sınavı yalnızca N3 için var: elindeki gerçek kayıtlarla.',
-    'Pick a level. The listening exam exists only for N3, from the real recordings you have.',
-  ],
-  vocab: ['Kelime · kanji', 'Vocabulary · kanji'],
-  grammar: ['Gramer', 'Grammar'],
-  examShort: ['Geçmiş sınav · dinleme', 'Past paper · listening'],
-  reading: ['Okuma (問題4・5) · dinleme', 'Reading (問題4・5) · listening'],
+  tests: ['test', 'tests'],
+  runs: ['yarım test', 'unfinished'],
+  examSessions: ['sınav çalışması', 'exam sessions'],
+  learned: ['bölüm öğrenildi', 'sections learned'],
+  minutes: ['dk', 'min'],
+  badge: {
+    star: ['3 ekstradan 2’si', '2 of the 3 extras'],
+    shine: ['3 ekstranın hepsi', 'All 3 extras'],
+    crown: ['Kusursuz gün', 'Perfect day'],
+  },
+} as const
+const EXTRA_NAME: Record<Extra, readonly [string, string]> = {
+  monoxer: ['Monoxer', 'Monoxer'],
+  reading: ['Okuma', 'Reading'],
+  listening: ['Dinleme', 'Listening'],
 }
 const sum = ref<Summary | null>(null)
+const picked = ref('')
 function refresh() {
   try {
     sum.value = summarize(localStorage)
   } catch {
     sum.value = summarize(null)
   }
+  if (!picked.value) picked.value = sum.value.today.key
+  emit('summary', sum.value)
 }
 // Read again after a cloud sync brought in progress from another device.
 onMounted(() => {
@@ -66,67 +74,98 @@ onMounted(() => {
   window.addEventListener('nihongo-synced', refresh)
 })
 onBeforeUnmount(() => window.removeEventListener('nihongo-synced', refresh))
-function tickMonoxer(key: string, on: boolean) {
-  setMonoxer(on, key)
+function count(key: string, kind: Extra, n: number) {
+  setCount(kind, n, key)
   refresh()
 }
 const num = (v: number) =>
   Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', lang.value === 'tr' ? ',' : '.')
 const hasStats = computed(() => !!sum.value && (sum.value.finished > 0 || !!sum.value.resume))
 const pageTitle = (p: { title: string; en: { title: string } }) => (lang.value === 'en' ? p.en.title : p.title)
-const date = (iso: string) =>
-  new Date(iso).toLocaleDateString(lang.value === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short' })
+
+/** Today's chips, in the order things are usually done. */
+const chips = computed(() => {
+  const t = sum.value?.today
+  if (!t) return []
+  const out: { key: string; text: string; jp?: boolean }[] = []
+  if (t.tests) out.push({ key: 'tests', text: `${t.tests} ${pick(S.tests)}` })
+  if (t.runs) out.push({ key: 'runs', text: `${t.runs} ${pick(S.runs)}` })
+  if (t.examSessions) out.push({ key: 'exams', text: `${t.examSessions} ${pick(S.examSessions)}` })
+  for (const e of t.exams) out.push({ key: `exam-${e}`, text: examShort(e), jp: true })
+  if (t.learned) out.push({ key: 'learned', text: `${t.learned} ${pick(S.learned)}` })
+  for (const x of ['monoxer', 'reading', 'listening'] as const)
+    if (t.extras[x]) out.push({ key: x, text: `${pick(EXTRA_NAME[x])} ×${t.extras[x]}` })
+  if (t.minutes) out.push({ key: 'min', text: `${t.minutes} ${pick(S.minutes)}` })
+  return out
+})
+const tint = computed(() => {
+  const lv = sum.value?.today.level ?? 0
+  return lv ? `gh-${lv} gh-ink-${lv}` : 'surface'
+})
 </script>
 
 <template>
-  <div class="grid gap-3">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
     <ActivityStreak
-      v-if="sum"
-      :activity="sum.activity"
+      v-if="sum && picked"
+      :days="sum.days"
       :streak="sum.streakDays"
-      :monoxer="sum.monoxer"
+      :picked="picked"
       :tr="lang === 'tr'"
-      @monoxer="tickMonoxer"
+      @pick="(k: string) => (picked = k)"
+      @count="count"
     />
 
-    <!-- Today at a glance -->
-    <section v-if="sum" class="surface rounded-card grid gap-2 p-4" aria-labelledby="today-title">
+    <!-- Today at a glance, tinted with today's calendar green. -->
+    <section v-if="sum" class="rounded-card grid gap-3 p-4" :class="tint" aria-labelledby="today-title">
       <h2 id="today-title" class="flex items-center gap-2 font-bold">
-        <CalendarCheck class="text-primary size-5" aria-hidden="true" />{{ pick(S.today) }}
+        <CalendarCheck class="size-5" :class="{ 'text-primary': !sum.today.level }" aria-hidden="true" />
+        <span class="flex-1">{{ pick(S.today) }}</span>
+        <span
+          v-if="sum.today.badge"
+          class="tint-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
+        >
+          <span class="badge-chip text-base" :class="`badge-glow-${sum.today.badge}`" aria-hidden="true">{{
+            BADGE_ICON[sum.today.badge]
+          }}</span>
+          {{ pick(S.badge[sum.today.badge]) }}
+        </span>
       </h2>
-      <p v-if="!sum.today.count" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
-      <template v-else>
-        <dl class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-muted rounded-control px-1 py-2">
-            <dd class="text-xl font-bold tabular-nums">{{ num(sum.today.count) }}</dd>
-            <dt class="text-ink-soft text-xs">{{ pick(S.things) }}</dt>
-          </div>
-          <div class="bg-muted rounded-control px-1 py-2">
-            <dd class="text-xl font-bold tabular-nums">{{ sum.today.minutes || '–' }}</dd>
-            <dt class="text-ink-soft text-xs">{{ pick(S.minutes) }}</dt>
-          </div>
-          <div class="bg-muted rounded-control px-1 py-2">
-            <dd class="text-xl font-bold tabular-nums">
-              {{ sum.today.accuracy ?? '–' }}<span v-if="sum.today.accuracy !== null">%</span>
-            </dd>
-            <dt class="text-ink-soft text-xs">{{ pick(S.accuracy) }}</dt>
-          </div>
-        </dl>
-        <p v-if="sum.today.exams.length || sum.today.monoxer" class="flex flex-wrap gap-1.5 text-xs">
-          <span
-            v-for="e in sum.today.exams"
-            :key="e"
-            class="bg-primary/10 text-primary font-jp rounded-full px-2 py-0.5 font-semibold"
-            >{{ examShort(e) }}</span
-          >
-          <span v-if="sum.today.monoxer" class="bg-positive/15 text-positive rounded-full px-2 py-0.5 font-semibold"
-            >Monoxer ✓</span
-          >
-          <span v-if="sum.today.exams.length" class="text-ink-soft self-center"
-            >{{ sum.today.exams.length }} {{ pick(S.exams) }}</span
-          >
-        </p>
-      </template>
+      <div class="grid grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] gap-2">
+        <div class="text-center">
+          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.points) }}
+          </p>
+          <p class="text-3xl leading-tight font-bold tabular-nums">{{ num(sum.today.points) }}</p>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.did) }}
+          </p>
+          <ul v-if="chips.length" class="mt-1 flex flex-wrap gap-1 text-xs">
+            <li
+              v-for="c in chips"
+              :key="c.key"
+              class="rounded-full px-2 py-0.5 font-semibold"
+              :class="[sum.today.level ? 'tint-chip' : 'bg-muted', { 'font-jp': c.jp }]"
+            >
+              {{ c.text }}
+            </li>
+          </ul>
+          <p v-else class="mt-1 text-sm" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.nothing) }}
+          </p>
+        </div>
+        <div class="text-center">
+          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.accuracy) }}
+          </p>
+          <p class="text-2xl leading-tight font-bold tabular-nums">
+            {{ sum.today.accuracy ?? '—' }}<span v-if="sum.today.accuracy !== null" class="text-base">%</span>
+          </p>
+        </div>
+      </div>
+      <p v-if="!sum.today.points" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
     </section>
 
     <!-- Continue -->
@@ -169,7 +208,7 @@ const date = (iso: string) =>
       </div>
       <div class="surface rounded-card px-1 py-3">
         <dd class="text-2xl font-bold">{{ sum.accuracy ?? '–' }}<span v-if="sum.accuracy !== null">%</span></dd>
-        <dt class="text-ink-soft text-xs">{{ pick(S.accuracy) }}</dt>
+        <dt class="text-ink-soft text-xs">{{ pick(S.accuracyAll) }}</dt>
       </div>
       <div class="surface rounded-card px-1 py-3">
         <dd class="flex items-center justify-center gap-1 text-2xl font-bold">
@@ -179,33 +218,49 @@ const date = (iso: string) =>
       </div>
     </dl>
 
-    <!-- Per folder -->
-    <div v-if="hasStats && sum" class="surface rounded-card grid gap-2 p-4">
-      <p class="text-ink-soft text-xs font-semibold tracking-wide uppercase">{{ pick(S.folders) }}</p>
-      <div v-for="g in GROUPS" :key="g.id" class="flex items-center justify-between gap-2 text-[15px]">
-        <span class="min-w-0 truncate">{{ lang === 'en' ? g.en.title : g.title }}</span>
-        <span class="text-ink-soft shrink-0 text-sm tabular-nums">
-          {{ sum.groups[g.id].finished }} {{ pick(S.finished) }}
-          <template v-if="sum.groups[g.id].last"> · {{ pick(S.last) }} {{ date(sum.groups[g.id].last!) }}</template>
-        </span>
+    <!-- Weak items: folded by default; an item leaves once it is solved again. -->
+    <details v-if="sum?.weak.length" class="weak surface rounded-card group">
+      <summary class="focus-ring rounded-card flex min-h-12 cursor-pointer items-center gap-2 p-4 font-bold">
+        <span class="flex-1">{{ pick(S.weak) }}</span>
+        <span class="bg-negative/15 text-negative rounded-full px-2 py-0.5 text-xs tabular-nums">{{
+          sum.weak.length
+        }}</span>
+        <ChevronDown class="weak-chev text-ink-soft size-5 shrink-0" aria-hidden="true" />
+      </summary>
+      <div class="grid gap-2 px-4 pb-4">
+        <p class="text-ink-soft text-sm">{{ pick(S.weakHint) }}</p>
+        <ul class="flex flex-wrap gap-2">
+          <li v-for="w in sum.weak" :key="w.label + w.n">
+            <RouterLink
+              v-if="w.place"
+              :to="w.place.to"
+              class="bg-muted focus-ring rounded-control jp inline-flex min-h-11 items-center gap-2 px-3"
+            >
+              <span v-html="notation(w.label)" /><span class="text-negative text-sm font-semibold">{{ w.n }}×</span>
+            </RouterLink>
+            <span v-else class="bg-muted rounded-control jp inline-flex min-h-11 items-center gap-2 px-3">
+              <span v-html="notation(w.label)" /><span class="text-negative text-sm font-semibold">{{ w.n }}×</span>
+            </span>
+          </li>
+        </ul>
       </div>
-    </div>
-
-    <!-- Weak items -->
-    <div v-if="sum?.weak.length" class="surface rounded-card grid gap-2 p-4">
-      <p class="font-bold">{{ pick(S.weak) }}</p>
-      <p class="text-ink-soft text-sm">{{ pick(S.weakHint) }}</p>
-      <ul class="flex flex-wrap gap-2">
-        <li v-for="w in sum.weak" :key="w.label + w.n">
-          <RouterLink
-            v-if="w.place"
-            :to="w.place.to"
-            class="bg-muted focus-ring rounded-control jp inline-flex min-h-11 items-center gap-2 px-3"
-          >
-            <span v-html="notation(w.label)" /><span class="text-negative text-sm font-semibold">{{ w.n }}×</span>
-          </RouterLink>
-        </li>
-      </ul>
-    </div>
+    </details>
   </div>
 </template>
+
+<style scoped>
+.weak summary {
+  list-style: none;
+}
+.weak summary::-webkit-details-marker {
+  display: none;
+}
+.weak[open] .weak-chev {
+  rotate: 180deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weak-chev {
+    transition: rotate 0.2s ease;
+  }
+}
+</style>

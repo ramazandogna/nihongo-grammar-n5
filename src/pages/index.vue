@@ -18,7 +18,7 @@ import {
   Scale,
 } from 'lucide-vue-next'
 
-import { nextExam, trDay, type CalendarDay } from '@/lib/dashboard'
+import { nextExam, trDay, type CalendarDay, type GroupProgress, type Summary } from '@/lib/dashboard'
 import { calendar } from '@/pages/chukyu1/data.json'
 import { GROUPS, PAGES, type Group, type MenuGroup, type SitePage } from '@/site'
 
@@ -111,6 +111,16 @@ const termLine = computed<{ text: string; when: string }>(() => {
   return { text: `${pick(['Sıradaki', 'Next'])}: ${trDay(x.date)} · ${x.names.join(' + ')}`, when }
 })
 
+/** Each block's tests finished at least once (dashboard.ts groupProgress), once the dashboard has read storage. */
+const progress = ref<Record<Group, GroupProgress> | null>(null)
+const RING = 2 * Math.PI * 15
+const ringLabel = (g: Group) => {
+  const p = progress.value?.[g]
+  return p
+    ? pick([`Testlerin %${p.percent}’i bitti (${p.done}/${p.total})`, `${p.percent}% of tests finished (${p.done}/${p.total})`])
+    : ''
+}
+
 const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 const SECTIONS = ['Bölümler', 'Sections']
 /** A greeting by the hour, in the menu's language. */
@@ -143,7 +153,10 @@ const hello = (() => {
       </div>
     </section>
 
-    <!-- The school term exams: the one thing on now, as a wide tile above everything. -->
+    <HomeDashboard class="mb-4" @summary="(x: Summary) => (progress = x.progress)" />
+
+    <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
+    <!-- The school term exams: the one thing on now, as a wide tile right above the blocks. -->
     <RouterLink
       to="/chukyu1/"
       class="bg-primary text-on-primary rounded-card rise-in focus-ring press lift mb-4 grid gap-3 p-4"
@@ -170,11 +183,8 @@ const hello = (() => {
       </span>
     </RouterLink>
 
-    <HomeDashboard class="mb-4" />
-
-    <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
     <!-- One square tile per block, two per row; each opens its pages in the sheet. -->
-    <nav aria-label="Nihongo" class="grid grid-cols-2 gap-3">
+    <nav aria-label="reinihongo" class="grid grid-cols-2 gap-3">
       <button
         v-for="(g, gi) in GROUPS"
         :key="g.id"
@@ -189,12 +199,36 @@ const hello = (() => {
           <span class="bg-primary/10 rounded-control grid size-12 place-items-center" aria-hidden="true"
             ><component :is="groupIcon(g.icon, false)" class="text-primary size-7" aria-hidden="true"
           /></span>
-          <span class="bg-muted text-ink-soft rounded-full px-2 py-0.5 text-xs font-bold tabular-nums">{{
-            inGroup(g.id).length
-          }}</span>
+          <!-- Share of the block's tests finished at least once. -->
+          <span
+            v-if="progress"
+            class="group-ring relative -me-1 -mt-1 grid shrink-0 place-items-center"
+            role="img"
+            :aria-label="ringLabel(g.id)"
+          >
+            <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90" aria-hidden="true">
+              <circle class="group-ring-track" cx="18" cy="18" r="15" fill="none" stroke-width="4" />
+              <circle
+                class="group-ring-bar"
+                cx="18"
+                cy="18"
+                r="15"
+                fill="none"
+                stroke-width="4"
+                stroke-linecap="round"
+                :stroke-dasharray="`${(progress[g.id].percent / 100) * RING} ${RING}`"
+              />
+            </svg>
+            <span class="text-xs font-bold tabular-nums">{{ progress[g.id].percent }}%</span>
+          </span>
         </span>
         <span class="w-full">
-          <span class="block text-lg leading-tight font-bold">{{ text(g).title }}</span>
+          <span class="flex items-center gap-1.5 text-lg leading-tight font-bold"
+            >{{ text(g).title
+            }}<span class="bg-muted text-ink-soft rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums">{{
+              inGroup(g.id).length
+            }}</span></span
+          >
           <span class="text-ink-soft mt-0.5 line-clamp-2 text-xs leading-snug">{{ text(g).description }}</span>
         </span>
       </button>
@@ -242,7 +276,7 @@ const hello = (() => {
         <div class="flex items-center gap-3">
           <span class="font-jp text-primary text-3xl leading-none" aria-hidden="true">日本語</span>
           <div class="min-w-0">
-            <p class="font-bold">Nihongo</p>
+            <p class="font-bold">reinihongo</p>
             <p class="text-ink-soft text-sm">Ramazan Doğan</p>
           </div>
         </div>
