@@ -1370,3 +1370,12 @@ tr:has(> .rk-activity-corner) th {
     transition: translate var(--motion-fast) var(--ease-out-soft);
   }
 }
+
+/* Toasts sit above the floating section pill when it is on screen. */
+.app-frame:has(.ftabs):not([data-playing]) .quiz-toast {
+  bottom: calc(76px + env(safe-area-inset-bottom));
+}
+/* A floating tile holds still while it is being pressed, so taps land cleanly. */
+.tile-float:active {
+  animation-play-state: paused;
+}
