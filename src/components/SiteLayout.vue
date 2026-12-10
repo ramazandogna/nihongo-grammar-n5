@@ -175,13 +175,11 @@ function dismissReminder() {
         </button>
         <RouterLink :to="page.path" class="focus-ring rounded-control flex min-w-0 flex-1 items-center gap-2" @click.prevent="goTop">
           <!-- Home: the wordmark beside the name; elsewhere the page's own kanji. -->
-          <BrandMark v-if="page.path === '/'" :size="30" />
+          <BrandMark v-if="page.path === '/'" :size="22" />
           <span v-else class="font-jp text-primary text-xl leading-none" aria-hidden="true">{{ page.icon }}</span>
-          <span
-            class="truncate font-bold"
-            :class="page.path === '/' ? '-my-1.5 -translate-y-0.5 text-[32px] leading-[42px] tracking-tight' : 'text-base'"
-            >{{ page.title }}</span
-          >
+          <!-- Written in capitals in the source: CSS uppercase under lang="tr" would dot the I's (İ). -->
+          <span v-if="page.path === '/'" class="brand-word font-bold" lang="en">REINIHONGO</span>
+          <span v-else class="truncate text-base font-bold">{{ page.title }}</span>
         </RouterLink>
         <BaseButton
           variant="ghost"

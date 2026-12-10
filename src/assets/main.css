@@ -1093,3 +1093,13 @@ tr:has(> .rk-activity-corner) th {
 @media (prefers-reduced-motion: reduce) {
   .group-ring-bar { transition: none; }
 }
+
+/* Header wordmark: REINIHONGO in capitals whose ink is exactly as tall as the
+   22px レイ/日本語 mark (cap ink ≈ 0.77em in Plus Jakarta Sans), letters drawn together. */
+.brand-word {
+  font-size: 28.5px;
+  line-height: 22px;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  transform: translateY(-1.25px);
+}
