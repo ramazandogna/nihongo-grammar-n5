@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, BaseSwitch, PageContainer, SegmentedControl, useTheme } from 'rei-kit'
-import { ChevronLeft, DatabaseBackup, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
+import { DatabaseBackup, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
-import { BRAND } from '@/site'
 import { LANG_LABEL } from '@/lib/i18n'
 import { usePageContext } from '@/lib/page'
 import { furigana, hideAnswers, lang } from '@/lib/prefs'
 import { daysSinceExport, needsBackup } from '@/lib/backup'
 import { storageError } from '@/lib/quiz-store'
 import { bootSync, syncCode } from '@/lib/sync'
+import { markBack } from '@/lib/nav-direction'
+import BackButton, { SECTION_BACK } from './BackButton.vue'
 import BackupSheet from './BackupSheet.vue'
 import BrandMark from './BrandMark.vue'
+import SiteFooter from './SiteFooter.vue'
 
 /**
  * The frame every page shares: one column width, one header, one set of
@@ -36,10 +38,11 @@ const router = useRouter()
  */
 const inner = computed(() => Object.keys(route.query).length > 0)
 function goUp() {
-  if (!inner.value) return void router.push('/')
   const back = typeof window !== 'undefined' ? (window.history.state?.back as string | null) : null
-  if (back && back.split('?')[0] === route.path) router.back()
-  else router.push(route.path)
+  if (inner.value && back && back.split('?')[0] === route.path) return void router.back()
+  // An up-step made with push: tell the route transition it goes back.
+  markBack()
+  router.push(inner.value ? route.path : '/')
 }
 function goTop() {
   if (inner.value) router.push(route.path)
@@ -48,19 +51,24 @@ function goTop() {
 /** A test is open (`?test=`): the page becomes a game screen — no home link. */
 const playing = computed(() => typeof route.query.test === 'string')
 
+/** One back button on screen: a section header with its own back (StudyHeader) hides this one. */
+const sectionBacks = ref(0)
+provide(SECTION_BACK, sectionBacks)
+const showBack = computed(() => page.path !== '/' && !playing.value && sectionBacks.value === 0)
+
 /* ── Settings menu: language, furigana, hidden answers ──
    Behind one button, so a phone keeps its screen for the content. */
 const hasSettings = true
 const menuOpen = ref(false)
-const menuButton = ref<{ $el: HTMLElement } | null>(null)
+const menuButton = ref<HTMLButtonElement | null>(null)
 const menuPanel = ref<HTMLElement | null>(null)
 function closeMenu(refocus = false) {
   menuOpen.value = false
-  if (refocus) menuButton.value?.$el?.focus()
+  if (refocus) menuButton.value?.focus()
 }
 function onDocPointer(e: PointerEvent) {
   const target = e.target as Node
-  if (menuPanel.value?.contains(target) || menuButton.value?.$el?.contains(target)) return
+  if (menuPanel.value?.contains(target) || menuButton.value?.contains(target)) return
   closeMenu()
 }
 function onKey(e: KeyboardEvent) {
@@ -160,45 +168,39 @@ function dismissReminder() {
 
 <template>
   <!-- Always an app: on a wide screen the page sits in a phone-width frame. -->
-  <div class="app-frame flex min-h-dvh flex-col">
+  <div class="app-frame flex min-h-dvh flex-col" :data-playing="playing || undefined">
     <header class="border-hair bg-surface/80 sticky top-0 z-20 border-b backdrop-blur">
-      <PageContainer width="reading" class="relative flex h-12 items-center gap-2">
-        <button
-          v-if="page.path !== '/' && !playing"
-          type="button"
-          class="focus-ring text-ink-soft hover:text-ink rounded-control -ms-1 grid size-11 shrink-0 place-items-center"
-          :aria-label="inner ? t.back : t.home"
-          :title="inner ? t.back : t.home"
-          @click="goUp"
+      <PageContainer width="reading" class="relative flex h-14 items-center gap-1.5">
+        <BackButton v-if="showBack" :label="inner ? t.back : t.home" @click="goUp" />
+        <RouterLink
+          :to="page.path"
+          class="site-title focus-ring rounded-control flex min-w-0 flex-1 items-center gap-2.5"
+          @click.prevent="goTop"
         >
-          <ChevronLeft class="size-5" aria-hidden="true" />
-        </button>
-        <RouterLink :to="page.path" class="focus-ring rounded-control flex min-w-0 flex-1 items-center gap-2" @click.prevent="goTop">
-          <!-- Home: the wordmark beside the name; elsewhere the page's own kanji. -->
-          <BrandMark v-if="page.path === '/'" :size="22" />
-          <span v-else class="font-jp text-primary text-xl leading-none" aria-hidden="true">{{ page.icon }}</span>
-          <!-- Written in capitals in the source: CSS uppercase under lang="tr" would dot the I's (İ). -->
-          <span v-if="page.path === '/'" class="brand-word font-bold" lang="en">REINIHONGO</span>
-          <span v-else class="truncate text-base font-bold">{{ page.title }}</span>
+          <!-- Home: the wordmark beside the name; elsewhere the page's own kanji on a soft chip. -->
+          <template v-if="page.path === '/'">
+            <BrandMark :size="22" />
+            <!-- Written in capitals in the source: CSS uppercase under lang="tr" would dot the I's (İ). -->
+            <span class="brand-word font-bold" lang="en">REINIHONGO</span>
+          </template>
+          <template v-else>
+            <span
+              class="bg-primary/10 rounded-control font-jp text-primary grid size-8 shrink-0 place-items-center text-lg leading-none"
+              aria-hidden="true"
+              >{{ page.icon }}</span
+            >
+            <span class="truncate text-base font-bold">{{ page.title }}</span>
+          </template>
         </RouterLink>
-        <BaseButton
-          variant="ghost"
-          size="sm"
-          icon
-          class="size-11"
-          :aria-label="themeLabel"
-          :title="themeLabel"
-          @click="cycleTheme"
-        >
+        <button type="button" class="back-btn is-ghost focus-ring press" :aria-label="themeLabel" :title="themeLabel" @click="cycleTheme">
           <component :is="themeIcon" class="size-5" aria-hidden="true" />
-        </BaseButton>
-        <BaseButton
+        </button>
+        <button
           v-if="hasSettings"
           ref="menuButton"
-          class="relative size-11"
-          variant="ghost"
-          size="sm"
-          icon
+          type="button"
+          class="back-btn is-ghost focus-ring press -me-1.5"
+          :class="{ 'is-open': menuOpen }"
           :aria-label="t.settings"
           :title="t.settings"
           :aria-expanded="menuOpen"
@@ -209,10 +211,10 @@ function dismissReminder() {
           <!-- A dot while answers are hidden, so the state is visible without opening the menu. -->
           <span
             v-if="hideAnswers && hideSwitch && !menuOpen"
-            class="bg-primary absolute end-1.5 top-1.5 size-2 rounded-full"
+            class="bg-primary ring-surface absolute end-2 top-2 size-2 rounded-full ring-2"
             aria-hidden="true"
           />
-        </BaseButton>
+        </button>
 
         <div
           v-if="menuOpen"
@@ -271,31 +273,7 @@ function dismissReminder() {
     </main>
 
     <!-- In the flow, not fixed: a credit line should not cover a quiz on a phone. -->
-    <footer v-if="!playing" class="border-hair mt-8 border-t pb-[env(safe-area-inset-bottom)]">
-      <PageContainer
-        width="reading"
-        class="text-ink-soft flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-4 text-sm"
-      >
-        <span class="flex items-center gap-2">
-          <span class="text-primary text-base leading-none font-bold">{{ BRAND }}</span>
-          <span>© 2026 Ramazan Doğan</span>
-        </span>
-        <span class="flex items-center gap-1">
-          <RouterLink
-            to="/#about"
-            class="focus-ring hover:text-ink rounded-control inline-flex min-h-11 items-center px-2"
-            >{{ t.about }}</RouterLink
-          >
-          <a
-            href="https://github.com/ramazandogna"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="focus-ring hover:text-ink rounded-control inline-flex min-h-11 items-center px-2"
-            >GitHub</a
-          >
-        </span>
-      </PageContainer>
-    </footer>
+    <SiteFooter v-if="!playing" />
     <BackupSheet v-model="backupOpen" @exported="remindBackup = false" />
   </div>
 </template>

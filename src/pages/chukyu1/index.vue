@@ -464,11 +464,11 @@ const statusBadge = (s: string | undefined) =>
       </template>
 
       <!-- Learn -->
-      <template v-else-if="tab === 'learn'">
+      <div v-else-if="tab === 'learn'" :key="tab" class="learn-open">
         <SegmentedControl v-model="learnPart" :options="learnTabs" class="mb-4" />
 
         <ul v-if="learnPart === 'vocab'" class="grid gap-2">
-          <li v-for="v in DATA.vocab" :key="v.id" class="surface rounded-card min-w-0 px-4 py-3">
+          <li v-for="(v, i) in DATA.vocab" :key="v.id" :style="{ '--stagger': i }" class="learn-card surface rounded-card min-w-0 px-4 py-3">
             <div class="flex flex-wrap items-baseline gap-x-3">
               <span class="jp text-2xl leading-[2.1]" lang="ja" v-html="rubyWord(v.word, v.reading)" />
               <span class="text-[15px] font-semibold">{{ v.meaning_tr }}</span>
@@ -481,7 +481,7 @@ const statusBadge = (s: string | undefined) =>
           <section>
             <h2 class="mb-2 font-bold">Keigo fiilleri <span class="text-ink-soft text-sm font-normal">尊敬語 karşı taraf · 謙譲語 kendin</span></h2>
             <ul class="grid gap-2">
-              <li v-for="v in DATA.keigo_verbs" :key="v.plain" class="surface rounded-card min-w-0 px-4 py-3">
+              <li v-for="(v, i) in DATA.keigo_verbs" :key="v.plain" :style="{ '--stagger': i }" class="learn-card surface rounded-card min-w-0 px-4 py-3">
                 <p class="jp text-primary text-xl font-bold" lang="ja">{{ v.plain }}</p>
                 <dl class="mt-1 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1">
                   <template v-if="v.sonkei.length">
@@ -509,7 +509,7 @@ const statusBadge = (s: string | undefined) =>
         </div>
 
         <div v-else-if="learnPart === 'rules'" class="grid gap-2">
-          <BaseCard v-for="r in DATA.keigo_rules" :key="r.id">
+          <BaseCard v-for="(r, i) in DATA.keigo_rules" :key="r.id" class="learn-card" :style="{ '--stagger': i }">
             <JpText :text="r.type" as="p" class="font-bold" />
             <p class="jp bg-muted rounded-control my-2 px-3 py-1.5 text-lg" lang="ja">{{ r.pattern }}</p>
             <JpText v-for="ex in r.examples" :key="ex" :text="`・${ex}`" as="p" class="text-[15px] leading-[2.1]" />
@@ -518,7 +518,7 @@ const statusBadge = (s: string | undefined) =>
         </div>
 
         <ul v-else-if="learnPart === 'patterns'" class="grid gap-2">
-          <li v-for="p in DATA.business_patterns" :key="p.id" class="surface rounded-card min-w-0 px-4 py-3">
+          <li v-for="(p, i) in DATA.business_patterns" :key="p.id" :style="{ '--stagger': i }" class="learn-card surface rounded-card min-w-0 px-4 py-3">
             <JpText :text="p.jp" as="p" class="text-lg leading-[2.1]" />
             <p class="text-[15px] font-semibold">{{ p.tr }}</p>
             <p v-if="p.use_tr" class="text-ink-soft text-sm">{{ p.use_tr }}</p>
@@ -526,7 +526,7 @@ const statusBadge = (s: string | undefined) =>
         </ul>
 
         <div v-else class="grid gap-4">
-          <BaseCard v-for="[id, d] in dialogues" :key="id">
+          <BaseCard v-for="([id, d], i) in dialogues" :key="id" class="learn-card" :style="{ '--stagger': i }">
             <JpText :text="d.title_jp" as="h2" class="font-bold" />
             <p class="text-ink-soft mt-1 text-sm">
               <template v-for="(r, s) in d.roles" :key="s"><b>{{ s }}</b> = <JpText :text="r" /> </template>
@@ -545,7 +545,7 @@ const statusBadge = (s: string | undefined) =>
             <p v-if="d.note_tr" class="text-ink-soft mt-3 text-sm">{{ d.note_tr }}</p>
           </BaseCard>
         </div>
-      </template>
+      </div>
 
       <!-- Paper mode -->
       <template v-else-if="tab === 'practice'">

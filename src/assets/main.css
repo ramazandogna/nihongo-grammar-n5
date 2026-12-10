@@ -28,6 +28,12 @@
   --motion-slow: 360ms;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Entering moves in slow and soft; leaving accelerates away, quicker. */
+  --motion-enter: 380ms;
+  --motion-leave: 220ms;
+  --motion-open: 420ms;
+  --ease-in-quick: cubic-bezier(0.4, 0, 1, 1);
+  --ease-focus: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* ── Type scale: UI text and Japanese text have separate steps ── */
   --text-caption: 0.8125rem;
@@ -412,17 +418,6 @@ u.target {
     }
   }
 
-  /* Route change: the new page rises in; the old one simply goes. */
-  .page-enter-active {
-    transition:
-      opacity var(--motion-slow) var(--ease-out-soft),
-      transform var(--motion-slow) var(--ease-out-soft);
-  }
-  .page-enter-from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
   /* Content switched in place (a tab, a card, a reveal). */
   .fade-up-enter-active {
     transition:
@@ -442,6 +437,212 @@ u.target {
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+
+/* ── Motion v2 ─────────────────────────────────────────────────────────────
+   Entering: slow and soft (--ease-out-soft / --ease-focus, 380–420ms).
+   Leaving: quick, accelerating away (--ease-in-quick, 180–220ms).
+   Containing-block rule: no transform/filter stays on a page root, or on any
+   ancestor of a fixed element, once an animation ends — enter animations fill
+   `backwards`, never `both`, and transitions drop their classes when done. */
+
+/* Route stage: the leaving and the entering page share one grid cell. */
+.route-stage {
+  display: grid;
+  overflow-x: clip;
+  --route-x: 1;
+}
+.route-stage:dir(rtl) {
+  --route-x: -1;
+}
+.route-stage > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.route-forward-leave-active,
+.route-back-leave-active,
+.route-none-leave-active {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Forward: in from the right, out to the left. Back is its time-reverse. */
+  .route-forward-enter-active,
+  .route-back-enter-active {
+    transition:
+      opacity var(--motion-enter) var(--ease-out-soft),
+      translate var(--motion-enter) var(--ease-out-soft),
+      scale var(--motion-enter) var(--ease-out-soft),
+      filter var(--motion-enter) var(--ease-out-soft);
+  }
+  .route-forward-leave-active,
+  .route-back-leave-active {
+    transition:
+      opacity var(--motion-leave) var(--ease-in-quick),
+      translate var(--motion-leave) var(--ease-in-quick),
+      scale var(--motion-leave) var(--ease-in-quick),
+      filter var(--motion-leave) var(--ease-in-quick);
+  }
+  .route-forward-enter-from,
+  .route-back-leave-to {
+    opacity: 0;
+    translate: calc(24px * var(--route-x)) 0;
+    scale: 0.985;
+    filter: blur(4px);
+  }
+  .route-forward-leave-to,
+  .route-back-enter-from {
+    opacity: 0;
+    translate: calc(-12px * var(--route-x)) 0;
+    scale: 0.99;
+  }
+  .route-none-enter-active,
+  .route-none-leave-active {
+    transition: opacity 180ms var(--ease-out-soft);
+  }
+  .route-none-enter-from,
+  .route-none-leave-to {
+    opacity: 0;
+  }
+
+  /* LEARN: content rises softly, like paper settling, in a soft zipper.
+     `.learn-kids` gives every direct child the same rise, staggered by position. */
+  .learn-card,
+  .learn-kids > * {
+    animation: learn-rise var(--motion-open) var(--ease-out-soft) backwards;
+    animation-delay: calc(min(var(--stagger, 0), 5) * 55ms);
+  }
+  .learn-card:nth-child(even),
+  .learn-kids > :nth-child(even) {
+    --rise: 18px;
+    animation-delay: calc(min(var(--stagger, 0), 5) * 55ms + 20ms);
+  }
+  .learn-kids > :nth-child(2) {
+    --stagger: 1;
+  }
+  .learn-kids > :nth-child(3) {
+    --stagger: 2;
+  }
+  .learn-kids > :nth-child(4) {
+    --stagger: 3;
+  }
+  .learn-kids > :nth-child(5) {
+    --stagger: 4;
+  }
+  .learn-kids > :nth-child(n + 6) {
+    --stagger: 5;
+  }
+
+  /* TEST: the camera focuses in. The quiz sits above the passing dim only
+     while it plays (test-lift), so it never stacks over the sticky header. */
+  .test-open {
+    position: relative;
+    animation:
+      test-zoom 360ms var(--ease-focus) backwards,
+      test-lift var(--motion-open) linear;
+  }
+  .test-card {
+    transform-origin: 50% 0;
+    animation: test-flip 300ms var(--ease-out-soft) 120ms backwards;
+  }
+  body:has(.test-open)::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    background: color-mix(in oklab, var(--color-ink) 22%, transparent);
+    animation: test-dim var(--motion-open) ease-out both;
+  }
+
+  /* Home tiles drift idly, each on its own period, head start and direction
+     (set inline by index.vue); held still while pointed at or pressed. */
+  .tile-float {
+    animation:
+      rise-in var(--motion-slow) var(--ease-out-soft) backwards calc(var(--stagger, 0) * 60ms),
+      tile-float var(--fd, 6s) ease-in-out var(--fdelay, 0s) infinite var(--fdir, normal);
+  }
+  .tile-float:is(:hover, :focus-visible, :active) {
+    animation-play-state: running, paused;
+  }
+}
+
+/* Reduced motion: a short crossfade between pages, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .route-forward-enter-active,
+  .route-forward-leave-active,
+  .route-back-enter-active,
+  .route-back-leave-active,
+  .route-none-enter-active,
+  .route-none-leave-active {
+    transition: opacity 120ms ease;
+  }
+  .route-forward-enter-from,
+  .route-forward-leave-to,
+  .route-back-enter-from,
+  .route-back-leave-to,
+  .route-none-enter-from,
+  .route-none-leave-to {
+    opacity: 0;
+  }
+  .learn-card,
+  .test-open,
+  .test-card {
+    animation: none;
+  }
+}
+
+@keyframes learn-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise, 14px);
+    scale: 0.99;
+  }
+}
+@keyframes test-zoom {
+  from {
+    opacity: 0;
+    scale: 0.94;
+    filter: blur(6px);
+  }
+}
+@keyframes test-lift {
+  from,
+  to {
+    z-index: 26;
+  }
+}
+@keyframes test-flip {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-14deg) translateY(8px);
+  }
+}
+@keyframes test-dim {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes tile-float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  33% {
+    translate: 0 -3px;
+    rotate: 0.5deg;
+  }
+  66% {
+    translate: 0 -1px;
+    rotate: -0.4deg;
   }
 }
 
@@ -1102,4 +1303,70 @@ tr:has(> .rk-activity-corner) th {
   letter-spacing: -0.05em;
   white-space: nowrap;
   transform: translateY(-1.25px);
+}
+
+/* ── Header & navigation (Dev B) ───────────────────────────────────────────
+   `.back-btn`: the back control (BackButton.vue, in the site header and in a
+   section header) and the header's icon buttons. A 44px hit area holding a
+   36px pill; the back pill is always faintly there, the icon buttons
+   (`.is-ghost`) show it on hover. Hover darkens the icon and nudges the back
+   chevron back; a press tints the pill. */
+.back-btn {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: var(--color-ink-soft);
+}
+.back-btn::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--color-hair);
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--color-muted) 70%, transparent);
+}
+.back-btn.is-ghost::before {
+  border-color: transparent;
+  background: transparent;
+}
+.back-btn > svg {
+  position: relative;
+}
+@media (hover: hover) {
+  .back-btn:hover {
+    color: var(--color-ink);
+  }
+  .back-btn:hover::before {
+    border-color: var(--color-hair);
+    background: var(--color-muted);
+  }
+  .back-btn:hover .back-chev {
+    translate: -2px 0;
+  }
+  :dir(rtl) .back-btn:hover .back-chev {
+    translate: 2px 0;
+  }
+}
+.back-btn:active::before,
+.back-btn.is-open::before {
+  border-color: color-mix(in oklab, var(--color-primary) 25%, var(--color-hair));
+  background: color-mix(in oklab, var(--color-primary) 12%, var(--color-muted));
+}
+.back-btn:active,
+.back-btn.is-open {
+  color: var(--color-ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-btn::before {
+    transition:
+      background-color var(--motion-fast) var(--ease-out-soft),
+      border-color var(--motion-fast) var(--ease-out-soft);
+  }
+  .back-chev {
+    transition: translate var(--motion-fast) var(--ease-out-soft);
+  }
 }

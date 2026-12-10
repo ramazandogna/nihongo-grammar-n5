@@ -14,9 +14,7 @@ import {
   CalendarClock,
   ChevronRight,
   ClipboardCheck,
-  Mail,
   MessagesSquare,
-  Scale,
 } from 'lucide-vue-next'
 
 import { nextExam, trDay, type CalendarDay, type GroupProgress, type Summary } from '@/lib/dashboard'
@@ -71,25 +69,6 @@ const rank = (p: SitePage) => ORDER.indexOf(p.path) + 1 || 99
 const inGroup = (g: Group) =>
   PAGES.filter((p) => !p.hidden && (p.group ?? 'grammar') === g).sort((a, b) => rank(a) - rank(b))
 
-const ABOUT = {
-  title: ['Hakkında', 'About'],
-  sub: ['Lisans ve iletişim', 'License and contact'],
-  what: [
-    'Ramazan Doğan’ın Japonca çalışmak için hazırladığı kişisel site: gramer, okuma, kanji, iş yeri ifadeleri ve JLPT hazırlığı.',
-    'A personal site Ramazan Doğan made to study Japanese: grammar, reading, kanji, workplace expressions and JLPT preparation.',
-  ],
-  rights: ['Tüm hakları saklıdır.', 'All rights reserved.'],
-  license: [
-    'Bu sitenin kodu, metinleri, açıklamaları ve verileri lisanslıdır. Yazılı izin olmadan kopyalanması, paylaşılması, çoğaltılması veya yayılması yasaktır; izinsiz paylaşım ve yayma telif hakkı ihlalidir ve suçtur.',
-    'The code, texts, explanations and data of this site are licensed. Copying, sharing, reproducing or distributing them without written permission is prohibited; unauthorized sharing and distribution is copyright infringement and a crime.',
-  ],
-  kit: [
-    'Ramazan Doğan’ın geliştirdiği ve lisansladığı rei-kit arayüz kiti ile yapıldı.',
-    'Built with rei-kit, the UI kit created and licensed by Ramazan Doğan.',
-  ],
-  contact: ['Sorular ve izin talepleri için:', 'For questions and permission requests:'],
-}
-
 /**
  * The term exams' countdown. Worked out after mount from the visitor's clock,
  * so the prerendered page (built on another day) never disagrees with it.
@@ -121,6 +100,19 @@ const ringLabel = (g: Group) => {
     ? pick([`Testlerin %${p.percent}’i bitti (${p.done}/${p.total})`, `${p.percent}% of tests finished (${p.done}/${p.total})`])
     : ''
 }
+
+/**
+ * The group tiles drift on their own clocks (main.css `.tile-float`): a period,
+ * a head start and a direction per tile, so no two move in step. The wide
+ * term-exam tile above stays still as the anchor.
+ */
+const FLOAT = [6, 7.3, 8.6, 6.9]
+const tileStyle = (gi: number) => ({
+  '--stagger': gi,
+  '--fd': `${FLOAT[gi % FLOAT.length]}s`,
+  '--fdelay': `${(-1.7 * gi).toFixed(1)}s`,
+  '--fdir': gi % 2 ? 'reverse' : 'normal',
+})
 
 const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 const SECTIONS = ['Bölümler', 'Sections']
@@ -186,9 +178,9 @@ const hello = (() => {
         v-for="(g, gi) in GROUPS"
         :key="g.id"
         type="button"
-        class="surface rounded-card rise-in focus-ring press lift flex min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
+        class="surface rounded-card rise-in tile-float focus-ring press lift flex min-h-0 flex-col items-start justify-between overflow-hidden p-4 text-start"
         :class="GROUPS.length % 2 && gi === GROUPS.length - 1 ? 'col-span-2 aspect-[2/1]' : 'aspect-square'"
-        :style="{ '--stagger': gi }"
+        :style="tileStyle(gi)"
         :aria-haspopup="'dialog'"
         @click="toggle(g.id)"
       >
@@ -257,40 +249,5 @@ const hello = (() => {
         </li>
       </ul>
     </BaseSheet>
-    <p class="text-ink-soft mt-4 text-center text-xs">© 2026 Ramazan Doğan · rei-kit</p>
-
-    <!-- About: who made it, the license, and how to get in touch. The address
-         is written out, not linked, so it is not harvested by spam bots. -->
-    <section id="about" class="mt-10 grid gap-4 scroll-mt-16" aria-labelledby="about-title">
-      <div class="flex items-center gap-3">
-        <span class="bg-hair h-px flex-1" aria-hidden="true" />
-        <h2 id="about-title" class="text-ink-soft text-xs font-bold tracking-wider uppercase">
-          {{ pick(ABOUT.title) }}
-        </h2>
-        <span class="bg-hair h-px flex-1" aria-hidden="true" />
-      </div>
-      <div class="surface rounded-card grid gap-4 p-5">
-        <div class="flex items-center gap-3">
-          <span class="font-jp text-primary text-3xl leading-none" aria-hidden="true">日本語</span>
-          <div class="min-w-0">
-            <p class="font-bold">reinihongo</p>
-            <p class="text-ink-soft text-sm">Ramazan Doğan</p>
-          </div>
-        </div>
-        <p class="text-[15px] leading-relaxed">{{ pick(ABOUT.what) }}</p>
-        <div class="bg-muted rounded-control grid gap-1.5 p-3 text-sm">
-          <p class="flex items-center gap-1.5 font-bold">
-            <Scale class="size-4 shrink-0" aria-hidden="true" />© 2026 Ramazan Doğan · {{ pick(ABOUT.rights) }}
-          </p>
-          <p class="text-ink-soft leading-relaxed">{{ pick(ABOUT.license) }}</p>
-        </div>
-        <p class="text-ink-soft text-sm">{{ pick(ABOUT.kit) }}</p>
-        <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-          <Mail class="text-ink-soft size-4 shrink-0" aria-hidden="true" />
-          <span class="text-ink-soft">{{ pick(ABOUT.contact) }}</span>
-          <span class="font-mono font-semibold select-all">doganrmzn40 [ at ] gmail [ . ] com</span>
-        </p>
-      </div>
-    </section>
   </SiteLayout>
 </template>

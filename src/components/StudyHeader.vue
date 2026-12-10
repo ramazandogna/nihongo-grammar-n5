@@ -1,21 +1,25 @@
 <script setup lang="ts" generic="V extends string">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { ChevronLeft, Info } from 'lucide-vue-next'
+import { Info } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
-import StudyTabs from './StudyTabs.vue'
+import BackButton, { registerSectionBack } from './BackButton.vue'
+import FloatingTabs from './FloatingTabs.vue'
 
 /**
  * The bar above one section of a study page, in one compact row: back, the
  * section's name and, when there is more to say, an info button whose bubble
- * holds it — so a phone keeps its screen for the content. Tabs, if any, go
- * underneath.
+ * holds it — so a phone keeps its screen for the content. Tabs, if any,
+ * float over the bottom of the screen (FloatingTabs); whatever the page puts
+ * given in the default slot is their panel (`#study-panel`). While mounted, the site
+ * header hides its own back arrow: one back button on screen.
  */
 const { sub } = defineProps<{ title: string; sub?: string; tabs?: readonly { value: V; label: string }[] }>()
 const view = defineModel<V>()
 const emit = defineEmits<{ back: [] }>()
 const { t } = usePageContext()
+registerSectionBack()
 
 /* Tap to open (hover does not exist on a phone); outside tap or Esc closes. */
 const infoOpen = ref(false)
@@ -37,18 +41,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- `contents`: the tab bar's parent is the page, so it can stay stuck while the page scrolls. -->
+  <!-- `contents`: the header row sits straight in the page's flow. -->
   <div class="contents">
     <div class="flex min-h-11 items-center gap-1" :class="tabs ? 'mb-1' : 'mb-4'">
-      <button
-        type="button"
-        class="focus-ring text-ink-soft hover:text-ink rounded-control -ms-2 grid size-11 shrink-0 place-items-center"
-        :aria-label="t.back"
-        :title="t.back"
-        @click="emit('back')"
-      >
-        <ChevronLeft class="size-6" aria-hidden="true" />
-      </button>
+      <BackButton :label="t.back" variant="inline" @click="emit('back')" />
       <h1 class="jp min-w-0 truncate text-xl font-bold" v-html="notation(title)" />
       <div v-if="sub" ref="infoRoot" class="relative shrink-0">
         <button
@@ -72,6 +68,11 @@ onBeforeUnmount(() => {
       </div>
       <div class="ms-auto flex shrink-0 items-center"><slot name="end" /></div>
     </div>
-    <StudyTabs v-if="tabs && view !== undefined" v-model="view" :tabs="tabs" class="mb-3" />
+    <template v-if="tabs && view !== undefined">
+      <FloatingTabs v-model="view" :tabs="tabs" :panel="$slots.default ? 'study-panel' : undefined" />
+      <div class="mb-3" aria-hidden="true" />
+    </template>
+    <!-- A page may hand its stage content in here, so the tabs can point at it. -->
+    <div v-if="$slots.default" id="study-panel" :role="tabs ? 'tabpanel' : undefined"><slot /></div>
   </div>
 </template>

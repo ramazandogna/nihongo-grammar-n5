@@ -530,7 +530,7 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
         @back="reading = null"
       />
       <template v-for="(_, ui) in units" :key="ui">
-        <div v-if="reading === ui" class="grid gap-4">
+        <div v-if="reading === ui" class="learn-open learn-kids grid gap-4">
           <div class="flex items-center gap-3">
             <div class="flex min-w-0 flex-1 flex-wrap gap-1.5">
               <a

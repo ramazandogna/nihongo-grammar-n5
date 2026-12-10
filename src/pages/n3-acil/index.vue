@@ -59,7 +59,7 @@ watch(tab, toTop)
     <StudyTabs v-model="tab" :tabs="tabs" class="mb-4" />
 
     <!-- Göz at: every structure on one page -->
-    <div v-if="tab === 'read'" class="grid grid-cols-[minmax(0,1fr)] gap-5">
+    <div v-if="tab === 'read'" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-5">
       <section v-for="grp in glance" :key="grp.title">
         <h2 class="text-primary mb-2 font-bold">{{ grp.title }}</h2>
         <ul class="grid gap-2">

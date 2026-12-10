@@ -50,12 +50,12 @@ function open(n: number | null) {
 </script>
 
 <template>
-  <section v-show="page === 0" class="py-4 text-center">
+  <section v-show="page === 0" class="learn-card py-4 text-center">
     <h1 class="text-3xl font-bold" v-html="data.hero.title" />
     <p v-if="data.hero.lead" class="text-ink-soft mx-auto mt-2 max-w-prose" v-html="data.hero.lead" />
   </section>
 
-  <nav v-show="page === 0" :aria-label="t.contents" class="surface rounded-card my-4 p-4">
+  <nav v-show="page === 0" :aria-label="t.contents" :style="{ '--stagger': 1 }" class="learn-card surface rounded-card my-4 p-4">
     <h2 class="mb-2 text-lg font-bold">{{ t.contents }}</h2>
     <div v-for="g in data.toc" :key="g.label" class="mb-3">
       <p v-if="g.label" class="text-ink-soft mb-1 text-sm font-semibold">{{ g.label }}</p>
@@ -78,12 +78,12 @@ function open(n: number | null) {
       t.contents
     }}</a
   >
-  <section v-for="(s, i) in sections" v-show="page === i + 1" :key="s.id" class="lesson py-2">
+  <section v-for="(s, i) in sections" v-show="page === i + 1" :key="s.id" class="learn-card lesson py-2">
     <GuideBlocks :blocks="s.blocks" />
     <LearnedStamp :section-id="s.id" />
   </section>
 
-  <section v-show="page === ids.length - 1" class="py-2">
+  <section v-show="page === ids.length - 1" class="learn-card py-2">
     <h2 class="mb-1 text-2xl font-bold">
       <Flag class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{ t.quizzes }}
     </h2>

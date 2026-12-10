@@ -129,7 +129,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
     <StudyTabs v-model="tab" :tabs="tabs" class="mb-4" />
 
     <!-- Plan + cheat sheet -->
-    <div v-if="tab === 'learn'" class="grid grid-cols-[minmax(0,1fr)] gap-4">
+    <div v-if="tab === 'learn'" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-4">
       <BaseCard v-if="analysis?.weaknesses?.length">
         <p class="mb-2 font-bold">
           <TriangleAlert class="text-negative me-1 inline size-[1.1em] -translate-y-px" aria-hidden="true" />Kişisel zayıflık
@@ -202,7 +202,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
     </div>
 
     <!-- Grammar entries -->
-    <div v-else-if="tab === 'grammar'" class="grid grid-cols-[minmax(0,1fr)] gap-3">
+    <div v-else-if="tab === 'grammar'" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-3">
       <div class="flex flex-wrap gap-1.5">
         <button
           v-for="o in [
@@ -264,7 +264,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
     </div>
 
     <!-- Comparison sheets -->
-    <div v-else-if="tab === 'game'" class="grid grid-cols-[minmax(0,1fr)] gap-3">
+    <div v-else-if="tab === 'game'" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-3">
       <details
         v-for="s in sheets"
         :key="s.id"
@@ -304,7 +304,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
     </div>
 
     <!-- Strategies -->
-    <div v-else-if="tab === 'practice'" class="grid grid-cols-[minmax(0,1fr)] gap-3">
+    <div v-else-if="tab === 'practice'" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-3">
       <BaseCard v-for="s in strategy" :key="s.id">
         <JpText :text="s.title" as="p" class="text-lg font-bold" />
         <dl class="mt-2 grid gap-1.5 text-[15px]">

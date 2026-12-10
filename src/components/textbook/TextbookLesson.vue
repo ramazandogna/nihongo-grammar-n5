@@ -84,8 +84,8 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
   <StudyHeader v-model="tab" :title="lesson.title" :sub="lesson.sub" :tabs="tabs" @back="emit('back')" />
 
   <!-- Reading: one text per page -->
-  <template v-if="tab === 'read'">
-    <BaseCard v-if="lesson.goals && page === 0" class="mb-4">
+  <div v-if="tab === 'read'" :key="tab" class="learn-open">
+    <BaseCard v-if="lesson.goals && page === 0" class="learn-card mb-4">
       <p class="mb-1 text-sm font-semibold">
         <Target class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Bu dersin
         hedefi
@@ -94,7 +94,13 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
         <li v-for="(g, i) in lesson.goals" :key="i">{{ g }}</li>
       </ul>
     </BaseCard>
-    <BaseCard v-for="(r, i) in lesson.readings" v-show="page === i" :key="i">
+    <BaseCard
+      v-for="(r, i) in lesson.readings"
+      v-show="page === i"
+      :key="i"
+      class="learn-card"
+      :style="{ '--stagger': lesson.goals && page === 0 ? 1 : 0 }"
+    >
       <JpText :text="r.title" as="h2" class="text-2xl font-bold" />
       <p v-if="r.intro" class="text-ink-soft mt-1 text-[15px]">{{ r.intro }}</p>
       <RevealAll class="mt-3">
@@ -124,11 +130,11 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
     <!-- A lesson without grammar ends its learning on the last text -->
     <LearnedStamp v-if="!grammarPages && page === lesson.readings.length - 1" :section-id="lesson.id" />
     <PagerNav v-if="lesson.readings.length > 1" v-model="page" :count="lesson.readings.length" />
-  </template>
+  </div>
 
   <!-- Grammar: one point (or phrase box) per page -->
-  <template v-else-if="tab === 'grammar'">
-    <BaseCard v-for="(g, i) in lesson.grammar" v-show="page === i" :key="i">
+  <div v-else-if="tab === 'grammar'" :key="tab" class="learn-open">
+    <BaseCard v-for="(g, i) in lesson.grammar" v-show="page === i" :key="i" class="learn-card">
       <p class="text-ink-soft text-sm">Gramer {{ i + 1 }} / {{ lesson.grammar.length }}</p>
       <JpText
         :text="g.title"
@@ -153,7 +159,12 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
         </div>
       </div>
     </BaseCard>
-    <BaseCard v-for="(b, i) in lesson.boxes ?? []" v-show="page === lesson.grammar.length + i" :key="`b${i}`">
+    <BaseCard
+      v-for="(b, i) in lesson.boxes ?? []"
+      v-show="page === lesson.grammar.length + i"
+      :key="`b${i}`"
+      class="learn-card"
+    >
       <JpText :text="b.title" as="h2" class="mb-3 text-xl font-bold" />
       <ul class="grid gap-1.5">
         <li
@@ -169,10 +180,10 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
     <!-- One stamp per lesson, after its last grammar page -->
     <LearnedStamp v-if="page === grammarPages - 1" :section-id="lesson.id" />
     <PagerNav v-model="page" :count="grammarPages" />
-  </template>
+  </div>
 
   <!-- Words: the list, then the game -->
-  <template v-else-if="tab === 'words'">
+  <div v-else-if="tab === 'words'" :key="tab" class="learn-open">
     <template v-if="!wordGame">
       <BaseButton block class="mb-4" @click="wordGame = true"
         ><Gamepad2 class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Kelime
@@ -182,7 +193,8 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
         <li
           v-for="(w, i) in lesson.words"
           :key="i"
-          class="surface rounded-control flex flex-wrap items-center gap-x-4 px-3 py-1.5"
+          :style="{ '--stagger': i }"
+          class="learn-card surface rounded-control flex flex-wrap items-center gap-x-4 px-3 py-1.5"
         >
           <JpText :text="w[0]" class="text-xl leading-[2.1]" :class="longWords ? 'min-w-44' : 'min-w-28'" />
           <span class="text-[15px]"><RevealText :text="w[1]" /></span>
@@ -204,11 +216,11 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
         </template>
       </MasteryQuiz>
     </template>
-  </template>
+  </div>
 
   <!-- Exercises: answers behind the blur -->
-  <template v-else-if="tab === 'practice'">
-    <BaseCard v-for="(set, i) in lesson.exercises" v-show="page === i" :key="i">
+  <div v-else-if="tab === 'practice'" :key="tab" class="learn-open">
+    <BaseCard v-for="(set, i) in lesson.exercises" v-show="page === i" :key="i" class="learn-card">
       <JpText :text="set.title" as="h2" class="mb-3 text-xl font-bold" />
       <div v-for="(e, j) in set.items" :key="j" class="border-hair mb-3 border-b pb-3 last:border-0">
         <p class="text-ink-soft text-sm">
@@ -222,7 +234,7 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
       </div>
     </BaseCard>
     <PagerNav v-if="lesson.exercises.length > 1" v-model="page" :count="lesson.exercises.length" />
-  </template>
+  </div>
 
   <!-- Test -->
   <MasteryQuiz
