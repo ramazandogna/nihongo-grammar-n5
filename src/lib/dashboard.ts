@@ -191,7 +191,7 @@ export function summarize(s: Store | null, now = new Date()): Summary {
     if (typeof e?.startedAt === 'string') mark(e.startedAt, e.submitted ? 1 : 0.5)
   }
 
-  // The study diary: term-exam sessions and the Monoxer tick, 1 each.
+  // The study diary: term-exam sessions 1 each, the Monoxer tick MONOXER_WEIGHT.
   const log = readLog(s)
   const monoxer: Summary['monoxer'] = {}
   for (const [k, d] of Object.entries(log)) {

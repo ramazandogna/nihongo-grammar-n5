@@ -25,7 +25,8 @@ const days = computed(() => lastNDays(WEEKS * 7, today))
 const n = (k: string) => activity[k] ?? 0
 const picked = ref(today)
 // `!` beats the grid cell's own scoped background.
-const SHADES = ['', 'bg-primary/20!', 'bg-primary/40!', 'bg-primary/60!', 'bg-primary/80!', 'bg-primary!']
+/* GitHub's contribution greens, light and dark (main.css .gh-1 … .gh-5). */
+const SHADES = ['', 'gh-1', 'gh-2', 'gh-3', 'gh-4', 'gh-5']
 function levelFor(k: string) {
   const lv = activityLevel(n(k))
   const sel = k === picked.value ? ' outline-2 outline-offset-1 outline-ink' : ''

@@ -1024,3 +1024,15 @@ tr:has(> .rk-activity-corner) th {
   overflow: visible;
   max-width: 0;
 }
+
+/* Study calendar: GitHub contribution greens. `!important` beats the grid cell's scoped background. */
+.gh-1 { background-color: #9be9a8 !important; }
+.gh-2 { background-color: #6fdc8c !important; }
+.gh-3 { background-color: #40c463 !important; }
+.gh-4 { background-color: #30a14e !important; }
+.gh-5 { background-color: #216e39 !important; }
+.dark .gh-1 { background-color: #0e4429 !important; }
+.dark .gh-2 { background-color: #005a2b !important; }
+.dark .gh-3 { background-color: #006d32 !important; }
+.dark .gh-4 { background-color: #26a641 !important; }
+.dark .gh-5 { background-color: #39d353 !important; }

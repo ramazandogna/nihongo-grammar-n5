@@ -96,14 +96,14 @@ describe('dashboard', () => {
       }),
     )
     const r = summarize(s, new Date('2026-12-09T20:00:00'))
-    // 0.5 run + 2 tests + 2 sessions + Monoxer
-    expect(r.activity['2026-12-09']).toBe(5.5)
-    expect(r.activity['2026-12-08']).toBe(1)
+    // 0.5 run + 2 tests + 2 sessions + Monoxer (weighs 3)
+    expect(r.activity['2026-12-09']).toBe(7.5)
+    expect(r.activity['2026-12-08']).toBe(3)
     expect(r.activity['2026-12-07']).toBe(1)
     expect(r.activity['2026-12-06']).toBe(1)
     expect(r.streakDays).toBe(4)
     expect(r.monoxer).toEqual({ '2026-12-09': true, '2026-12-08': true })
-    expect(r.today).toMatchObject({ key: '2026-12-09', count: 5.5, minutes: 25, monoxer: true })
+    expect(r.today).toMatchObject({ key: '2026-12-09', count: 7.5, minutes: 25, monoxer: true })
     expect(r.today.exams).toEqual(['biz_roleplay', 'biz_kijutsu'])
     // (50 - 10 + 10 - 2) / 60
     expect(r.today.accuracy).toBe(80)

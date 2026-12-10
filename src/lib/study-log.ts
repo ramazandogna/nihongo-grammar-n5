@@ -73,5 +73,8 @@ export function setMonoxer(on: boolean, key = dayKey(), s: Store | null = store(
   write(log, s)
 }
 
-/** How many things were studied that day from the diary: Monoxer counts 1, each session 1. */
-export const diaryCount = (d: DayLog | undefined) => (d ? (d.monoxer ? 1 : 0) + (d.sessions?.length ?? 0) : 0)
+/** Monoxer is a full study session of its own, so it weighs as much as three tests. */
+export const MONOXER_WEIGHT = 3
+/** How many things were studied that day from the diary: Monoxer counts MONOXER_WEIGHT, each session 1. */
+export const diaryCount = (d: DayLog | undefined) =>
+  d ? (d.monoxer ? MONOXER_WEIGHT : 0) + (d.sessions?.length ?? 0) : 0
