@@ -1,8 +1,8 @@
-# 日本語 Nihongo
+# reinihongo
 
-A personal Japanese study site: the books from my Japanese classes, the Japanese I use at work, and JLPT N5–N3 preparation.
+reinihongo is a Japanese learning app (Japonca öğrenme uygulaması): the books from my Japanese classes, the Japanese I use at work, and JLPT N5–N3 preparation.
 
-**Live:** https://ramazandogna.github.io/nihongo-grammar-n5/
+**Live:** https://reinihongo.vercel.app/
 
 Explanations are in Turkish, and the menu is in Turkish and English. Some pages are also in English and Chinese.
 
@@ -26,30 +26,30 @@ The home menu has four blocks.
 
 | Page | Content | Languages |
 | --- | --- | --- |
-| [N5 Grammar](https://ramazandogna.github.io/nihongo-grammar-n5/n5/) | N5 grammar, kanji, quizzes | TR |
-| [N4 Grammar](https://ramazandogna.github.io/nihongo-grammar-n5/n4/) | All N4 grammar, kanji, vocabulary, quizzes; lessons 13・14・15 ([`/n4/13-15/`](https://ramazandogna.github.io/nihongo-grammar-n5/n4/13-15/), linked from the N4 page) | TR (13–15: TR · EN · ZH) |
-| [N3 Blue Book](https://ramazandogna.github.io/nihongo-grammar-n5/blue-book/) | Reading, grammar, word game, exercises and tests, lesson by lesson | TR |
+| [N5 Grammar](https://reinihongo.vercel.app/n5/) | N5 grammar, kanji, quizzes | TR |
+| [N4 Grammar](https://reinihongo.vercel.app/n4/) | All N4 grammar, kanji, vocabulary, quizzes; lessons 13・14・15 ([`/n4/13-15/`](https://reinihongo.vercel.app/n4/13-15/), linked from the N4 page) | TR (13–15: TR · EN · ZH) |
+| [N3 Blue Book](https://reinihongo.vercel.app/blue-book/) | Reading, grammar, word game, exercises and tests, lesson by lesson | TR |
 
 ### 📰 Reading
 
 | Page | Content | Languages |
 | --- | --- | --- |
-| [Past N3 Papers](https://ramazandogna.github.io/nihongo-grammar-n5/past-n3/) | Past JLPT N3 exams, fully explained, with audio | TR |
-| [N3 Reading · Listening](https://ramazandogna.github.io/nihongo-grammar-n5/kanji-n3-book/) | Reading (問題4・5) and listening lessons from the N3 Kanji Book | TR |
+| [Past N3 Papers](https://reinihongo.vercel.app/past-n3/) | Past JLPT N3 exams, fully explained, with audio | TR |
+| [N3 Reading · Listening](https://reinihongo.vercel.app/kanji-n3-book/) | Reading (問題4・5) and listening lessons from the N3 Kanji Book | TR |
 
 ### 🖌️ Kanji
 
 | Page | Content | Languages |
 | --- | --- | --- |
-| [Kanji Book 2](https://ramazandogna.github.io/nihongo-grammar-n5/kanji-book-2/) | 210 kanji in 18 units | TR |
-| [Radicals](https://ramazandogna.github.io/nihongo-grammar-n5/radikaller/) | 55 radicals, 378 N3 kanji and their words, lessons and tests (includes the N3 Kanji Book's kanji questions) | TR |
+| [Kanji Book 2](https://reinihongo.vercel.app/kanji-book-2/) | 210 kanji in 18 units | TR |
+| [Radicals](https://reinihongo.vercel.app/radikaller/) | 55 radicals, 378 N3 kanji and their words, lessons and tests (includes the N3 Kanji Book's kanji questions) | TR |
 
 ### 💬 Expressions
 
 | Page | Content | Languages |
 | --- | --- | --- |
-| [Matsuya](https://ramazandogna.github.io/nihongo-grammar-n5/matsuya/) | Menu, customer dialogues, order slips, online orders | TR |
-| [Business Nihongo](https://ramazandogna.github.io/nihongo-grammar-n5/business-nihongo/) | ISI ビジネス日本語 中級Ⅰ: notices, 敬語, business writing | TR |
+| [Matsuya](https://reinihongo.vercel.app/matsuya/) | Menu, customer dialogues, order slips, online orders | TR |
+| [Business Nihongo](https://reinihongo.vercel.app/business-nihongo/) | ISI ビジネス日本語 中級Ⅰ: notices, 敬語, business writing | TR |
 
 > The past exam papers and their audio are copyrighted. They are kept out of the repository (`assets/past-n3/` is gitignored), so the public site shows that page without its content.
 
@@ -59,7 +59,7 @@ The home menu has four blocks.
 - [Tailwind CSS 4](https://tailwindcss.com)
 - [rei-kit](https://github.com/ramazandogna/rei-kit): the UI kit, created and licensed by Ramazan Doğan
 - [vite-ssg](https://github.com/antfu-collective/vite-ssg): every page is prerendered to HTML
-- GitHub Actions deploys to GitHub Pages on every push to `main`
+- Hosted on [Vercel](https://vercel.com) (`vercel.json`); the old GitHub Pages address forwards there
 
 ## Getting started
 
@@ -73,6 +73,20 @@ pnpm preview
 ```
 
 To build for a sub-path, as GitHub Pages does: `VITE_BASE=/nihongo-grammar-n5/ pnpm build`.
+
+## Hosting and the old address
+
+- **Vercel** builds this repo with `pnpm build` and serves `dist/` at https://reinihongo.vercel.app/
+  (`vercel.json`: trailing slashes, long cache for `/assets/`, `404.html` for unknown paths).
+  `public/robots.txt` and `public/sitemap.xml` are for this site; a test keeps the sitemap in step with `src/site.ts`.
+- **GitHub Pages** (https://ramazandogna.github.io/nihongo-grammar-n5/) is still deployed by
+  `.github/workflows/deploy.yml`, with `VITE_REDIRECT=1`: noindex, canonical links to Vercel and a
+  no-JavaScript refresh. An inline script in `index.html` sends every page to the same page on Vercel.
+  GitHub Pages cannot send a real HTTP 301, so this is a client-side redirect.
+- **Progress moves along.** localStorage is per site, so the redirect packs the `nihongo-*` keys
+  (gzip + base64url) into the URL fragment, `#rn-transfer=…`; the new site merges them like a backup
+  file (`src/lib/transfer.ts`). If that is not possible, the new site suggests cloud sync or a backup file,
+  and `?rn-stay=1` opens the old site without redirecting.
 
 ## Project structure
 

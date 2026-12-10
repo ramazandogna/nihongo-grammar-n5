@@ -5,12 +5,17 @@ import App from './App.vue'
 import { routes } from './routes'
 import { loadPrefs } from './lib/prefs'
 import { installErrorBar, showError } from './lib/error-bar'
+import { importTransfer, showTransferNotice, takeTransferFromUrl } from './lib/transfer'
 
 import './assets/main.css'
 
 // Before anything reads a preference: two rei-kit apps on one origin would
 // otherwise share a theme setting.
 setThemeStorageKey('nihongo-theme')
+
+// Progress sent along by the old GitHub Pages address (see lib/transfer.ts).
+// Out of the URL now, before the router reads it.
+const transfer = takeTransferFromUrl()
 
 export const createApp = ViteSSG(
   App,
@@ -23,7 +28,14 @@ export const createApp = ViteSSG(
       return { top: 0 }
     },
   },
-  ({ app, router, isClient }) => {
+  async ({ app, router, isClient }) => {
+    // Merged before anything reads storage: vite-ssg waits for this function
+    // before it installs the router and mounts the app.
+    if (isClient && transfer) {
+      const result = await importTransfer(transfer)
+      router.isReady().then(() => showTransferNotice(result))
+    }
+
     // Errors inside Vue (event handlers, lifecycle hooks) do not reach
     // window.onerror; send both to the on-screen bar.
     if (isClient) {

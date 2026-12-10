@@ -7,6 +7,7 @@ import { BaseButton, BaseCard } from 'rei-kit'
 import ExampleSentence from '@/components/ExampleSentence.vue'
 import PagerNav from '@/components/PagerNav.vue'
 import JpText from '@/components/JpText.vue'
+import LearnedStamp from '@/components/LearnedStamp.vue'
 import MasteryQuiz, { type Question } from '@/components/MasteryQuiz.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
@@ -53,6 +54,8 @@ const page = usePaged(
   () => ({ dialogues: grammar.length + 1 }),
 )
 const pageOf = (id: string) => ids.indexOf(id)
+/** Each lesson's learning ends on its last grammar point: the "learned" stamp sits there. */
+const lastOfUnit = (i: number) => grammar[i + 1]?.sec !== grammar[i]!.sec
 
 const L = {
   unit: [
@@ -61,6 +64,7 @@ const L = {
     (n: string) => `第${parseInt(n)}课`,
   ],
   dialogues: ['Diyaloglar', 'Dialogues', '对话'],
+  learned: ['Bu bölümü öğrendim', 'I learned this section', '我学会了这一部分'],
   tests: ['Testler', 'Tests', '测试'],
   test: [(n: number) => `Test ${n}`, (n: number) => `Test ${n}`, (n: number) => `测试 ${n}`],
 }
@@ -147,6 +151,7 @@ function open(n: 1 | 2 | null) {
       <div class="grid gap-2.5">
         <ExampleSentence v-for="(e, j) in g.ex" :key="j" :jp="e[0]" :meaning="pick(e[1])" />
       </div>
+      <LearnedStamp v-if="lastOfUnit(i)" :section-id="`unit-${g.sec}`" :label="pick(L.learned)" />
     </article>
 
     <article
@@ -161,6 +166,7 @@ function open(n: 1 | 2 | null) {
         <span class="jp text-primary w-16 shrink-0 text-lg">{{ l[0] }}</span>
         <JpText :text="l[1]" />
       </div>
+      <LearnedStamp v-if="i === dialogues.length - 1" section-id="dialogues" :label="pick(L.learned)" />
     </article>
 
     <section v-show="page === ids.length - 1">

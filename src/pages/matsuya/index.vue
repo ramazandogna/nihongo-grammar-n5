@@ -4,6 +4,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { CircleHelp, Lightbulb, MessageCircle, MessagesSquare, ReceiptText } from 'lucide-vue-next'
 import { BaseButton, BaseCard, CircularProgress } from 'rei-kit'
 
+import LearnedStamp from '@/components/LearnedStamp.vue'
 import StampToggle from '@/components/StampToggle.vue'
 import { accuracy, loadHistory } from '@/lib/quiz-store'
 import { band } from '@/lib/radikal-sets'
@@ -254,6 +255,7 @@ function build(i: number): Question {
             <p class="jp text-xl leading-[2.2]" lang="ja"><RevealText :text="sy[1]" /></p>
           </div>
         </BaseCard>
+        <LearnedStamp :section-id="`scene-${k}`" />
       </div>
       <PagerNav v-model="page" :count="SCENES.length" />
     </template>
@@ -287,6 +289,7 @@ function build(i: number): Question {
             <p class="text-[17px]">→ <RevealText :text="q[1]" /></p>
           </div>
         </BaseCard>
+        <LearnedStamp :section-id="`slip-${k}`" />
       </div>
       <PagerNav v-model="page" :count="SLIPS.length" />
     </template>
@@ -323,6 +326,7 @@ function build(i: number): Question {
             />
           </div>
         </BaseCard>
+        <LearnedStamp :section-id="`cat-${cat}`" />
         <BaseButton @click="view = 'test'"
           >{{ t.test }} →<template v-if="scores.has(cat)"> · son %{{ scores.get(cat) }}</template></BaseButton
         >

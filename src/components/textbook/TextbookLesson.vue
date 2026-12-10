@@ -10,6 +10,7 @@ import { plain } from '@/lib/ruby'
 import { toTop } from '@/lib/scroll'
 import { shuffle } from '@/lib/shuffle'
 import JpText from '../JpText.vue'
+import LearnedStamp from '../LearnedStamp.vue'
 import MasteryQuiz, { type Question } from '../MasteryQuiz.vue'
 import PagerNav from '../PagerNav.vue'
 import RevealText from '../RevealText.vue'
@@ -120,6 +121,8 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
         </div>
       </div>
     </BaseCard>
+    <!-- A lesson without grammar ends its learning on the last text -->
+    <LearnedStamp v-if="!grammarPages && page === lesson.readings.length - 1" :section-id="lesson.id" />
     <PagerNav v-if="lesson.readings.length > 1" v-model="page" :count="lesson.readings.length" />
   </template>
 
@@ -163,6 +166,8 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
         </li>
       </ul>
     </BaseCard>
+    <!-- One stamp per lesson, after its last grammar page -->
+    <LearnedStamp v-if="page === grammarPages - 1" :section-id="lesson.id" />
     <PagerNav v-model="page" :count="grammarPages" />
   </template>
 

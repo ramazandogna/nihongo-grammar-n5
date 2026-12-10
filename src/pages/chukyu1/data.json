@@ -1706,9 +1706,9 @@
       {
         "n": 9,
         "section": "change",
-        "jp": "一方{いっぽう}で、変{か}えたいこともあります。5時間{じかん}ぐらいしか寝{ね}られないことと、あまり勉強{べんきょう}しないでN3で苦労{くろう}したことです。",
-        "romaji": "Ippō de, kaetai koto mo arimasu. Go-jikan gurai shika nerarenai koto to, amari benkyō shinaide enu-san de kurō shita koto desu.",
-        "tr": "Öte yandan değiştirmek istediğim şeyler de var: ancak 5 saat kadar uyuyabilmem ve pek çalışmadan N3'te zorlanmış olmam."
+        "jp": "一方{いっぽう}で、変{か}えたいこともあります。5時間{じかん}ぐらいしか寝{ね}られないことと、漢字{かんじ}をあまり勉強{べんきょう}しないで、N3で苦労{くろう}したことです。",
+        "romaji": "Ippō de, kaetai koto mo arimasu. Go-jikan gurai shika nerarenai koto to, kanji o amari benkyō shinaide, enu-san de kurō shita koto desu.",
+        "tr": "Öte yandan değiştirmek istediğim şeyler de var: ancak 5 saat kadar uyuyabilmem ve kanjiye pek çalışmadığım için N3'te zorlanmış olmam."
       },
       {
         "n": 10,
@@ -1763,7 +1763,7 @@
       },
       {
         "pattern": "〜ないで",
-        "example": "あまり勉強{べんきょう}しないで"
+        "example": "漢字{かんじ}をあまり勉強{べんきょう}しないで"
       },
       {
         "pattern": "一方{いっぽう}で",

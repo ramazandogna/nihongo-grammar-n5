@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ResumePrompt from '@/components/ResumePrompt.vue'
+import { learnedKey, logLearnedOnce } from '@/lib/learned'
 import { requestSync } from '@/lib/sync'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { BaseButton, BaseCard, CircularProgress, SegmentedControl } from 'rei-kit'
@@ -298,6 +299,8 @@ function toggleStudied(u: number) {
   if (s.has(u)) s.delete(u)
   else s.add(u)
   studied.value = s
+  // A tick earns the day's 'learned' point (once per item per day); unticking takes nothing back.
+  if (s.has(u)) logLearnedOnce(learnedKey('/kanji-book-2/', u))
   try {
     localStorage.setItem(STUDIED, JSON.stringify([...s]))
     requestSync()
