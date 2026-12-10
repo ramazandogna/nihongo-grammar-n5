@@ -1650,6 +1650,140 @@
       {
         "n": 1,
         "section": "intro",
+        "jp": "みなさん、こんにちは！ドガン・ラマザンです。今日{きょう}は最近{さいきん}の私{わたし}の時間{じかん}の使{つか}い方{かた}について話{はな}します。",
+        "romaji": "Minasan, konnichiwa! Dogan Ramazan desu. Kyō wa saikin no watashi no jikan no tsukaikata ni tsuite hanashimasu.",
+        "tr": "Herkese merhaba! Ben Dogan Ramazan. Bugün son zamanlarda zamanımı nasıl kullandığımdan bahsedeceğim."
+      },
+      {
+        "n": 2,
+        "section": "routine",
+        "jp": "平日{へいじつ}は朝{あさ}起{お}きたら、まず散歩{さんぽ}してから朝{あさ}ごはんを作{つく}ります。",
+        "romaji": "Heijitsu wa asa okitara, mazu sanpo shite kara asagohan o tsukurimasu.",
+        "tr": "Hafta içi sabah kalkınca önce yürüyüş yapıyor, sonra kahvaltı hazırlıyorum."
+      },
+      {
+        "n": 3,
+        "section": "routine",
+        "jp": "散歩{さんぽ}しながら日本語{にほんご}のポッドキャストを聞{き}いています。そのあと、10時{じ}ごろに学校{がっこう}へ来{き}ます。",
+        "romaji": "Sanpo shinagara nihongo no poddokyasuto o kiite imasu. Sono ato, jū-ji goro ni gakkō e kimasu.",
+        "tr": "Yürürken Japonca podcast dinliyorum. Sonra saat 10 civarında okula geliyorum."
+      },
+      {
+        "n": 4,
+        "section": "routine",
+        "jp": "学校{がっこう}は13時{じ}に始{はじ}まります。始{はじ}まるまで日本語{にほんご}を勉強{べんきょう}しています。",
+        "romaji": "Gakkō wa jūsan-ji ni hajimarimasu. Hajimaru made nihongo o benkyō shite imasu.",
+        "tr": "Okul saat 13'te başlıyor. Başlayana kadar Japonca çalışıyorum."
+      },
+      {
+        "n": 5,
+        "section": "routine",
+        "jp": "学校{がっこう}が終{お}わったら、一度{いちど}家{いえ}に帰{かえ}って休{やす}みます。だいたい18時{じ}からアルバイトがあって、ごはんはそこで食{た}べます。",
+        "romaji": "Gakkō ga owattara, ichido ie ni kaette yasumimasu. Daitai jūhachi-ji kara arubaito ga atte, gohan wa soko de tabemasu.",
+        "tr": "Okul bitince bir kez eve dönüp dinleniyorum. Genelde saat 18'den itibaren yarı zamanlı işim var, yemeği orada yiyorum."
+      },
+      {
+        "n": 6,
+        "section": "routine",
+        "jp": "バイトのあとは帰{かえ}って、シャワーを浴{あ}びてからプログラミングをします。コードを書{か}くのが趣味{しゅみ}なので、それで一日{いちにち}は終{お}わりです。",
+        "romaji": "Baito no ato wa kaette, shawā o abite kara puroguramingu o shimasu. Kōdo o kaku no ga shumi na node, sore de ichinichi wa owari desu.",
+        "tr": "İşten sonra eve dönüp duş aldıktan sonra programlama yapıyorum. Kod yazmak hobim olduğu için günüm böyle bitiyor."
+      },
+      {
+        "n": 7,
+        "section": "keep",
+        "jp": "時間{じかん}の使{つか}い方{かた}でいいと思{おも}うことは、日本語{にほんご}のコンテンツやポッドキャストを聞{き}くのが好{す}きなので、毎日{まいにち}聞{き}いていることです。",
+        "romaji": "Jikan no tsukaikata de ii to omou koto wa, nihongo no kontentsu ya poddokyasuto o kiku no ga suki na node, mainichi kiite iru koto desu.",
+        "tr": "Zaman kullanımımda iyi bulduğum şey, Japonca içerik ve podcast dinlemeyi sevdiğim için her gün dinliyor olmam."
+      },
+      {
+        "n": 8,
+        "section": "keep",
+        "jp": "日本語{にほんご}を聞{き}きながら過{す}ごすことで、自然{しぜん}に日本語{にほんご}が少{すこ}しずつ上手{じょうず}になると思{おも}っています。",
+        "romaji": "Nihongo o kikinagara sugosu koto de, shizen ni nihongo ga sukoshi zutsu jōzu ni naru to omotte imasu.",
+        "tr": "Japonca dinleyerek vakit geçirdiğim için Japoncamın kendiliğinden yavaş yavaş gelişeceğini düşünüyorum."
+      },
+      {
+        "n": 9,
+        "section": "change",
+        "jp": "一方{いっぽう}で、変{か}えたいこともあります。5時間{じかん}ぐらいしか寝{ね}られないことと、あまり勉強{べんきょう}しないでN3で苦労{くろう}したことです。",
+        "romaji": "Ippō de, kaetai koto mo arimasu. Go-jikan gurai shika nerarenai koto to, amari benkyō shinaide enu-san de kurō shita koto desu.",
+        "tr": "Öte yandan değiştirmek istediğim şeyler de var: ancak 5 saat kadar uyuyabilmem ve pek çalışmadan N3'te zorlanmış olmam."
+      },
+      {
+        "n": 10,
+        "section": "change",
+        "jp": "これからはもっと寝{ね}て、漢字{かんじ}も少{すこ}しずつがんばりたいです。",
+        "romaji": "Kore kara wa motto nete, kanji mo sukoshi zutsu ganbaritai desu.",
+        "tr": "Bundan sonra daha çok uyuyup kanjiye de yavaş yavaş çalışmak istiyorum."
+      },
+      {
+        "n": 11,
+        "section": "change",
+        "jp": "これからは自分{じぶん}のペースで生活{せいかつ}を整{ととの}えていきたいです。",
+        "romaji": "Kore kara wa jibun no pēsu de seikatsu o totonoete ikitai desu.",
+        "tr": "Bundan sonra kendi temposunda hayatımı düzene sokmak istiyorum."
+      },
+      {
+        "n": 12,
+        "section": "closing",
+        "jp": "聞{き}いてくれてありがとうございました。",
+        "romaji": "Kiite kurete arigatō gozaimashita.",
+        "tr": "Dinlediğiniz için teşekkürler."
+      }
+    ],
+    "key_grammar": [
+      {
+        "pattern": "〜たら",
+        "example": "朝{あさ}起{お}きたら"
+      },
+      {
+        "pattern": "〜てから",
+        "example": "散歩{さんぽ}してから朝{あさ}ごはんを作{つく}ります"
+      },
+      {
+        "pattern": "〜ながら",
+        "example": "散歩{さんぽ}しながら聞{き}いています"
+      },
+      {
+        "pattern": "〜まで",
+        "example": "始{はじ}まるまで勉強{べんきょう}しています"
+      },
+      {
+        "pattern": "〜のが趣味{しゅみ}",
+        "example": "コードを書{か}くのが趣味{しゅみ}なので"
+      },
+      {
+        "pattern": "〜ことで",
+        "example": "聞{き}きながら過{す}ごすことで"
+      },
+      {
+        "pattern": "〜しか〜ない",
+        "example": "5時間{じかん}ぐらいしか寝{ね}られない"
+      },
+      {
+        "pattern": "〜ないで",
+        "example": "あまり勉強{べんきょう}しないで"
+      },
+      {
+        "pattern": "一方{いっぽう}で",
+        "example": "一方{いっぽう}で、変{か}えたいこともあります"
+      },
+      {
+        "pattern": "〜ていきたい",
+        "example": "生活{せいかつ}を整{ととの}えていきたい"
+      }
+    ],
+    "practice_modes_tr": [
+      "Satır satır ezber (önce JP, sonra TR ipucu, en son ipucusuz)",
+      "3 dakikalık zamanlayıcıyla tam prova",
+      "Boşluklu metin (anahtar kelimeleri gizle)"
+    ],
+    "update_note_tr": "Öğretmen 10 Aralık'ta bu sınavla ilgili tekrar bilgi verecek; yeni bilgi buraya eklenmeli.",
+    "lines_previous_draft": [
+      {
+        "n": 1,
+        "section": "intro",
         "jp": "みなさん、こんにちは。ドガン・ラマザンです。今日{きょう}は、最近{さいきん}の私{わたし}の時間{じかん}の使{つか}い方{かた}と、続{つづ}けたいこと・変{か}えたいことについて話{はな}します。",
         "romaji": "Minasan, konnichiwa. Dogan Ramazan desu. Kyō wa, saikin no watashi no jikan no tsukaikata to, tsuzuketai koto・kaetai koto ni tsuite hanashimasu.",
         "tr": "Herkese merhaba. Ben Dogan Ramazan. Bugün son zamanlardaki zaman kullanımımdan ve sürdürmek istediğim şeylerle değiştirmek istediğim şeylerden bahsedeceğim."
@@ -1711,50 +1845,7 @@
         "tr": "Bundan sonra kendi tempomda yaşam düzenimi oturtmak istiyorum. Dinlediğiniz için teşekkür ederim."
       }
     ],
-    "key_grammar": [
-      {
-        "pattern": "〜たら",
-        "example": "朝{あさ}起{お}きたら"
-      },
-      {
-        "pattern": "〜てから",
-        "example": "散歩{さんぽ}をしてから"
-      },
-      {
-        "pattern": "〜まで",
-        "example": "始{はじ}まるまで勉強{べんきょう}しています"
-      },
-      {
-        "pattern": "〜ながら",
-        "example": "聞{き}きながら過{す}ごす"
-      },
-      {
-        "pattern": "〜ことで",
-        "example": "過{す}ごすことで"
-      },
-      {
-        "pattern": "〜しか〜ない",
-        "example": "5時間{じかん}ぐらいしか寝{ね}られない"
-      },
-      {
-        "pattern": "〜ず（に）",
-        "example": "勉強{べんきょう}せず"
-      },
-      {
-        "pattern": "一方{いっぽう}で",
-        "example": "一方{いっぽう}で変{か}えたいことは"
-      },
-      {
-        "pattern": "〜ていきたい",
-        "example": "整{ととの}えていきたい"
-      }
-    ],
-    "practice_modes_tr": [
-      "Satır satır ezber (önce JP, sonra TR ipucu, en son ipucusuz)",
-      "3 dakikalık zamanlayıcıyla tam prova",
-      "Boşluklu metin (anahtar kelimeleri gizle)"
-    ],
-    "update_note_tr": "Öğretmen 10 Aralık'ta bu sınavla ilgili tekrar bilgi verecek; yeni bilgi buraya eklenmeli."
+    "source_note_tr": "Elle yazılan sınav metni; kurşun kalemle yapılan öğretmen düzeltmeleri uygulandı: 散歩してから→散歩しながら (podcast), 好きです→好きなので, 5時→5時間, 勉強せず→勉強しないで, 点なので→ことです, はっきり çıkarıldı, ベース→ペース, 一度(いちど). 18時 cümlesindeki üstü çizili kelime okunamadı; 'ごはんはそこで食べます' olarak yazıldı (tahmini)."
   },
   "question_bank": [
     {
