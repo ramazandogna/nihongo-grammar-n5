@@ -871,7 +871,7 @@ const itemLabel = (i: number) => {
     <template v-else-if="reading !== null">
       <StudyHeader :title="`${radicals[reading]!.radical} · ${radicals[reading]!.name_jp}`" @back="reading = null" />
       <template v-for="(r, ri) in radicals" :key="r.id">
-        <div v-if="reading === ri" class="grid gap-4">
+        <div v-if="reading === ri" class="learn-open learn-kids grid gap-4">
           <BaseCard>
             <div class="flex items-center gap-4">
               <span class="jp text-primary w-20 shrink-0 text-center text-7xl leading-none">{{ r.radical }}</span>

@@ -175,7 +175,7 @@ const answers = computed(() => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="test-open flex flex-col gap-4" :class="{ 'quiz-running': !finished && item }">
     <template v-if="!finished && item">
       <div>
         <div class="flex items-end" :class="items.length > 40 ? 'gap-px' : 'gap-1'" role="img" :aria-label="`${prog.percent}%`">
@@ -194,7 +194,7 @@ const answers = computed(() => {
         </p>
       </div>
 
-      <BaseCard>
+      <BaseCard class="test-card">
         <div class="text-ink-soft flex items-center gap-2 text-sm">
           <span v-if="item.kind" v-html="notation(item.kind)" />
           <span

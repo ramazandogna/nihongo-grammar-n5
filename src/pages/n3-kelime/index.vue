@@ -188,7 +188,7 @@ const label = (key: string) => {
       <StudyTabs v-model="tab" :tabs="tabs" class="mb-4" />
 
       <template v-for="g in GROUPS" :key="g.id">
-        <div v-if="tab === g.id" class="grid grid-cols-[minmax(0,1fr)] gap-4">
+        <div v-if="tab === g.id" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-4">
           <BaseCard>
             <div class="flex items-center gap-3">
               <span class="text-5xl leading-none">{{ g.icon }}</span>

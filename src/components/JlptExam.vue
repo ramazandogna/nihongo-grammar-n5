@@ -298,12 +298,12 @@ watch(stage, (st) => {
 </script>
 
 <template>
-  <div class="grid gap-4">
+  <div class="test-open grid gap-4" :class="{ 'quiz-running': stage === 'sit' }">
     <p class="text-ink-soft bg-muted rounded-control px-3 py-2 text-xs">{{ source ?? L.source }}</p>
 
     <!-- Intro -->
     <template v-if="stage === 'intro'">
-      <BaseCard>
+      <BaseCard class="test-card">
         <p class="mb-2 font-bold">{{ L.how }}</p>
         <ul class="grid list-disc gap-1 ps-5 text-[15px]">
           <li v-for="r in L.rules" :key="r">{{ r }}</li>
@@ -379,7 +379,7 @@ watch(stage, (st) => {
         <p v-else role="alert" class="text-negative text-sm">{{ L.noAudio }}</p>
       </BaseCard>
 
-      <BaseCard>
+      <BaseCard class="test-card">
         <p class="text-ink-soft text-sm">{{ cur.q.no }}.</p>
         <JpText :text="cur.q.q" as="p" class="text-[1.25rem] leading-[2.2]" />
         <div class="mt-3 grid gap-2" role="radiogroup" :aria-label="L.q(sitting.current + 1, sitting.ids.length)">

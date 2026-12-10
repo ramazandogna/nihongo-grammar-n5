@@ -289,7 +289,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="test-open flex flex-col gap-4" :class="{ 'quiz-running': !finished && question }">
     <!-- Resumed: a passing note, not a row of its own. -->
     <p
       v-if="toast"
@@ -370,6 +370,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
         </p>
       </div>
 
+      <div class="test-card">
       <div ref="shaker">
       <BaseCard
         :class="[heat >= 2 ? 'quiz-card-hot' : '', heat >= 3 ? 'quiz-card-blaze' : '']"
@@ -436,6 +437,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
           </button>
         </div>
       </BaseCard>
+      </div>
       </div>
 
       <!-- After answering: the verdict and two buttons right under the
