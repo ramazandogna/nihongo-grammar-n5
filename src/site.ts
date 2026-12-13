@@ -103,6 +103,20 @@ export const HOME: SitePage = {
 
 export const PAGES: readonly SitePage[] = [
   {
+    path: '/is-sinavi/',
+    icon: '話',
+    title: 'İş Japoncası · 3 Sınav',
+    description: 'Rol yapma (A·B·C), yazılı sınav ve keigo için ayrı ayrı çalışma ve testler; her cümlenin altında Türkçesi.',
+    palette: 'rei',
+    langs: ['tr'],
+    group: 'phrases',
+    hidden: true,
+    en: {
+      title: 'Business Japanese · 3 Exams',
+      description: 'Role-play, written test and keigo, each with its own study and tests.',
+    },
+  },
+  {
     path: '/chukyu1/',
     icon: '期',
     title: '中級I 期末試験',

@@ -172,6 +172,18 @@ const hello = (() => {
       </span>
     </RouterLink>
 
+    <RouterLink
+      to="/is-sinavi/"
+      class="surface rounded-card rise-in focus-ring press lift -mt-2 mb-4 flex items-center gap-3 px-4 py-3"
+    >
+      <span class="font-jp bg-primary/15 text-primary rounded-control grid size-10 shrink-0 place-items-center text-xl" aria-hidden="true">話</span>
+      <span class="min-w-0 flex-1">
+        <span class="block font-bold">İş Japoncası · 3 sınav</span>
+        <span class="text-ink-soft block text-sm">Rol yapma · Yazılı · Keigo</span>
+      </span>
+      <ChevronRight class="text-ink-soft size-5 shrink-0" aria-hidden="true" />
+    </RouterLink>
+
     <!-- One square tile per block, two per row; each opens its pages in the sheet. -->
     <nav aria-label="reinihongo" class="grid grid-cols-2 gap-3">
       <button
