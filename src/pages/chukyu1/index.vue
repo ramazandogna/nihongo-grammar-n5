@@ -609,6 +609,18 @@ const statusBadge = (s: string | undefined) =>
         <p class="text-ink-soft mt-1 text-sm"><JpText :text="`${DATA.meta.school} · ${DATA.meta.class} · ${DATA.meta.teacher}`" /></p>
       </section>
 
+      <RouterLink
+        to="/is-sinavi/"
+        class="bg-primary text-on-primary rounded-card focus-ring press lift mb-3 flex items-center gap-3 p-4"
+      >
+        <span class="font-jp rounded-control grid size-11 shrink-0 place-items-center bg-white/20 text-xl" aria-hidden="true">話</span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-bold">İş Japoncası · 3 sınav</span>
+          <span class="block text-sm opacity-90">Rol yapma · Yazılı · Keigo — ayrı ayrı çalış ve test</span>
+        </span>
+        <ChevronRight class="size-5 shrink-0 opacity-80" aria-hidden="true" />
+      </RouterLink>
+
       <!-- Countdown -->
       <BaseCard class="border-primary mb-3 border-s-4">
         <div class="flex items-start gap-3">
