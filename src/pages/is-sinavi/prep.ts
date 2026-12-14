@@ -503,3 +503,33 @@ export const CONVERT: Convert[] = [
 export const kanjiOf = (s: string) => s.replace(/\{([^|}]+)\|[^}]+\}/g, '$1').replace(/\[\[|\]\]/g, '')
 /** Kana reading of a notation string. */
 export const kanaOf = (s: string) => s.replace(/\{[^|}]+\|([^}]+)\}/g, '$1').replace(/\[\[|\]\]/g, '')
+
+/**
+ * The short version of each role-play: only the lines the pass criteria need,
+ * each as short as it can be. Enough to pass; the long one is for extra points.
+ */
+export const EASY: Record<'A' | 'B' | 'C', Step[]> = {
+  A: [
+    { say: '{先輩|せんぱい}、{歓迎会|かんげいかい}のお{知|し}らせ、[[ご{覧|らん}になりましたか]]。', tr: 'Karşılama partisi duyurusunu gördünüz mü?' },
+    { cue: 'いつ？', cueTr: 'Ne zaman?', say: '5{月|がつ}10{日|とおか}の18{時|じ}からです。', tr: '10 Mayıs saat 18’de.' },
+    { say: '[[よろしければご{一緒|いっしょ}にいかがですか]]。', tr: 'Uygunsanız birlikte gelmez misiniz?' },
+    { cue: 'どうしようかな。', cueTr: 'Bilemedim…', say: '{無料|むりょう}です。{福利厚生費|ふくりこうせいひ}って{何|なん}ですか。', tr: 'Ücretsiz. 福利厚生費 ne demek?', tip: 'Öğretmen açıklar, sen “そうなんですね” de' },
+    { say: '[[ぜひ{来|き}ていただきたいです]]。', tr: 'Mutlaka gelmenizi isterim.' },
+    { cue: '{参加|さんか}しようかな。', cueTr: 'Katılayım o zaman.', say: 'ありがとうございます。{申|もう}し{込|こ}んでおきます。', tr: 'Teşekkürler. Kaydınızı yaparım.' },
+  ],
+  B: [
+    { cue: 'いいレストランはないかな。', cueTr: 'İyi bir restoran var mı?', say: '{日|ひ}は[[お{決|き}まりでしょうか]]。', tr: 'Günü belli mi?' },
+    { say: '[[{何名|なんめい}ですか]]。', tr: 'Kaç kişi?' },
+    { say: '[[{召|め}し{上|あ}がれないもの]]はございますか。', tr: 'Yiyemedikleri bir şey var mı?' },
+    { say: '{宿泊先|しゅくはくさき}は[[どちら]]ですか。', tr: 'Nerede kalıyorlar?' },
+    { say: '{焼肉|やきにく}は[[いかがでしょうか]]。', tr: 'Yakiniku nasıl olur?' },
+    { cue: '{予約|よやく}して。', cueTr: 'Rezervasyon yap.', say: '[[{承知|しょうち}しました]]。{予約|よやく}いたします。', tr: 'Anlaşıldı, rezervasyon yapacağım.' },
+  ],
+  C: [
+    { say: '[[ご{相談|そうだん}したいことがあるんですが]]。', tr: 'Danışmak istediğim bir şey var.' },
+    { cue: '{何|なに}？', cueTr: 'Ne oldu?', say: '{部長|ぶちょう}に{資料|しりょう}を[[{送|おく}るように{言|い}われたんですが]]、どこにあるかわかりません。', tr: 'Müdür belge göndermemi söyledi ama nerede olduğunu bilmiyorum.' },
+    { cue: '3{階|がい}の{倉庫|そうこ}だよ。', cueTr: '3. kattaki depoda.', say: '[[{気|き}をつけることはありますか]]。', tr: 'Dikkat etmem gereken bir şey var mı?' },
+    { cue: '{送|おく}り{状|じょう}を{付|つ}けてね。', cueTr: 'Ön yazı ekle.', say: '{作|つく}ったら、[[チェックしていただけますか]]。', tr: 'Hazırlayınca kontrol edebilir misiniz?' },
+    { cue: 'いいよ。', cueTr: 'Olur.', say: '[[{承知|しょうち}いたしました]]。ありがとうございました。', tr: 'Anlaşıldı, teşekkürler.' },
+  ],
+}
