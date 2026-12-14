@@ -15,6 +15,7 @@ import { accuracy, loadHistory } from '@/lib/quiz-store'
 import { toTop } from '@/lib/scroll'
 import { logSession } from '@/lib/study-log'
 import { EASY, BLANKS, CONVERT, CRITERIA, CRITERIA_NOTE, DEFINITION, POLITE, RP, RULES, RULE_TRAP, SHEETS, VERBS } from './prep'
+import { ITEMS as BP, SECTIONS as BP_SECTIONS } from './bunpo'
 import { MODEL, OUTLINE, SECTION_TR, SPEECH, TEMPLATE, THEMES, TIPS } from './sakubun'
 import { POOLS, VOCAB, build, labelOf } from './quiz'
 
@@ -25,8 +26,9 @@ import { POOLS, VOCAB, build, labelOf } from './quiz'
  */
 usePage('/is-sinavi/')
 
-type App = 'rp' | 'yazili' | 'keigo' | 'sakubun' | 'speech'
+type App = 'bunpo' | 'rp' | 'yazili' | 'keigo' | 'sakubun' | 'speech'
 const APPS: { id: App; icon: string; title: string; sub: string; when: string }[] = [
+  { id: 'bunpo', icon: '文', title: 'Bunpō · Goi', sub: 'Öğretmenin verdiği liste: 8 bölüm, 73 madde', when: '15 Aralık Salı' },
   { id: 'rp', icon: '話', title: 'Rol Yapma', sub: 'A · B · C konuşmaları, sadece puan getiren cümleler', when: '14 Aralık' },
   { id: 'yazili', icon: '書', title: 'Yazılı Sınav', sub: 'Kâğıt A–D boşlukları, 40 kelime, okunuş', when: '14 Aralık' },
   { id: 'keigo', icon: '敬', title: 'Keigo', sub: '尊敬語・謙譲語, kibar kelimeler, cümle çevirme', when: '5 dk sınav' },
@@ -34,6 +36,7 @@ const APPS: { id: App; icon: string; title: string; sub: string; when: string }[
   { id: 'speech', icon: '声', title: 'Konuşma (スピーチ)', sub: 'Zamanımı nasıl kullanıyorum · cümle cümle', when: '16 Aralık' },
 ]
 const TESTS: Record<App, string[]> = {
+  bunpo: [...BP_SECTIONS.map((x) => `bp-${x.id}`), 'bp-mean', 'bp-all'],
   rp: ['rp-A-n', 'rp-A-h', 'rp-B-n', 'rp-B-h', 'rp-C-n', 'rp-C-h', 'rp-all'],
   yazili: ['ws-choice', 'ws-typed', 'vo-read', 'vo-mean'],
   keigo: ['kg-son', 'kg-ken', 'kg-pol', 'kg-cv', 'kg-type'],
@@ -105,6 +108,7 @@ const wsPart = ref<'sheets' | 'vocab'>('sheets')
 const kgPart = ref<'verbs' | 'words' | 'rules' | 'convert'>('verbs')
 const skPart = ref<'template' | 'model' | 'outline'>('template')
 const hideSpeech = ref(false)
+const bpSec = ref('1')
 const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`)
 </script>
 
@@ -272,6 +276,35 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             </ul>
             <LearnedStamp section-id="yazili-vocab" class="mt-4" />
           </template>
+        </div>
+
+        <!-- Bunpo: learn -->
+        <div v-else-if="app.id === 'bunpo'" class="learn-open">
+          <div class="mb-3 flex flex-wrap gap-1.5">
+            <button
+              v-for="sec in BP_SECTIONS"
+              :key="sec.id"
+              type="button"
+              class="rounded-control focus-ring px-3 py-1.5 text-sm font-semibold"
+              :class="bpSec === sec.id ? 'bg-primary text-on-primary' : 'bg-muted'"
+              @click="bpSec = sec.id"
+            >
+              {{ sec.id }}
+            </button>
+          </div>
+          <p class="mb-2 px-1 font-bold">{{ BP_SECTIONS.find((x) => x.id === bpSec)!.title }}</p>
+          <ul class="grid gap-2">
+            <li v-for="it in BP.filter((x) => x.sec === bpSec)" :key="it.id" class="surface rounded-card px-4 py-2">
+              <p class="flex flex-wrap items-baseline gap-x-2">
+                <JpText :text="it.w" as="b" class="jp text-primary text-lg leading-[2]" />
+                <span class="text-[15px]">{{ it.tr }}</span>
+              </p>
+              <JpText v-if="it.note" :text="`💡 ${it.note}`" as="p" class="text-sm leading-[2]" />
+              <JpText :text="it.ex" as="p" class="jp leading-[2.1]" />
+              <p class="text-ink-soft text-sm">{{ it.exTr }}</p>
+            </li>
+          </ul>
+          <LearnedStamp :section-id="`bunpo-${bpSec}`" class="mt-4" />
         </div>
 
         <!-- Essay: learn -->

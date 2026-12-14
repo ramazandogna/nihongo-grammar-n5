@@ -2,6 +2,7 @@ import type { Question } from '@/engine/mastery'
 import { boxSource, toNotation } from '@/pages/chukyu1/lib'
 import type { TypedItem } from '@/pages/chukyu1/lib'
 import { vocab as RAW_VOCAB } from '@/pages/chukyu1/data.json'
+import { ITEMS as BP, SECTIONS as BP_SECTIONS } from './bunpo'
 import { MODEL, SECTION_TR, SPEECH, TEMPLATE } from './sakubun'
 import { BLANKS, CONVERT, DEFINITION, POLITE, RP, VERBS, kanaOf, kanjiOf } from './prep'
 
@@ -96,6 +97,18 @@ export const POOLS: Record<string, { title: string; sub: string; keys: () => str
   },
   'sp-next': { title: 'Sıradaki cümle?', sub: 'Konuşmanın akışı', keys: () => SPEECH.slice(0, -1).map((l) => `spn:${l.n}`) },
   'sp-how': { title: 'Bu nasıl denir?', sub: 'Türkçe → konuşmadaki cümle', keys: () => SPEECH.map((l) => `sph:${l.n}`) },
+  ...Object.fromEntries(
+    BP_SECTIONS.map((sec) => [
+      `bp-${sec.id}`,
+      {
+        title: sec.title,
+        sub: sec.sub,
+        keys: () => BP.filter((x) => x.sec === sec.id).flatMap((x) => (sec.id === '1' && /[一-鿿]/.test(x.w) ? [`bpr:${x.id}`, `bpc:${x.id}`] : [`bpc:${x.id}`])),
+      },
+    ]),
+  ),
+  'bp-mean': { title: 'Anlam (hepsi)', sub: 'Japonca → Türkçe, 73 madde', keys: () => BP.map((x) => `bpm:${x.id}`) },
+  'bp-all': { title: 'Genel deneme', sub: 'Tüm bölümler, cümle içinde', keys: () => BP.map((x) => `bpc:${x.id}`) },
   'kg-son': { title: '尊敬語 · karşının eylemi', sub: 'Fiil → saygı biçimi', keys: () => VERBS.map((v, i) => (v.sonkei.length ? `son:${i}` : '')).filter(Boolean) },
   'kg-ken': { title: '謙譲語 · kendi eylemin', sub: 'Fiil → alçakgönüllü biçim', keys: () => VERBS.map((v, i) => (v.kenjo.length ? `ken:${i}` : '')).filter(Boolean) },
   'kg-pol': { title: 'Kibar kelimeler', sub: 'ある→ございます, どこ→どちら…', keys: () => POLITE.map((_, i) => `pol:${i}`) },
@@ -283,6 +296,30 @@ export function build(key: string): Question {
     if (kind === 'spn')
       return { kind: `Konuşma · ${n}. cümleden sonra`, prompt: `${cur.jp}<br><span class="text-ink-soft text-base">${cur.tr}</span><br><span class="text-sm">→ Sonra ne diyorsun?</span>`, size: 'text', options: opts.map((x) => x.jp), glosses: opts.map((x) => x.tr), answer: opts.indexOf(target), explain, stat }
     return { kind: `Konuşma · ${SECTION_TR[cur.section] ?? ''}`, prompt: cur.tr, size: 'text', options: opts.map((x) => x.jp), glosses: opts.map((x) => x.tr), answer: opts.indexOf(cur), explain, stat }
+  }
+
+  if (kind === 'bpr' || kind === 'bpc' || kind === 'bpm') {
+    const it = BP.find((x) => x.id === a)!
+    const mark = (x: typeof it) => /\[\[(.+?)\]\]/.exec(x.ex)?.[1] ?? x.w
+    const same = BP.filter((x) => x.sec === it.sec)
+    const pool = same.length >= 4 ? same : BP
+    const opts = shuffle([it, ...pickOthers(pool, (x) => x === it || mark(x) === mark(it))])
+    const explain = `<span class="jp">${it.w}</span>（${it.r}）= ${it.tr}<br><span class="jp">${it.ex}</span><br>${it.exTr}${it.note ? `<br>💡 <span class="jp">${it.note}</span>` : ''}`
+    const stat = { label: `${it.w} ${it.tr}`, path: [`Bölüm ${it.sec}`] }
+    if (kind === 'bpr')
+      return { kind: 'Okunuşu?', prompt: kanjiOf(it.w), size: 'big', options: opts.map((x) => x.r), glosses: opts.map((x) => x.tr), answer: opts.indexOf(it), explain, stat }
+    if (kind === 'bpm')
+      return { kind: 'Anlamı?', prompt: it.w, size: 'jp', options: opts.map((x) => x.tr), glosses: opts.map((x) => x.w), answer: opts.indexOf(it), explain, stat }
+    return {
+      kind: `Bölüm ${it.sec} · （　）`,
+      prompt: `${it.ex.replace(/\[\[.+?\]\]/, '（　）')}<br><span class="text-ink-soft text-base">${it.exTr}</span>`,
+      size: 'text',
+      options: opts.map(mark),
+      glosses: opts.map((x) => x.tr),
+      answer: opts.indexOf(it),
+      explain,
+      stat,
+    }
   }
 
   // cv
