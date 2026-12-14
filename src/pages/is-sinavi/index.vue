@@ -14,7 +14,7 @@ import { usePage } from '@/lib/page'
 import { accuracy, loadHistory } from '@/lib/quiz-store'
 import { toTop } from '@/lib/scroll'
 import { logSession } from '@/lib/study-log'
-import { BLANKS, CONVERT, CRITERIA, CRITERIA_NOTE, DEFINITION, POLITE, RP, RULES, RULE_TRAP, SHEETS, VERBS } from './prep'
+import { EASY, BLANKS, CONVERT, CRITERIA, CRITERIA_NOTE, DEFINITION, POLITE, RP, RULES, RULE_TRAP, SHEETS, VERBS } from './prep'
 import { POOLS, VOCAB, build, labelOf } from './quiz'
 
 /**
@@ -90,9 +90,11 @@ const typed = computed(() => running.value?.typed?.() ?? [])
 const rpSet = ref<'A' | 'B' | 'C'>('A')
 const rp = computed(() => RP.find((s) => s.id === rpSet.value)!)
 const hideMine = ref(false)
+const easy = ref<'easy' | 'full'>('easy')
+const steps = computed(() => (easy.value === 'easy' ? EASY[rpSet.value] : rp.value.steps))
 const shown = ref(new Set<string>())
 const reveal = (k: string) => (shown.value = new Set(shown.value).add(k))
-watch([rpSet, hideMine], () => (shown.value = new Set()))
+watch([rpSet, hideMine, easy], () => (shown.value = new Set()))
 
 const wsPart = ref<'sheets' | 'vocab'>('sheets')
 const kgPart = ref<'verbs' | 'words' | 'rules' | 'convert'>('verbs')
@@ -176,6 +178,15 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             <p class="mt-2 text-sm">{{ CRITERIA_NOTE }}</p>
           </details>
 
+          <SegmentedControl
+            v-model="easy"
+            :options="[
+              { value: 'easy', label: 'Kolay versiyon' },
+              { value: 'full', label: 'Tam metin' },
+            ]"
+            class="mb-2"
+          />
+          <p v-if="easy === 'easy'" class="text-ink-soft mb-2 px-1 text-sm">Geçmek için yeterli kısa cümleler. Öğretmen uzun konuşsa da sen bunları söyle.</p>
           <button
             type="button"
             class="text-primary focus-ring rounded-control mb-2 flex items-center gap-2 px-1 text-sm font-semibold"
@@ -186,7 +197,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
           </button>
 
           <ol class="grid gap-2">
-            <li v-for="(st, i) in rp.steps" :key="i" :style="{ '--stagger': i }" class="learn-card grid gap-1.5">
+            <li v-for="(st, i) in steps" :key="i" :style="{ '--stagger': i }" class="learn-card grid gap-1.5">
               <div v-if="st.cue" class="bg-muted rounded-card me-8 px-3 py-2">
                 <p class="text-ink-soft text-xs font-bold">Öğretmen</p>
                 <JpText :text="st.cue" as="p" class="leading-[2]" />
