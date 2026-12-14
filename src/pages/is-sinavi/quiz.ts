@@ -2,6 +2,7 @@ import type { Question } from '@/engine/mastery'
 import { boxSource, toNotation } from '@/pages/chukyu1/lib'
 import type { TypedItem } from '@/pages/chukyu1/lib'
 import { vocab as RAW_VOCAB } from '@/pages/chukyu1/data.json'
+import { MODEL, SECTION_TR, SPEECH, TEMPLATE } from './sakubun'
 import { BLANKS, CONVERT, DEFINITION, POLITE, RP, VERBS, kanaOf, kanjiOf } from './prep'
 
 /**
@@ -74,6 +75,27 @@ export const POOLS: Record<string, { title: string; sub: string; keys: () => str
   'vo-read': { title: 'Okunuş', sub: '40 kelime · kanji → okunuşu', keys: () => VOCAB.filter((v) => /[一-鿿]/.test(v.word)).map((v) => `rd:${v.id}`) },
   'vo-mean': { title: 'Anlam', sub: '40 kelime · Japonca → Türkçe', keys: () => VOCAB.map((v) => `mn:${v.id}`) },
 
+  'sk-step': { title: 'Hangi adım?', sub: 'Kalıp → 6 adımdan hangisi', keys: () => TEMPLATE.map((t) => `sks:${t.step}`) },
+  'sk-pat': { title: 'Kalıbı bul', sub: 'Adım → doğru kalıp', keys: () => TEMPLATE.map((t) => `skp:${t.step}`) },
+  'sk-model': { title: 'Örnek yazı · bu nasıl denir?', sub: 'Türkçe → Japonca cümle (14 cümle)', keys: () => MODEL.map((_, i) => `skm:${i}`) },
+  'sk-type': {
+    title: 'Kalıbı yaz',
+    sub: 'Bağlaçları ezbere yaz',
+    keys: () => [],
+    typed: () =>
+      [
+        ['Görüşünü söylerken: Bence … daha iyi (〜と＿＿＿)', 'と思います', ['思います', 'とおもいます']],
+        ['Sebebe başlarken (çünkü)', 'なぜならば', ['なぜなら']],
+        ['Sebebin sonu (…dığı için)', 'からです', []],
+        ['Örneğe başlarken', 'たとえば', ['例えば']],
+        ['Gerçekten de (örnekte)', '実際に', ['じっさいに']],
+        ['Karşı görüşü kabul ederken (elbette)', '確かに', ['たしかに']],
+        ['Ama (kendi görüşüne dönüş)', 'しかし', []],
+        ['Sonuç (bu yüzden)', 'ですから', ['だから']],
+      ].map(([q, a, acc], i) => ({ id: `skt:${i}`, mode: 'type' as const, kind: 'Kalıp', prompt: q as string, answer: a as string, accepted: acc as string[] })),
+  },
+  'sp-next': { title: 'Sıradaki cümle?', sub: 'Konuşmanın akışı', keys: () => SPEECH.slice(0, -1).map((l) => `spn:${l.n}`) },
+  'sp-how': { title: 'Bu nasıl denir?', sub: 'Türkçe → konuşmadaki cümle', keys: () => SPEECH.map((l) => `sph:${l.n}`) },
   'kg-son': { title: '尊敬語 · karşının eylemi', sub: 'Fiil → saygı biçimi', keys: () => VERBS.map((v, i) => (v.sonkei.length ? `son:${i}` : '')).filter(Boolean) },
   'kg-ken': { title: '謙譲語 · kendi eylemin', sub: 'Fiil → alçakgönüllü biçim', keys: () => VERBS.map((v, i) => (v.kenjo.length ? `ken:${i}` : '')).filter(Boolean) },
   'kg-pol': { title: 'Kibar kelimeler', sub: 'ある→ございます, どこ→どちら…', keys: () => POLITE.map((_, i) => `pol:${i}`) },
@@ -234,6 +256,33 @@ export function build(key: string): Question {
       explain: `${p.plain} → <b class="jp">${p.polite}</b>${p.ex ? `<br><span class="jp">${p.ex}</span><br>${p.exTr}` : ''}`,
       stat: { label: `${p.plain} → ${p.polite}`, path: ['Kibar kelimeler'] },
     }
+  }
+
+  if (kind === 'sks' || kind === 'skp') {
+    const t = TEMPLATE.find((x) => x.step === Number(a))!
+    const others = pickOthers(TEMPLATE, (x) => x === t)
+    const opts = shuffle([t, ...others])
+    const explain = `${t.step}. <span class="jp">${t.name}</span> (${t.nameTr})<br><span class="jp">${t.jp}</span><br>${t.tr}`
+    const stat = { label: `${t.step}. ${t.nameTr}`, path: ['Şablon'] }
+    if (kind === 'sks')
+      return { kind: 'Bu kalıp hangi adımda?', prompt: `${t.jp}<br><span class="text-ink-soft text-base">${t.tr}</span>`, size: 'text', options: opts.map((x) => `${x.step}. ${x.nameTr}`), glosses: opts.map((x) => x.name), answer: opts.indexOf(t), explain, stat }
+    return { kind: `${t.step}. adım: ${t.nameTr}`, prompt: t.name, size: 'jp', options: opts.map((x) => x.jp), glosses: opts.map((x) => x.tr), answer: opts.indexOf(t), explain, stat }
+  }
+  if (kind === 'skm') {
+    const m = MODEL[Number(a)]!
+    const opts = shuffle([m, ...pickOthers(MODEL, (x) => x === m)])
+    return { kind: `Örnek yazı · ${m.step}. adım`, prompt: m.tr, size: 'text', options: opts.map((x) => x.jp), glosses: opts.map((x) => x.tr), answer: opts.indexOf(m), explain: `<span class="jp">${m.jp}</span><br>${m.tr}`, stat: { label: m.jp, path: ['Örnek yazı'] } }
+  }
+  if (kind === 'spn' || kind === 'sph') {
+    const n = Number(a)
+    const cur = SPEECH.find((l) => l.n === n)!
+    const target = kind === 'spn' ? SPEECH.find((l) => l.n === n + 1)! : cur
+    const opts = shuffle([target, ...pickOthers(SPEECH, (x) => x === target || x === cur)])
+    const explain = `<span class="jp">${target.jp}</span><br>${target.tr}`
+    const stat = { label: `${target.n}. ${target.tr}`, path: [SECTION_TR[target.section] ?? target.section] }
+    if (kind === 'spn')
+      return { kind: `Konuşma · ${n}. cümleden sonra`, prompt: `${cur.jp}<br><span class="text-ink-soft text-base">${cur.tr}</span><br><span class="text-sm">→ Sonra ne diyorsun?</span>`, size: 'text', options: opts.map((x) => x.jp), glosses: opts.map((x) => x.tr), answer: opts.indexOf(target), explain, stat }
+    return { kind: `Konuşma · ${SECTION_TR[cur.section] ?? ''}`, prompt: cur.tr, size: 'text', options: opts.map((x) => x.jp), glosses: opts.map((x) => x.tr), answer: opts.indexOf(cur), explain, stat }
   }
 
   // cv

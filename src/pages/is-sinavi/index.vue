@@ -15,6 +15,7 @@ import { accuracy, loadHistory } from '@/lib/quiz-store'
 import { toTop } from '@/lib/scroll'
 import { logSession } from '@/lib/study-log'
 import { EASY, BLANKS, CONVERT, CRITERIA, CRITERIA_NOTE, DEFINITION, POLITE, RP, RULES, RULE_TRAP, SHEETS, VERBS } from './prep'
+import { MODEL, OUTLINE, SECTION_TR, SPEECH, TEMPLATE, THEMES, TIPS } from './sakubun'
 import { POOLS, VOCAB, build, labelOf } from './quiz'
 
 /**
@@ -24,16 +25,20 @@ import { POOLS, VOCAB, build, labelOf } from './quiz'
  */
 usePage('/is-sinavi/')
 
-type App = 'rp' | 'yazili' | 'keigo'
+type App = 'rp' | 'yazili' | 'keigo' | 'sakubun' | 'speech'
 const APPS: { id: App; icon: string; title: string; sub: string; when: string }[] = [
   { id: 'rp', icon: '話', title: 'Rol Yapma', sub: 'A · B · C konuşmaları, sadece puan getiren cümleler', when: '14 Aralık' },
   { id: 'yazili', icon: '書', title: 'Yazılı Sınav', sub: 'Kâğıt A–D boşlukları, 40 kelime, okunuş', when: '14 Aralık' },
   { id: 'keigo', icon: '敬', title: 'Keigo', sub: '尊敬語・謙譲語, kibar kelimeler, cümle çevirme', when: '5 dk sınav' },
+  { id: 'sakubun', icon: '作', title: 'Kompozisyon (意見文)', sub: 'Her konuya uyan 6 adımlık şablon, örnek yazı', when: '15 Aralık' },
+  { id: 'speech', icon: '声', title: 'Konuşma (スピーチ)', sub: 'Zamanımı nasıl kullanıyorum · cümle cümle', when: '16 Aralık' },
 ]
 const TESTS: Record<App, string[]> = {
   rp: ['rp-A-n', 'rp-A-h', 'rp-B-n', 'rp-B-h', 'rp-C-n', 'rp-C-h', 'rp-all'],
   yazili: ['ws-choice', 'ws-typed', 'vo-read', 'vo-mean'],
   keigo: ['kg-son', 'kg-ken', 'kg-pol', 'kg-cv', 'kg-type'],
+  sakubun: ['sk-step', 'sk-pat', 'sk-type', 'sk-model'],
+  speech: ['sp-next', 'sp-how'],
 }
 
 const route = useRoute()
@@ -98,6 +103,8 @@ watch([rpSet, hideMine, easy], () => (shown.value = new Set()))
 
 const wsPart = ref<'sheets' | 'vocab'>('sheets')
 const kgPart = ref<'verbs' | 'words' | 'rules' | 'convert'>('verbs')
+const skPart = ref<'template' | 'model' | 'outline'>('template')
+const hideSpeech = ref(false)
 const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`)
 </script>
 
@@ -267,6 +274,91 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
           </template>
         </div>
 
+        <!-- Essay: learn -->
+        <div v-else-if="app.id === 'sakubun'" class="learn-open">
+          <SegmentedControl
+            v-model="skPart"
+            :options="[
+              { value: 'template', label: 'Şablon' },
+              { value: 'model', label: 'Örnek yazı' },
+              { value: 'outline', label: 'Yeni konu' },
+            ]"
+            class="mb-3"
+          />
+          <template v-if="skPart === 'template'">
+            <p class="text-ink-soft mb-2 px-1 text-sm">45 dk · en az 400 karakter · 3 konudan biri. Bu 6 adım her konuya uyar.</p>
+            <ol class="grid gap-2">
+              <li v-for="t in TEMPLATE" :key="t.step" class="surface border-primary rounded-card border-s-4 px-4 py-3">
+                <p class="text-xs font-bold"><span class="text-primary">{{ t.step }}.</span> <JpText :text="t.name" as="span" /> · {{ t.nameTr }} · ~{{ t.chars }} karakter</p>
+                <JpText :text="t.jp" as="p" class="jp text-lg leading-[2.1]" />
+                <p class="text-ink-soft text-sm">{{ t.tr }}</p>
+              </li>
+            </ol>
+            <ul class="surface rounded-card mt-3 grid gap-1 px-4 py-3 text-[15px]">
+              <li v-for="x in TIPS" :key="x">💡 {{ x }}</li>
+            </ul>
+            <LearnedStamp section-id="sakubun-template" class="mt-4" />
+          </template>
+          <template v-else-if="skPart === 'model'">
+            <ol class="grid gap-2">
+              <li v-for="(m, i) in MODEL" :key="i" class="surface rounded-card px-4 py-2">
+                <p class="text-primary text-xs font-bold">{{ m.step }}. {{ TEMPLATE[m.step - 1]!.nameTr }}</p>
+                <JpText :text="m.jp" as="p" class="jp leading-[2.1]" />
+                <p class="text-ink-soft text-sm">{{ m.tr }}</p>
+              </li>
+            </ol>
+            <LearnedStamp section-id="sakubun-model" class="mt-4" />
+          </template>
+          <template v-else>
+            <div class="surface rounded-card mb-3 px-4 py-3">
+              <JpText :text="OUTLINE.theme" as="p" class="font-bold leading-[2]" />
+              <p class="text-ink-soft text-sm">{{ OUTLINE.themeTr }} — şablonla kısa bir iskelet:</p>
+            </div>
+            <ol class="grid gap-2">
+              <li v-for="(l, i) in OUTLINE.lines" :key="i" class="surface rounded-card px-4 py-2">
+                <p class="text-primary text-xs font-bold">{{ i + 1 }}. {{ TEMPLATE[i]!.nameTr }}</p>
+                <JpText :text="l.jp" as="p" class="jp leading-[2.1]" />
+                <p class="text-ink-soft text-sm">{{ l.tr }}</p>
+              </li>
+            </ol>
+            <p class="mt-3 px-1 text-sm font-semibold">Alıştırma konuları (aynı şablonla dene):</p>
+            <ul class="mt-1 grid gap-1">
+              <li v-for="t in THEMES" :key="t.jp" class="bg-muted rounded-control px-3 py-1.5">
+                <JpText :text="t.jp" as="span" class="jp leading-[2]" /> <span class="text-ink-soft text-sm">· {{ t.tr }}</span>
+              </li>
+            </ul>
+          </template>
+        </div>
+
+        <!-- Speech: learn -->
+        <div v-else-if="app.id === 'speech'" class="learn-open">
+          <p class="text-ink-soft mb-2 px-1 text-sm">En fazla 3 dakika. Önce Türkçesine bakıp Japoncasını sesli söyle, sonra kontrol et.</p>
+          <button
+            type="button"
+            class="text-primary focus-ring rounded-control mb-2 flex items-center gap-2 px-1 text-sm font-semibold"
+            @click="hideSpeech = !hideSpeech"
+          >
+            <component :is="hideSpeech ? Eye : EyeOff" class="size-4" aria-hidden="true" />
+            {{ hideSpeech ? 'Japoncayı göster' : 'Japoncayı gizle (ezber kontrolü)' }}
+          </button>
+          <ol class="grid gap-2">
+            <li v-for="l in SPEECH" :key="l.n" class="surface rounded-card px-4 py-2">
+              <p class="text-primary text-xs font-bold">{{ l.n }} · {{ SECTION_TR[l.section] ?? l.section }}</p>
+              <p class="text-[15px] font-semibold">{{ l.tr }}</p>
+              <button
+                v-if="hideSpeech && !shown.has(`sp${l.n}`)"
+                type="button"
+                class="bg-muted rounded-control text-ink-soft focus-ring mt-1 w-full px-3 py-2 text-sm"
+                @click="reveal(`sp${l.n}`)"
+              >
+                Önce kendin söyle, sonra dokun
+              </button>
+              <JpText v-else :text="l.jp" as="p" class="jp leading-[2.1]" />
+            </li>
+          </ol>
+          <LearnedStamp section-id="speech" class="mt-4" />
+        </div>
+
         <!-- Keigo: learn -->
         <div v-else class="learn-open">
           <SegmentedControl
@@ -332,7 +424,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
     <template v-else>
       <section class="py-5">
         <p class="font-jp text-primary text-4xl leading-none" aria-hidden="true">ビジネス日本語</p>
-        <h1 class="mt-2 text-xl font-bold">İş Japoncası · 3 sınav</h1>
+        <h1 class="mt-2 text-xl font-bold">Sınav uygulamaları</h1>
         <p class="text-ink-soft text-sm">Her sınav ayrı: önce Çalış, sonra kısa testler. Her Japonca satırın altında Türkçesi var.</p>
       </section>
       <div class="grid gap-3">

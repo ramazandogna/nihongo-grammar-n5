@@ -105,8 +105,8 @@ export const PAGES: readonly SitePage[] = [
   {
     path: '/is-sinavi/',
     icon: '話',
-    title: 'İş Japoncası · 3 Sınav',
-    description: 'Rol yapma (A·B·C), yazılı sınav ve keigo için ayrı ayrı çalışma ve testler; her cümlenin altında Türkçesi.',
+    title: 'Sınav Uygulamaları',
+    description: 'Rol yapma (A·B·C), yazılı sınav, keigo, kompozisyon ve konuşma için ayrı ayrı çalışma ve testler; her cümlenin altında Türkçesi.',
     palette: 'rei',
     langs: ['tr'],
     group: 'phrases',

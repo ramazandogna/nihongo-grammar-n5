@@ -616,7 +616,7 @@ const statusBadge = (s: string | undefined) =>
         <span class="font-jp rounded-control grid size-11 shrink-0 place-items-center bg-white/20 text-xl" aria-hidden="true">話</span>
         <span class="min-w-0 flex-1">
           <span class="block font-bold">İş Japoncası · 3 sınav</span>
-          <span class="block text-sm opacity-90">Rol yapma · Yazılı · Keigo — ayrı ayrı çalış ve test</span>
+          <span class="block text-sm opacity-90">Rol yapma · Yazılı · Keigo · Kompozisyon · Konuşma</span>
         </span>
         <ChevronRight class="size-5 shrink-0 opacity-80" aria-hidden="true" />
       </RouterLink>
