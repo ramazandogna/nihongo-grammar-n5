@@ -91,9 +91,18 @@ function go(q: Q, replace = false) {
   else void router.push({ query })
 }
 const exam = computed(() => examById(qs('exam')))
+/** The grammar exam's prep (the teacher's list) lives in the exam-apps page: opening it goes there. */
 function openExam(id: string | null) {
+  if (id === 'bunpo_goi_oct') return void router.push({ path: '/is-sinavi/', query: { app: 'bunpo' } })
   go({ exam: id ?? undefined })
 }
+watch(
+  () => qs('exam'),
+  (id) => {
+    if (id === 'bunpo_goi_oct') void router.replace({ path: '/is-sinavi/', query: { app: 'bunpo' } })
+  },
+  { immediate: true },
+)
 
 type Tab = 'learn' | 'practice' | 'exam' | 'test'
 const SPECIAL: Record<string, string> = {
