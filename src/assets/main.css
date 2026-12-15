@@ -1383,3 +1383,11 @@ tr:has(> .rk-activity-corner) th {
 /* Solved worksheet: the answer stands out. */
 .key-ans{color:var(--color-negative,#c2410c);font-size:1.25em;font-weight:800}
 .key-ans rt{font-size:.5em}
+
+/* Grammar app: everything a few px larger, for reading on a phone. */
+.bunpo-big .text-sm{font-size:16px;line-height:1.5}
+.bunpo-big .text-\[15px\]{font-size:18px}
+.bunpo-big .text-\[16px\]{font-size:19px}
+.bunpo-big .text-lg{font-size:21px}
+.bunpo-big .jp{font-size:max(1em,18px)}
+.bunpo-big rt{font-size:11px}

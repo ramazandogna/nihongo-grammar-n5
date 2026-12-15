@@ -282,7 +282,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
         </div>
 
         <!-- Bunpo: learn -->
-        <div v-else-if="app.id === 'bunpo'" class="learn-open">
+        <div v-else-if="app.id === 'bunpo'" class="learn-open bunpo-big">
           <div class="mb-3 flex flex-wrap gap-1.5">
             <button
               type="button"
