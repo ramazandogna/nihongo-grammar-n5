@@ -1391,16 +1391,3 @@ tr:has(> .rk-activity-corner) th {
 .bunpo-big .text-lg{font-size:23px}
 .bunpo-big .jp{font-size:max(1em,21px)}
 .bunpo-big rt{font-size:12px}
-
-/* Desktop (≥1200px): a wider 1200px frame and larger text; below it stays the phone layout. */
-@media (min-width: 1200px) {
-  html {
-    font-size: 22px;
-  }
-  body {
-    font-size: 24px;
-  }
-  .app-frame {
-    max-width: 1200px;
-  }
-}
