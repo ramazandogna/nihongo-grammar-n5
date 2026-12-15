@@ -107,7 +107,7 @@ export const POOLS: Record<string, { title: string; sub: string; keys: () => str
       },
     ]),
   ),
-  'bp-mean': { title: 'Anlam (hepsi)', sub: 'Japonca → Türkçe, 73 madde', keys: () => BP.map((x) => `bpm:${x.id}`) },
+  'bp-mean': { title: 'Anlam (hepsi)', sub: 'Japonca → Türkçe, 74 madde', keys: () => BP.map((x) => `bpm:${x.id}`) },
   'bp-all': { title: 'Genel deneme', sub: 'Tüm bölümler, cümle içinde', keys: () => BP.map((x) => `bpc:${x.id}`) },
   'kg-son': { title: '尊敬語 · karşının eylemi', sub: 'Fiil → saygı biçimi', keys: () => VERBS.map((v, i) => (v.sonkei.length ? `son:${i}` : '')).filter(Boolean) },
   'kg-ken': { title: '謙譲語 · kendi eylemin', sub: 'Fiil → alçakgönüllü biçim', keys: () => VERBS.map((v, i) => (v.kenjo.length ? `ken:${i}` : '')).filter(Boolean) },

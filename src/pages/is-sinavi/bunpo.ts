@@ -56,7 +56,7 @@ export const ITEMS: BItem[] = [
   { id: '2b1', sec: '2', w: '{持参|じさん}する', r: 'じさんする', tr: 'yanında getirmek/götürmek', note: '＝もっていく', ex: 'お{弁当|べんとう}を[[{持参|じさん}して]]ください。', exTr: 'Öğle yemeğinizi yanınızda getirin.' },
   { id: '2b2', sec: '2', w: '{指導|しどう}する', r: 'しどうする', tr: 'eğitmek, yol göstermek', note: '＝おしえる', ex: 'コーチが{選手|せんしゅ}を[[{指導|しどう}する]]。', exTr: 'Koç oyunculara eğitim veriyor.' },
   { id: '2b3', sec: '2', w: '{解説|かいせつ}する', r: 'かいせつする', tr: 'açıklamak, yorumlamak', note: '＝せつめいする', ex: '{先生|せんせい}がニュースを[[{解説|かいせつ}した]]。', exTr: 'Öğretmen haberi açıkladı.' },
-  { id: '2b4', sec: '2', w: '{利用|りよう}する', r: 'りようする', tr: 'kullanmak, yararlanmak', note: '＝つかう', ex: '{図書館|としょかん}を[[{利用|りよう}する]]。', exTr: 'Kütüphaneden yararlanmak.' },
+  { id: '2b4', sec: '2', w: '{使用|しよう}する', r: 'しようする', tr: 'kullanmak', note: '＝つかう', ex: 'この{部屋|へや}は{会議|かいぎ}に[[{使用|しよう}する]]。', exTr: 'Bu oda toplantı için kullanılır.' },
   { id: '2b5', sec: '2', w: '{有無|うむ}', r: 'うむ', tr: 'olup olmadığı, var/yok', note: '＝あることとないこと', ex: 'アレルギーの[[{有無|うむ}]]を{教|おし}えてください。', exTr: 'Alerjiniz olup olmadığını söyleyin.' },
   { id: '2b6', sec: '2', w: '{絵画|かいが}', r: 'かいが', tr: 'resim, tablo', note: '＝え', ex: '{美術館|びじゅつかん}で[[{絵画|かいが}]]を{見|み}た。', exTr: 'Müzede tabloları gördüm.' },
   // 3A
@@ -73,6 +73,7 @@ export const ITEMS: BItem[] = [
   { id: '3b6', sec: '3', w: '{返事|へんじ}', r: 'へんじ', tr: 'cevap', ex: 'メールの[[{返事|へんじ}]]がまだ{来|こ}ない。', exTr: 'E-postanın cevabı hâlâ gelmedi.' },
   // 4
   { id: '4-1', sec: '4', w: '{増|ふ}やす', r: 'ふやす', tr: 'artırmak', ex: '{運動|うんどう}する{時間|じかん}を[[{増|ふ}やす]]。', exTr: 'Spor saatini artırmak.' },
+  { id: '4-2b', sec: '4', w: '{損|そん}', r: 'そん', tr: 'zarar (↔ 得 kâr)', ex: '{今|いま}{買|か}うのは[[{損|そん}]]です。', exTr: 'Şimdi almak zarar.' },
   { id: '4-2', sec: '4', w: '{勧|すす}める・{進|すす}める', r: 'すすめる', tr: 'tavsiye etmek / ilerletmek', ex: '{友達|ともだち}に[[{勧|すす}めて]]もらった{本|ほん}を{読|よ}んだ。', exTr: 'Arkadaşımın tavsiye ettiği kitabı okudum.' },
   { id: '4-3', sec: '4', w: '{先|さき}', r: 'さき', tr: 'ilerisi, önce, uç', ex: 'お[[{先|さき}]]に{失礼|しつれい}します。', exTr: 'İzninizle önden çıkıyorum.' },
   { id: '4-4', sec: '4', w: '{身近|みぢか}', r: 'みぢか', tr: 'yakın, gündelik', ex: '[[{身近|みぢか}]]なところから{始|はじ}めよう。', exTr: 'Yakınımızdaki şeylerden başlayalım.' },
@@ -95,7 +96,7 @@ export const ITEMS: BItem[] = [
   { id: '7-2', sec: '7', w: '{集|あつ}まり', r: 'あつまり', tr: 'toplantı, buluşma (集まる → isim)', ex: '{今夜|こんや}、{友達|ともだち}の[[{集|あつ}まり]]がある。', exTr: 'Bu akşam arkadaş buluşması var.' },
   { id: '7-3', sec: '7', w: '{借|か}りる', r: 'かりる', tr: 'ödünç almak', ex: '{図書館|としょかん}で{本|ほん}を[[{借|か}りる]]。', exTr: 'Kütüphaneden kitap almak.' },
   { id: '7-4', sec: '7', w: '{見|み}ない', r: 'みない', tr: 'bakmamak (ない biçimi)', ex: 'テストの{時|とき}は{教科書|きょうかしょ}を[[{見|み}ない]]でください。', exTr: 'Sınavda kitaba bakmayın.' },
-  { id: '7-5', sec: '7', w: '{入|はい}った', r: 'はいった', tr: 'girdi (た biçimi)', ex: '{部屋|へや}に[[{入|はい}った]]ら、{電気|でんき}をつけてください。', exTr: 'Odaya girince ışığı yakın.' },
+  { id: '7-5', sec: '7', w: '{入|はい}ろうとする', r: 'はいろう', tr: 'girmek üzere olmak (Vよう＋とする)', ex: '{部屋|へや}に[[{入|はい}ろう]]としたとき、チャイムが{鳴|な}った。', exTr: 'Odaya girmek üzereyken zil çaldı.' },
   { id: '7-6', sec: '7', w: '{飲|の}むの{飲|の}まないの', r: 'のむのまない', tr: 'içecek mi içmeyecek mi (diye uzun uzun)', ex: '{薬|くすり}を[[{飲|の}むの{飲|の}まない]]のと、{子|こ}どもが{騒|さわ}いでいる。', exTr: 'Çocuk ilacı içerim içmem diye yaygara koparıyor.', note: 'Vるの Vないの = yapacak mı yapmayacak mı diye (tartışma)' },
   // 8
   { id: '8-1', sec: '8', w: '〜{途中|とちゅう}で', r: 'とちゅう', tr: '…yolda, …in ortasında', ex: '{学校|がっこう}へ{行|い}く[[{途中|とちゅう}]]で{雨|あめ}が{降|ふ}ってきた。', exTr: 'Okula giderken yolda yağmur başladı.', note: 'Vる／Nの＋途中で' },
