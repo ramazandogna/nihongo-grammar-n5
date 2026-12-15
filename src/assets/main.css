@@ -1379,3 +1379,7 @@ tr:has(> .rk-activity-corner) th {
 .tile-float:active {
   animation-play-state: paused;
 }
+
+/* Solved worksheet: the answer stands out. */
+.key-ans{color:var(--color-negative,#c2410c);font-size:1.25em;font-weight:800}
+.key-ans rt{font-size:.5em}

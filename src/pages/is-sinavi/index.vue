@@ -15,6 +15,8 @@ import { accuracy, loadHistory } from '@/lib/quiz-store'
 import { toTop } from '@/lib/scroll'
 import { logSession } from '@/lib/study-log'
 import { EASY, BLANKS, CONVERT, CRITERIA, CRITERIA_NOTE, DEFINITION, POLITE, RP, RULES, RULE_TRAP, SHEETS, VERBS } from './prep'
+import { KEY } from './bunpo-key'
+import { notation } from '@/lib/ruby'
 import { ITEMS as BP, SECTIONS as BP_SECTIONS } from './bunpo'
 import { MODEL, OUTLINE, SECTION_TR, SPEECH, TEMPLATE, THEMES, TIPS } from './sakubun'
 import { POOLS, VOCAB, build, labelOf } from './quiz'
@@ -28,7 +30,7 @@ usePage('/is-sinavi/')
 
 type App = 'bunpo' | 'rp' | 'yazili' | 'keigo' | 'sakubun' | 'speech'
 const APPS: { id: App; icon: string; title: string; sub: string; when: string }[] = [
-  { id: 'bunpo', icon: '文', title: 'Bunpō · Goi', sub: 'Öğretmenin verdiği liste: 8 bölüm, 73 madde', when: '15 Aralık Salı' },
+  { id: 'bunpo', icon: '文', title: 'Bunpō · Goi', sub: 'Öğretmenin verdiği liste: 8 bölüm, 74 madde', when: '15 Aralık Salı' },
   { id: 'rp', icon: '話', title: 'Rol Yapma', sub: 'A · B · C konuşmaları, sadece puan getiren cümleler', when: '14 Aralık' },
   { id: 'yazili', icon: '書', title: 'Yazılı Sınav', sub: 'Kâğıt A–D boşlukları, 40 kelime, okunuş', when: '14 Aralık' },
   { id: 'keigo', icon: '敬', title: 'Keigo', sub: '尊敬語・謙譲語, kibar kelimeler, cümle çevirme', when: '5 dk sınav' },
@@ -108,7 +110,8 @@ const wsPart = ref<'sheets' | 'vocab'>('sheets')
 const kgPart = ref<'verbs' | 'words' | 'rules' | 'convert'>('verbs')
 const skPart = ref<'template' | 'model' | 'outline'>('template')
 const hideSpeech = ref(false)
-const bpSec = ref('1')
+const bpSec = ref('key')
+const keyHtml = (s: string) => notation(s).replace(/【(.+?)】/g, '<b class="key-ans">$1</b>')
 const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`)
 </script>
 
@@ -282,6 +285,14 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
         <div v-else-if="app.id === 'bunpo'" class="learn-open">
           <div class="mb-3 flex flex-wrap gap-1.5">
             <button
+              type="button"
+              class="rounded-control focus-ring px-3 py-1.5 text-sm font-semibold"
+              :class="bpSec === 'key' ? 'bg-primary text-on-primary' : 'bg-muted'"
+              @click="bpSec = 'key'"
+            >
+              Çözümlü test
+            </button>
+            <button
               v-for="sec in BP_SECTIONS"
               :key="sec.id"
               type="button"
@@ -292,6 +303,23 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
               {{ sec.id }}
             </button>
           </div>
+          <template v-if="bpSec === 'key'">
+            <p class="text-ink-soft mb-2 px-1 text-sm">できる日本語 中級 4課 ことば・文法まとめ · 4 sayfa, sırasıyla, cevaplar renkli.</p>
+            <section v-for="sec in KEY" :key="sec.title" class="surface rounded-card mb-3 px-4 py-3">
+              <p class="text-primary text-lg font-bold">{{ sec.title }}</p>
+              <p class="jp text-[15px] leading-[2]" v-html="notation(sec.instr)" />
+              <p class="text-ink-soft text-sm">{{ sec.instrTr }}</p>
+              <p v-if="sec.box" class="bg-muted rounded-control jp my-2 px-3 py-1 leading-[2]" v-html="`［ ${notation(sec.box)} ］`" />
+              <ol class="grid gap-3">
+                <li v-for="(l, i) in sec.lines" :key="i" class="border-line border-t pt-2 first:border-0 first:pt-0">
+                  <p class="jp text-[16px] leading-[2.3]"><b v-if="l.n" class="me-1">{{ l.n }}</b><span v-html="keyHtml(l.jp)" /></p>
+                  <p class="text-ink-soft text-sm">{{ l.tr }}</p>
+                  <p v-if="l.note" class="jp text-sm leading-[2]" v-html="`💡 ${notation(l.note)}`" />
+                </li>
+              </ol>
+            </section>
+          </template>
+          <template v-else>
           <p class="mb-2 px-1 font-bold">{{ BP_SECTIONS.find((x) => x.id === bpSec)!.title }}</p>
           <ul class="grid gap-2">
             <li v-for="it in BP.filter((x) => x.sec === bpSec)" :key="it.id" class="surface rounded-card px-4 py-2">
@@ -305,6 +333,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             </li>
           </ul>
           <LearnedStamp :section-id="`bunpo-${bpSec}`" class="mt-4" />
+          </template>
         </div>
 
         <!-- Essay: learn -->
