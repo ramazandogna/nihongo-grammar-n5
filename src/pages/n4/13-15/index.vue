@@ -114,7 +114,7 @@ function open(n: 1 | 2 | null) {
           <p class="text-ink-soft mb-1 text-sm font-semibold">{{ unitName(u) }}</p>
           <ul class="grid gap-1 sm:grid-cols-2">
             <li v-for="(g, i) in grammar" v-show="g.sec === u" :key="i">
-              <a :href="`#g${i}`" class="focus-ring rounded-control hover:bg-muted block px-2 py-1 text-[15px]">
+              <a :href="`#g${i}`" class="jump-link focus-ring rounded-control hover:bg-muted px-2 py-1 text-[15px]">
                 {{ pick(g.name) }}
               </a>
             </li>
@@ -123,7 +123,7 @@ function open(n: 1 | 2 | null) {
         <p class="text-ink-soft mb-1 text-sm font-semibold">{{ pick(L.dialogues) }}</p>
         <ul class="grid gap-1 sm:grid-cols-2">
           <li v-for="(d, i) in dialogues" :key="i">
-            <a :href="`#d${i}`" class="jp focus-ring rounded-control hover:bg-muted block px-2 py-1 text-[15px]">{{
+            <a :href="`#d${i}`" class="jp jump-link focus-ring rounded-control hover:bg-muted px-2 py-1 text-[15px]">{{
               d.title
             }}</a>
           </li>

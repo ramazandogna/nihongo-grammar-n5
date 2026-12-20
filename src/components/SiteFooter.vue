@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { PageContainer } from 'rei-kit'
 import { TextShimmer } from 'rei-kit/motion'
-import { ArrowUp, ArrowUpRight, Component, Github, Globe, Mail, Scale } from 'lucide-vue-next'
+import { ArrowUp, ArrowUpRight, Component, Github, Globe, Heart, Mail, Scale } from 'lucide-vue-next'
 
 import BrandMark from './BrandMark.vue'
 import { usePageContext } from '@/lib/page'
@@ -37,6 +37,10 @@ const ABOUT = {
   contact: ['Sorular ve izin talepleri için:', 'For questions and permission requests:'],
   top: ['Başa dön', 'Back to top'],
   links: ['Bağlantılar', 'Links'],
+  reach: ['İletişim', 'Contact'],
+  made: ['Tasarlayan ve geliştiren', 'Designed and built by'],
+  builtWith: ['ile yapıldı', 'built with'],
+  legal: ['Yasal', 'Legal'],
   github: ['Kaynak ve diğer projeler', 'Source and other projects'],
   kitNote: ['Arayüz kiti', 'The UI kit'],
   portfolio: ['Yapımcının sitesi', 'The maker’s site'],
@@ -54,92 +58,138 @@ function toTop() {
 </script>
 
 <template>
-  <footer id="about" class="border-hair mt-8 scroll-mt-16 border-t pb-[env(safe-area-inset-bottom)]">
-    <PageContainer width="reading" class="text-ink-soft grid gap-6 py-8 text-sm">
+  <footer id="about" class="sf mt-10 scroll-mt-16">
+    <PageContainer width="reading" class="text-ink-soft grid gap-8 pt-10 pb-6 text-sm">
+      <!-- Brand -->
       <div class="grid gap-2">
         <p class="flex items-center gap-2.5">
-          <BrandMark :size="28" class="text-primary" />
-          <TextShimmer class="brand-word font-bold" :duration="3.5" lang="en">REINIHONGO</TextShimmer>
+          <BrandMark :size="30" class="text-primary" />
+          <TextShimmer class="brand-word text-xl font-bold" :duration="9" lang="en">REINIHONGO</TextShimmer>
           <span class="font-jp text-primary" lang="ja">日本語</span>
         </p>
         <p class="text-[13px] leading-relaxed">{{ pick(ABOUT.what) }}</p>
       </div>
 
-      <nav :aria-label="pick(ABOUT.links)">
-        <h2 class="text-ink text-xs font-semibold tracking-wider uppercase">{{ pick(ABOUT.links) }}</h2>
-        <ul class="mt-3 grid gap-2">
-          <li v-for="l in LINKS" :key="l.label">
-            <a
-              :href="l.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              :title="l.label === 'rei-kit' ? pick(ABOUT.kit) : undefined"
-              class="sf-link focus-ring rounded-control"
-            >
-              <span class="sf-icon" aria-hidden="true"><component :is="l.icon" /></span>
-              <span class="grid min-w-0 leading-tight">
-                <span class="text-ink font-semibold">{{ l.label }}</span>
-                <small class="text-xs">{{ pick(l.note) }}</small>
-              </span>
-              <ArrowUpRight class="sf-out" aria-hidden="true" />
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <!-- Link columns -->
+      <div class="grid gap-6">
+        <nav :aria-label="pick(ABOUT.links)">
+          <h2 class="sf-title">{{ pick(ABOUT.links) }}</h2>
+          <ul class="mt-3 grid gap-1">
+            <li v-for="l in LINKS" :key="l.label">
+              <a
+                :href="l.href"
+                target="_blank"
+                rel="noopener noreferrer"
+                :title="l.label === 'rei-kit' ? pick(ABOUT.kit) : undefined"
+                class="sf-link focus-ring rounded-control"
+              >
+                <span class="sf-icon" aria-hidden="true"><component :is="l.icon" /></span>
+                <span class="grid min-w-0 leading-tight">
+                  <span class="sf-label">{{ l.label }}</span>
+                  <small class="text-[11px]">{{ pick(l.note) }}</small>
+                </span>
+                <ArrowUpRight class="sf-out" aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div>
+          <h2 class="sf-title">{{ pick(ABOUT.reach) }}</h2>
+          <p class="sf-link mt-3">
+            <span class="sf-icon" aria-hidden="true"><Mail /></span>
+            <span class="grid min-w-0 leading-tight">
+              <span class="text-[11px]">{{ pick(ABOUT.contact) }}</span>
+              <span class="sf-label font-mono text-xs select-all">doganrmzn40 [ at ] gmail [ . ] com</span>
+            </span>
+          </p>
+        </div>
+      </div>
 
-      <p class="flex items-center gap-2.5">
-        <span class="sf-icon" aria-hidden="true"><Mail /></span>
-        <span class="grid min-w-0 leading-tight">
-          <span class="text-xs">{{ pick(ABOUT.contact) }}</span>
-          <span class="text-ink font-mono font-semibold select-all">doganrmzn40 [ at ] gmail [ . ] com</span>
-        </span>
-      </p>
+      <!-- Credit row: who made it, the kit, the way back up. -->
+      <div class="sf-bottom flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4">
+        <p class="flex flex-wrap items-center gap-x-1.5 text-xs">
+          <Heart class="text-negative size-3.5" aria-hidden="true" />
+          {{ pick(ABOUT.made) }} <b class="text-ink font-semibold">Ramazan Doğan</b> ·
+          <a
+            href="https://ramazandogna.github.io/rei-kit/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sf-inline focus-ring rounded-control"
+            :title="pick(ABOUT.kit)"
+            >rei-kit</a
+          >
+          {{ pick(ABOUT.builtWith) }}
+        </p>
+        <button type="button" class="sf-top focus-ring rounded-control ms-auto" @click="toTop">
+          {{ pick(ABOUT.top) }}
+          <span class="sf-icon" aria-hidden="true"><ArrowUp /></span>
+        </button>
+      </div>
+    </PageContainer>
 
-      <div class="bg-muted rounded-control grid gap-1.5 p-3">
-        <p class="text-ink flex items-center gap-2 font-bold">
-          <span class="sf-icon" aria-hidden="true"><Scale /></span>© 2026 Ramazan Doğan · {{ pick(ABOUT.rights) }}
+    <!-- Legal: its own band, set apart from the footer above. -->
+    <section class="sf-legal" :aria-label="pick(ABOUT.legal)">
+      <PageContainer width="reading" class="text-ink-soft grid gap-1.5 py-5 text-xs">
+        <p class="text-ink flex items-center gap-2 text-[13px] font-bold">
+          <Scale class="size-4 shrink-0" aria-hidden="true" />
+          <span>© 2026 Ramazan Doğan · {{ pick(ABOUT.rights) }}</span>
         </p>
         <p class="leading-relaxed">{{ pick(ABOUT.short) }}</p>
-        <details>
-          <summary class="focus-ring rounded-control hover:text-ink inline-flex min-h-11 cursor-pointer items-center">
+        <details class="sf-details">
+          <summary class="focus-ring rounded-control inline-flex min-h-11 cursor-pointer items-center gap-1 font-semibold">
             {{ pick(ABOUT.licenseLabel) }}
           </summary>
           <p class="leading-relaxed">{{ pick(ABOUT.license) }}</p>
         </details>
-      </div>
-
-      <div class="border-hair flex items-center justify-end border-t pt-3">
-        <button type="button" class="sf-top focus-ring rounded-control" @click="toTop">
-          {{ pick(ABOUT.top) }}
-          <ArrowUp class="sf-top-icon" aria-hidden="true" />
-        </button>
-      </div>
-    </PageContainer>
+      </PageContainer>
+    </section>
   </footer>
 </template>
 
 <style scoped>
-/* rei-kit's footer links: a small bordered box per icon, an arrow out. */
+.sf {
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--color-hair);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-primary) 5%, var(--color-canvas, var(--color-bg))),
+    color-mix(in oklab, var(--color-accent) 7%, var(--color-canvas, var(--color-bg)))
+  );
+}
+.sf-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
 .sf-link {
   display: flex;
   min-height: 2.75rem;
   align-items: center;
-  gap: 0.75rem;
-  transition: color var(--motion-fast, 0.15s) ease;
+  gap: 0.625rem;
 }
+.sf-label {
+  color: var(--color-ink);
+  font-weight: 600;
+  transition: color 0.35s var(--ease-out-soft);
+}
+/* The same rounded plate as the header's icon buttons. */
 .sf-icon {
   display: grid;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex: none;
   place-items: center;
   border: 1px solid var(--color-hair);
-  border-radius: var(--radius-cell, 8px);
-  background: var(--color-surface);
+  border-radius: var(--radius-control);
+  background: color-mix(in oklab, var(--color-muted) 70%, transparent);
   color: var(--color-ink-soft);
   transition:
-    color var(--motion-fast, 0.15s) ease,
-    border-color var(--motion-fast, 0.15s) ease;
+    color 0.35s var(--ease-out-soft),
+    border-color 0.35s var(--ease-out-soft),
+    background-color 0.35s var(--ease-out-soft),
+    translate 0.35s var(--ease-out-soft);
 }
 .sf-icon :deep(svg) {
   width: 1rem;
@@ -150,45 +200,72 @@ function toTop() {
   height: 0.875rem;
   margin-inline-start: auto;
   flex: none;
-  opacity: 0.6;
-  transition:
-    translate var(--motion-fast, 0.15s) ease,
-    opacity var(--motion-fast, 0.15s) ease;
+  opacity: 0.5;
 }
-.sf-link:hover .sf-icon {
-  border-color: var(--color-primary);
+.sf-inline {
   color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  text-underline-offset: 3px;
+  transition:
+    text-underline-offset 0.35s var(--ease-out-soft),
+    text-decoration-color 0.35s var(--ease-out-soft);
 }
-.sf-link:hover .sf-out {
-  translate: 2px -2px;
-  opacity: 1;
+.sf-bottom {
+  border-top: 1px solid var(--color-hair);
 }
 .sf-top {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
-  padding-inline: 0.5rem 0.25rem;
-  font-weight: 500;
+  padding-inline: 0.5rem 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: color 0.35s var(--ease-out-soft);
 }
-.sf-top-icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  padding: 0.375rem;
-  border: 1px solid var(--color-hair);
-  border-radius: 999px;
-  background: var(--color-surface);
-  transition:
-    translate var(--motion-fast, 0.15s) ease,
-    border-color var(--motion-fast, 0.15s) ease,
-    color var(--motion-fast, 0.15s) ease;
+.sf-legal {
+  border-top: 1px dashed color-mix(in oklab, var(--color-ink) 18%, transparent);
+  background: color-mix(in oklab, var(--color-ink) 5%, var(--color-muted));
 }
-.sf-top:hover {
-  color: var(--color-ink);
+.sf-details summary::after {
+  content: '+';
+  font-weight: 700;
+  transition: rotate 0.35s var(--ease-out-soft);
 }
-.sf-top:hover .sf-top-icon {
-  translate: 0 -2px;
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+.sf-details[open] summary::after {
+  rotate: 45deg;
+}
+@media (hover: hover) {
+  .sf-link:hover .sf-icon,
+  .sf-top:hover .sf-icon {
+    border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-hair));
+    background: color-mix(in oklab, var(--color-primary) 10%, var(--color-muted));
+    color: var(--color-primary);
+  }
+  .sf-link:hover .sf-label,
+  .sf-top:hover {
+    color: var(--color-primary);
+  }
+  .sf-link:hover .sf-out {
+    translate: 2px -2px;
+    opacity: 1;
+    color: var(--color-primary);
+  }
+  .sf-top:hover .sf-icon {
+    translate: 0 -2px;
+  }
+  .sf-inline:hover {
+    text-underline-offset: 5px;
+    text-decoration-color: var(--color-primary);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sf-out {
+    transition:
+      translate 0.35s var(--ease-out-soft),
+      opacity 0.35s var(--ease-out-soft);
+  }
 }
 </style>
