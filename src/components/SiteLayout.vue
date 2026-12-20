@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, BaseSwitch, PageContainer, SegmentedControl, useTheme } from 'rei-kit'
 import { DatabaseBackup, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
@@ -105,8 +105,21 @@ const isDark = computed(
 )
 const themeIcon = computed(() => (isDark.value ? Moon : Sun))
 const themeLabel = computed(() => `${t.value.theme}: ${isDark.value ? t.value.dark : t.value.light}`)
+/**
+ * Changes the theme through a view transition, so the whole page crossfades
+ * slowly instead of snapping. Without the API, or with less motion, it
+ * changes at once.
+ */
+function setTheme(v: typeof theme.value) {
+  const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown }
+  if (!doc.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return void (theme.value = v)
+  doc.startViewTransition(async () => {
+    theme.value = v
+    await nextTick()
+  })
+}
 function cycleTheme() {
-  theme.value = isDark.value ? 'light' : 'dark'
+  setTheme(isDark.value ? 'light' : 'dark')
 }
 const themeOptions = computed(() => [
   { value: 'system', label: t.value.system },
@@ -115,7 +128,7 @@ const themeOptions = computed(() => [
 ])
 const themeChoice = computed({
   get: () => theme.value as string,
-  set: (v: string) => (theme.value = v as typeof theme.value),
+  set: (v: string) => setTheme(v as typeof theme.value),
 })
 
 /* ── Backup ── */
@@ -226,13 +239,13 @@ function dismissReminder() {
             <span class="text-ink-soft flex items-center gap-1.5 text-xs font-semibold">
               <Languages class="size-3.5" aria-hidden="true" /> {{ t.language }}
             </span>
-            <SegmentedControl v-model="shownLang" :options="langOptions" />
+            <SegmentedControl v-model="shownLang" class="seg" :options="langOptions" />
           </div>
           <BaseSwitch v-if="furiganaSwitch" v-model="furigana" :label="t.furigana" />
           <BaseSwitch v-if="hideSwitch" v-model="hideAnswers" :label="t.hide" />
           <div class="grid gap-1.5">
             <span class="text-ink-soft text-xs font-semibold">{{ t.theme }}</span>
-            <SegmentedControl v-model="themeChoice" :options="themeOptions" />
+            <SegmentedControl v-model="themeChoice" class="seg" :options="themeOptions" />
           </div>
           <BaseButton variant="ghost" size="sm" class="justify-start" @click="openBackup">
             <DatabaseBackup class="size-4" aria-hidden="true" />{{ t.backup }}

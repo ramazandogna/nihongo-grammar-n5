@@ -1294,15 +1294,16 @@ tr:has(> .rk-activity-corner) th {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-control);
   color: var(--color-ink-soft);
+  transition: color 0.35s var(--ease-out-soft);
 }
 .back-btn::before {
   content: '';
   position: absolute;
   inset: 4px;
   border: 1px solid var(--color-hair);
-  border-radius: 9999px;
+  border-radius: calc(var(--radius-control) - 2px);
   background: color-mix(in oklab, var(--color-muted) 70%, transparent);
 }
 .back-btn.is-ghost::before {
@@ -1314,11 +1315,11 @@ tr:has(> .rk-activity-corner) th {
 }
 @media (hover: hover) {
   .back-btn:hover {
-    color: var(--color-ink);
+    color: var(--color-primary);
   }
   .back-btn:hover::before {
-    border-color: var(--color-hair);
-    background: var(--color-muted);
+    border-color: color-mix(in oklab, var(--color-primary) 30%, var(--color-hair));
+    background: color-mix(in oklab, var(--color-primary) 10%, var(--color-muted));
   }
   .back-btn:hover .back-chev {
     translate: -2px 0;
@@ -1339,8 +1340,8 @@ tr:has(> .rk-activity-corner) th {
 @media (prefers-reduced-motion: no-preference) {
   .back-btn::before {
     transition:
-      background-color var(--motion-fast) var(--ease-out-soft),
-      border-color var(--motion-fast) var(--ease-out-soft);
+      background-color 0.35s var(--ease-out-soft),
+      border-color 0.35s var(--ease-out-soft);
   }
   .back-chev {
     transition: translate var(--motion-fast) var(--ease-out-soft);
@@ -1474,5 +1475,109 @@ tr:has(> .rk-activity-corner) th {
   }
   .lc-host {
     border: 1px solid CanvasText;
+  }
+}
+
+/* ── One standard for every control ──
+   Rounded plates (never a flat square, never a full circle on a control),
+   icons that turn to the primary colour on hover, slowly and smoothly. */
+:where(a, button, summary, label) > svg,
+:where(a, button, summary, label) .lucide {
+  transition:
+    color 0.35s var(--ease-out-soft),
+    translate 0.35s var(--ease-out-soft),
+    rotate 0.35s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  :where(a, button, summary):not(:disabled):hover > svg.lucide:not(.no-hover) {
+    color: var(--color-primary);
+  }
+}
+
+/* rei-kit NumberInput (the +/- steppers): a tinted rounded plate per step. */
+.rk-number {
+  border-radius: var(--radius-control);
+}
+.rk-number-step {
+  border-radius: calc(var(--radius-control) - 3px);
+  background: color-mix(in oklab, var(--color-primary) 8%, var(--color-muted));
+  color: var(--color-ink-soft);
+  transition:
+    background-color 0.35s var(--ease-out-soft),
+    color 0.35s var(--ease-out-soft),
+    scale 0.2s var(--ease-out-soft);
+}
+.rk-number-step:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--color-primary) 18%, var(--color-muted));
+  color: var(--color-primary);
+}
+.rk-number-step:active:not(:disabled) {
+  scale: 0.9;
+}
+
+/* Segmented choices (language, theme): the picked one is a primary-tinted
+   plate that fades in, like the rest of the app's selections. */
+.seg > div {
+  background: color-mix(in oklab, var(--color-primary) 6%, var(--color-muted));
+  border-radius: var(--radius-control);
+}
+.seg label > span {
+  border-radius: calc(var(--radius-control) - 3px);
+  transition:
+    background-color 0.4s var(--ease-out-soft),
+    color 0.4s var(--ease-out-soft),
+    box-shadow 0.4s var(--ease-out-soft);
+}
+.seg label > span.control {
+  background: color-mix(in oklab, var(--color-primary) 16%, var(--color-surface));
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-primary) 35%, transparent);
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .seg label:hover > span:not(.control) {
+    color: var(--color-primary);
+  }
+}
+
+/* In-page jump links (contents lists): a small arrow that slides on hover. */
+.jump-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition:
+    color 0.35s var(--ease-out-soft),
+    background-color 0.35s var(--ease-out-soft);
+}
+.jump-link::after {
+  content: '';
+  margin-inline-start: auto;
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+  background: currentColor;
+  opacity: 0.45;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M19 12l-7 7-7-7'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  transition:
+    translate 0.35s var(--ease-out-soft),
+    opacity 0.35s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .jump-link:hover {
+    color: var(--color-primary);
+  }
+  .jump-link:hover::after {
+    translate: 0 2px;
+    opacity: 1;
+  }
+}
+
+/* The light/dark flip crossfades (SiteLayout.vue wraps it in a view transition). */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.7s;
+    animation-timing-function: var(--ease-out-soft);
   }
 }
