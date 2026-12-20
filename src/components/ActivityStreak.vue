@@ -40,7 +40,7 @@ const NAMES: Record<Extra, [string, string]> = {
   listening: ['Dinleme', 'Listening'],
 }
 const HINTS: Record<Extra, [string, string]> = {
-  monoxer: ['test uygulaması · test', 'test app · tests'],
+  monoxer: ['test uygulaması', 'test app'],
   reading: ['ünite', 'units'],
   listening: ['ünite', 'units'],
 }
@@ -76,7 +76,7 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 </script>
 
 <template>
-  <BaseCard as="section" class="rise-in" aria-labelledby="act-title">
+  <BaseCard as="section" class="act-card rise-in" aria-labelledby="act-title">
     <div class="mb-3">
       <h2 id="act-title" class="font-semibold">{{ tr ? 'Çalışma takvimi' : 'Activity' }}</h2>
     </div>
@@ -124,7 +124,7 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
       </ul>
     </details>
     <!-- Outside-the-site study, counted per day: each one is worth 3 points. -->
-    <div class="bg-muted rounded-control mt-3 grid gap-2 p-3">
+    <div class="extras-panel rounded-card mt-3 grid gap-2 p-3">
       <p class="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-bold">
         <span>{{ pickedLabel }} · {{ tr ? 'Ekstralar' : 'Extras' }}</span>
         <button
@@ -160,6 +160,15 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 </template>
 
 <style scoped>
+/* Tinted in the calendar's own green, very light, like the home cells. */
+.act-card {
+  background: color-mix(in oklab, #40c463 7%, var(--color-surface));
+  border-color: color-mix(in oklab, #40c463 22%, var(--color-hair));
+}
+.extras-panel {
+  background: color-mix(in oklab, #40c463 11%, var(--color-surface));
+  border: 1px solid color-mix(in oklab, #40c463 26%, var(--color-hair));
+}
 .extra-step {
   width: 8.5rem;
 }

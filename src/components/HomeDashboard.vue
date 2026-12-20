@@ -102,7 +102,7 @@ const chips = computed(() => {
 })
 const tint = computed(() => {
   const lv = sum.value?.today.level ?? 0
-  return lv ? `gh-${lv} gh-ink-${lv}` : 'surface'
+  return lv ? `gh-${lv} gh-ink-${lv}` : 'tint-idle'
 })
 </script>
 
@@ -242,7 +242,7 @@ const tint = computed(() => {
     </section>
 
     <!-- Weak items: folded by default; an item leaves once it is solved again. -->
-    <details v-if="sum?.weak.length" class="weak surface rounded-card group">
+    <details v-if="sum?.weak.length" class="weak rounded-card group">
       <summary class="focus-ring rounded-card flex min-h-12 cursor-pointer items-center gap-2 p-4 font-bold">
         <span class="flex-1">{{ pick(S.weak) }}</span>
         <span class="bg-negative/15 text-negative rounded-full px-2 py-0.5 text-xs tabular-nums">{{
@@ -257,11 +257,11 @@ const tint = computed(() => {
             <RouterLink
               v-if="w.place"
               :to="w.place.to"
-              class="bg-muted focus-ring rounded-control jp inline-flex min-h-11 items-center gap-2 px-3"
+              class="weak-chip focus-ring rounded-control jp inline-flex min-h-11 items-center gap-2 px-3"
             >
               <span v-html="notation(w.label)" /><span class="text-negative text-sm font-semibold">{{ w.n }}×</span>
             </RouterLink>
-            <span v-else class="bg-muted rounded-control jp inline-flex min-h-11 items-center gap-2 px-3">
+            <span v-else class="weak-chip rounded-control jp inline-flex min-h-11 items-center gap-2 px-3">
               <span v-html="notation(w.label)" /><span class="text-negative text-sm font-semibold">{{ w.n }}×</span>
             </span>
           </li>
@@ -272,6 +272,22 @@ const tint = computed(() => {
 </template>
 
 <style scoped>
+/* Tinted cards in the palette's colours instead of flat grey. */
+.tint-idle {
+  background: color-mix(in oklab, var(--color-primary) 8%, var(--color-surface));
+  border: 1px solid color-mix(in oklab, var(--color-primary) 22%, var(--color-hair));
+}
+.weak {
+  background: color-mix(in oklab, var(--color-negative) 7%, var(--color-surface));
+  border: 1px solid color-mix(in oklab, var(--color-negative) 22%, var(--color-hair));
+}
+.weak-chip {
+  background: color-mix(in oklab, var(--color-negative) 11%, var(--color-surface));
+  transition: background-color 0.35s var(--ease-out-soft);
+}
+a.weak-chip:hover {
+  background: color-mix(in oklab, var(--color-negative) 20%, var(--color-surface));
+}
 .weak summary {
   list-style: none;
 }

@@ -1581,3 +1581,16 @@ tr:has(> .rk-activity-corner) th {
     animation-timing-function: var(--ease-out-soft);
   }
 }
+
+/* Sakura in the dark: a deep plum-pink instead of near black, so the page
+   keeps its pink at night too. */
+.dark[data-palette='sakura'],
+.dark [data-palette='sakura'] {
+  --color-canvas: #3b1e2a;
+  --color-surface: #4a2636;
+  --color-muted: #57303f;
+  --color-hair: #6b4152;
+  --color-ink: #fbeff3;
+  --color-ink-soft: #e0bfcb;
+  --color-on-primary: #2a1019;
+}
