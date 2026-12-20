@@ -6,6 +6,7 @@ import { routes } from './routes'
 import { loadPrefs } from './lib/prefs'
 import { installErrorBar, showError } from './lib/error-bar'
 import { importTransfer, showTransferNotice, takeTransferFromUrl } from './lib/transfer'
+import { printSignature } from './signature'
 
 import './assets/main.css'
 
@@ -39,6 +40,7 @@ export const createApp = ViteSSG(
     // Errors inside Vue (event handlers, lifecycle hooks) do not reach
     // window.onerror; send both to the on-screen bar.
     if (isClient) {
+      printSignature()
       installErrorBar()
       app.config.errorHandler = (err) => {
         console.error(err)
