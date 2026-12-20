@@ -40,7 +40,7 @@ const NAMES: Record<Extra, [string, string]> = {
   listening: ['Dinleme', 'Listening'],
 }
 const HINTS: Record<Extra, [string, string]> = {
-  monoxer: ['test', 'tests'],
+  monoxer: ['test uygulaması · test', 'test app · tests'],
   reading: ['ünite', 'units'],
   listening: ['ünite', 'units'],
 }
