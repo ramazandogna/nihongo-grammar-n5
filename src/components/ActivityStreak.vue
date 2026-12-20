@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ActivityGrid, BaseCard, NumberInput, formatDate, fromDateKey, lastNDays, toDateKey } from 'rei-kit'
-import { Flame } from 'lucide-vue-next'
 
 import { BADGE_ICON, PERFECT_POINTS, type DayStat } from '@/lib/dashboard'
 import { EXTRA_MAX, EXTRAS, type Extra, type Extras } from '@/lib/study-log'
@@ -9,13 +8,12 @@ import { EXTRA_MAX, EXTRAS, type Extra, type Extras } from '@/lib/study-log'
 /**
  * Study days on a calendar grid, shaded by the day's points (dashboard.ts
  * POINTS), with a badge sitting on top of a square when the outside work
- * (Monoxer, reading, listening) was done, and the streak drawn like the
- * quiz's streak chip: hotter the longer it runs. Tapping a day picks it for
- * the three counters below (today by default).
+ * (Monoxer, reading, listening) was done. The streak itself is the home
+ * page's top strip (StreakBanner). Tapping a day picks it for the three
+ * counters below (today by default).
  */
-const { days, streak, tr, picked } = defineProps<{
+const { days, tr, picked } = defineProps<{
   days: Record<string, DayStat>
-  streak: number
   tr: boolean
   /** The day the counters edit (a date key). */
   picked: string
@@ -75,32 +73,12 @@ const pickedLabel = computed(() =>
 const ZERO: Extras = { monoxer: 0, reading: 0, listening: 0 }
 const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 
-/** Same tiers as the quiz chip, scaled to days: 3+, 7+, 14+, 30+. */
-const tier = computed(() => {
-  const s = streak
-  if (s >= 30)
-    return { chip: 'quiz-fire quiz-blaze text-white quiz-ring', icon: 'size-7 quiz-flicker-fast', text: 'text-xl' }
-  if (s >= 14) return { chip: 'quiz-fire text-white quiz-glow-soft', icon: 'size-6 quiz-flicker-fast', text: 'text-lg' }
-  if (s >= 7) return { chip: 'bg-warning/25 text-warning', icon: 'size-5 quiz-flicker', text: 'text-base' }
-  if (s >= 3) return { chip: 'bg-warning/20 text-warning', icon: 'size-5 quiz-flicker', text: 'text-base' }
-  return { chip: 'bg-warning/15 text-warning', icon: 'size-4', text: 'text-sm' }
-})
 </script>
 
 <template>
   <BaseCard as="section" class="rise-in" aria-labelledby="act-title">
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="mb-3">
       <h2 id="act-title" class="font-semibold">{{ tr ? 'Çalışma takvimi' : 'Activity' }}</h2>
-      <span
-        :key="streak"
-        class="quiz-pop flex items-center gap-1 rounded-full px-3 py-1 font-bold"
-        :class="tier.chip"
-        :aria-label="tr ? `${streak} gün üst üste` : `${streak} day streak`"
-      >
-        <Flame :class="tier.icon" aria-hidden="true" />
-        <span :class="tier.text" class="tabular-nums">{{ streak }}</span>
-        <span class="text-xs font-semibold">{{ tr ? 'gün' : 'days' }}</span>
-      </span>
     </div>
     <ActivityGrid
       :days="list"

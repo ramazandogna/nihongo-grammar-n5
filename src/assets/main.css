@@ -17,6 +17,8 @@
   --breakpoint-2xl: 9999px;
 }
 @import 'rei-kit/web.css';
+/* TextShimmer and CountUp (rei-kit/motion) carry their styles here. */
+@import 'rei-kit/motion.css';
 /* The phone geometry BaseSheet reads (`shell-frame`), so a sheet lines up with the app frame. */
 @import 'rei-kit/shell/mobile.css';
 
@@ -555,17 +557,6 @@ u.target {
     background: color-mix(in oklab, var(--color-ink) 22%, transparent);
     animation: test-dim var(--motion-open) ease-out both;
   }
-
-  /* Home tiles drift idly, each on its own period, head start and direction
-     (set inline by index.vue); held still while pointed at or pressed. */
-  .tile-float {
-    animation:
-      rise-in var(--motion-slow) var(--ease-out-soft) backwards calc(var(--stagger, 0) * 60ms),
-      tile-float var(--fd, 6s) ease-in-out var(--fdelay, 0s) infinite var(--fdir, normal);
-  }
-  .tile-float:is(:hover, :focus-visible, :active) {
-    animation-play-state: running, paused;
-  }
 }
 
 /* Reduced motion: a short crossfade between pages, nothing moves. */
@@ -628,21 +619,6 @@ u.target {
   }
   100% {
     opacity: 0;
-  }
-}
-@keyframes tile-float {
-  0%,
-  100% {
-    translate: 0 0;
-    rotate: 0deg;
-  }
-  33% {
-    translate: 0 -3px;
-    rotate: 0.5deg;
-  }
-  66% {
-    translate: 0 -1px;
-    rotate: -0.4deg;
   }
 }
 
@@ -1374,10 +1350,6 @@ tr:has(> .rk-activity-corner) th {
 /* Toasts sit above the floating section pill when it is on screen. */
 .app-frame:has(.ftabs):not([data-playing]) .quiz-toast {
   bottom: calc(76px + env(safe-area-inset-bottom));
-}
-/* A floating tile holds still while it is being pressed, so taps land cleanly. */
-.tile-float:active {
-  animation-play-state: paused;
 }
 
 /* Solved worksheet: the answer stands out. */

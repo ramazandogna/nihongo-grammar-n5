@@ -4,16 +4,19 @@ import { RouterLink } from 'vue-router'
 import { CalendarCheck, ChevronDown, Flame, Play, Trophy } from 'lucide-vue-next'
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
+import GlowNumber from '@/components/GlowNumber.vue'
+import StreakBanner from '@/components/StreakBanner.vue'
 import { BADGE_ICON, examShort, summarize, type Summary } from '@/lib/dashboard'
 import { setCount, type Extra } from '@/lib/study-log'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
 
 /**
- * The top of the home page: the study calendar (with the Monoxer, reading and
- * listening counters), what was done today, continue where you stopped, how
- * the study is going and what to review. The summary is also handed to the
- * page (`summary` event) so its block tiles can show their progress rings.
+ * The home page, top to bottom: the streak strip, the block tiles (the page's
+ * `tiles` slot) with the three headline numbers beside them, continue where
+ * you stopped, the study calendar (with the Monoxer, reading and listening
+ * counters), what was done today and what to review. The summary is also
+ * handed to the page (`summary` event) so its tiles can show progress rings.
  *
  * Browser-only data, read after mount; the prerendered page shows nothing of
  * it, so it never disagrees with the hydrated one.
@@ -78,9 +81,7 @@ function count(key: string, kind: Extra, n: number) {
   setCount(kind, n, key)
   refresh()
 }
-const num = (v: number) =>
-  Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', lang.value === 'tr' ? ',' : '.')
-const hasStats = computed(() => !!sum.value && (sum.value.finished > 0 || !!sum.value.resume))
+const locale = computed(() => (lang.value === 'tr' ? 'tr-TR' : 'en-US'))
 const pageTitle = (p: { title: string; en: { title: string } }) => (lang.value === 'en' ? p.en.title : p.title)
 
 /** Today's chips, in the order things are usually done. */
@@ -106,67 +107,41 @@ const tint = computed(() => {
 
 <template>
   <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
-    <ActivityStreak
-      v-if="sum && picked"
-      :days="sum.days"
-      :streak="sum.streakDays"
-      :picked="picked"
-      :tr="lang === 'tr'"
-      @pick="(k: string) => (picked = k)"
-      @count="count"
-    />
+    <StreakBanner :streak="sum?.streakDays ?? null" :studied-today="!!sum?.today.points" :tr="lang === 'tr'" />
 
-    <!-- Today at a glance, tinted with today's calendar green. -->
-    <section v-if="sum" class="rounded-card grid gap-3 p-4" :class="tint" aria-labelledby="today-title">
-      <h2 id="today-title" class="flex items-center gap-2 font-bold">
-        <CalendarCheck class="size-5" :class="{ 'text-primary': !sum.today.level }" aria-hidden="true" />
-        <span class="flex-1">{{ pick(S.today) }}</span>
-        <span
-          v-if="sum.today.badge"
-          class="tint-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
-        >
-          <span class="badge-chip text-base" :class="`badge-glow-${sum.today.badge}`" aria-hidden="true">{{
-            BADGE_ICON[sum.today.badge]
-          }}</span>
-          {{ pick(S.badge[sum.today.badge]) }}
-        </span>
-      </h2>
-      <div class="grid grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] gap-2">
-        <div class="text-center">
-          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
-            {{ pick(S.points) }}
-          </p>
-          <p class="text-3xl leading-tight font-bold tabular-nums">{{ num(sum.today.points) }}</p>
+    <!-- The blocks, with the headline numbers in a narrow column on their right. -->
+    <div class="grid grid-cols-[minmax(0,1fr)_5.25rem] gap-3">
+      <slot name="tiles" />
+      <dl class="grid grid-rows-3 gap-2 text-center">
+        <div class="surface rounded-card grid content-center gap-0.5 px-1 py-2">
+          <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
+            <Flame class="text-warning size-4 shrink-0" aria-hidden="true" /><GlowNumber
+              :value="sum?.streakDays ?? 0"
+              tone="warning"
+              :locale="locale"
+            />
+          </dd>
+          <dt class="text-ink-soft text-[11px] leading-tight">{{ pick(S.streak) }}</dt>
         </div>
-        <div class="min-w-0">
-          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
-            {{ pick(S.did) }}
-          </p>
-          <ul v-if="chips.length" class="mt-1 flex flex-wrap gap-1 text-xs">
-            <li
-              v-for="c in chips"
-              :key="c.key"
-              class="rounded-full px-2 py-0.5 font-semibold"
-              :class="[sum.today.level ? 'tint-chip' : 'bg-muted', { 'font-jp': c.jp }]"
-            >
-              {{ c.text }}
-            </li>
-          </ul>
-          <p v-else class="mt-1 text-sm" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
-            {{ pick(S.nothing) }}
-          </p>
+        <div class="surface rounded-card grid content-center gap-0.5 px-1 py-2">
+          <dd class="text-2xl font-bold">
+            <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" :locale="locale" />
+            <span v-else class="text-ink-soft">–</span>
+          </dd>
+          <dt class="text-ink-soft text-[11px] leading-tight">{{ pick(S.accuracyAll) }}</dt>
         </div>
-        <div class="text-center">
-          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
-            {{ pick(S.accuracy) }}
-          </p>
-          <p class="text-2xl leading-tight font-bold tabular-nums">
-            {{ sum.today.accuracy ?? '—' }}<span v-if="sum.today.accuracy !== null" class="text-base">%</span>
-          </p>
+        <div class="surface rounded-card grid content-center gap-0.5 px-1 py-2">
+          <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
+            <Trophy class="text-positive size-4 shrink-0" aria-hidden="true" /><GlowNumber
+              :value="sum?.finished ?? 0"
+              tone="positive"
+              :locale="locale"
+            />
+          </dd>
+          <dt class="text-ink-soft text-[11px] leading-tight">{{ pick(S.finished) }}</dt>
         </div>
-      </div>
-      <p v-if="!sum.today.points" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
-    </section>
+      </dl>
+    </div>
 
     <!-- Continue -->
     <RouterLink
@@ -198,25 +173,69 @@ const tint = computed(() => {
       <Play class="text-primary size-6 shrink-0" aria-hidden="true" />
     </RouterLink>
 
-    <!-- Stats -->
-    <dl v-if="hasStats && sum" class="grid grid-cols-3 gap-2 text-center">
-      <div class="surface rounded-card px-1 py-3">
-        <dd class="flex items-center justify-center gap-1 text-2xl font-bold">
-          <Flame class="text-warning size-5" aria-hidden="true" />{{ sum.streakDays }}
-        </dd>
-        <dt class="text-ink-soft text-xs">{{ pick(S.streak) }}</dt>
+    <ActivityStreak
+      v-if="sum && picked"
+      :days="sum.days"
+      :picked="picked"
+      :tr="lang === 'tr'"
+      @pick="(k: string) => (picked = k)"
+      @count="count"
+    />
+
+    <!-- Today at a glance, tinted with today's calendar green. -->
+    <section v-if="sum" class="rounded-card grid gap-3 p-4" :class="tint" aria-labelledby="today-title">
+      <h2 id="today-title" class="flex items-center gap-2 font-bold">
+        <CalendarCheck class="size-5" :class="{ 'text-primary': !sum.today.level }" aria-hidden="true" />
+        <span class="flex-1">{{ pick(S.today) }}</span>
+        <span
+          v-if="sum.today.badge"
+          class="tint-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
+        >
+          <span class="badge-chip text-base" :class="`badge-glow-${sum.today.badge}`" aria-hidden="true">{{
+            BADGE_ICON[sum.today.badge]
+          }}</span>
+          {{ pick(S.badge[sum.today.badge]) }}
+        </span>
+      </h2>
+      <div class="grid grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] gap-2">
+        <div class="text-center">
+          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.points) }}
+          </p>
+          <p class="text-3xl leading-tight font-bold">
+            <GlowNumber :value="sum.today.points" :decimals="1" tone="warning" :locale="locale" />
+          </p>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.did) }}
+          </p>
+          <ul v-if="chips.length" class="mt-1 flex flex-wrap gap-1 text-xs">
+            <li
+              v-for="c in chips"
+              :key="c.key"
+              class="rounded-full px-2 py-0.5 font-semibold"
+              :class="[sum.today.level ? 'tint-chip' : 'bg-muted', { 'font-jp': c.jp }]"
+            >
+              {{ c.text }}
+            </li>
+          </ul>
+          <p v-else class="mt-1 text-sm" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.nothing) }}
+          </p>
+        </div>
+        <div class="text-center">
+          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+            {{ pick(S.accuracy) }}
+          </p>
+          <p class="text-2xl leading-tight font-bold">
+            <GlowNumber v-if="sum.today.accuracy !== null" :value="sum.today.accuracy" suffix="%" :locale="locale" />
+            <span v-else>—</span>
+          </p>
+        </div>
       </div>
-      <div class="surface rounded-card px-1 py-3">
-        <dd class="text-2xl font-bold">{{ sum.accuracy ?? '–' }}<span v-if="sum.accuracy !== null">%</span></dd>
-        <dt class="text-ink-soft text-xs">{{ pick(S.accuracyAll) }}</dt>
-      </div>
-      <div class="surface rounded-card px-1 py-3">
-        <dd class="flex items-center justify-center gap-1 text-2xl font-bold">
-          <Trophy class="text-positive size-5" aria-hidden="true" />{{ sum.finished }}
-        </dd>
-        <dt class="text-ink-soft text-xs">{{ pick(S.finished) }}</dt>
-      </div>
-    </dl>
+      <p v-if="!sum.today.points" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
+    </section>
 
     <!-- Weak items: folded by default; an item leaves once it is solved again. -->
     <details v-if="sum?.weak.length" class="weak surface rounded-card group">
