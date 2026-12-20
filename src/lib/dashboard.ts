@@ -441,34 +441,3 @@ export const EXAM_SHORT: Record<string, string> = {
   biz_achievement: 'アチーブメント',
 }
 export const examShort = (id: string, fallback = id) => EXAM_SHORT[id] ?? fallback
-
-export interface CalendarDay {
-  date: string
-  exams: { id: string; title_jp?: string }[]
-}
-export type NextExam =
-  | { state: 'next'; date: string; names: string[]; days: number }
-  | { state: 'done' }
-  | { state: 'none' }
-
-/** The next exam day from today on (today counts until it ends); 'done' once the last one has passed. */
-export function nextExam(calendar: readonly CalendarDay[], now = new Date()): NextExam {
-  const today = toDateKey(now)
-  const exams = calendar.filter((d) => d.exams?.length).sort((a, b) => (a.date < b.date ? -1 : 1))
-  if (!exams.length) return { state: 'none' }
-  const next = exams.find((d) => d.date >= today)
-  if (!next) return { state: 'done' }
-  const [y, m, d] = next.date.split('-').map(Number)
-  const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  const days = Math.round((new Date(y!, m! - 1, d!).getTime() - t0.getTime()) / 864e5)
-  return { state: 'next', date: next.date, names: next.exams.map((e) => examShort(e.id, e.title_jp ?? e.id)), days }
-}
-
-const TR_MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
-const TR_DAYS = ['Paz', 'Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt']
-/** '2026-12-14' → '14 Ara Pzt'. */
-export function trDay(key: string): string {
-  const [y, m, d] = key.split('-').map(Number)
-  const dt = new Date(y!, m! - 1, d!)
-  return `${d} ${TR_MONTHS[m! - 1]} ${TR_DAYS[dt.getDay()]}`
-}

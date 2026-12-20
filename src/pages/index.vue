@@ -6,19 +6,17 @@ import BrandMark from '@/components/BrandMark.vue'
 import HomeDashboard from '@/components/HomeDashboard.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import {
   BookOpen,
   BookOpenText,
   Brush,
-  CalendarClock,
   ChevronRight,
   ClipboardCheck,
   MessagesSquare,
 } from 'lucide-vue-next'
 
-import { nextExam, trDay, type CalendarDay, type GroupProgress, type Summary } from '@/lib/dashboard'
-import { calendar } from '@/pages/chukyu1/data.json'
+import { type GroupProgress, type Summary } from '@/lib/dashboard'
 import { GROUPS, PAGES, type Group, type MenuGroup, type SitePage } from '@/site'
 
 const { pick, lang } = usePage('/')
@@ -69,28 +67,6 @@ const rank = (p: SitePage) => ORDER.indexOf(p.path) + 1 || 99
 const inGroup = (g: Group) =>
   PAGES.filter((p) => !p.hidden && (p.group ?? 'grammar') === g).sort((a, b) => rank(a) - rank(b))
 
-/**
- * The term exams' countdown. Worked out after mount from the visitor's clock,
- * so the prerendered page (built on another day) never disagrees with it.
- */
-const TERM = { title: '中級I 期末試験', sub: 'Dönem sonu sınavları', en: 'Term exams' }
-const now = ref<Date | null>(null)
-onMounted(() => (now.value = new Date()))
-const termLine = computed<{ text: string; when: string }>(() => {
-  const plain = { text: pick(['Takvim · hazırlık · testler', 'Calendar · prep · tests']), when: '' }
-  if (!now.value) return plain
-  const x = nextExam(calendar as CalendarDay[], now.value)
-  if (x.state === 'done') return { text: pick(['Sınavlar bitti', 'Exams are over']), when: '' }
-  if (x.state === 'none') return plain
-  const when =
-    x.days === 0
-      ? pick(['bugün', 'today'])
-      : x.days === 1
-        ? pick(['yarın', 'tomorrow'])
-        : `${x.days} ${pick(['gün', 'days'])}`
-  return { text: `${pick(['Sıradaki', 'Next'])}: ${trDay(x.date)} · ${x.names.join(' + ')}`, when }
-})
-
 /** Each block's tests finished at least once (dashboard.ts groupProgress), once the dashboard has read storage. */
 const progress = ref<Record<Group, GroupProgress> | null>(null)
 const RING = 2 * Math.PI * 15
@@ -103,8 +79,7 @@ const ringLabel = (g: Group) => {
 
 /**
  * The group tiles drift on their own clocks (main.css `.tile-float`): a period,
- * a head start and a direction per tile, so no two move in step. The wide
- * term-exam tile above stays still as the anchor.
+ * a head start and a direction per tile, so no two move in step.
  */
 const FLOAT = [6, 7.3, 8.6, 6.9]
 const tileStyle = (gi: number) => ({
@@ -115,7 +90,6 @@ const tileStyle = (gi: number) => ({
 })
 
 const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
-const SECTIONS = ['Bölümler', 'Sections']
 /** A greeting by the hour, in the menu's language. */
 const hello = (() => {
   const h = new Date().getHours()
@@ -143,46 +117,6 @@ const hello = (() => {
     </section>
 
     <HomeDashboard class="mb-4" @summary="(x: Summary) => (progress = x.progress)" />
-
-    <h2 class="text-ink-soft mb-2 px-1 text-xs font-bold tracking-wider uppercase">{{ pick(SECTIONS) }}</h2>
-    <!-- The school term exams: the one thing on now, as a wide tile right above the blocks. -->
-    <RouterLink
-      to="/chukyu1/"
-      class="bg-primary text-on-primary rounded-card rise-in focus-ring press lift mb-4 grid gap-3 p-4"
-    >
-      <span class="flex items-center gap-3">
-        <span
-          class="font-jp rounded-control grid size-12 shrink-0 place-items-center bg-white/20 text-2xl"
-          aria-hidden="true"
-          >期</span
-        >
-        <span class="min-w-0 flex-1">
-          <span class="font-jp block text-lg leading-tight font-bold">{{ TERM.title }}</span>
-          <span class="block text-sm opacity-90">{{ lang === 'en' ? TERM.en : TERM.sub }}</span>
-        </span>
-        <ChevronRight class="size-5 shrink-0 opacity-80" aria-hidden="true" />
-      </span>
-      <span
-        class="rounded-control flex items-center gap-2 bg-white/15 px-3 py-2 text-sm leading-snug"
-        data-allow-mismatch="text"
-      >
-        <CalendarClock class="size-4 shrink-0" aria-hidden="true" />
-        <span class="min-w-0 flex-1">{{ termLine.text }}</span>
-        <span v-if="termLine.when" class="shrink-0 font-bold tabular-nums">{{ termLine.when }}</span>
-      </span>
-    </RouterLink>
-
-    <RouterLink
-      to="/is-sinavi/"
-      class="surface rounded-card rise-in focus-ring press lift -mt-2 mb-4 flex items-center gap-3 px-4 py-3"
-    >
-      <span class="font-jp bg-primary/15 text-primary rounded-control grid size-10 shrink-0 place-items-center text-xl" aria-hidden="true">話</span>
-      <span class="min-w-0 flex-1">
-        <span class="block font-bold">İş Japoncası · 3 sınav</span>
-        <span class="text-ink-soft block text-sm">Rol yapma · Yazılı · Keigo · Kompozisyon · Konuşma</span>
-      </span>
-      <ChevronRight class="text-ink-soft size-5 shrink-0" aria-hidden="true" />
-    </RouterLink>
 
     <!-- One square tile per block, two per row; each opens its pages in the sheet. -->
     <nav aria-label="reinihongo" class="grid grid-cols-2 gap-3">

@@ -5,13 +5,11 @@ import {
   badgeOf,
   dayPoints,
   groupProgress,
-  nextExam,
   placeOf,
   pointsLevel,
   POINTS,
   summarize,
   TEST_TOTALS,
-  trDay,
   weakItems,
 } from './dashboard'
 import { extrasOf, readLog, setCount, setMonoxer, STUDY_LOG } from './study-log'
@@ -227,24 +225,6 @@ describe('dashboard', () => {
     expect(p.kanji.total).toBe(TEST_TOTALS['/kanji-book-2/']! + 2)
     expect(p.kanji.percent).toBe(Math.round((3 / p.kanji.total) * 100))
     expect(p.phrases.done).toBe(0)
-  })
-
-  it('term exam countdown', () => {
-    const cal = [
-      { date: '2026-12-11', exams: [] },
-      { date: '2026-12-14', exams: [{ id: 'biz_roleplay' }, { id: 'biz_kijutsu' }] },
-      { date: '2026-12-18', exams: [{ id: 'x', title_jp: 'テスト' }] },
-    ]
-    expect(nextExam(cal, new Date('2026-12-09T23:00:00'))).toEqual({
-      state: 'next',
-      date: '2026-12-14',
-      names: ['ロールプレイ', '記述テスト'],
-      days: 5,
-    })
-    expect(nextExam(cal, new Date('2026-12-18T15:00:00'))).toMatchObject({ names: ['テスト'], days: 0 })
-    expect(nextExam(cal, new Date('2026-12-19T09:00:00'))).toEqual({ state: 'done' })
-    expect(nextExam([], new Date())).toEqual({ state: 'none' })
-    expect(trDay('2026-12-14')).toBe('14 Ara Pzt')
   })
 
   it('empty or blocked storage is harmless', () => {
