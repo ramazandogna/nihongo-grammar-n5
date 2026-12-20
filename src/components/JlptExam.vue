@@ -477,10 +477,10 @@ watch(stage, (st) => {
 
     <!-- Result -->
     <template v-else-if="stage === 'result' && result">
-      <p v-if="timeUp" role="status" class="text-warning font-semibold">{{ L.timeUp }}</p>
+      <p v-if="timeUp" role="status" class="text-ink-warning font-semibold">{{ L.timeUp }}</p>
       <BaseCard class="text-center">
         <p class="text-ink-soft text-sm">{{ L.result }}</p>
-        <p class="text-5xl font-bold" :class="result.percent >= 60 ? 'text-positive' : 'text-negative'">
+        <p class="text-5xl font-bold" :class="result.percent >= 60 ? 'text-ink-positive' : 'text-negative'">
           {{ result.percent }}%
         </p>
         <p class="text-ink-soft">{{ result.correct }} / {{ result.total }} {{ L.correct }}</p>
@@ -507,7 +507,7 @@ watch(stage, (st) => {
         <BaseButton v-if="exam.retryIds(result).length" block @click="begin(exam.retryIds(result), 'practice')">
           <RotateCcw class="size-4" aria-hidden="true" />{{ L.retryWrong(exam.retryIds(result).length) }}
         </BaseButton>
-        <p v-else class="text-positive text-center font-bold">{{ L.perfect }}</p>
+        <p v-else class="text-ink-positive text-center font-bold">{{ L.perfect }}</p>
         <BaseButton
           block
           variant="secondary"
@@ -540,7 +540,7 @@ watch(stage, (st) => {
           <component
             :is="sitting.answers[r.item.id] === r.q.a ? Check : X"
             class="mt-1 size-4 shrink-0"
-            :class="sitting.answers[r.item.id] === r.q.a ? 'text-positive' : 'text-negative'"
+            :class="sitting.answers[r.item.id] === r.q.a ? 'text-ink-positive' : 'text-negative'"
             aria-hidden="true"
           />
           <span>

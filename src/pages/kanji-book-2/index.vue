@@ -661,7 +661,7 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
                     ><span class="jp min-w-0 truncate">{{ un.title }}</span
                     ><span
                       v-if="allLearned(ui)"
-                      class="jp text-positive shrink-0 rounded border border-current px-1 text-xs font-bold"
+                      class="jp text-ink-positive shrink-0 rounded border border-current px-1 text-xs font-bold"
                       >済</span
                     ></span
                   >

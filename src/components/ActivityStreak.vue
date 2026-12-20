@@ -31,7 +31,7 @@ function levelFor(k: string) {
   const d = days[k]
   const lv = d?.level ?? 0
   const sel = k === picked ? ' outline-2 outline-offset-1 outline-ink' : ''
-  const badge = d?.badge ? ` day-badge day-badge-${d.badge}` : lv === 5 ? ' day-max' : ''
+  const badge = d?.badge ? ` day-badge day-badge-${d.badge}` : ''
   return (lv ? `${SHADES[lv]} act-cell` : '') + badge + sel
 }
 const num = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', tr ? ',' : '.'))
@@ -265,9 +265,8 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
     color: var(--color-primary);
   }
 }
-/* Room above each row for a day's badge to sit on its square like a hat. */
 .act-grid :deep(.rk-activity-table) {
-  border-spacing: 3px 9px;
+  border-spacing: 3px;
 }
 .act-grid :deep(.rk-activity-cell) {
   width: 0.75rem;

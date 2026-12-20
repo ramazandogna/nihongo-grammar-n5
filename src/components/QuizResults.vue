@@ -44,7 +44,7 @@ const recent = computed(() => history.slice(-10).map(accuracy))
 
 const grade = computed(() => {
   const v = score.value
-  if (v >= 90) return { t: 'S · 達人', c: 'bg-positive text-white res-gold' }
+  if (v >= 90) return { t: 'S · 達人', c: 'bg-positive text-on-positive res-gold' }
   if (v >= 85) return { t: 'A · 上手', c: 'res-tint-positive border' }
   if (v >= 75) return { t: 'B · 合格', c: 'res-tint-primary border' }
   return { t: 'C · 再挑戦', c: 'res-tint-negative border' }
@@ -154,7 +154,7 @@ const barFill = (v: number) => (v >= 75 ? 'var(--color-positive)' : 'var(--color
       </g>
     </svg>
 
-    <p v-if="!current.misses.length" class="quiz-in text-positive text-center text-xl font-black">{{ s.perfect }}</p>
+    <p v-if="!current.misses.length" class="quiz-in text-ink-positive text-center text-xl font-black">{{ s.perfect }}</p>
     <BaseCard
       v-for="(sec, si) in sections"
       :key="sec.key"

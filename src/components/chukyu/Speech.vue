@@ -339,7 +339,7 @@ watch(note, () => {
         <Timer class="text-ink-soft size-5" aria-hidden="true" />
         <span
           class="text-3xl font-bold tabular-nums"
-          :class="over ? 'text-negative' : est && elapsed > est[1] * 1000 ? 'text-warning' : ''"
+          :class="over ? 'text-negative' : est && elapsed > est[1] * 1000 ? 'text-ink-warning' : ''"
           role="timer"
           :aria-label="over ? `Süre aşıldı: ${fmt(left)}` : `Kalan ${fmt(left)}`"
           >{{ over ? '+' : '' }}{{ fmt(left) }}</span
@@ -380,7 +380,7 @@ watch(note, () => {
           <Check class="size-4" aria-hidden="true" /> Provayı bitir (+1)
         </BaseButton>
       </div>
-      <p v-if="doneMsg" role="status" class="text-positive mt-2 text-sm font-semibold">{{ doneMsg }}</p>
+      <p v-if="doneMsg" role="status" class="text-ink-positive mt-2 text-sm font-semibold">{{ doneMsg }}</p>
     </BaseCard>
 
     <!-- Teleprompter -->

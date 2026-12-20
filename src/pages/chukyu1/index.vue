@@ -549,7 +549,7 @@ const statusBadge = (s: string | undefined) =>
                 <span class="bg-muted grid size-7 shrink-0 place-items-center rounded-full text-sm font-bold">{{ l.s }}</span>
                 <div class="min-w-0">
                   <JpText :text="lineText(l.jp)" as="p" class="text-[1.1rem] leading-[2.2]" />
-                  <span v-if="l.inferred" class="bg-warning/15 text-warning rounded-full px-2 py-0.5 text-xs font-semibold"
+                  <span v-if="l.inferred" class="bg-warning/15 text-ink-warning rounded-full px-2 py-0.5 text-xs font-semibold"
                     >tahmini cevap</span
                   >
                 </div>
@@ -574,7 +574,7 @@ const statusBadge = (s: string | undefined) =>
             @click="sheet = k"
           >
             <span class="jp">{{ SHEET_TITLE[k] ?? k }}</span>
-            <span v-if="sheetScore(k)" class="text-positive ms-1 tabular-nums">{{ sheetScore(k) }}</span>
+            <span v-if="sheetScore(k)" class="text-ink-positive ms-1 tabular-nums">{{ sheetScore(k) }}</span>
           </button>
         </div>
         <Worksheet :key="sheet" :sheet="DATA.worksheets[sheet]!" :title="SHEET_TITLE[sheet] ?? sheet" @checked="onSheet" />
@@ -664,7 +664,7 @@ const statusBadge = (s: string | undefined) =>
       <!-- Did I study today? -->
       <BaseCard class="mb-3">
         <p class="flex items-center gap-2 font-bold">
-          <component :is="todayLog?.studied ? Check : CircleAlert" class="size-5 shrink-0" :class="todayLog?.studied ? 'text-positive' : 'text-warning'" aria-hidden="true" />
+          <component :is="todayLog?.studied ? Check : CircleAlert" class="size-5 shrink-0" :class="todayLog?.studied ? 'text-ink-positive' : 'text-ink-warning'" aria-hidden="true" />
           {{ todayLog?.studied ? 'Bugün çalıştın' : 'Bugün henüz bu sınavlara çalışmadın' }}
         </p>
         <p v-if="todayLog?.studied" class="text-ink-soft mt-1 text-sm">
@@ -676,7 +676,7 @@ const statusBadge = (s: string | undefined) =>
 
       <details class="surface rounded-card mb-6 px-4 py-3">
         <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold">
-          <CircleAlert class="text-warning size-4 shrink-0" aria-hidden="true" /> Önemli notlar
+          <CircleAlert class="text-ink-warning size-4 shrink-0" aria-hidden="true" /> Önemli notlar
         </summary>
         <ul class="mt-2 grid gap-1.5 text-[15px]">
           <li v-for="n in DATA.meta.important_notes" :key="n"><JpText :text="`・${n}`" /></li>

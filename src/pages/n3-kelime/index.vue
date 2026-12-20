@@ -223,7 +223,7 @@ const label = (key: string) => {
                 <div class="text-5xl leading-tight" aria-hidden="true">{{ w.emoji }}</div>
                 <div class="jp word-ruby mt-1 text-2xl leading-[1.9] break-all" lang="ja" v-html="rubyWord(w.w, w.r)" />
                 <div class="text-sm" @click.stop><RevealText :text="w.tr" /></div>
-                <span v-if="learned.has(w.w)" class="text-positive absolute top-1 right-2 text-sm font-bold">済</span>
+                <span v-if="learned.has(w.w)" class="text-ink-positive absolute top-1 right-2 text-sm font-bold">済</span>
               </BaseCard>
             </div>
           </section>

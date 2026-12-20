@@ -23,15 +23,15 @@ const {
   value: number
   /** Written right after the number, e.g. `%`. */
   suffix?: string
-  /** A palette colour, mixed into the ink. */
-  tone?: 'primary' | 'accent' | 'positive' | 'warning' | 'negative'
+  /** A palette colour mixed into the ink; `host` takes the surrounding `--tone`. */
+  tone?: 'primary' | 'accent' | 'positive' | 'warning' | 'negative' | 'host'
   decimals?: number
   locale?: string
 }>()
 </script>
 
 <template>
-  <span class="glow-num" :style="{ '--tone': `var(--color-${tone})` }">
+  <span class="glow-num" :style="tone === 'host' ? undefined : { '--tone': `var(--color-${tone})` }">
     <TextShimmer :duration="12"
       ><CountUp :value="value" :duration="2800" :format="{ maximumFractionDigits: decimals }" :locale="locale" /><span
         v-if="suffix"

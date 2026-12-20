@@ -101,8 +101,8 @@ const profile = computed(() =>
 const LEVEL = {
   none: { label: 'Henüz ölçülmedi', cls: 'bg-muted text-ink-soft' },
   weak: { label: 'Zayıf — önce bu', cls: 'bg-negative/15 text-negative' },
-  building: { label: 'Gelişiyor', cls: 'bg-warning/15 text-warning' },
-  mastered: { label: 'Oturdu', cls: 'bg-positive/15 text-positive' },
+  building: { label: 'Gelişiyor', cls: 'bg-warning/15 text-ink-warning' },
+  mastered: { label: 'Oturdu', cls: 'bg-positive/15 text-ink-positive' },
 } as const
 const drillTopic = ref<string | null>(null)
 const drillPool = computed(() =>

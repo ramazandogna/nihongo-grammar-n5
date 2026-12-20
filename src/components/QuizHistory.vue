@@ -134,7 +134,7 @@ function reset() {
               <span class="text-ink-soft text-sm">{{ a.wrong }} {{ pick(S.wrong) }}</span>
             </button>
             <ul v-if="open === i" class="border-hair grid gap-1 border-t px-3 py-2">
-              <li v-if="!a.misses.length" class="text-positive text-sm">{{ pick(S.clean) }}</li>
+              <li v-if="!a.misses.length" class="text-ink-positive text-sm">{{ pick(S.clean) }}</li>
               <li v-if="a.misses.length"><MissList :groups="groupMisses(a.misses, Infinity)" /></li>
             </ul>
           </li>

@@ -29,8 +29,8 @@ const { open = false } = defineProps<{ open?: boolean }>()
         </p>
       </div>
       <p class="text-ink-soft text-sm">
-        Renkler: <b class="text-negative">%75 altı kaldı</b> · <b class="text-warning">75+ geçti</b> ·
-        <b class="text-positive">85+ iyi</b> · <b class="text-positive">90+ çok iyi</b>
+        Renkler: <b class="text-negative">%75 altı kaldı</b> · <b class="text-ink-warning">75+ geçti</b> ·
+        <b class="text-ink-positive">85+ iyi</b> · <b class="text-ink-positive">90+ çok iyi</b>
       </p>
     </div>
   </details>

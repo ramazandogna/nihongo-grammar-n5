@@ -55,7 +55,7 @@ const { open = false } = defineProps<{ open?: boolean }>()
         </ul>
       </div>
       <p class="text-ink-soft text-sm">
-        Hedef: sınava kadar bütün radikal rozetleri <b class="text-positive">yeşil</b>, uzun testler %85'in üstünde.
+        Hedef: sınava kadar bütün radikal rozetleri <b class="text-ink-positive">yeşil</b>, uzun testler %85'in üstünde.
       </p>
     </div>
   </details>

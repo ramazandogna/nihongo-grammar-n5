@@ -130,26 +130,26 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
             <Flame class="stat-ico size-4 shrink-0" aria-hidden="true" /><GlowNumber
               :value="sum?.streakDays ?? 0"
-              tone="negative"
+              tone="host"
               :locale="locale"
             />
           </dd>
           <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.streak) }}</dt>
         </div>
-        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-primary)">
+        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--tone-violet)">
           <LiquidCell :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" :drops="1" :energy="0.6" />
           <dd class="text-2xl font-bold">
-            <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" :locale="locale" />
+            <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" tone="host" :locale="locale" />
             <span v-else class="lc-soft">–</span>
           </dd>
           <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.accuracyAll) }}</dt>
         </div>
-        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-positive)">
+        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--tone-gold)">
           <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
           <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
             <Trophy class="stat-ico size-4 shrink-0" aria-hidden="true" /><GlowNumber
               :value="sum?.finished ?? 0"
-              tone="positive"
+              tone="host"
               :locale="locale"
             />
           </dd>
@@ -202,7 +202,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     <!-- Today at a glance, tinted with today's calendar green. -->
     <section v-if="sum" class="today-card rounded-card grid gap-3 p-4" :style="tint" aria-labelledby="today-title">
       <h2 id="today-title" class="flex items-center gap-2 font-bold">
-        <CalendarCheck class="text-positive size-5" aria-hidden="true" />
+        <CalendarCheck class="text-ink-positive size-5" aria-hidden="true" />
         <span class="flex-1">{{ pick(S.today) }}</span>
         <span
           v-if="sum.today.badge"
@@ -298,7 +298,9 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 </template>
 
 <style scoped>
-/* The streak cell: a clear flame red (main.css --tone-flame), still a soft wash. */
+/* The three numbers wear colours of their own, outside the page's palette
+   (main.css --tone-flame / --tone-violet / --tone-gold), so they never read
+   as one of the blocks beside them. The streak: a clear flame red. */
 .stat-flame {
   --tone: var(--tone-flame);
 }

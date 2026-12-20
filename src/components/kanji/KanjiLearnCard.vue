@@ -65,7 +65,7 @@ function sealDot(n: number) {
       <button
         type="button"
         class="jp focus-ring rounded-control w-16 shrink-0 text-center text-6xl leading-none"
-        :class="learned ? 'text-positive' : ''"
+        :class="learned ? 'text-ink-positive' : ''"
         :aria-pressed="learned"
         :aria-label="`${kanji} · öğrendim`"
         @click="emit('toggle')"

@@ -38,9 +38,9 @@ function go() {
 
 <template>
   <BaseSheet v-model="open" :title="pick(['Teste geçilsin mi?', 'Go into the test?'])" :close-label="pick(['Kapat', 'Close'])">
-    <div class="start-sheet short-sheet grid gap-4 pb-2">
-      <div class="start-card rounded-card flex items-center gap-3 p-3">
-        <span class="start-ico rounded-control grid size-12 shrink-0 place-items-center" aria-hidden="true">
+    <div class="ask-sheet short-sheet grid gap-4 pb-2">
+      <div class="ask-card rounded-card flex items-center gap-3 p-3">
+        <span class="ask-ico rounded-control grid size-12 shrink-0 place-items-center" aria-hidden="true">
           <span v-if="badge" class="text-sm font-extrabold tabular-nums">{{ badge }}</span>
           <Play v-else class="size-5" />
         </span>
@@ -56,32 +56,3 @@ function go() {
     </div>
   </BaseSheet>
 </template>
-
-<style scoped>
-.start-card {
-  border: 1px solid color-mix(in oklab, var(--color-primary) 22%, var(--color-hair));
-  background: color-mix(in oklab, var(--color-primary) 7%, var(--color-surface));
-}
-.start-ico {
-  color: color-mix(in oklab, var(--color-primary) 75%, var(--color-ink));
-  background: color-mix(in oklab, var(--color-primary) 16%, var(--color-surface));
-}
-/* After the panel has risen, its two rows arrive one after the other. */
-@media (prefers-reduced-motion: no-preference) {
-  .start-sheet > * {
-    animation: start-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-  }
-  .start-sheet > :nth-child(1) {
-    animation-delay: 0.6s;
-  }
-  .start-sheet > :nth-child(2) {
-    animation-delay: 0.72s;
-  }
-}
-@keyframes start-in {
-  from {
-    opacity: 0;
-    translate: 0 14px;
-  }
-}
-</style>

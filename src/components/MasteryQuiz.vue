@@ -259,7 +259,7 @@ const ruby = computed(() => (question.value?.options ?? []).some((o) => o.includ
 /** A strip segment's colour from how many times the item was answered right. */
 function segClass(k: K) {
   const c = counts.value.get(k) ?? 0
-  return c >= 2 ? 'bg-positive' : c === 1 ? 'quiz-seg-half' : 'bg-hair'
+  return c >= 2 ? 'bg-positive quiz-seg-edge' : c === 1 ? 'quiz-seg-half quiz-seg-edge' : 'bg-hair'
 }
 /** Where confetti piece `n` flies: evenly round a circle, a little jitter. */
 function confetti(n: number) {
@@ -279,8 +279,8 @@ const streakTier = computed(() => {
   if (n >= 25) return { chip: 'quiz-fire quiz-blaze text-white quiz-ring quiz-inferno', icon: 'size-8 quiz-flicker-fast', text: 'text-2xl' }
   if (n >= 15) return { chip: 'quiz-fire quiz-blaze text-white quiz-ring', icon: 'size-7 quiz-flicker-fast', text: 'text-xl' }
   if (n >= 10) return { chip: 'quiz-fire text-white quiz-glow-soft', icon: 'size-6 quiz-flicker-fast', text: 'text-lg' }
-  if (n >= 5) return { chip: 'bg-warning/25 text-warning', icon: 'size-5 quiz-flicker', text: 'text-base' }
-  return { chip: 'bg-warning/15 text-warning', icon: 'size-4', text: 'text-sm' }
+  if (n >= 5) return { chip: 'bg-warning/25 text-ink-warning', icon: 'size-5 quiz-flicker', text: 'text-base' }
+  return { chip: 'bg-warning/15 text-ink-warning', icon: 'size-4', text: 'text-sm' }
 })
 /** How option `i` looks once an answer is locked in. */
 function optState(i: number): 'hit' | 'miss' | 'answer' | 'other' | null {
@@ -424,8 +424,8 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
             <span
               v-if="optState(i) === 'hit' || optState(i) === 'answer' || optState(i) === 'miss'"
               :key="`b${tries}`"
-              class="quiz-stamp absolute -end-2 -top-2 grid size-6 place-items-center rounded-full font-sans text-sm font-bold text-white shadow"
-              :class="optState(i) === 'miss' ? 'bg-negative' : 'bg-positive'"
+              class="quiz-stamp absolute -end-2 -top-2 grid size-6 place-items-center rounded-full font-sans text-sm font-bold shadow"
+              :class="optState(i) === 'miss' ? 'bg-negative text-on-negative' : 'bg-positive text-on-positive'"
               role="img"
               :aria-label="optState(i) === 'miss' ? 'yanlış' : 'doğru'"
               >{{ optState(i) === 'miss' ? '✕' : '✓' }}</span
@@ -456,7 +456,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
           <!-- Mastered: a stamp and a small burst of confetti. -->
           <template v-if="burst === 'mastered'">
             <span
-              class="quiz-stamp font-jp text-positive border-positive absolute -top-4 end-3 grid size-14 place-items-center rounded-full border-[3px] bg-[var(--color-surface)] text-lg font-bold"
+              class="quiz-stamp font-jp text-ink-positive border-positive absolute -top-4 end-3 grid size-14 place-items-center rounded-full border-[3px] bg-[var(--color-surface)] text-lg font-bold"
               aria-hidden="true"
               >習得</span
             >
@@ -466,7 +466,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
           </template>
           <p
             class="mb-2.5 flex items-center gap-1.5 font-bold"
-            :class="correct ? 'text-positive' : 'text-negative'"
+            :class="correct ? 'text-ink-positive' : 'text-negative'"
             role="status"
           >
             <component
@@ -509,13 +509,13 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
           <dt class="text-ink-soft text-xs">{{ lang === 'tr' ? 'isabet (doğru/cevap)' : 'hit rate (right/answers)' }}</dt>
         </div>
         <div class="surface rounded-card px-2 py-3">
-          <dd class="text-warning flex items-center justify-center gap-1 text-2xl font-bold">
+          <dd class="text-ink-warning flex items-center justify-center gap-1 text-2xl font-bold">
             <Flame class="size-6" aria-hidden="true" />{{ best }}
           </dd>
           <dt class="text-ink-soft text-xs">{{ t.bestStreak }}</dt>
         </div>
         <div class="surface rounded-card px-2 py-3">
-          <dd class="text-2xl font-bold" :class="wrong ? 'text-negative' : 'text-positive'">{{ wrong }}</dd>
+          <dd class="text-2xl font-bold" :class="wrong ? 'text-negative' : 'text-ink-positive'">{{ wrong }}</dd>
           <dt class="text-ink-soft text-xs">{{ t.mistakes }}</dt>
         </div>
       </dl>

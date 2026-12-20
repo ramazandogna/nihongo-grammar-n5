@@ -222,7 +222,7 @@ const prog = computed(() => engine.progress(run, total.value))
 const count = computed(() => (current.value === null ? 0 : (counts.value.get(current.value) ?? 0)))
 const segClass = (k: string) => {
   const c = counts.value.get(k) ?? 0
-  return c >= 2 ? 'bg-positive' : c === 1 ? 'quiz-seg-half' : 'bg-hair'
+  return c >= 2 ? 'bg-positive quiz-seg-edge' : c === 1 ? 'quiz-seg-half quiz-seg-edge' : 'bg-hair'
 }
 const answers = computed(() => {
   const x = item.value
@@ -262,7 +262,7 @@ const answers = computed(() => {
           <span v-if="item.kind" v-html="notation(item.kind)" />
           <span
             v-if="item.inferred"
-            class="bg-warning/15 text-warning rounded-full px-2 py-0.5 text-xs font-semibold"
+            class="bg-warning/15 text-ink-warning rounded-full px-2 py-0.5 text-xs font-semibold"
             title="Fotoğraftaki boşluk için en olası cevap; öğretmenin anahtarından farklı olabilir."
             >tahmini cevap</span
           >
@@ -365,7 +365,7 @@ const answers = computed(() => {
         class="quiz-in bg-surface border-hair rounded-card relative -mt-2 scroll-mb-12 border border-s-4 p-3"
         :class="verdict ? 'border-s-positive' : 'border-s-negative'"
       >
-        <p class="mb-2 flex items-center gap-1.5 font-bold" :class="verdict ? 'text-positive' : 'text-negative'" role="status">
+        <p class="mb-2 flex items-center gap-1.5 font-bold" :class="verdict ? 'text-ink-positive' : 'text-negative'" role="status">
           <component :is="verdict ? (count >= 1 ? PartyPopper : Check) : X" class="size-5 shrink-0" aria-hidden="true" />
           <span v-if="verdict">{{ overruled ? 'Doğru sayıldı' : 'Doğru!' }}</span>
           <span v-else>Yanlış — bu soru birazdan tekrar gelecek.</span>
@@ -399,7 +399,7 @@ const answers = computed(() => {
           <dt class="text-ink-soft text-xs">isabet (doğru/cevap)</dt>
         </div>
         <div class="surface rounded-card px-2 py-3">
-          <dd class="text-2xl font-bold" :class="wrong ? 'text-negative' : 'text-positive'">{{ wrong }}</dd>
+          <dd class="text-2xl font-bold" :class="wrong ? 'text-negative' : 'text-ink-positive'">{{ wrong }}</dd>
           <dt class="text-ink-soft text-xs">hata</dt>
         </div>
       </dl>

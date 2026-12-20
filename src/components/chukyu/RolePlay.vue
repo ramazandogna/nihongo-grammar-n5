@@ -270,7 +270,7 @@ const elapsed = computed(() => {
           @click="active = s.id"
         >
           <span class="text-xl font-bold">{{ s.id }}</span>
-          <span class="text-xs" :class="s.status === 'missing' ? 'text-warning font-semibold' : 'text-ink-soft'">
+          <span class="text-xs" :class="s.status === 'missing' ? 'text-ink-warning font-semibold' : 'text-ink-soft'">
             {{ s.status === 'missing' ? 'Veri eksik' : `${counts[s.id] ?? 0} prova` }}
           </span>
         </button>
@@ -413,7 +413,7 @@ const elapsed = computed(() => {
             <BaseButton v-if="!counted" block variant="positive" @click="finish">
               <Check class="size-4" aria-hidden="true" /> Provayı bitir (+1)
             </BaseButton>
-            <p v-else role="status" class="text-positive text-center text-sm font-semibold">
+            <p v-else role="status" class="text-ink-positive text-center text-sm font-semibold">
               Prova kaydedildi · Set {{ active }}: {{ counts[active] ?? 0 }} prova
             </p>
             <BaseButton block variant="secondary" @click="again">

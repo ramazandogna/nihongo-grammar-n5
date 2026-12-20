@@ -990,7 +990,7 @@ const itemLabel = (i: number) => {
               <button
                 type="button"
                 class="jp focus-ring rounded-control w-16 shrink-0 text-center text-6xl leading-none"
-                :class="learned.has(k.kanji) ? 'text-positive' : ''"
+                :class="learned.has(k.kanji) ? 'text-ink-positive' : ''"
                 :aria-pressed="learned.has(k.kanji)"
                 :aria-label="`${k.kanji} · ${u('learned')}`"
                 @click="toggleLearned(k.kanji)"
@@ -1166,7 +1166,7 @@ const itemLabel = (i: number) => {
                     >{{ m(r)
                     }}<span
                       v-if="allLearned(r)"
-                      class="jp text-positive rounded border border-current px-1 text-xs font-bold"
+                      class="jp text-ink-positive rounded border border-current px-1 text-xs font-bold"
                       >済</span
                     ></span
                   >

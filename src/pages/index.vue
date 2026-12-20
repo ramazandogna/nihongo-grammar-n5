@@ -83,7 +83,14 @@ const ringLabel = (g: Group) => {
  * turns, splashes and sloshes) and opens the block a moment later, so a phone,
  * which has no hover, still sees it. Less motion: it opens at once.
  */
+/** The three block tiles share the theme's own blue; the sheet each opens wears its block's tone. */
 const TONE: Record<Group, string> = {
+  grammar: 'var(--color-primary)',
+  jlpt: 'var(--color-primary)',
+  kanji: 'var(--color-primary)',
+  phrases: 'var(--color-primary)',
+}
+const SHEET_TONE: Record<Group, string> = {
   grammar: 'var(--color-primary)',
   jlpt: 'var(--color-warning)',
   kanji: 'var(--tone-kanji)',
@@ -113,7 +120,7 @@ function tap(g: Group, gi: number, e: MouseEvent) {
   openTimer = window.setTimeout(() => {
     opening.value = null
     toggle(g)
-  }, 1600)
+  }, 520)
 }
 onBeforeUnmount(() => clearTimeout(openTimer))
 
@@ -126,7 +133,7 @@ watch(open, (g) => {
   const root = typeof document === 'undefined' ? null : document.getElementById('sheet-root')
   if (!root) return
   if (g) {
-    root.style.setProperty('--sheet-tone', TONE[g])
+    root.style.setProperty('--sheet-tone', SHEET_TONE[g])
     root.classList.add('is-toned')
   } else {
     // Keep the tone while the sheet slides away.
@@ -248,7 +255,7 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
             :to="p.path"
             class="lc-host sheet-tile focus-ring rounded-card flex h-full min-h-36 flex-col justify-between gap-3 p-3"
             :class="{ 'is-active': going === p.path }"
-            :style="{ '--tone': TONE[open] }"
+            :style="{ '--tone': SHEET_TONE[open] }"
             @click.prevent="(e: MouseEvent) => go(p, e)"
           >
             <LiquidCell
@@ -301,20 +308,16 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
    like drops: small and blurred, then swelling past full size and settling. */
 @media (prefers-reduced-motion: no-preference) {
   .sheet-item {
-    animation: sheet-item-in 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
-    animation-delay: calc(0.55s + var(--i) * 90ms);
+    animation: sheet-item-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.4s + var(--i) * 70ms);
   }
 }
 @keyframes sheet-item-in {
-  0% {
+  from {
     opacity: 0;
-    scale: 0.55;
-    translate: 0 18px;
-    filter: blur(6px);
-  }
-  60% {
-    opacity: 1;
-    filter: blur(0);
+    scale: 0.85;
+    translate: 0 14px;
+    filter: blur(4px);
   }
 }
 .cell-icon {

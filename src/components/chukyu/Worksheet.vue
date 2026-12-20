@@ -112,7 +112,7 @@ const shownAnswer = (it: SheetItem) => {
         <h3 class="font-bold">{{ title }}</h3>
         <span
           v-if="inferred"
-          class="bg-warning/15 text-warning rounded-full px-2 py-0.5 text-xs font-semibold"
+          class="bg-warning/15 text-ink-warning rounded-full px-2 py-0.5 text-xs font-semibold"
           title="Kâğıtta cevaplar boştu; en olası cevap. Öğretmenin anahtarından farklı olabilir."
           >tahmini cevap</span
         >
@@ -179,7 +179,7 @@ const shownAnswer = (it: SheetItem) => {
                 class="focus-ring rounded-control mx-0.5 inline-flex min-h-9 min-w-[5.5em] items-center justify-center border-b-2 px-1.5 align-middle"
                 :class="[
                   active === it.n && !checked ? 'border-primary bg-primary/10' : 'border-ink/50',
-                  checked ? (right(it) ? 'text-positive border-positive' : 'text-negative border-negative') : '',
+                  checked ? (right(it) ? 'text-ink-positive border-positive' : 'text-negative border-negative') : '',
                 ]"
                 :aria-label="filled[it.n] ? `${it.n}. boşluk: ${filled[it.n]} (dokun: temizle)` : `${it.n}. boşluk (seç)`"
                 :disabled="checked"
@@ -207,7 +207,7 @@ const shownAnswer = (it: SheetItem) => {
               <component
                 :is="right(it) ? Check : X"
                 class="mt-1 size-4 shrink-0"
-                :class="right(it) ? 'text-positive' : 'text-negative'"
+                :class="right(it) ? 'text-ink-positive' : 'text-negative'"
                 aria-hidden="true"
               />
               <span class="min-w-0">

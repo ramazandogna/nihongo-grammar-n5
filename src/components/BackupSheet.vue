@@ -125,7 +125,7 @@ function reload() {
       <section class="grid gap-2">
         <h3 class="font-semibold">{{ t.sync.title }}</h3>
         <template v-if="syncCode">
-          <p role="status" :class="syncStatus === 'error' ? 'text-negative' : 'text-positive'" class="text-sm">
+          <p role="status" :class="syncStatus === 'error' ? 'text-negative' : 'text-ink-positive'" class="text-sm">
             {{
               syncStatus === 'error'
                 ? t.sync.error
@@ -190,7 +190,7 @@ function reload() {
           ><Download class="size-4" aria-hidden="true" />{{ t.exportProgress }}</BaseButton
         >
         <BaseButton variant="ghost" size="sm" @click="copy">{{ t.copyInstead }}</BaseButton>
-        <p v-if="note" role="status" class="text-positive text-sm">{{ note }}</p>
+        <p v-if="note" role="status" class="text-ink-positive text-sm">{{ note }}</p>
       </section>
 
       <section class="border-hair grid gap-2 border-t pt-4">
@@ -226,7 +226,7 @@ function reload() {
           </div>
         </div>
         <p v-if="failed" role="alert" class="text-negative text-sm">{{ t.storageError }}</p>
-        <div v-if="done" role="status" class="text-positive grid gap-2 text-sm">
+        <div v-if="done" role="status" class="text-ink-positive grid gap-2 text-sm">
           {{ t.imported }}
           <div class="flex gap-2">
             <BaseButton size="sm" @click="reload">OK</BaseButton>

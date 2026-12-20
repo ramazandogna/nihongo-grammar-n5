@@ -63,7 +63,7 @@ const unmark = (s: string) => s.replace(/\[\[([^\]]+)\]\]/g, '$1')
               chosen[q.no] === undefined
                 ? ''
                 : k === q.a
-                  ? '[--surface-border-color:var(--color-positive)] text-positive'
+                  ? '[--surface-border-color:var(--color-positive)] text-ink-positive'
                   : k === chosen[q.no]
                     ? '[--surface-border-color:var(--color-negative)] text-negative'
                     : 'opacity-60'
@@ -77,7 +77,7 @@ const unmark = (s: string) => s.replace(/\[\[([^\]]+)\]\]/g, '$1')
         <p v-if="chosen[q.no] !== undefined" class="bg-muted rounded-control mt-3 px-3 py-2 text-[15px]">
           <component
             :is="chosen[q.no] === q.a ? Check : X"
-            :class="chosen[q.no] === q.a ? 'text-positive' : 'text-negative'"
+            :class="chosen[q.no] === q.a ? 'text-ink-positive' : 'text-negative'"
             class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
             aria-hidden="true"
           />{{ chosen[q.no] === q.a ? 'Doğru.' : `Doğrusu ${q.a + 1}.` }} {{ q.why }}

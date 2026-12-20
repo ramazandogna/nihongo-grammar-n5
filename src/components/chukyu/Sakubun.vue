@@ -279,7 +279,7 @@ const when = (iso: string) => {
         <Timer class="text-ink-soft size-5" aria-hidden="true" />
         <span
           class="text-2xl font-bold tabular-nums"
-          :class="over ? 'text-negative' : left < 5 * 60 * 1000 ? 'text-warning' : ''"
+          :class="over ? 'text-negative' : left < 5 * 60 * 1000 ? 'text-ink-warning' : ''"
           role="timer"
           :aria-label="over ? `Süre doldu, ${clock} geçti` : `Kalan süre ${clock}`"
           >{{ clock }}</span
@@ -326,7 +326,7 @@ const when = (iso: string) => {
       />
       <div id="sakubun-count" class="mt-2" aria-live="polite">
         <div class="flex items-baseline gap-2">
-          <span class="text-xl font-bold tabular-nums" :class="reached ? 'text-positive' : ''">{{ chars }}</span>
+          <span class="text-xl font-bold tabular-nums" :class="reached ? 'text-ink-positive' : ''">{{ chars }}</span>
           <span class="text-ink-soft text-sm">/ {{ TARGET }} karakter (boşluklar sayılmaz)</span>
           <BaseBadge v-if="reached" tone="success" class="ms-auto">Hedef tamam</BaseBadge>
         </div>
@@ -349,7 +349,7 @@ const when = (iso: string) => {
         </BaseButton>
         <BaseButton variant="ghost" :disabled="!text && !elapsed" @click="discard">Temizle</BaseButton>
       </div>
-      <p v-if="finishedMsg" role="status" class="text-positive mt-2 text-sm font-semibold">{{ finishedMsg }}</p>
+      <p v-if="finishedMsg" role="status" class="text-ink-positive mt-2 text-sm font-semibold">{{ finishedMsg }}</p>
     </BaseCard>
 
     <!-- Themes -->
