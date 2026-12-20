@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { BaseButton, BaseSwitch, PageContainer, SegmentedControl, useTheme } from 'rei-kit'
-import { DatabaseBackup, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
+import { BaseButton, BaseSwitch, PageContainer, useTheme } from 'rei-kit'
+import { DatabaseBackup, Languages, Menu, Monitor, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
 import { LANG_LABEL } from '@/lib/i18n'
 import { usePageContext } from '@/lib/page'
@@ -89,7 +89,6 @@ watch(
 )
 const theme = useTheme()
 
-const langOptions = computed(() => page.langs.map((l) => ({ value: l, label: LANG_LABEL[l] })))
 const shownLang = computed({
   get: () => (page.langs.includes(lang.value) ? lang.value : page.langs[0]!),
   set: (v) => (lang.value = v),
@@ -121,15 +120,20 @@ function setTheme(v: typeof theme.value) {
 function cycleTheme() {
   setTheme(isDark.value ? 'light' : 'dark')
 }
-const themeOptions = computed(() => [
-  { value: 'system', label: t.value.system },
-  { value: 'light', label: t.value.light },
-  { value: 'dark', label: t.value.dark },
-])
-const themeChoice = computed({
-  get: () => theme.value as string,
-  set: (v: string) => setTheme(v as typeof theme.value),
+/* Menu tiles: one tap moves to the next language / theme. */
+const THEMES = ['system', 'light', 'dark'] as const
+const themeTile = computed(() => {
+  const v = (theme.value as (typeof THEMES)[number]) ?? 'system'
+  return { value: v, label: t.value[v], icon: v === 'dark' ? Moon : v === 'light' ? Sun : Monitor }
 })
+function nextTheme() {
+  const i = THEMES.indexOf(themeTile.value.value)
+  setTheme(THEMES[(i + 1) % THEMES.length]!)
+}
+function nextLang() {
+  const ls = page.langs
+  shownLang.value = ls[(ls.indexOf(shownLang.value) + 1) % ls.length]!
+}
 
 /* ── Backup ── */
 const backupOpen = ref(false)
@@ -235,18 +239,41 @@ function dismissReminder() {
           ref="menuPanel"
           class="surface rounded-card absolute end-4 top-[calc(100%+8px)] z-40 grid w-64 gap-3 p-3 shadow-lg"
         >
-          <div v-if="page.langs.length > 1" class="grid gap-1.5">
-            <span class="text-ink-soft flex items-center gap-1.5 text-xs font-semibold">
-              <Languages class="size-3.5" aria-hidden="true" /> {{ t.language }}
-            </span>
-            <SegmentedControl v-model="shownLang" class="seg" :options="langOptions" />
+          <!-- Language and theme: icon tiles, a tap moves to the next choice. -->
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              v-if="page.langs.length > 1"
+              type="button"
+              class="menu-tile focus-ring rounded-control"
+              :aria-label="`${t.language}: ${LANG_LABEL[shownLang]}`"
+              @click="nextLang"
+            >
+              <span class="menu-tile-ico rounded-control" aria-hidden="true"
+                ><Languages :key="shownLang" class="menu-tile-spin size-5"
+              /></span>
+              <span class="grid min-w-0 text-start leading-tight">
+                <span class="text-ink-soft text-[11px] font-semibold">{{ t.language }}</span>
+                <span class="truncate text-sm font-bold">{{ LANG_LABEL[shownLang] }}</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="menu-tile focus-ring rounded-control"
+              :class="{ 'col-span-2': page.langs.length <= 1 }"
+              :aria-label="`${t.theme}: ${themeTile.label}`"
+              @click="nextTheme"
+            >
+              <span class="menu-tile-ico rounded-control" aria-hidden="true"
+                ><component :is="themeTile.icon" :key="themeTile.value" class="menu-tile-spin size-5"
+              /></span>
+              <span class="grid min-w-0 text-start leading-tight">
+                <span class="text-ink-soft text-[11px] font-semibold">{{ t.theme }}</span>
+                <span class="truncate text-sm font-bold">{{ themeTile.label }}</span>
+              </span>
+            </button>
           </div>
           <BaseSwitch v-if="furiganaSwitch" v-model="furigana" :label="t.furigana" />
           <BaseSwitch v-if="hideSwitch" v-model="hideAnswers" :label="t.hide" />
-          <div class="grid gap-1.5">
-            <span class="text-ink-soft text-xs font-semibold">{{ t.theme }}</span>
-            <SegmentedControl v-model="themeChoice" class="seg" :options="themeOptions" />
-          </div>
           <BaseButton variant="ghost" size="sm" class="justify-start" @click="openBackup">
             <DatabaseBackup class="size-4" aria-hidden="true" />{{ t.backup }}
           </BaseButton>

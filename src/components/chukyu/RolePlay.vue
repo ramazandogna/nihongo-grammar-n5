@@ -349,10 +349,10 @@ const elapsed = computed(() => {
       <!-- The dialogue -->
       <BaseCard class="min-w-0">
         <div class="grid gap-3">
-          <SegmentedControl v-model="mode" :options="modeOptions" />
+          <SegmentedControl class="seg" v-model="mode" :options="modeOptions" />
           <div v-if="roleOptions.length > 1" class="grid gap-1">
             <span class="text-ink-soft text-sm font-semibold">Benim rolüm</span>
-            <SegmentedControl v-model="me" :options="roleOptions" />
+            <SegmentedControl class="seg" v-model="me" :options="roleOptions" />
           </div>
         </div>
 

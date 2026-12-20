@@ -475,7 +475,7 @@ const statusBadge = (s: string | undefined) =>
 
       <!-- Learn -->
       <div v-else-if="tab === 'learn'" :key="tab" class="learn-open">
-        <SegmentedControl v-model="learnPart" :options="learnTabs" class="mb-4" />
+        <SegmentedControl v-model="learnPart" :options="learnTabs" class="seg mb-4" />
 
         <ul v-if="learnPart === 'vocab'" class="grid gap-2">
           <li v-for="(v, i) in DATA.vocab" :key="v.id" :style="{ '--stagger': i }" class="learn-card surface rounded-card min-w-0 px-4 py-3">

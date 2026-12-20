@@ -342,7 +342,7 @@ watch(stage, (st) => {
       <BaseCard class="grid gap-3">
         <div class="grid gap-1.5">
           <span class="text-ink-soft text-xs font-semibold">{{ L.mode }}</span>
-          <SegmentedControl
+          <SegmentedControl class="seg"
             v-model="chooseMode"
             :options="[
               { value: 'exam', label: L.examMode },
@@ -350,7 +350,7 @@ watch(stage, (st) => {
             ]"
           />
         </div>
-        <SegmentedControl
+        <SegmentedControl class="seg"
           v-if="minutes"
           v-model="timedStr"
           :options="[
@@ -520,7 +520,7 @@ watch(stage, (st) => {
 
     <!-- Review -->
     <template v-else-if="stage === 'review' && sitting">
-      <SegmentedControl
+      <SegmentedControl class="seg"
         v-model="reviewStr"
         :options="[
           { value: 'wrong', label: L.review },

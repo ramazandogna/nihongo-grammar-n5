@@ -1128,7 +1128,7 @@ const itemLabel = (i: number) => {
         <p class="font-jp text-primary text-6xl leading-none" aria-hidden="true">部首</p>
         <p class="text-ink-soft mt-3">{{ u('lead')(radicals.length, all.length, wordCount) }}</p>
       </section>
-      <SegmentedControl v-model="tab" :options="tabs" class="mb-4" />
+      <SegmentedControl v-model="tab" :options="tabs" class="seg mb-4" />
 
       <template v-if="tab === 'learn'">
         <StudyPlan :open="studied.size === 0" />

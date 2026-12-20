@@ -634,9 +634,19 @@ u.target {
   overflow-x: clip;
 }
 @media (min-width: 480px) {
+  /* Around the phone frame: a lattice of diamonds (baklava), fine lines in
+     ink over the page colour, softly lit around the frame. Ink is dark on a
+     light theme and light on a dark one, so the pattern inverts itself. */
   html,
   body {
-    background: var(--color-muted);
+    --lattice: color-mix(in oklab, var(--color-ink) 11%, transparent);
+    --lattice-glow: color-mix(in oklab, var(--color-primary) 10%, transparent);
+    background-color: var(--color-muted);
+    background-image:
+      repeating-linear-gradient(45deg, var(--lattice) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(-45deg, var(--lattice) 0 1px, transparent 1px 34px),
+      radial-gradient(60% 80% at 50% 40%, var(--lattice-glow), transparent);
+    background-attachment: fixed;
   }
   .app-frame {
     border-inline: 1px solid var(--color-hair);
@@ -1410,32 +1420,28 @@ tr:has(> .rk-activity-corner) th {
   --lc-soft: var(--color-ink-soft);
   color: var(--lc-text);
   transition:
-    --lc-fill 0.9s var(--ease-out-soft, ease),
-    --lc-wave 0.9s var(--ease-out-soft, ease),
-    --lc-wave2 0.9s var(--ease-out-soft, ease),
+    --lc-fill 1.4s var(--ease-out-soft, ease),
+    --lc-wave 1.6s var(--ease-out-soft, ease),
+    --lc-wave2 1.6s var(--ease-out-soft, ease),
     --lc-text 0.7s var(--ease-out-soft, ease),
     --lc-soft 0.7s var(--ease-out-soft, ease),
     scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+/* Pointed at or tapped, the cell does not turn dark: its liquid rises to the
+   brim (LiquidCell) and deepens a little, the text stays as it is. */
 .lc-host.is-active,
 .lc-host:focus-visible {
-  --lc-fill: var(--color-ink);
-  --lc-wave: color-mix(in oklab, var(--tone) 60%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 36%, transparent);
-  --lc-text: var(--color-surface);
-  --lc-soft: color-mix(in oklab, var(--color-surface) 78%, transparent);
+  --lc-wave: color-mix(in oklab, var(--tone) 42%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 26%, transparent);
 }
 @media (hover: hover) {
   .lc-host:hover {
-    --lc-fill: var(--color-ink);
-    --lc-wave: color-mix(in oklab, var(--tone) 60%, transparent);
-    --lc-wave2: color-mix(in oklab, var(--tone) 36%, transparent);
-    --lc-text: var(--color-surface);
-    --lc-soft: color-mix(in oklab, var(--color-surface) 78%, transparent);
+    --lc-wave: color-mix(in oklab, var(--tone) 42%, transparent);
+    --lc-wave2: color-mix(in oklab, var(--tone) 26%, transparent);
   }
 }
 .lc-host.is-active {
-  scale: 1.04;
+  scale: 1.03;
 }
 .lc-soft {
   color: var(--lc-soft);
@@ -1520,7 +1526,7 @@ tr:has(> .rk-activity-corner) th {
   scale: 0.9;
 }
 
-/* Segmented choices (language, theme): the picked one is a primary-tinted
+/* Segmented choices (SegmentedControl with class="seg"): the picked one is a primary-tinted
    plate that fades in, like the rest of the app's selections. */
 .seg > div {
   background: color-mix(in oklab, var(--color-primary) 6%, var(--color-muted));
@@ -1598,4 +1604,50 @@ tr:has(> .rk-activity-corner) th {
   --color-ink: #fbeff3;
   --color-ink-soft: #e0bfcb;
   --color-on-primary: #2a1019;
+}
+
+/* Settings menu tiles (language, theme): a tap moves to the next choice;
+   the icon spins in on each change. */
+.menu-tile {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 18%, var(--color-hair));
+  background: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface));
+  transition:
+    background-color 0.35s var(--ease-out-soft),
+    border-color 0.35s var(--ease-out-soft),
+    scale 0.15s var(--ease-out-soft);
+}
+.menu-tile:active {
+  scale: 0.96;
+}
+.menu-tile-ico {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  place-items: center;
+  color: var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 16%, var(--color-surface));
+}
+@media (hover: hover) {
+  .menu-tile:hover {
+    border-color: var(--color-primary);
+    background: color-mix(in oklab, var(--color-primary) 11%, var(--color-surface));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-tile-spin {
+    animation: tile-spin 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+@keyframes tile-spin {
+  from {
+    rotate: -120deg;
+    scale: 0.4;
+    opacity: 0;
+  }
 }

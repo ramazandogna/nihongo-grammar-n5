@@ -169,7 +169,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
           <SegmentedControl
             v-model="rpSet"
             :options="RP.map((s) => ({ value: s.id, label: `${s.id} · ${s.lesson}` }))"
-            class="mb-3"
+            class="seg mb-3"
           />
           <div class="surface rounded-card mb-3 px-4 py-3">
             <p class="font-bold">{{ rp.title }}</p>
@@ -198,7 +198,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
               { value: 'easy', label: 'Kolay versiyon' },
               { value: 'full', label: 'Tam metin' },
             ]"
-            class="mb-2"
+            class="seg seg mb-2"
           />
           <p v-if="easy === 'easy'" class="text-ink-soft mb-2 px-1 text-sm">Geçmek için yeterli kısa cümleler. Öğretmen uzun konuşsa da sen bunları söyle.</p>
           <button
@@ -249,7 +249,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
               { value: 'sheets', label: 'Kâğıt A–D' },
               { value: 'vocab', label: 'Kelimeler' },
             ]"
-            class="mb-3"
+            class="seg seg mb-3"
           />
           <template v-if="wsPart === 'sheets'">
             <section v-for="sh in SHEETS" :key="sh.id" class="surface rounded-card mb-3 px-4 py-3">
@@ -345,7 +345,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
               { value: 'model', label: 'Örnek yazı' },
               { value: 'outline', label: 'Yeni konu' },
             ]"
-            class="mb-3"
+            class="seg seg mb-3"
           />
           <template v-if="skPart === 'template'">
             <p class="text-ink-soft mb-2 px-1 text-sm">45 dk · en az 400 karakter · 3 konudan biri. Bu 6 adım her konuya uyar.</p>
@@ -431,7 +431,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
               { value: 'rules', label: 'Kurallar' },
               { value: 'convert', label: 'Cümleler' },
             ]"
-            class="mb-3"
+            class="seg seg mb-3"
           />
           <p class="rounded-control border-negative bg-muted mb-3 border-s-4 px-3 py-2 text-sm">⚠️ {{ RULE_TRAP }}</p>
 

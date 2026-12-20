@@ -391,8 +391,8 @@ watch(note, () => {
       </div>
 
       <div class="mt-3 grid gap-2">
-        <SegmentedControl v-model="mode" :options="modeOptions" />
-        <SegmentedControl v-if="mode === 'nth'" v-model="nth" :options="nthOptions" />
+        <SegmentedControl class="seg" v-model="mode" :options="modeOptions" />
+        <SegmentedControl class="seg" v-if="mode === 'nth'" v-model="nth" :options="nthOptions" />
         <div class="flex flex-wrap gap-2">
           <BaseButton
             size="sm"

@@ -632,7 +632,7 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
         <p class="font-jp text-primary text-6xl leading-none" aria-hidden="true">漢字 2</p>
         <p class="text-ink-soft mt-3">{{ units.length }} ünite · {{ all.length }} kanji · {{ wordCount }} kelime</p>
       </section>
-      <SegmentedControl v-model="tab" :options="tabs" class="mb-4" />
+      <SegmentedControl v-model="tab" :options="tabs" class="seg mb-4" />
 
       <template v-if="tab === 'learn'">
         <Kb2Plan :open="studied.size === 0" />
