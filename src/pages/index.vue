@@ -103,7 +103,7 @@ function tap(g: Group, gi: number, e: MouseEvent) {
   openTimer = window.setTimeout(() => {
     opening.value = null
     toggle(g)
-  }, 1100)
+  }, 1600)
 }
 onBeforeUnmount(() => clearTimeout(openTimer))
 
@@ -129,10 +129,11 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
           >
             <LiquidCell
               :ref="(c) => (cells[gi] = c as InstanceType<typeof LiquidCell> | null)"
-              :level="progress ? Math.max(0.18, progress[g.id].percent / 100) : 0.3"
+              :level="Math.max(0.16 + gi * 0.07, (progress?.[g.id].percent ?? 0) / 100)"
               :seed="gi * 1.7 + 0.4"
               :drops="gi === 0 ? 3 : 2"
               :energy="gi === 0 ? 1.15 : 0.9"
+              :active="opening === g.id"
             />
             <span class="flex w-full items-start justify-between gap-1">
               <span class="cell-icon rounded-control grid size-10 place-items-center" aria-hidden="true"
@@ -253,13 +254,13 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 @media (prefers-reduced-motion: no-preference) {
   /* The ring draws itself in, and a spark runs round the track. */
   .ring-bar {
-    animation: ring-draw 1.4s var(--ease-out-soft) both;
+    animation: ring-draw 2.8s var(--ease-out-soft) both;
   }
   .ring-orbit {
-    animation: ring-orbit 3.2s linear infinite;
+    animation: ring-orbit 11s linear infinite;
   }
   .lc-host.is-active .ring-orbit {
-    animation-duration: 0.7s;
+    animation-duration: 4s;
   }
 }
 @media (prefers-reduced-motion: reduce) {

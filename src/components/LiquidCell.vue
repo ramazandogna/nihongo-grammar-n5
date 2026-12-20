@@ -15,6 +15,10 @@ import { onBeforeUnmount, onMounted, ref, useId } from 'vue'
  * - The liquid's level is `level` (0–1); it fills up on mount and its
  *   surface sloshes harder after a splash.
  *
+ * Pointed at (a mouse) or `active` (a tap), the liquid rises to the brim
+ * and a few drops wander off, each on its own slow clock: drops share the
+ * physics but not the rhythm, so together they look loose, not in step.
+ *
  * Colours come from the host's CSS custom properties (main.css `.lc-host`):
  * `--lc-fill` (skin), `--lc-wave` / `--lc-wave2` (liquid), `--tone` (glow).
  * They are registered with @property, so a hover or a theme change fades.
@@ -28,6 +32,7 @@ const {
   seed = 0,
   drops = 2,
   energy = 1,
+  active = false,
 } = defineProps<{
   /** How full the cell is, 0–1. */
   level?: number
@@ -37,6 +42,8 @@ const {
   drops?: number
   /** Scales every motion; smaller cells want less. */
   energy?: number
+  /** Tapped: rise to the brim, like a pointer resting on it. */
+  active?: boolean
 }>()
 
 /** Room around the cell for drops to fly into. */
@@ -48,6 +55,7 @@ const skin = ref<SVGPathElement | null>(null)
 const clip = ref<SVGPathElement | null>(null)
 const wave1 = ref<SVGPathElement | null>(null)
 const wave2 = ref<SVGPathElement | null>(null)
+const wave3 = ref<SVGPathElement | null>(null)
 const gloss = ref<SVGEllipseElement | null>(null)
 const dropEls = ref<SVGCircleElement[]>([])
 const ready = ref(false)
@@ -65,6 +73,12 @@ interface Drop {
   wait: number
   burst: boolean
   live: boolean
+  /** Its own spring: how stiff and how damped, so no two drops move in step. */
+  k: number
+  c: number
+  /** Seconds before a burst drop leaves (staggered, not all at once). */
+  delay: number
+  speed: number
 }
 
 let w = 100
@@ -81,6 +95,11 @@ let still = false
 let lvl = 0
 let slosh = 0
 let pointer: { x: number; y: number } | null = null
+let hovered = false
+/** This cell's own wave rhythm, from its seed. */
+let W1 = { len: 0.9, speed: 1.2 }
+let W2 = { len: 0.6, speed: -0.8 }
+let W3 = { len: 0.4, speed: 0.5 }
 let host: HTMLElement | null = null
 let ro: ResizeObserver | null = null
 let io: IntersectionObserver | null = null
@@ -127,6 +146,9 @@ function layout() {
 
 function makeDrops() {
   ds = []
+  W1 = { len: 0.7 + rnd() * 0.5, speed: 0.6 + rnd() * 0.7 }
+  W2 = { len: 0.45 + rnd() * 0.35, speed: -(0.35 + rnd() * 0.6) }
+  W3 = { len: 0.3 + rnd() * 0.25, speed: 0.25 + rnd() * 0.4 }
   for (let i = 0; i < drops + BURST; i++) {
     const burst = i >= drops
     ds.push({
@@ -135,10 +157,14 @@ function makeDrops() {
       y: 0,
       vx: 0,
       vy: 0,
-      r: burst ? 0 : 6 + rnd() * 3,
-      wait: 1.5 + rnd() * 5 + i * 2.2,
+      r: burst ? 0 : 5 + rnd() * 4,
+      wait: 2 + rnd() * 7 + i * 3.1,
       burst,
       live: !burst,
+      k: 4 + rnd() * 7,
+      c: 0.6 + rnd() * 0.9,
+      delay: 0,
+      speed: 0.7 + rnd() * 0.6,
     })
   }
   for (const d of ds) {
@@ -187,12 +213,16 @@ function smooth(p: [number, number][]) {
   return d + 'Z'
 }
 
-function wavePath(y: number, amp: number, len: number, speed: number, phase: number) {
+function wavePath(y: number, amp: number, len: number, speed: number, phase: number, tilt: number) {
   const x0 = 0
   const x1 = w + 2 * M
   let d = `M${x0},${h + 2 * M} L${x0},${y.toFixed(1)}`
   for (let x = x0; x <= x1; x += 8) {
-    const yy = y + amp * Math.sin((x / len) * Math.PI * 2 + t * speed + phase)
+    const yy =
+      y +
+      tilt * (x / x1 - 0.5) +
+      amp * Math.sin((x / len) * Math.PI * 2 + t * speed + phase) +
+      amp * 0.35 * Math.sin((x / (len * 0.43)) * Math.PI * 2 - t * speed * 1.7 + phase * 2)
     d += ` L${x},${yy.toFixed(1)}`
   }
   return d + ` L${x1},${h + 2 * M} Z`
@@ -210,7 +240,7 @@ function step(dt: number) {
     if (pointer) {
       const b = base[i]!
       const dist = Math.hypot(pointer.x - b.x, pointer.y - b.y)
-      if (dist < 90) f += 520 * energy * (1 - dist / 90)
+      if (dist < 90) f += 260 * energy * (1 - dist / 90)
     }
     v[i] = v[i]! + f * dt
   }
@@ -220,10 +250,15 @@ function step(dt: number) {
   for (const d of ds) {
     if (!d.live) continue
     const a = anchor(d)
-    const k = 20
-    const c = d.burst ? 2.6 : 2.2
-    d.vx += (-k * (d.x - a.x) - c * d.vx) * dt
-    d.vy += (-k * (d.y - a.y) - c * d.vy) * dt
+    if (d.delay > 0) {
+      // Waiting its turn: it swells at the skin, then leaves.
+      d.x = a.x
+      d.y = a.y
+      if ((d.delay -= dt) <= 0) throwDrop(d, (45 + rnd() * 50) * d.speed * energy)
+      continue
+    }
+    d.vx += (-d.k * (d.x - a.x) - d.c * d.vx) * dt
+    d.vy += (-d.k * (d.y - a.y) - d.c * d.vy) * dt
     d.x += d.vx * dt
     d.y += d.vy * dt
     const settled = Math.hypot(d.x - a.x, d.y - a.y) < 0.6 && Math.hypot(d.vx, d.vy) < 4
@@ -233,19 +268,22 @@ function step(dt: number) {
         d.r = 0
       }
     } else if ((d.wait -= dt) <= 0) {
-      throwDrop(d, (95 + rnd() * 55) * energy)
-      d.wait = 4 + rnd() * 6
+      throwDrop(d, (40 + rnd() * 40) * d.speed * energy)
+      d.wait = 5 + rnd() * 9
     }
   }
 
-  lvl += (level - lvl) * Math.min(1, dt * 1.6)
-  slosh *= Math.exp(-dt * 1.4)
+  const goal = hovered || active ? 0.95 : level
+  lvl += (goal - lvl) * Math.min(1, dt * 0.8)
+  slosh *= Math.exp(-dt * 0.9)
 }
 
 function throwDrop(d: Drop, speed: number) {
   const b = base[d.at]!
-  d.vx = b.nx * speed + (rnd() - 0.5) * 30
-  d.vy = b.ny * speed + (rnd() - 0.5) * 30
+  // Mostly outward, a little sideways: each leaves at its own angle.
+  const side = (rnd() - 0.5) * speed * 0.7
+  d.vx = b.nx * speed - b.ny * side
+  d.vy = b.ny * speed + b.nx * side
   // The skin is tugged where the drop leaves.
   v[d.at] = v[d.at]! + 60 * energy
 }
@@ -255,10 +293,13 @@ function draw() {
   const d = smooth(points())
   skin.value.setAttribute('d', d)
   clip.value?.setAttribute('d', d)
-  const y = M + h * (1 - Math.max(0.12, Math.min(0.92, lvl)))
-  const amp = (2.5 + slosh * 9) * energy
-  wave1.value?.setAttribute('d', wavePath(y, amp, w * 0.9, 1.6, seed))
-  wave2.value?.setAttribute('d', wavePath(y + 4, amp * 0.8, w * 0.6, -1.1, seed + 2))
+  const y = M + h * (1 - Math.max(0.12, Math.min(0.95, lvl)))
+  // The surface breathes and tips slowly on its own clock, never level.
+  const amp = (2.2 + 1.2 * Math.sin(t * 0.33 + seed * 1.9) + slosh * 8) * energy
+  const tilt = h * 0.09 * Math.sin(t * 0.21 + seed * 2.7) + slosh * h * 0.12 * Math.sin(t * 2.1)
+  wave1.value?.setAttribute('d', wavePath(y, amp, w * W1.len, W1.speed, seed, tilt))
+  wave2.value?.setAttribute('d', wavePath(y + 5, amp * 0.8, w * W2.len, W2.speed, seed + 2, -tilt * 0.6))
+  wave3.value?.setAttribute('d', wavePath(y + 11, amp * 0.6, w * W3.len, W3.speed, seed + 4, tilt * 0.3))
   gloss.value?.setAttribute('cx', String(M + w * 0.3 + Math.sin(t * 0.4 + seed) * w * 0.06))
   ds.forEach((dr, i) => {
     const el = dropEls.value[i]
@@ -285,10 +326,14 @@ function run() {
   }
 }
 
-/** A tap: the skin shudders, drops burst out and the liquid sloshes. */
-function splash(at?: { x: number; y: number }) {
+/**
+ * A tap (or, gently, a pointer arriving): the skin shudders, drops leave one
+ * by one at their own pace, and the liquid sloshes.
+ */
+function splash(at?: { x: number; y: number }, gentle = false) {
   if (still) return
-  for (let i = 0; i < N; i++) v[i] = v[i]! + (rnd() - 0.5) * 260 * energy
+  const force = gentle ? 0.45 : 1
+  for (let i = 0; i < N; i++) v[i] = v[i]! + (rnd() - 0.5) * 200 * energy * force
   let near = Math.floor(rnd() * N)
   if (at) {
     let best = Infinity
@@ -300,19 +345,21 @@ function splash(at?: { x: number; y: number }) {
       }
     })
   }
-  v[near] = v[near]! + 320 * energy
-  for (const d of ds) {
+  v[near] = v[near]! + 240 * energy * force
+  ds.forEach((d, i) => {
+    if (gentle && d.burst && i % 2) return
     if (d.burst) {
-      d.at = (near + Math.floor((rnd() - 0.5) * 14) + N) % N
-      d.r = 3.5 + rnd() * 3.5
+      d.at = (near + Math.floor((rnd() - 0.5) * 18) + N) % N
+      d.r = 3 + rnd() * 4
       d.live = true
       const a = anchor(d)
       d.x = a.x
       d.y = a.y
     }
-    throwDrop(d, (150 + rnd() * 110) * energy)
-  }
-  slosh = 1
+    // Staggered: each leaves after its own pause, at its own speed.
+    d.delay = rnd() * (gentle ? 1.6 : 0.9)
+  })
+  slosh = Math.max(slosh, force)
   run()
 }
 defineExpose({ splash })
@@ -335,8 +382,14 @@ function onMove(e: PointerEvent) {
   const r = host.getBoundingClientRect()
   pointer = { x: e.clientX - r.left + M, y: e.clientY - r.top + M }
 }
+function onEnter(e: PointerEvent) {
+  if (e.pointerType !== 'mouse') return
+  hovered = true
+  splash(undefined, true)
+}
 function onLeave() {
   pointer = null
+  hovered = false
 }
 
 onMounted(() => {
@@ -350,6 +403,7 @@ onMounted(() => {
   if (host) {
     ro.observe(host)
     host.addEventListener('pointermove', onMove)
+    host.addEventListener('pointerenter', onEnter)
     host.addEventListener('pointerleave', onLeave)
     io = new IntersectionObserver(([e]) => {
       visible = !!e?.isIntersecting
@@ -369,6 +423,7 @@ onBeforeUnmount(() => {
   ro?.disconnect()
   io?.disconnect()
   host?.removeEventListener('pointermove', onMove)
+  host?.removeEventListener('pointerenter', onEnter)
   host?.removeEventListener('pointerleave', onLeave)
 })
 </script>
@@ -401,6 +456,7 @@ onBeforeUnmount(() => {
       <circle v-for="i in drops + BURST" :key="i" :ref="(el) => (dropEls[i - 1] = el as SVGCircleElement)" class="lc-skin" r="0" />
     </g>
     <g :clip-path="`url(#lc-clip-${uid})`">
+      <path ref="wave3" class="lc-wave2" />
       <path ref="wave2" class="lc-wave2" />
       <path ref="wave1" class="lc-wave" />
       <ellipse ref="gloss" class="lc-gloss" :fill="`url(#lc-gloss-${uid})`" :cy="M + 18" rx="38%" ry="30%" />

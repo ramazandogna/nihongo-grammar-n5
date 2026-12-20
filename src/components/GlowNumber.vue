@@ -27,8 +27,8 @@ const {
 
 <template>
   <span class="glow-num" :style="{ '--tone': `var(--color-${tone})` }">
-    <TextShimmer :duration="4"
-      ><CountUp :value="value" :format="{ maximumFractionDigits: decimals }" :locale="locale" /><span
+    <TextShimmer :duration="12"
+      ><CountUp :value="value" :duration="2800" :format="{ maximumFractionDigits: decimals }" :locale="locale" /><span
         v-if="suffix"
         class="glow-suffix"
         >{{ suffix }}</span
