@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRouter } from 'vue-router'
 import { BaseSheet } from 'rei-kit'
 
 import HomeDashboard from '@/components/HomeDashboard.vue'
@@ -86,10 +86,20 @@ const ringLabel = (g: Group) => {
 const TONE: Record<Group, string> = {
   grammar: 'var(--color-primary)',
   jlpt: 'var(--color-warning)',
-  kanji: 'var(--color-accent)',
+  kanji: 'var(--tone-kanji)',
   phrases: 'var(--color-positive)',
 }
-const tileStyle = (gi: number, g: Group) => ({ '--stagger': gi, '--tone': TONE[g] })
+/**
+ * Each ring's spark keeps its own time: slow (18 s a turn), a little faster
+ * the more of the block is finished (8 s at 100%), and started at its own
+ * point of the turn, so the rings never move together.
+ */
+const tileStyle = (gi: number, g: Group) => ({
+  '--stagger': gi,
+  '--tone': TONE[g],
+  '--orbit': `${18 - (progress.value?.[g].percent ?? 0) / 10}s`,
+  '--orbit-at': `${-(gi * 4.3 + 1.1)}s`,
+})
 const cells = ref<(InstanceType<typeof LiquidCell> | null)[]>([])
 const opening = ref<Group | null>(null)
 let openTimer = 0
@@ -106,6 +116,53 @@ function tap(g: Group, gi: number, e: MouseEvent) {
   }, 1600)
 }
 onBeforeUnmount(() => clearTimeout(openTimer))
+
+/**
+ * The sheet takes the block's colour (Kanji a soft pink, Work · Expressions a
+ * soft green): BaseSheet teleports into #sheet-root, so the tone is set there
+ * while the block is open (main.css `#sheet-root.is-toned`).
+ */
+watch(open, (g) => {
+  const root = typeof document === 'undefined' ? null : document.getElementById('sheet-root')
+  if (!root) return
+  if (g) {
+    root.style.setProperty('--sheet-tone', TONE[g])
+    root.classList.add('is-toned')
+  } else {
+    // Keep the tone while the sheet slides away.
+    window.setTimeout(() => !open.value && root.classList.remove('is-toned'), 700)
+  }
+})
+onBeforeUnmount(() => document.getElementById('sheet-root')?.classList.remove('is-toned'))
+
+/** A page's tag on its sheet tile: two or three words, the title says the rest. */
+const TAG: Record<string, readonly [string, string]> = {
+  '/blue-book/': ['Okuldaki kitap', 'The school book'],
+  '/n3-final/': ['Son tekrar', 'Final review'],
+  '/n3-acil/': ['Sınav öncesi', 'Night before'],
+  '/n3-kelime/': ['Kelime kartları', 'Word cards'],
+  '/past-n3/': ['Gerçek sınavlar', 'Real papers'],
+  '/kanji-n3-book/': ['Metin ve ses', 'Texts and audio'],
+  '/n4/': ['Ders ders', 'Lesson by lesson'],
+  '/n5/': ['Temeller', 'The basics'],
+  '/radikaller/': ['Kanjinin parçaları', 'Kanji parts'],
+  '/kanji-book-2/': ['Ders kitabı', 'Textbook'],
+  '/matsuya/': ['Dükkân dili', 'Shop talk'],
+  '/business-nihongo/': ['İş yeri dili', 'Office talk'],
+}
+const tag = (p: SitePage) => (TAG[p.path] ? pick(TAG[p.path]!) : '')
+/** A tile in the sheet: its liquid splashes, then the page opens. */
+const router = useRouter()
+const going = ref('')
+const itemCells: Record<string, InstanceType<typeof LiquidCell> | null> = {}
+function go(p: SitePage, e: MouseEvent) {
+  if (going.value) return
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void router.push(p.path)
+  const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  itemCells[p.path]?.splash(e.detail ? { x: e.clientX - r.left, y: e.clientY - r.top } : undefined)
+  going.value = p.path
+  window.setTimeout(() => router.push(p.path), 520)
+}
 
 const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 </script>
@@ -166,13 +223,12 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
             </span>
             <span class="w-full">
               <span
-                class="flex flex-wrap items-center gap-x-1.5 leading-tight font-bold"
-                :class="gi === 0 ? 'text-lg' : 'text-base'"
-                >{{ text(g).title }}<span class="cell-count rounded-control px-1.5 py-0.5 text-xs font-bold tabular-nums">{{
+                class="flex flex-wrap items-center gap-x-1.5 leading-tight font-extrabold"
+                :class="gi === 0 ? 'text-xl' : 'text-base'"
+                >{{ text(g).title.replace(' · ', '\u00a0·\u00a0') }}<span class="cell-count rounded-control px-1.5 py-0.5 text-xs font-bold tabular-nums">{{
                   inGroup(g.id).length
                 }}</span></span
               >
-              <span class="lc-soft mt-0.5 line-clamp-2 text-xs leading-snug">{{ text(g).description }}</span>
             </span>
           </button>
         </nav>
@@ -185,23 +241,34 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
       :close-label="pick(['Kapat', 'Close'])"
       @update:model-value="(v: boolean) => !v && toggle(open!)"
     >
-      <ul v-if="open" class="grid max-h-[65vh] gap-2 overflow-y-auto overscroll-contain pb-2">
-        <li v-for="p in inGroup(open)" :key="p.path">
+      <!-- The block's pages: liquid tiles two by two, each rising in after the sheet has arrived. -->
+      <ul v-if="open" class="sheet-grid grid grid-cols-2 gap-3 pt-1 pb-2">
+        <li v-for="(p, pi) in inGroup(open)" :key="p.path" class="sheet-item" :style="{ '--i': pi }">
           <RouterLink
             :to="p.path"
-            class="bg-muted focus-ring rounded-control press lift group flex items-center gap-3 p-3"
+            class="lc-host sheet-tile focus-ring rounded-card flex h-full min-h-36 flex-col justify-between gap-3 p-3"
+            :class="{ 'is-active': going === p.path }"
+            :style="{ '--tone': TONE[open] }"
+            @click.prevent="(e: MouseEvent) => go(p, e)"
           >
-            <span
-              :data-palette="p.palette"
-              class="bg-surface text-primary font-jp rounded-control grid size-12 shrink-0 place-items-center text-2xl"
-              aria-hidden="true"
-              >{{ p.icon }}</span
-            >
-            <span class="min-w-0 flex-1">
-              <span class="block font-bold">{{ text(p).title }}</span>
-              <span class="text-ink-soft line-clamp-2 block text-sm">{{ text(p).description }}</span>
+            <LiquidCell
+              :ref="(c) => (itemCells[p.path] = c as InstanceType<typeof LiquidCell> | null)"
+              :level="0.28 + ((pi * 37) % 23) / 100"
+              :seed="pi * 2.3 + 1.1"
+              :drops="1"
+              :energy="0.75"
+              :active="going === p.path"
+            />
+            <span class="flex items-start justify-between gap-2">
+              <span class="sheet-kanji font-jp rounded-control grid size-12 place-items-center text-2xl" aria-hidden="true">{{
+                p.icon
+              }}</span>
+              <ChevronRight class="sheet-go size-5 shrink-0" aria-hidden="true" />
             </span>
-            <ChevronRight class="text-ink-soft group-hover:text-primary size-5 shrink-0" aria-hidden="true" />
+            <span class="grid gap-0.5">
+              <span class="text-[15px] leading-tight font-extrabold">{{ text(p).title }}</span>
+              <span class="sheet-tag text-xs font-semibold">{{ tag(p) }}</span>
+            </span>
           </RouterLink>
         </li>
       </ul>
@@ -210,6 +277,46 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 </template>
 
 <style scoped>
+.sheet-kanji {
+  color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
+  background: color-mix(in oklab, var(--tone) 16%, var(--color-surface));
+}
+.sheet-tag {
+  color: var(--lc-soft);
+}
+.sheet-go {
+  color: color-mix(in oklab, var(--tone) 60%, var(--color-ink-soft));
+  transition: translate 0.35s var(--ease-out-soft);
+}
+.sheet-tile:active .sheet-go,
+.sheet-tile.is-active .sheet-go {
+  translate: 3px 0;
+}
+@media (hover: hover) {
+  .sheet-tile:hover .sheet-go {
+    translate: 3px 0;
+  }
+}
+/* After the sheet has risen (main.css: ~0.85 s), the tiles well up one by one
+   like drops: small and blurred, then swelling past full size and settling. */
+@media (prefers-reduced-motion: no-preference) {
+  .sheet-item {
+    animation: sheet-item-in 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+    animation-delay: calc(0.55s + var(--i) * 90ms);
+  }
+}
+@keyframes sheet-item-in {
+  0% {
+    opacity: 0;
+    scale: 0.55;
+    translate: 0 18px;
+    filter: blur(6px);
+  }
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
 .cell-icon {
   color: var(--tone);
   background: color-mix(in oklab, var(--tone) 20%, transparent);
@@ -257,10 +364,10 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
     animation: ring-draw 2.8s var(--ease-out-soft) both;
   }
   .ring-orbit {
-    animation: ring-orbit 11s linear infinite;
+    animation: ring-orbit var(--orbit, 16s) linear var(--orbit-at, 0s) infinite;
   }
   .lc-host.is-active .ring-orbit {
-    animation-duration: 4s;
+    animation-duration: calc(var(--orbit, 16s) / 3);
   }
 }
 @media (prefers-reduced-motion: reduce) {

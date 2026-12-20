@@ -3,14 +3,14 @@ import { computed } from 'vue'
 import { ActivityGrid, BaseCard, formatDate, fromDateKey, lastNDays, toDateKey } from 'rei-kit'
 import { BookOpen, Headphones, Layers, Minus, Plus } from 'lucide-vue-next'
 
-import { BADGE_ICON, PERFECT_POINTS, type DayStat } from '@/lib/dashboard'
+import { PERFECT_POINTS, type DayStat } from '@/lib/dashboard'
+import DayBadgeIcon from './DayBadgeIcon.vue'
 import { EXTRA_MAX, EXTRAS, type Extra, type Extras } from '@/lib/study-log'
 
 /**
  * Study days on a calendar grid, shaded by the day's points (dashboard.ts
  * POINTS), with a badge sitting on top of a square when the outside work
- * (Monoxer, reading, listening) was done. The streak itself is the home
- * page's top strip (StreakBanner). Tapping a day picks it for the three
+ * (Monoxer, reading, listening) was done. Tapping a day picks it for the three
  * counters below (today by default).
  */
 const { days, tr, picked } = defineProps<{
@@ -31,7 +31,7 @@ function levelFor(k: string) {
   const d = days[k]
   const lv = d?.level ?? 0
   const sel = k === picked ? ' outline-2 outline-offset-1 outline-ink' : ''
-  const badge = d?.badge ? ` day-badge day-badge-${d.badge}` : ''
+  const badge = d?.badge ? ` day-badge day-badge-${d.badge}` : lv === 5 ? ' day-max' : ''
   return (lv ? `${SHADES[lv]} act-cell` : '') + badge + sel
 }
 const num = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', tr ? ',' : '.'))
@@ -47,10 +47,17 @@ const HINTS: Record<Extra, [string, string]> = {
 }
 const pick2 = (x: [string, string]) => (tr ? x[0] : x[1])
 const BADGE_TEXT = {
-  star: ['3 ekstradan 2’si', '2 of the 3 extras'],
-  shine: ['3 ekstranın hepsi', 'All 3 extras'],
-  crown: [`Kusursuz gün: hepsi + ${PERFECT_POINTS}+ puan`, `Perfect day: all 3 + ${PERFECT_POINTS}+ points`],
+  star: ['2 ekstra', '2 extras'],
+  shine: ['3 ekstra', 'All 3 extras'],
+  crown: [`3 ekstra + ${PERFECT_POINTS} puan`, `All 3 + ${PERFECT_POINTS} pts`],
 } as const
+/** The four special looks a day's square can take, mildest first. */
+const MARKS = [
+  { kind: 'max', text: ['15+ puan', '15+ points'] },
+  { kind: 'star', text: BADGE_TEXT.star },
+  { kind: 'shine', text: BADGE_TEXT.shine },
+  { kind: 'crown', text: BADGE_TEXT.crown },
+] as const
 const dayLabel = (k: string) => {
   const d = days[k]
   const e = d?.extras
@@ -61,7 +68,7 @@ const dayLabel = (k: string) => {
     : ''
   return `${formatDate(fromDateKey(k), { weekday: 'short', month: 'short', day: 'numeric' })}: ${
     pts(k) ? `${num(pts(k))} ${tr ? 'puan' : 'points'}` : tr ? 'çalışılmadı' : 'no study'
-  }${extras ? ` · ${extras}` : ''}${d?.badge ? ` · ${BADGE_ICON[d.badge]} ${pick2([...BADGE_TEXT[d.badge]])}` : ''}`
+  }${extras ? ` · ${extras}` : ''}${d?.badge ? ` · ${pick2([...BADGE_TEXT[d.badge]])}` : ''}`
 }
 const active = computed(() => list.value.filter((k) => pts(k) > 0).length)
 const pickedLabel = computed(() =>
@@ -83,8 +90,11 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 
 <template>
   <BaseCard as="section" class="act-card rise-in" aria-labelledby="act-title">
-    <div class="mb-3">
-      <h2 id="act-title" class="font-semibold">{{ tr ? 'Çalışma takvimi' : 'Activity' }}</h2>
+    <div class="mb-2 flex items-baseline justify-between gap-3">
+      <h2 id="act-title" class="font-bold">{{ tr ? 'Çalışma takvimi' : 'Activity' }}</h2>
+      <span class="act-sum text-xs font-semibold tabular-nums">
+        {{ tr ? `${active} gün · ${WEEKS} hafta` : `${active} days · ${WEEKS} weeks` }}
+      </span>
     </div>
     <ActivityGrid
       :days="list"
@@ -96,59 +106,52 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
       class="act-grid"
       @select="(k: string) => emit('pick', k)"
     />
-    <div class="text-ink-soft mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs">
-      <span class="tabular-nums">
-        {{ tr ? `Son ${WEEKS} haftada ${active} gün çalıştın` : `${active} study days in the last ${WEEKS} weeks` }}
-      </span>
-      <span class="flex items-center gap-1" aria-hidden="true">
-        {{ tr ? 'Az' : 'Less' }}
-        <span v-for="c in SHADES.slice(1)" :key="c" class="bg-muted size-3 rounded-sm" :class="c" />
-        {{ tr ? 'Çok' : 'More' }}
-      </span>
-    </div>
-    <!-- How points and badges work, folded so the calendar stays the first thing. -->
-    <details class="day-legend text-ink-soft mt-2 text-xs">
-      <summary class="focus-ring rounded-cell w-fit cursor-pointer font-semibold">
-        {{ tr ? 'Puanlar ve rozetler' : 'Points and badges' }}
-        <span aria-hidden="true">⭐ 🌟 👑</span>
+    <!-- The key: the five greens, then the four special squares (folded open on a tap). -->
+    <details class="act-key mt-2 text-xs">
+      <summary class="focus-ring rounded-control flex min-h-9 cursor-pointer items-center gap-2 font-semibold">
+        <span class="flex items-center gap-[3px]" aria-hidden="true">
+          <span v-for="c in SHADES.slice(1)" :key="c" class="bg-muted size-2.5 rounded-[3px]" :class="c" />
+        </span>
+        <span class="flex-1">{{ tr ? 'Puanlar ve rozetler' : 'Points and badges' }}</span>
+        <span class="flex items-center gap-1" aria-hidden="true">
+          <DayBadgeIcon v-for="m in MARKS" :key="m.kind" :kind="m.kind" :size="16" />
+        </span>
       </summary>
-      <ul class="mt-2 grid gap-1 leading-snug">
-        <li>
-          {{
-            tr
-              ? 'Biten test 1 · yarım kalan 0,5 · sınav çalışması 1 · öğrenilen bölüm 1 · her Monoxer testi, okuma ve dinleme ünitesi 3 puan.'
-              : 'Finished test 1 · unfinished 0.5 · exam session 1 · learned section 1 · each Monoxer test, reading and listening unit 3 points.'
-          }}
-        </li>
-        <li>
-          {{ tr ? 'Renk: 0’dan fazla, 3, 6, 10, 15+ puan.' : 'Shade: more than 0, 3, 6, 10, 15+ points.' }}
-        </li>
-        <li v-for="b in ['star', 'shine', 'crown'] as const" :key="b" class="flex items-center gap-1.5">
-          <span class="badge-chip" :class="`badge-glow-${b}`" aria-hidden="true">{{ BADGE_ICON[b] }}</span>
-          {{ pick2([...BADGE_TEXT[b]]) }}
+      <ul class="mt-2 grid grid-cols-2 gap-2">
+        <li v-for="m in MARKS" :key="m.kind" class="act-mark rounded-control flex items-center gap-2 px-2 py-1.5">
+          <DayBadgeIcon :kind="m.kind" :size="20" />
+          <span class="font-semibold">{{ pick2([...m.text]) }}</span>
         </li>
       </ul>
+      <p class="act-rule mt-2 leading-relaxed">
+        {{
+          tr
+            ? 'Test 1 · yarım test 0,5 · öğrenilen bölüm 1 · her ekstra 3 puan'
+            : 'Test 1 · unfinished 0.5 · learned section 1 · each extra 3 points'
+        }}
+      </p>
     </details>
-    <!-- Outside-the-site study, counted per day: each one is worth 3 points. -->
-    <div class="extras-panel rounded-card mt-3 grid gap-2 p-3">
-      <p class="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-bold">
+
+    <!-- Outside-the-site study for the picked day: part of the calendar, on its edges. -->
+    <div class="act-extras mt-3 grid gap-1 pt-3">
+      <p class="flex items-center justify-between gap-2 text-sm font-bold">
         <span>{{ pickedLabel }} · {{ tr ? 'Ekstralar' : 'Extras' }}</span>
         <button
           v-if="picked !== today"
           type="button"
-          class="text-primary focus-ring text-xs font-semibold underline"
+          class="text-primary focus-ring rounded-control px-1 text-xs font-semibold underline"
           @click="emit('pick', today)"
         >
           {{ tr ? 'Bugüne dön' : 'Back to today' }}
         </button>
       </p>
-      <div v-for="x in EXTRAS" :key="x" class="extra-row rounded-control flex items-center gap-2.5 p-1.5">
+      <div v-for="x in EXTRAS" :key="x" class="extra-row rounded-control -mx-1.5 flex items-center gap-2.5 p-1.5">
         <span class="extra-ico rounded-control grid size-9 shrink-0 place-items-center" aria-hidden="true"
           ><component :is="ICON[x]" class="size-[18px]"
         /></span>
-        <span class="min-w-0 flex-1 text-sm leading-tight">
-          <span class="block font-semibold">{{ pick2(NAMES[x]) }}</span>
-          <span class="text-ink-soft block text-xs">{{ pick2(HINTS[x]) }}</span>
+        <span class="min-w-0 flex-1 leading-tight">
+          <span class="block text-sm font-bold">{{ pick2(NAMES[x]) }}</span>
+          <span class="extra-hint block text-xs font-medium">{{ pick2(HINTS[x]) }}</span>
         </span>
         <span class="flex shrink-0 items-center gap-1" role="group" :aria-label="`${pick2(NAMES[x])} · ${pickedLabel}`">
           <button
@@ -185,14 +188,30 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
     color-mix(in oklab, var(--color-primary) 5%, var(--color-surface));
   border-color: color-mix(in oklab, var(--color-primary) 18%, var(--color-hair));
 }
-.extras-panel {
-  background: color-mix(in oklab, var(--color-primary) 7%, var(--color-surface));
-  border: 1px solid color-mix(in oklab, var(--color-primary) 18%, var(--color-hair));
+.act-sum,
+.act-rule,
+.extra-hint {
+  color: var(--color-ink-soft);
+}
+.act-key summary {
+  list-style: none;
+}
+.act-key summary::-webkit-details-marker {
+  display: none;
+}
+.act-mark {
+  background: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface));
+  border: 1px solid color-mix(in oklab, var(--color-primary) 14%, var(--color-hair));
+}
+/* The extras sit in the calendar card, under a hairline, on the card's own edges. */
+.act-extras {
+  border-top: 1px solid color-mix(in oklab, var(--color-primary) 16%, var(--color-hair));
 }
 .extra-row {
   transition: background-color 0.35s var(--ease-out-soft);
 }
-.extra-row:hover {
+.extra-row:hover,
+.extra-row:active {
   background: color-mix(in oklab, var(--color-primary) 6%, transparent);
 }
 .extra-ico {
@@ -273,8 +292,5 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
     transform: scale(0.3);
     opacity: 0;
   }
-}
-.day-legend summary::-webkit-details-marker {
-  display: none;
 }
 </style>

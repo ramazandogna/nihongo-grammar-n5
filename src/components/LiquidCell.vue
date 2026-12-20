@@ -387,9 +387,32 @@ function onEnter(e: PointerEvent) {
   hovered = true
   splash(undefined, true)
 }
-function onLeave() {
+function onLeave(e?: PointerEvent) {
+  if (e && e.pointerType !== 'mouse' && pressed) return
   pointer = null
   hovered = false
+}
+/**
+ * A finger has no hover: pressing (and holding) a cell does what pointing at
+ * it does with a mouse. The liquid rises under the finger, splashes from
+ * where it landed and the cell deepens (`.is-pressed`) until it is let go.
+ */
+let pressed = false
+function onDown(e: PointerEvent) {
+  if (!host || e.pointerType === 'mouse') return
+  const r = host.getBoundingClientRect()
+  pointer = { x: e.clientX - r.left + M, y: e.clientY - r.top + M }
+  pressed = true
+  hovered = true
+  host.classList.add('is-pressed')
+  splash({ x: e.clientX - r.left, y: e.clientY - r.top }, true)
+}
+function onUp(e: PointerEvent) {
+  if (!pressed || e.pointerType === 'mouse') return
+  pressed = false
+  pointer = null
+  hovered = false
+  host?.classList.remove('is-pressed')
 }
 
 onMounted(() => {
@@ -405,6 +428,9 @@ onMounted(() => {
     host.addEventListener('pointermove', onMove)
     host.addEventListener('pointerenter', onEnter)
     host.addEventListener('pointerleave', onLeave)
+    host.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointerup', onUp)
+    window.addEventListener('pointercancel', onUp)
     io = new IntersectionObserver(([e]) => {
       visible = !!e?.isIntersecting
       run()
@@ -425,6 +451,9 @@ onBeforeUnmount(() => {
   host?.removeEventListener('pointermove', onMove)
   host?.removeEventListener('pointerenter', onEnter)
   host?.removeEventListener('pointerleave', onLeave)
+  host?.removeEventListener('pointerdown', onDown)
+  window.removeEventListener('pointerup', onUp)
+  window.removeEventListener('pointercancel', onUp)
 })
 </script>
 

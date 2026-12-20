@@ -41,6 +41,9 @@ export const createApp = ViteSSG(
     // window.onerror; send both to the on-screen bar.
     if (isClient) {
       printSignature()
+      // iOS Safari applies :active only under a touchstart listener: the
+      // press effects (main.css, hover: none) need one on the document.
+      document.addEventListener('touchstart', () => {}, { passive: true })
       installErrorBar()
       app.config.errorHandler = (err) => {
         console.error(err)

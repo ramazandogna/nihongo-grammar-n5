@@ -62,8 +62,9 @@ export const activityLevel = pointsLevel
 /** Points that make a perfect day (with all three extras done). */
 export const PERFECT_POINTS = 15
 /**
- * A day's badge: two of the three extras (Monoxer, reading, listening) done → 'star' ⭐,
- * all three → 'shine' 🌟, all three and PERFECT_POINTS or more → 'crown' 👑 (perfect day).
+ * A day's badge: two of the three extras (Monoxer, reading, listening) done → 'star',
+ * all three → 'shine', all three and PERFECT_POINTS or more → 'crown' (perfect day).
+ * DayBadgeIcon.vue and main.css draw them.
  */
 export type Badge = 'star' | 'shine' | 'crown' | null
 export function badgeOf(e: Extras, points: number): Badge {
@@ -71,7 +72,6 @@ export function badgeOf(e: Extras, points: number): Badge {
   if (done === 3) return points >= PERFECT_POINTS ? 'crown' : 'shine'
   return done === 2 ? 'star' : null
 }
-export const BADGE_ICON: Record<Exclude<Badge, null>, string> = { star: '⭐', shine: '🌟', crown: '👑' }
 
 export interface Place {
   page: SitePage

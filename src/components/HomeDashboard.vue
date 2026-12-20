@@ -6,8 +6,8 @@ import { CalendarCheck, ChevronDown, Flame, Play, RotateCcw, Trophy } from 'luci
 import ActivityStreak from '@/components/ActivityStreak.vue'
 import GlowNumber from '@/components/GlowNumber.vue'
 import LiquidCell from '@/components/LiquidCell.vue'
-import StreakBanner from '@/components/StreakBanner.vue'
-import { BADGE_ICON, examShort, summarize, type Summary } from '@/lib/dashboard'
+import { examShort, summarize, type Summary } from '@/lib/dashboard'
+import DayBadgeIcon from '@/components/DayBadgeIcon.vue'
 import { setCount, type Extra } from '@/lib/study-log'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
@@ -26,34 +26,27 @@ const emit = defineEmits<{ summary: [sum: Summary] }>()
 const { lang, pick } = usePageContext()
 const S = {
   resume: ['Kaldığın yerden devam et', 'Continue where you left off'],
-  exact: ['Aynı sorudan açılır', 'Opens on the same question'],
-  page: ['Sayfası açılır; testi seçince aynı sorudan devam eder', 'Opens its page; pick the test to resume'],
+  exact: ['Aynı sorudan', 'Same question'],
+  page: ['Sayfasından', 'From its page'],
   streak: ['gün üst üste', 'days in a row'],
   accuracy: ['Doğruluk', 'Accuracy'],
   accuracyAll: ['doğru oranı', 'accuracy'],
   finished: ['bitirilen test', 'tests finished'],
   weak: ['Tekrar etmen gerekenler', 'Worth reviewing'],
   weakSub: ['En çok yanlış yaptıkların', 'What you miss most'],
-  weakHint: [
-    'Testin son çözümünde doğru yaptığın listeden düşer. Dokununca testinin sayfası açılır.',
-    'One drops off once its test’s latest run got it right. Tap to open its test.',
-  ],
   today: ['Bugün', 'Today'],
   points: ['Puan', 'Points'],
   did: ['Neler yaptım', 'What I did'],
   nothing: ['Henüz yok', 'Nothing yet'],
-  todayNone: [
-    'Bir test bitir, bir bölümü öğrendim diye işaretle ya da takvimin altından Monoxer, okuma, dinleme ekle.',
-    'Finish a test, mark a section learned, or add Monoxer, reading or listening under the calendar.',
-  ],
+  todayNone: ['Bir test bitir ya da ekstra ekle.', 'Finish a test or add an extra.'],
   tests: ['test', 'tests'],
   runs: ['yarım test', 'unfinished'],
   examSessions: ['sınav çalışması', 'exam sessions'],
   learned: ['bölüm öğrenildi', 'sections learned'],
   minutes: ['dk', 'min'],
   badge: {
-    star: ['3 ekstradan 2’si', '2 of the 3 extras'],
-    shine: ['3 ekstranın hepsi', 'All 3 extras'],
+    star: ['2 ekstra', '2 extras'],
+    shine: ['3 ekstra', 'All 3 extras'],
     crown: ['Kusursuz gün', 'Perfect day'],
   },
 } as const
@@ -107,22 +100,21 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 
 <template>
   <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
-    <StreakBanner :streak="sum?.streakDays ?? null" :studied-today="!!sum?.today.points" :tr="lang === 'tr'" />
-
     <!-- The blocks, with the headline numbers in a narrow column on their right. -->
     <div class="grid grid-cols-[minmax(0,1fr)_5.25rem] gap-3">
       <slot name="tiles" />
       <dl class="grid grid-rows-3 gap-2 text-center">
-        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-warning)">
+        <!-- The streak: flame red, still a soft wash like the others. -->
+        <div class="lc-host stat-flame rounded-card grid content-center gap-0.5 px-1 py-2">
           <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
           <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
-            <Flame class="text-warning size-4 shrink-0" aria-hidden="true" /><GlowNumber
+            <Flame class="stat-ico size-4 shrink-0" aria-hidden="true" /><GlowNumber
               :value="sum?.streakDays ?? 0"
-              tone="warning"
+              tone="negative"
               :locale="locale"
             />
           </dd>
-          <dt class="lc-soft text-[11px] leading-tight">{{ pick(S.streak) }}</dt>
+          <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.streak) }}</dt>
         </div>
         <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-primary)">
           <LiquidCell :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" :drops="1" :energy="0.6" />
@@ -130,18 +122,18 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
             <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" :locale="locale" />
             <span v-else class="lc-soft">–</span>
           </dd>
-          <dt class="lc-soft text-[11px] leading-tight">{{ pick(S.accuracyAll) }}</dt>
+          <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.accuracyAll) }}</dt>
         </div>
         <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-positive)">
           <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
           <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
-            <Trophy class="text-positive size-4 shrink-0" aria-hidden="true" /><GlowNumber
+            <Trophy class="stat-ico size-4 shrink-0" aria-hidden="true" /><GlowNumber
               :value="sum?.finished ?? 0"
               tone="positive"
               :locale="locale"
             />
           </dd>
-          <dt class="lc-soft text-[11px] leading-tight">{{ pick(S.finished) }}</dt>
+          <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.finished) }}</dt>
         </div>
       </dl>
     </div>
@@ -194,9 +186,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           v-if="sum.today.badge"
           class="today-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
         >
-          <span class="badge-chip text-base" :class="`badge-glow-${sum.today.badge}`" aria-hidden="true">{{
-            BADGE_ICON[sum.today.badge]
-          }}</span>
+          <DayBadgeIcon :kind="sum.today.badge" :size="16" />
           {{ pick(S.badge[sum.today.badge]) }}
         </span>
       </h2>
@@ -270,13 +260,20 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
             </component>
           </li>
         </ul>
-        <p class="text-ink-soft text-xs leading-relaxed">{{ pick(S.weakHint) }}</p>
       </div>
     </details>
   </div>
 </template>
 
 <style scoped>
+/* The streak cell: a clear flame red (main.css --tone-flame), still a soft wash. */
+.stat-flame {
+  --tone: var(--tone-flame);
+}
+/* Icons need 3:1: their tone darkened toward ink. */
+.stat-ico {
+  color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
+}
 /* Tinted cards in the palette's own colours instead of flat grey. */
 .today-card {
   background: color-mix(in oklab, var(--color-positive) calc(6% + var(--lv) * 3%), var(--color-surface));
