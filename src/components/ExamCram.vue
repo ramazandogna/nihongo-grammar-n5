@@ -1,7 +1,18 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { ref } from 'vue'
+import { BaseButton } from 'rei-kit'
+import { ClipboardCheck, Play } from 'lucide-vue-next'
 
-/** Last-hours N3 grammar pills: each block teaches 3 points, then a 3-question check. */
+import MasteryQuiz from './MasteryQuiz.vue'
+import StudyHeader from './StudyHeader.vue'
+import type { Question } from '@/engine/mastery'
+
+/**
+ * Last-hours N3 grammar pills: each block teaches 3 points, then its check
+ * questions run in MasteryQuiz, the site's one test engine (shuffled
+ * options, each question right twice, misses come back, saved and resumed,
+ * filed in the history under n3acil:<block> / n3acil:all).
+ */
 type Pill = { g: string; m: string; ex: string; tip: string }
 type Q = { q: string; opts: string[]; a: number; why: string }
 type Block = { title: string; pills: Pill[]; quiz: Q[] }
@@ -196,15 +207,50 @@ const BLOCKS: Block[] = [
   },
 ]
 
-const picked = reactive<Record<string, number>>({})
-const key = (b: number, q: number) => `${b}-${q}`
+/** Question keys: `<block>-<question>`. */
+const keyOf = (bi: number, qi: number) => `${bi}-${qi}`
+const qOf = (k: string) => {
+  const [bi, qi] = k.split('-').map(Number)
+  return { b: BLOCKS[bi!]!, q: BLOCKS[bi!]!.quiz[qi!]! }
+}
+const ALL = BLOCKS.flatMap((b, bi) => b.quiz.map((_, qi) => keyOf(bi, qi)))
+const build = (k: string): Question => {
+  const { b, q } = qOf(k)
+  return {
+    kind: b.title.replace(/^★\s*/, ''),
+    prompt: q.q,
+    size: 'jp',
+    options: q.opts,
+    answer: q.a,
+    explain: q.why,
+    stat: { label: q.q, path: [b.title] },
+  }
+}
+const label = (k: string) => qOf(k).q.q
+
+const running = ref<{ key: string; title: string; pool: string[] } | null>(null)
+function start(bi: number | null) {
+  running.value =
+    bi === null
+      ? { key: 'n3acil:all', title: 'Tüm mini testler', pool: ALL }
+      : { key: `n3acil:${bi}`, title: BLOCKS[bi]!.title, pool: BLOCKS[bi]!.quiz.map((_, qi) => keyOf(bi, qi)) }
+  window.scrollTo({ top: 0 })
+}
 </script>
 
 <template>
-  <div class="surface rounded-card border-primary border-2 p-3">
+  <template v-if="running">
+    <StudyHeader :title="running.title" sub="Her soruyu iki kez doğru bil." @back="running = null" />
+    <MasteryQuiz :key="running.key" :pool="running.pool" :build="build" :storage-key="running.key" :label="label" />
+  </template>
+  <div v-else class="surface rounded-card border-primary border-2 p-3">
     <p class="text-ink-soft mt-2 text-sm">
-      Her blok: 3 kalıp (ne anlam katar + tuzak) → 3 soruluk mini test. Şıkka bas, anında doğru/yanlış.
+      Her blok: 3 kalıp (ne anlam katar + tuzak) → mini test. Testler sitenin tüm testleriyle aynı: her soruyu iki kez
+      doğru bil, yanlış geri gelir, kaldığın yerden devam eder.
     </p>
+    <BaseButton block class="mt-3" @click="start(null)">
+      <ClipboardCheck class="size-4" aria-hidden="true" />Tüm mini testleri çöz ({{ ALL.length }} soru)
+    </BaseButton>
     <section class="mt-3">
       <h3 class="text-primary mb-1 font-bold">🔥 Kesin çıkar · 30 saniyelik hap listesi</h3>
       <ul class="grid gap-1 text-[15px] leading-snug">
@@ -221,35 +267,9 @@ const key = (b: number, q: number) => `${b}-${q}`
           <p class="text-ink-soft text-sm">⚠ {{ p.tip }}</p>
         </li>
       </ul>
-      <div class="mt-2 grid gap-2">
-        <p class="text-sm font-bold">Mini test</p>
-        <div v-for="(q, qi) in b.quiz" :key="q.q" class="rounded-control border p-2">
-          <p class="font-jp mb-1">{{ qi + 1 }}. {{ q.q }}</p>
-          <div class="flex flex-wrap gap-1">
-            <button
-              v-for="(o, oi) in q.opts"
-              :key="o"
-              type="button"
-              class="font-jp rounded-control focus-ring border px-2 py-1 text-sm"
-              :class="
-                picked[key(bi, qi)] === undefined
-                  ? ''
-                  : oi === q.a
-                    ? 'border-green-600 bg-green-600/15'
-                    : picked[key(bi, qi)] === oi
-                      ? 'border-red-600 bg-red-600/15'
-                      : 'opacity-50'
-              "
-              @click="picked[key(bi, qi)] = oi"
-            >
-              {{ o }}
-            </button>
-          </div>
-          <p v-if="picked[key(bi, qi)] !== undefined" class="mt-1 text-sm">
-            {{ picked[key(bi, qi)] === q.a ? '✅' : '❌' }} {{ q.why }}
-          </p>
-        </div>
-      </div>
+      <BaseButton variant="secondary" block class="mt-2" @click="start(bi)">
+        <Play class="size-4" aria-hidden="true" />Mini test · {{ b.quiz.length }} soru
+      </BaseButton>
     </section>
   </div>
 </template>
