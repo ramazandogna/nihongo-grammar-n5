@@ -108,16 +108,17 @@ describe('dashboard', () => {
       }),
     )
     const r = summarize(s, new Date('2026-12-09T20:00:00'))
-    // 0.5 run + 2 tests + 2 sessions + Monoxer (weighs 3)
-    expect(r.activity['2026-12-09']).toBe(7.5)
+    // 0.5 run + 2 tests + 1 session + Monoxer (weighs 3); the quiz session
+    // repeats a test already in the history, so it adds no point of its own.
+    expect(r.activity['2026-12-09']).toBe(6.5)
     expect(r.activity['2026-12-08']).toBe(3)
     expect(r.activity['2026-12-07']).toBe(1)
     expect(r.activity['2026-12-06']).toBe(1)
     expect(r.streakDays).toBe(4)
     expect(r.monoxer).toEqual({ '2026-12-09': true, '2026-12-08': true })
-    expect(r.today).toMatchObject({ key: '2026-12-09', count: 7.5, minutes: 25, monoxer: true })
+    expect(r.today).toMatchObject({ key: '2026-12-09', count: 6.5, minutes: 25, monoxer: true })
     expect(r.today.exams).toEqual(['biz_roleplay', 'biz_kijutsu'])
-    // (50 - 10 + 10 - 2) / 60
+    // (50 - 10) / 50: the quiz session's answers are the history's, not added again
     expect(r.today.accuracy).toBe(80)
   })
 

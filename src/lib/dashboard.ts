@@ -93,6 +93,8 @@ export function placeOf(key: string): Place | null {
     ['kelime:', '/n3-kelime/'],
     ['n3final:', '/n3-final/'],
     ['chukyu1:', '/chukyu1/'],
+    ['is-sinavi:', '/is-sinavi/'],
+    ['n3acil:', '/n3-acil/'],
   ]
   if (key.startsWith('radikaller:')) {
     const page = by('/radikaller/')
@@ -373,7 +375,9 @@ export function summarize(s: Store | null, now = new Date()): Summary {
     const p = partsOf(k)
     for (const x of Array.isArray(d.sessions) ? d.sessions : []) {
       if (x?.kind === 'learned') p.learned++
-      else p.examSessions++
+      // A 'quiz' session repeats a test already in its history (counted
+      // above); it only adds its minutes and exam to the day.
+      else if (x?.kind !== 'quiz') p.examSessions++
     }
     p.extras = extrasOf(d)
     if (p.extras.monoxer > 0) monoxer[k] = true
@@ -395,7 +399,7 @@ export function summarize(s: Store | null, now = new Date()): Summary {
   for (const x of sessions) {
     if (typeof x?.minutes === 'number' && x.minutes > 0) minutes += x.minutes
     if (typeof x?.exam === 'string' && x.exam) exams.add(x.exam)
-    if (typeof x?.total === 'number' && x.total > 0 && typeof x.correct === 'number') {
+    if (x?.kind !== 'quiz' && typeof x?.total === 'number' && x.total > 0 && typeof x.correct === 'number') {
       todayTries += x.total
       todayWrong += Math.max(0, x.total - x.correct)
     }

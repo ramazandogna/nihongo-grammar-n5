@@ -74,7 +74,7 @@ const score = (id: string) => {
   void tick.value
   if (!mounted.value) return null
   const h = loadHistory(keyOf(id))
-  return h.length ? Math.round(accuracy(h.at(-1)!) * 100) : null
+  return h.length ? accuracy(h.at(-1)!) : null
 }
 let startedAt = Date.now()
 watch(setId, (v) => v && (startedAt = Date.now()), { immediate: true })
