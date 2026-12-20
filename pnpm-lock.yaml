@@ -21,8 +21,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0(vue@3.5.44(typescript@6.0.3))
       rei-kit:
-        specifier: ^4.4.0
-        version: 4.4.0(lucide-vue-next@1.0.0(vue@3.5.44(typescript@6.0.3)))(tailwindcss@4.3.3)(vue-i18n@11.4.16(vue@3.5.44(typescript@6.0.3)))(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.15)(rollup@4.68.3)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
+        specifier: ^4.7.0
+        version: 4.7.0(lucide-vue-next@1.0.0(vue@3.5.44(typescript@6.0.3)))(tailwindcss@4.3.3)(vue-i18n@11.4.16(vue@3.5.44(typescript@6.0.3)))(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.15)(rollup@4.68.3)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3))
       vue:
         specifier: ^3.5.44
         version: 3.5.44(typescript@6.0.3)
@@ -1413,8 +1413,8 @@ packages:
     resolution: {integrity: sha512-Kko+Y5XQ6fM+Ce3dq3m9YGxnacYZYl9cA1wZjaF3Vbry2L3i1qVg8+CAgNPsXRArPMUMCaOR7oa9Nqntc43JKA==}
     engines: {node: '>= 20.19.0'}
 
-  rei-kit@4.4.0:
-    resolution: {integrity: sha512-C10n2zF+fk1kjdOqqNFd2DCmvhNtnSx14l9fvVxZ+Wp3TFGyIkg9Ikbw97J6YO3fa9nuIhPSkyJ7aVmQJoSqbw==}
+  rei-kit@4.7.0:
+    resolution: {integrity: sha512-JqOvHuCoiy4kdnbwRvfvR3hONhT2YepUSUcVuAsZcL6QrWSv3wH8HAwycD8wcF+UMfVKzw7T+lBPz9x/SG6OQg==}
     engines: {node: ^22.18.0 || >=24.12.0}
     peerDependencies:
       '@supabase/supabase-js': ^2.0.0
@@ -2951,7 +2951,7 @@ snapshots:
 
   readdirp@5.1.1: {}
 
-  rei-kit@4.4.0(lucide-vue-next@1.0.0(vue@3.5.44(typescript@6.0.3)))(tailwindcss@4.3.3)(vue-i18n@11.4.16(vue@3.5.44(typescript@6.0.3)))(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.15)(rollup@4.68.3)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)):
+  rei-kit@4.7.0(lucide-vue-next@1.0.0(vue@3.5.44(typescript@6.0.3)))(tailwindcss@4.3.3)(vue-i18n@11.4.16(vue@3.5.44(typescript@6.0.3)))(vue-router@5.4.0(@vue/compiler-sfc@3.5.44)(esbuild@0.28.2)(rolldown@1.2.15)(rollup@4.68.3)(vite@8.3.5(@types/node@24.19.2)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2))(vue@3.5.44(typescript@6.0.3)))(vue@3.5.44(typescript@6.0.3)):
     dependencies:
       lucide-vue-next: 1.0.0(vue@3.5.44(typescript@6.0.3))
       tailwindcss: 4.3.3
