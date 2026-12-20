@@ -1,11 +1,8 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import StampSeal from './StampSeal.vue'
 
 /**
- * A hanko-style checkbox. Off: a faint dashed ring. On: a seal is pressed
- * onto the page (drops in, turns, ink bleeds) and stays as a pale green mark.
- * The press plays only on the change, never on mount; reduced motion just
- * swaps the look.
+ * A hanko-style checkbox: StampSeal with a label beside or under it.
  */
 const { checked, disabled = false, glyph = '済', size = 'md', layout = 'row' } = defineProps<{
   checked: boolean
@@ -19,17 +16,6 @@ const { checked, disabled = false, glyph = '済', size = 'md', layout = 'row' } 
 }>()
 const emit = defineEmits<{ toggle: [] }>()
 
-const pressed = ref(false)
-let timer: ReturnType<typeof setTimeout> | undefined
-watch(
-  () => checked,
-  (on) => {
-    if (!on) return
-    pressed.value = true
-    clearTimeout(timer)
-    timer = setTimeout(() => (pressed.value = false), 600)
-  },
-)
 function toggle() {
   if (!disabled) emit('toggle')
 }
@@ -50,9 +36,7 @@ function toggle() {
     ]"
     @click="toggle"
   >
-    <span class="stamp-seal jp relative grid shrink-0 place-items-center rounded-full" :class="size === 'sm' ? 'size-8 text-sm' : 'size-10 text-lg'" aria-hidden="true">
-      <span v-if="checked" class="stamp-ink grid size-full place-items-center rounded-full font-bold" :class="pressed ? 'stamp-press' : ''">{{ glyph }}</span>
-    </span>
+    <StampSeal :checked="checked" :glyph="glyph" :size="size" />
     <span class="text-center">
       <span class="block">{{ label }}</span>
       <span v-if="hint" class="text-ink-soft block text-[11px] font-normal tabular-nums">{{ hint }}</span>

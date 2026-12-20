@@ -990,8 +990,13 @@ u.target {
   border: 2px dashed color-mix(in oklab, var(--color-ink-soft) 55%, transparent);
   transition: border-color 200ms ease;
 }
-.stamp-on .stamp-seal {
+.stamp-on .stamp-seal,
+.stamp-seal.is-on {
   border-color: transparent;
+}
+/* A list row ticked off with a seal (RolePlay checklist, the study plan). */
+.stamp-row-on {
+  background: color-mix(in oklab, var(--color-positive) 8%, transparent);
 }
 .stamp-on {
   color: var(--color-positive);

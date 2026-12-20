@@ -4,6 +4,7 @@ import { Check, Dices, Eye, EyeOff, RotateCcw, Shuffle } from 'lucide-vue-next'
 import { BaseBadge, BaseButton, BaseCard, SegmentedControl } from 'rei-kit'
 
 import JpText from '@/components/JpText.vue'
+import StampSeal from '@/components/StampSeal.vue'
 import MissingCard from '@/components/chukyu/MissingCard.vue'
 import { bumpRehearsal, getProgress, progressTick } from '@/pages/chukyu1/lib'
 import { plain } from '@/lib/ruby'
@@ -439,16 +440,10 @@ const elapsed = computed(() => {
                 role="checkbox"
                 :aria-checked="isChecked(`${cl.id}${i}`)"
                 class="focus-ring rounded-control flex min-h-11 w-full min-w-0 items-start gap-3 px-2 py-1.5 text-start"
-                :class="isChecked(`${cl.id}${i}`) ? 'bg-muted' : ''"
+                :class="isChecked(`${cl.id}${i}`) ? 'stamp-row-on' : ''"
                 @click="toggleCheck(`${cl.id}${i}`)"
               >
-                <span
-                  class="mt-1.5 grid size-6 shrink-0 place-items-center rounded-full border-2"
-                  :class="isChecked(`${cl.id}${i}`) ? 'bg-positive border-positive text-on-positive' : 'border-hair'"
-                  aria-hidden="true"
-                >
-                  <Check v-if="isChecked(`${cl.id}${i}`)" class="size-4" />
-                </span>
+                <StampSeal :checked="isChecked(`${cl.id}${i}`)" size="xs" class="mt-1" />
                 <JpText :text="it" class="min-w-0 flex-1 text-[17px] leading-[2]" />
               </button>
             </li>

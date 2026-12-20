@@ -2,9 +2,10 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseBadge, BaseButton, BaseCard, CircularProgress, SegmentedControl } from 'rei-kit'
-import { CalendarDays, Check, ChevronRight, CircleAlert, Hourglass, Info, ListChecks, RotateCcw } from 'lucide-vue-next'
+import { CalendarDays, ChevronRight, CircleAlert, Hourglass, Info, ListChecks, RotateCcw } from 'lucide-vue-next'
 
 import JpText from '@/components/JpText.vue'
+import StampSeal from '@/components/StampSeal.vue'
 import LeaveTestSheet from '@/components/LeaveTestSheet.vue'
 import MasteryQuiz from '@/components/MasteryQuiz.vue'
 import RevealText from '@/components/RevealText.vue'
@@ -760,12 +761,7 @@ const statusBadge = (s: string | undefined) =>
                 class="focus-ring rounded-control flex min-h-11 w-full items-center gap-3 px-1 text-start text-[15px]"
                 @click="togglePlan(pd.date, i)"
               >
-                <span
-                  class="grid size-6 shrink-0 place-items-center rounded-full border-2"
-                  :class="planDone(pd.date, i) ? 'bg-positive border-positive text-white' : 'border-hair'"
-                  aria-hidden="true"
-                  ><Check v-if="planDone(pd.date, i)" class="size-4"
-                /></span>
+                <StampSeal :checked="planDone(pd.date, i)" size="xs" />
                 <span :class="planDone(pd.date, i) ? 'text-ink-soft line-through' : ''"><JpText :text="f" /></span>
               </button>
             </li>
