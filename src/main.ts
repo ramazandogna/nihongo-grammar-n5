@@ -78,6 +78,27 @@ export const createApp = ViteSSG(
     // every component, it lives as long as the app.
     if (isClient) useTheme()
 
+    // The boot screen (index.html) leaves once the first page is ready, after
+    // its short show; later loads in the same tab skip it.
+    if (isClient)
+      router.isReady().then(() => {
+        const boot = document.getElementById('boot')
+        if (!boot) return
+        if (document.documentElement.classList.contains('boot-en')) {
+          const t = document.getElementById('boot-text')
+          if (t?.firstChild) t.firstChild.textContent = 'loading'
+        }
+        setTimeout(() => {
+          boot.classList.add('is-done')
+          setTimeout(() => boot.remove(), 500)
+          try {
+            sessionStorage.setItem('rn-boot', '1')
+          } catch {
+            // shown again next load
+          }
+        }, Math.max(0, 1500 - performance.now()))
+      })
+
     // After hydration, so the first client render matches the prerendered HTML.
     if (isClient) router.isReady().then(() => setTimeout(loadPrefs))
   },
