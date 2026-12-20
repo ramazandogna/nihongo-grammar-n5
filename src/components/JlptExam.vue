@@ -6,6 +6,7 @@ import { Check, ChevronLeft, ChevronRight, Clock, Flag, Headphones, RotateCcw, X
 
 import * as exam from '@/engine/exam'
 import { usePageContext } from '@/lib/page'
+import { addAttempt, type Miss } from '@/lib/quiz-store'
 import { notation } from '@/lib/ruby'
 import { toTop } from '@/lib/scroll'
 import type { ExamGroup, ExamQuestion, ExamSection } from '@/pages/past-n3/types'
@@ -26,6 +27,7 @@ import RevealText from './RevealText.vue'
 const {
   examId,
   section,
+  historyKey,
   audio,
   minutes = null,
   source,
@@ -38,6 +40,12 @@ const {
   minutes?: number | null
   /** Replaces the "real past exam questions" note, e.g. for original practice sets. */
   source?: string
+  /**
+   * Where a handed-in sitting is filed in the shared test history (the same
+   * one MasteryQuiz writes), so it counts on the calendar, in accuracy and in
+   * the review list like every other test. Default `past-n3:<exam>:<section>`.
+   */
+  historyKey?: string
 }>()
 const { lang } = usePageContext()
 const tr = computed(() => lang.value === 'tr')
@@ -250,16 +258,37 @@ function trySubmit() {
   doSubmit()
 }
 function doSubmit() {
-  if (!sitting.value) return
+  if (!sitting.value || sitting.value.submitted) return
   confirming.value = false
   audioRef.value?.pause()
   exam.submit(sitting.value)
+  record(sitting.value)
   save()
   requestSync(true)
   stage.value = 'result'
   toTop()
 }
 const result = computed(() => (sitting.value ? exam.score(sitting.value, items.value) : null))
+
+/**
+ * Files the handed-in sitting in the shared history. `recorded` on the saved
+ * sitting tells the dashboard it is counted there now (dashboard.ts), so it
+ * is not counted twice; a later sitting no longer wipes the earlier day.
+ */
+function record(s: exam.ExamState) {
+  const r = exam.score(s, items.value)
+  const misses: Miss[] = [...r.wrong, ...r.skipped].map((id) => {
+    const row = byId.value.get(id)
+    return { label: `${section.title} ${row?.q.no ?? id}`.replace(/[<>]/g, ''), n: 1, path: [row?.item.topic ?? section.title] }
+  })
+  addAttempt(historyKey ?? `past-n3:${examId}:${section.id}`, {
+    at: new Date().toISOString(),
+    tries: r.total,
+    wrong: r.total - r.correct,
+    misses,
+  })
+  ;(s as exam.ExamState & { recorded?: boolean }).recorded = true
+}
 
 /* ── Timer ── */
 const now = ref(Date.now())

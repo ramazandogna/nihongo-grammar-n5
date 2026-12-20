@@ -361,10 +361,11 @@ export function summarize(s: Store | null, now = new Date()): Summary {
     }
   }
 
-  // A JLPT sitting counts as a test once handed in, as an unfinished run while still open.
+  // An older JLPT sitting counts as a test once handed in, as an unfinished run while still open.
   for (const k of all(s, 'nihongo-exam:')) {
-    const e = json(s, k) as { startedAt?: unknown; submitted?: unknown } | null
-    if (typeof e?.startedAt === 'string') add(e.startedAt, e.submitted ? 'tests' : 'runs')
+    const e = json(s, k) as { startedAt?: unknown; submitted?: unknown; recorded?: unknown } | null
+    // Handed in since JlptExam files sittings in the history: counted there.
+    if (typeof e?.startedAt === 'string' && !e.recorded) add(e.startedAt, e.submitted ? 'tests' : 'runs')
   }
 
   // The study diary: 'learned' sections and term-exam sessions, and the outside counts.

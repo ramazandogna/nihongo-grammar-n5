@@ -345,7 +345,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
         </button>
       </div>
       <template v-if="testView === 'diag'">
-        <JlptExam v-if="diagnostic" :exam-id="EXAM_ID" :section="diagnostic" :minutes="45"
+        <JlptExam v-if="diagnostic" :exam-id="EXAM_ID" :section="diagnostic" :minutes="45" :history-key="`n3final:diag:${diagnostic.id}`"
           source="Özgün sorular: JLPT N3 tarzında bu uygulama için yazıldı, çıkmış sınav değil. Puan bir tahmindir."
         />
         <p v-else class="text-ink-soft">Tanı testi henüz hazır değil.</p>
