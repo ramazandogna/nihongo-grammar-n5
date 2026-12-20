@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router'
 import { BaseSheet } from 'rei-kit'
 
 import HomeDashboard from '@/components/HomeDashboard.vue'
+import LiquidCell from '@/components/LiquidCell.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
 import { onBeforeUnmount, ref, watch } from 'vue'
@@ -77,32 +78,34 @@ const ringLabel = (g: Group) => {
 }
 
 /**
- * The block tiles are soft cells (`.cell-tile` below): the skin wobbles on its
- * own clock, a drop leaves from one corner and flows back. A period, a head
- * start and a corner per tile, so no two move in step; a palette colour each.
+ * The block tiles are liquid cells (LiquidCell.vue), each in a palette colour,
+ * filled to the share of its tests finished. A tap plays the cell first (it
+ * turns, splashes and sloshes) and opens the block a moment later, so a phone,
+ * which has no hover, still sees it. Less motion: it opens at once.
  */
-const MORPH = [7, 8.3, 9.1]
-const DROP = [9, 11.5, 13]
-const CORNER = [
-  ['1', '1'],
-  ['-1', '1'],
-  ['1', '-1'],
-]
 const TONE: Record<Group, string> = {
   grammar: 'var(--color-primary)',
   jlpt: 'var(--color-warning)',
   kanji: 'var(--color-accent)',
   phrases: 'var(--color-positive)',
 }
-const tileStyle = (gi: number, g: Group) => ({
-  '--stagger': gi,
-  '--tone': TONE[g] ?? 'var(--color-primary)',
-  '--md': `${MORPH[gi % MORPH.length]}s`,
-  '--dd': `${DROP[gi % DROP.length]}s`,
-  '--delay': `${(-2.3 * gi).toFixed(1)}s`,
-  '--sx': CORNER[gi % CORNER.length]![0],
-  '--sy': CORNER[gi % CORNER.length]![1],
-})
+const tileStyle = (gi: number, g: Group) => ({ '--stagger': gi, '--tone': TONE[g] })
+const cells = ref<(InstanceType<typeof LiquidCell> | null)[]>([])
+const opening = ref<Group | null>(null)
+let openTimer = 0
+function tap(g: Group, gi: number, e: MouseEvent) {
+  if (opening.value) return
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return toggle(g)
+  const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  // A keyboard click has no position: splash from the middle.
+  cells.value[gi]?.splash(e.detail ? { x: e.clientX - r.left, y: e.clientY - r.top } : undefined)
+  opening.value = g
+  openTimer = window.setTimeout(() => {
+    opening.value = null
+    toggle(g)
+  }, 1100)
+}
+onBeforeUnmount(() => clearTimeout(openTimer))
 
 const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 </script>
@@ -110,15 +113,6 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 <template>
   <SiteLayout :furigana-switch="false" :hide-switch="false">
     <h1 class="sr-only">{{ pick(LEAD) }}</h1>
-    <!-- Goo: blurs a tile's skin and its droplet together, then cuts the blur
-         back to a hard edge, so a drop pulls away like liquid and merges back. -->
-    <svg class="absolute size-0" aria-hidden="true" focusable="false">
-      <filter id="tile-goo" x="-20%" y="-20%" width="140%" height="140%">
-        <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
-        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
-      </filter>
-    </svg>
-
     <HomeDashboard class="mb-4" @summary="(x: Summary) => (progress = x.progress)">
       <template #tiles>
         <!-- One tile per block; the first spans the row. Each opens its pages in the sheet. -->
@@ -127,36 +121,44 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
             v-for="(g, gi) in GROUPS"
             :key="g.id"
             type="button"
-            class="cell-tile rise-in focus-ring press flex min-h-0 flex-col items-start justify-between p-3 text-start"
-            :class="gi === 0 ? 'col-span-2 aspect-[2/1]' : 'aspect-square'"
+            class="lc-host rise-in focus-ring rounded-card flex min-h-0 flex-col items-start justify-between p-3 text-start"
+            :class="[gi === 0 ? 'col-span-2 aspect-[2/1]' : 'aspect-square', { 'is-active': opening === g.id }]"
             :style="tileStyle(gi, g.id)"
             :aria-haspopup="'dialog'"
-            @click="toggle(g.id)"
+            @click="(e: MouseEvent) => tap(g.id, gi, e)"
           >
-            <span class="cell-skin" aria-hidden="true"><span class="cell-body" /><span class="cell-drop" /></span>
+            <LiquidCell
+              :ref="(c) => (cells[gi] = c as InstanceType<typeof LiquidCell> | null)"
+              :level="progress ? Math.max(0.18, progress[g.id].percent / 100) : 0.3"
+              :seed="gi * 1.7 + 0.4"
+              :drops="gi === 0 ? 3 : 2"
+              :energy="gi === 0 ? 1.15 : 0.9"
+            />
             <span class="flex w-full items-start justify-between gap-1">
               <span class="cell-icon rounded-control grid size-10 place-items-center" aria-hidden="true"
-                ><component :is="groupIcon(g.icon, false)" class="size-6" aria-hidden="true"
+                ><component :is="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
               /></span>
               <!-- Share of the block's tests finished at least once. -->
               <span
                 v-if="progress"
-                class="group-ring relative -me-1 -mt-1 grid shrink-0 place-items-center"
+                class="group-ring cell-ring relative -me-1 -mt-1 grid shrink-0 place-items-center"
                 role="img"
                 :aria-label="ringLabel(g.id)"
               >
-                <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90" aria-hidden="true">
-                  <circle class="group-ring-track" cx="18" cy="18" r="15" fill="none" stroke-width="4" />
+                <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90 overflow-visible" aria-hidden="true">
+                  <circle class="ring-track" cx="18" cy="18" r="15" fill="none" stroke-width="3.5" />
                   <circle
-                    class="group-ring-bar"
+                    class="ring-bar"
                     cx="18"
                     cy="18"
                     r="15"
                     fill="none"
-                    stroke-width="4"
+                    stroke-width="3.5"
                     stroke-linecap="round"
+                    :style="{ '--dash': `${(progress[g.id].percent / 100) * RING}px` }"
                     :stroke-dasharray="`${(progress[g.id].percent / 100) * RING} ${RING}`"
                   />
+                  <g class="ring-orbit"><circle class="ring-spark" cx="33" cy="18" r="2.2" /></g>
                 </svg>
                 <span class="text-[11px] font-bold tabular-nums">{{ progress[g.id].percent }}%</span>
               </span>
@@ -165,11 +167,11 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
               <span
                 class="flex flex-wrap items-center gap-x-1.5 leading-tight font-bold"
                 :class="gi === 0 ? 'text-lg' : 'text-base'"
-                >{{ text(g).title }}<span class="cell-count rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums">{{
+                >{{ text(g).title }}<span class="cell-count rounded-control px-1.5 py-0.5 text-xs font-bold tabular-nums">{{
                   inGroup(g.id).length
                 }}</span></span
               >
-              <span class="cell-soft mt-0.5 line-clamp-2 text-xs leading-snug">{{ text(g).description }}</span>
+              <span class="lc-soft mt-0.5 line-clamp-2 text-xs leading-snug">{{ text(g).description }}</span>
             </span>
           </button>
         </nav>
@@ -207,159 +209,72 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 </template>
 
 <style scoped>
-/* A soft cell: the skin (filtered by #tile-goo) sits behind the content. */
-.cell-tile {
-  position: relative;
-  isolation: isolate;
-  color: var(--color-ink);
-  border-radius: 28px;
-  transition: color var(--motion-fast, 0.15s) ease;
-}
-.cell-skin {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  filter: url(#tile-goo);
-}
-.cell-body,
-.cell-drop {
-  position: absolute;
-  background:
-    radial-gradient(120% 90% at 25% 15%, color-mix(in oklab, var(--tone) 30%, var(--color-surface)), transparent 70%),
-    color-mix(in oklab, var(--tone) 15%, var(--color-surface));
-  background-size: 180% 180%;
-  transition: background-color var(--motion-fast, 0.15s) ease;
-}
-.cell-body {
-  inset: 0;
-  border-radius: 26px 30px 28px 24px / 24px 28px 30px 26px;
-}
-/* The drop waits just inside its corner; it is part of the skin until it leaves. */
-.cell-drop {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  left: calc(50% + var(--sx) * (50% - 22px) - 9px);
-  top: calc(50% + var(--sy) * (50% - 22px) - 9px);
-  scale: 0.5;
-}
 .cell-icon {
   color: var(--tone);
-  background: color-mix(in oklab, var(--tone) 18%, transparent);
+  background: color-mix(in oklab, var(--tone) 20%, transparent);
+  transition:
+    color 0.7s var(--ease-out-soft),
+    background-color 0.7s var(--ease-out-soft),
+    rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lc-host.is-active .cell-icon {
+  rotate: -8deg;
+  background: color-mix(in oklab, var(--tone) 40%, transparent);
+}
+@media (hover: hover) {
+  .lc-host:hover .cell-icon {
+    rotate: -8deg;
+    background: color-mix(in oklab, var(--tone) 40%, transparent);
+  }
 }
 .cell-count {
-  background: color-mix(in oklab, var(--color-ink) 8%, transparent);
-  color: var(--color-ink-soft);
+  background: color-mix(in oklab, var(--lc-text) 10%, transparent);
+  color: var(--lc-soft);
 }
-.cell-soft {
-  color: var(--color-ink-soft);
-}
-.cell-tile .group-ring {
+.cell-tile-ring,
+.cell-ring {
   width: 2.6rem;
   height: 2.6rem;
 }
-
-/* Pointed at: the cell turns to the ink colour, dark on a light theme and
-   light on a dark one, so it stands out against the page. */
-.cell-tile:is(:hover, :focus-visible) {
-  color: var(--color-surface);
+.ring-track {
+  stroke: color-mix(in oklab, var(--lc-text) 14%, transparent);
 }
-.cell-tile:is(:hover, :focus-visible) :is(.cell-body, .cell-drop) {
-  background: var(--color-ink);
+.ring-bar {
+  stroke: var(--tone);
+  filter: drop-shadow(0 0 3px var(--tone));
 }
-.cell-tile:is(:hover, :focus-visible) :is(.cell-soft, .cell-count) {
-  color: color-mix(in oklab, var(--color-surface) 80%, transparent);
+.ring-spark {
+  fill: var(--tone);
+  filter: drop-shadow(0 0 3px var(--tone));
 }
-.cell-tile:is(:hover, :focus-visible) .cell-count {
-  background: color-mix(in oklab, var(--color-surface) 15%, transparent);
+.ring-orbit {
+  transform-origin: 18px 18px;
 }
-.cell-tile:is(:hover, :focus-visible) .cell-icon {
-  background: color-mix(in oklab, var(--tone) 35%, transparent);
-}
-.cell-tile:is(:hover, :focus-visible) .group-ring-track {
-  stroke: color-mix(in oklab, var(--color-surface) 25%, transparent);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .cell-body {
-    animation:
-      cell-morph var(--md) ease-in-out var(--delay) infinite,
-      cell-flow calc(var(--md) * 2) ease-in-out var(--delay) infinite alternate;
+  /* The ring draws itself in, and a spark runs round the track. */
+  .ring-bar {
+    animation: ring-draw 1.4s var(--ease-out-soft) both;
   }
-  .cell-drop {
-    animation:
-      cell-drop var(--dd) ease-in-out var(--delay) infinite,
-      cell-flow calc(var(--md) * 2) ease-in-out var(--delay) infinite alternate;
+  .ring-orbit {
+    animation: ring-orbit 3.2s linear infinite;
   }
-  /* Held still while pointed at or pressed, so a tap lands cleanly. */
-  .cell-tile:is(:hover, :active) :is(.cell-body, .cell-drop) {
-    animation-play-state: paused;
+  .lc-host.is-active .ring-orbit {
+    animation-duration: 0.7s;
   }
 }
-
-/* Trying to stay square: the corners and sides give a little and spring back. */
-@keyframes cell-morph {
-  0%,
-  100% {
-    border-radius: 26px 30px 28px 24px / 24px 28px 30px 26px;
-    scale: 1 1;
-  }
-  25% {
-    border-radius: 34px 22px 30px 28px / 30px 26px 22px 34px;
-    scale: 1.018 0.988;
-  }
-  50% {
-    border-radius: 22px 34px 24px 32px / 28px 34px 26px 22px;
-    scale: 0.99 1.016;
-  }
-  75% {
-    border-radius: 30px 26px 34px 22px / 24px 22px 34px 30px;
-    scale: 1.01 1.006;
-  }
-}
-/* The dense liquid inside: its light drifts slowly. */
-@keyframes cell-flow {
-  from {
-    background-position: 0% 0%;
-  }
-  to {
-    background-position: 100% 100%;
-  }
-}
-/* Swells at the corner, stretches out, breaks off, then flows back and merges. */
-@keyframes cell-drop {
-  0%,
-  50% {
-    translate: 0 0;
-    scale: 0.5;
-  }
-  62% {
-    translate: calc(var(--sx) * 12px) calc(var(--sy) * 12px);
-    scale: 0.95;
-  }
-  74% {
-    translate: calc(var(--sx) * 26px) calc(var(--sy) * 24px);
-    scale: 0.8;
-  }
-  84% {
-    translate: calc(var(--sx) * 22px) calc(var(--sy) * 20px);
-    scale: 0.75;
-  }
-  94% {
-    translate: calc(var(--sx) * 4px) calc(var(--sy) * 4px);
-    scale: 0.7;
-  }
-  100% {
-    translate: 0 0;
-    scale: 0.5;
-  }
-}
-@media (forced-colors: active) {
-  .cell-tile {
-    border: 1px solid CanvasText;
-  }
-  .cell-skin {
+@media (prefers-reduced-motion: reduce) {
+  .ring-orbit {
     display: none;
+  }
+}
+@keyframes ring-draw {
+  from {
+    stroke-dasharray: 0 95;
+  }
+}
+@keyframes ring-orbit {
+  to {
+    rotate: 360deg;
   }
 }
 </style>

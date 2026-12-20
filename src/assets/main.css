@@ -1363,3 +1363,116 @@ tr:has(> .rk-activity-corner) th {
 .bunpo-big .text-lg{font-size:23px}
 .bunpo-big .jp{font-size:max(1em,21px)}
 .bunpo-big rt{font-size:12px}
+
+/* ── Liquid cells (LiquidCell.vue) ──
+   The skin, liquid and text colours are registered custom properties, so a
+   hover, a tap and a theme change all fade instead of snapping. Pointed at
+   (or tapped, `.is-active`), a cell turns to the ink colour: dark on a light
+   theme, light on a dark one. */
+@property --lc-fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --lc-wave {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --lc-wave2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --lc-text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: black;
+}
+@property --lc-soft {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: gray;
+}
+.lc-host {
+  position: relative;
+  isolation: isolate;
+  --lc-fill: color-mix(in oklab, var(--tone) 17%, var(--color-surface));
+  --lc-wave: color-mix(in oklab, var(--tone) 34%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 20%, transparent);
+  --lc-text: var(--color-ink);
+  --lc-soft: var(--color-ink-soft);
+  color: var(--lc-text);
+  transition:
+    --lc-fill 0.9s var(--ease-out-soft, ease),
+    --lc-wave 0.9s var(--ease-out-soft, ease),
+    --lc-wave2 0.9s var(--ease-out-soft, ease),
+    --lc-text 0.7s var(--ease-out-soft, ease),
+    --lc-soft 0.7s var(--ease-out-soft, ease),
+    scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.lc-host.is-active,
+.lc-host:focus-visible {
+  --lc-fill: var(--color-ink);
+  --lc-wave: color-mix(in oklab, var(--tone) 60%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 36%, transparent);
+  --lc-text: var(--color-surface);
+  --lc-soft: color-mix(in oklab, var(--color-surface) 78%, transparent);
+}
+@media (hover: hover) {
+  .lc-host:hover {
+    --lc-fill: var(--color-ink);
+    --lc-wave: color-mix(in oklab, var(--tone) 60%, transparent);
+    --lc-wave2: color-mix(in oklab, var(--tone) 36%, transparent);
+    --lc-text: var(--color-surface);
+    --lc-soft: color-mix(in oklab, var(--color-surface) 78%, transparent);
+  }
+}
+.lc-host.is-active {
+  scale: 1.04;
+}
+.lc-soft {
+  color: var(--lc-soft);
+}
+.lc-svg {
+  position: absolute;
+  z-index: -1;
+  width: calc(100% + 52px);
+  height: calc(100% + 52px);
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  filter: drop-shadow(0 10px 18px color-mix(in oklab, var(--tone) 28%, transparent));
+}
+.lc-svg.is-ready {
+  opacity: 1;
+}
+.lc-skin {
+  fill: var(--lc-fill);
+}
+.lc-wave {
+  fill: var(--lc-wave);
+}
+.lc-wave2 {
+  fill: var(--lc-wave2);
+}
+.dark .lc-gloss {
+  opacity: 0.35;
+}
+.lc-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-card);
+  background: var(--lc-fill);
+}
+@media (forced-colors: active) {
+  .lc-svg,
+  .lc-fallback {
+    display: none;
+  }
+  .lc-host {
+    border: 1px solid CanvasText;
+  }
+}

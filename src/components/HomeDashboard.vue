@@ -5,6 +5,7 @@ import { CalendarCheck, ChevronDown, Flame, Play, Trophy } from 'lucide-vue-next
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
 import GlowNumber from '@/components/GlowNumber.vue'
+import LiquidCell from '@/components/LiquidCell.vue'
 import StreakBanner from '@/components/StreakBanner.vue'
 import { BADGE_ICON, examShort, summarize, type Summary } from '@/lib/dashboard'
 import { setCount, type Extra } from '@/lib/study-log'
@@ -113,7 +114,8 @@ const tint = computed(() => {
     <div class="grid grid-cols-[minmax(0,1fr)_5.25rem] gap-3">
       <slot name="tiles" />
       <dl class="grid grid-rows-3 gap-2 text-center">
-        <div class="surface rounded-card grid content-center gap-0.5 px-1 py-2">
+        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-warning)">
+          <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
           <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
             <Flame class="text-warning size-4 shrink-0" aria-hidden="true" /><GlowNumber
               :value="sum?.streakDays ?? 0"
@@ -121,16 +123,18 @@ const tint = computed(() => {
               :locale="locale"
             />
           </dd>
-          <dt class="text-ink-soft text-[11px] leading-tight">{{ pick(S.streak) }}</dt>
+          <dt class="lc-soft text-[11px] leading-tight">{{ pick(S.streak) }}</dt>
         </div>
-        <div class="surface rounded-card grid content-center gap-0.5 px-1 py-2">
+        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-primary)">
+          <LiquidCell :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" :drops="1" :energy="0.6" />
           <dd class="text-2xl font-bold">
             <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" :locale="locale" />
-            <span v-else class="text-ink-soft">–</span>
+            <span v-else class="lc-soft">–</span>
           </dd>
-          <dt class="text-ink-soft text-[11px] leading-tight">{{ pick(S.accuracyAll) }}</dt>
+          <dt class="lc-soft text-[11px] leading-tight">{{ pick(S.accuracyAll) }}</dt>
         </div>
-        <div class="surface rounded-card grid content-center gap-0.5 px-1 py-2">
+        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--color-positive)">
+          <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
           <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
             <Trophy class="text-positive size-4 shrink-0" aria-hidden="true" /><GlowNumber
               :value="sum?.finished ?? 0"
@@ -138,7 +142,7 @@ const tint = computed(() => {
               :locale="locale"
             />
           </dd>
-          <dt class="text-ink-soft text-[11px] leading-tight">{{ pick(S.finished) }}</dt>
+          <dt class="lc-soft text-[11px] leading-tight">{{ pick(S.finished) }}</dt>
         </div>
       </dl>
     </div>
