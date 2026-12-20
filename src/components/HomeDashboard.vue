@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { CalendarCheck, ChevronDown, Flame, Play, Trophy } from 'lucide-vue-next'
+import { CalendarCheck, ChevronDown, Flame, Play, RotateCcw, Trophy } from 'lucide-vue-next'
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
 import GlowNumber from '@/components/GlowNumber.vue'
@@ -33,9 +33,10 @@ const S = {
   accuracyAll: ['doğru oranı', 'accuracy'],
   finished: ['bitirilen test', 'tests finished'],
   weak: ['Tekrar etmen gerekenler', 'Worth reviewing'],
+  weakSub: ['En çok yanlış yaptıkların', 'What you miss most'],
   weakHint: [
-    'En çok yanlış yaptıkların; testin son çözümünde doğru yaptığın listeden düşer. Dokununca testinin sayfası açılır.',
-    'Your most missed items; one drops off once its test’s latest run got it right. Tap to open its test.',
+    'Testin son çözümünde doğru yaptığın listeden düşer. Dokununca testinin sayfası açılır.',
+    'One drops off once its test’s latest run got it right. Tap to open its test.',
   ],
   today: ['Bugün', 'Today'],
   points: ['Puan', 'Points'],
@@ -100,10 +101,8 @@ const chips = computed(() => {
   if (t.minutes) out.push({ key: 'min', text: `${t.minutes} ${pick(S.minutes)}` })
   return out
 })
-const tint = computed(() => {
-  const lv = sum.value?.today.level ?? 0
-  return lv ? `gh-${lv} gh-ink-${lv}` : 'tint-idle'
-})
+/** Today's card deepens with the day's level, in the palette's green; the text stays ink, readable at every level. */
+const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 </script>
 
 <template>
@@ -187,13 +186,13 @@ const tint = computed(() => {
     />
 
     <!-- Today at a glance, tinted with today's calendar green. -->
-    <section v-if="sum" class="rounded-card grid gap-3 p-4" :class="tint" aria-labelledby="today-title">
+    <section v-if="sum" class="today-card rounded-card grid gap-3 p-4" :style="tint" aria-labelledby="today-title">
       <h2 id="today-title" class="flex items-center gap-2 font-bold">
-        <CalendarCheck class="size-5" :class="{ 'text-primary': !sum.today.level }" aria-hidden="true" />
+        <CalendarCheck class="text-positive size-5" aria-hidden="true" />
         <span class="flex-1">{{ pick(S.today) }}</span>
         <span
           v-if="sum.today.badge"
-          class="tint-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
+          class="today-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
         >
           <span class="badge-chip text-base" :class="`badge-glow-${sum.today.badge}`" aria-hidden="true">{{
             BADGE_ICON[sum.today.badge]
@@ -203,7 +202,7 @@ const tint = computed(() => {
       </h2>
       <div class="grid grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] gap-2">
         <div class="text-center">
-          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+          <p class="text-ink-soft text-xs font-semibold">
             {{ pick(S.points) }}
           </p>
           <p class="text-3xl leading-tight font-bold">
@@ -211,7 +210,7 @@ const tint = computed(() => {
           </p>
         </div>
         <div class="min-w-0">
-          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+          <p class="text-ink-soft text-xs font-semibold">
             {{ pick(S.did) }}
           </p>
           <ul v-if="chips.length" class="mt-1 flex flex-wrap gap-1 text-xs">
@@ -219,17 +218,17 @@ const tint = computed(() => {
               v-for="c in chips"
               :key="c.key"
               class="rounded-full px-2 py-0.5 font-semibold"
-              :class="[sum.today.level ? 'tint-chip' : 'bg-muted', { 'font-jp': c.jp }]"
+              :class="['today-chip', { 'font-jp': c.jp }]"
             >
               {{ c.text }}
             </li>
           </ul>
-          <p v-else class="mt-1 text-sm" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+          <p v-else class="text-ink-soft mt-1 text-sm">
             {{ pick(S.nothing) }}
           </p>
         </div>
         <div class="text-center">
-          <p class="text-xs font-semibold" :class="sum.today.level ? 'tint-soft' : 'text-ink-soft'">
+          <p class="text-ink-soft text-xs font-semibold">
             {{ pick(S.accuracy) }}
           </p>
           <p class="text-2xl leading-tight font-bold">
@@ -241,52 +240,108 @@ const tint = computed(() => {
       <p v-if="!sum.today.points" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
     </section>
 
-    <!-- Weak items: folded by default; an item leaves once it is solved again. -->
-    <details v-if="sum?.weak.length" class="weak rounded-card group">
-      <summary class="focus-ring rounded-card flex min-h-12 cursor-pointer items-center gap-2 p-4 font-bold">
-        <span class="flex-1">{{ pick(S.weak) }}</span>
-        <span class="bg-negative/15 text-negative rounded-full px-2 py-0.5 text-xs tabular-nums">{{
-          sum.weak.length
-        }}</span>
+    <!-- Weak items: open, each a card that rises in; an item leaves once it is solved again. -->
+    <details v-if="sum?.weak.length" class="weak rounded-card group" open>
+      <summary class="focus-ring rounded-card flex min-h-12 cursor-pointer items-center gap-3 p-4 font-bold">
+        <span class="weak-ico rounded-control grid size-9 shrink-0 place-items-center" aria-hidden="true"
+          ><RotateCcw class="size-[18px]"
+        /></span>
+        <span class="min-w-0 flex-1 leading-tight">
+          <span class="block">{{ pick(S.weak) }}</span>
+          <span class="text-ink-soft block text-xs font-normal">{{ pick(S.weakSub) }}</span>
+        </span>
+        <span class="weak-count rounded-full px-2.5 py-0.5 text-sm tabular-nums">{{ sum.weak.length }}</span>
         <ChevronDown class="weak-chev text-ink-soft size-5 shrink-0" aria-hidden="true" />
       </summary>
-      <div class="grid gap-2 px-4 pb-4">
-        <p class="text-ink-soft text-sm">{{ pick(S.weakHint) }}</p>
-        <ul class="flex flex-wrap gap-2">
-          <li v-for="w in sum.weak" :key="w.label + w.n">
-            <RouterLink
-              v-if="w.place"
-              :to="w.place.to"
-              class="weak-chip focus-ring rounded-control jp inline-flex min-h-11 items-center gap-2 px-3"
+      <div class="grid gap-3 px-4 pb-4">
+        <ul class="grid grid-cols-[minmax(0,1fr)] gap-2">
+          <li v-for="(w, i) in sum.weak" :key="w.label + w.n" class="weak-item" :style="{ '--i': i }">
+            <component
+              :is="w.place ? RouterLink : 'div'"
+              :to="w.place?.to"
+              class="weak-chip focus-ring rounded-control flex min-h-12 items-center gap-3 px-3 py-2"
             >
-              <span v-html="notation(w.label)" /><span class="text-negative text-sm font-semibold">{{ w.n }}×</span>
-            </RouterLink>
-            <span v-else class="weak-chip rounded-control jp inline-flex min-h-11 items-center gap-2 px-3">
-              <span v-html="notation(w.label)" /><span class="text-negative text-sm font-semibold">{{ w.n }}×</span>
-            </span>
+              <span class="jp min-w-0 flex-1 truncate" v-html="notation(w.label)" />
+              <span class="weak-dots flex shrink-0 gap-0.5" aria-hidden="true">
+                <span v-for="d in Math.min(w.n, 5)" :key="d" class="size-1.5 rounded-full" />
+              </span>
+              <span class="weak-n rounded-full px-2 py-0.5 text-xs font-bold tabular-nums">{{ w.n }}×</span>
+              <Play v-if="w.place" class="weak-go size-4 shrink-0" aria-hidden="true" />
+            </component>
           </li>
         </ul>
+        <p class="text-ink-soft text-xs leading-relaxed">{{ pick(S.weakHint) }}</p>
       </div>
     </details>
   </div>
 </template>
 
 <style scoped>
-/* Tinted cards in the palette's colours instead of flat grey. */
-.tint-idle {
-  background: color-mix(in oklab, var(--color-primary) 8%, var(--color-surface));
-  border: 1px solid color-mix(in oklab, var(--color-primary) 22%, var(--color-hair));
+/* Tinted cards in the palette's own colours instead of flat grey. */
+.today-card {
+  background: color-mix(in oklab, var(--color-positive) calc(6% + var(--lv) * 3%), var(--color-surface));
+  border: 1px solid color-mix(in oklab, var(--color-positive) calc(18% + var(--lv) * 5%), var(--color-hair));
+  transition:
+    background-color 0.8s var(--ease-out-soft),
+    border-color 0.8s var(--ease-out-soft);
+}
+.today-chip {
+  background: color-mix(in oklab, var(--color-positive) 14%, var(--color-surface));
+  color: var(--color-ink);
 }
 .weak {
-  background: color-mix(in oklab, var(--color-negative) 7%, var(--color-surface));
-  border: 1px solid color-mix(in oklab, var(--color-negative) 22%, var(--color-hair));
+  background:
+    radial-gradient(110% 70% at 0% 0%, color-mix(in oklab, var(--color-negative) 10%, transparent), transparent 65%),
+    color-mix(in oklab, var(--color-negative) 4%, var(--color-surface));
+  border: 1px solid color-mix(in oklab, var(--color-negative) 20%, var(--color-hair));
+}
+.weak-ico {
+  color: var(--color-negative);
+  background: color-mix(in oklab, var(--color-negative) 14%, var(--color-surface));
+}
+.weak-count {
+  background: color-mix(in oklab, var(--color-negative) 16%, transparent);
+  color: var(--color-negative);
 }
 .weak-chip {
-  background: color-mix(in oklab, var(--color-negative) 11%, var(--color-surface));
-  transition: background-color 0.35s var(--ease-out-soft);
+  border: 1px solid color-mix(in oklab, var(--color-negative) 16%, var(--color-hair));
+  background: var(--color-surface);
+  transition:
+    translate 0.35s var(--ease-out-soft),
+    border-color 0.35s var(--ease-out-soft),
+    box-shadow 0.35s var(--ease-out-soft);
 }
-a.weak-chip:hover {
-  background: color-mix(in oklab, var(--color-negative) 20%, var(--color-surface));
+.weak-dots span {
+  background: color-mix(in oklab, var(--color-negative) 70%, transparent);
+}
+.weak-n {
+  background: color-mix(in oklab, var(--color-negative) 14%, transparent);
+  color: var(--color-negative);
+}
+.weak-go {
+  color: var(--color-ink-soft);
+}
+@media (hover: hover) {
+  a.weak-chip:hover {
+    translate: 4px 0;
+    border-color: var(--color-negative);
+    box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-negative) 50%, transparent);
+  }
+  a.weak-chip:hover .weak-go {
+    color: var(--color-negative);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weak[open] .weak-item {
+    animation: weak-in 0.6s var(--ease-out-soft) backwards;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+}
+@keyframes weak-in {
+  from {
+    opacity: 0;
+    translate: -10px 6px;
+  }
 }
 .weak summary {
   list-style: none;

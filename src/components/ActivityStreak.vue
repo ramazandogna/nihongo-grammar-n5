@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ActivityGrid, BaseCard, NumberInput, formatDate, fromDateKey, lastNDays, toDateKey } from 'rei-kit'
+import { ActivityGrid, BaseCard, formatDate, fromDateKey, lastNDays, toDateKey } from 'rei-kit'
+import { BookOpen, Headphones, Layers, Minus, Plus } from 'lucide-vue-next'
 
 import { BADGE_ICON, PERFECT_POINTS, type DayStat } from '@/lib/dashboard'
 import { EXTRA_MAX, EXTRAS, type Extra, type Extras } from '@/lib/study-log'
@@ -71,6 +72,11 @@ const pickedLabel = computed(() =>
     : formatDate(fromDateKey(picked), { weekday: 'short', month: 'short', day: 'numeric' }),
 )
 const ZERO: Extras = { monoxer: 0, reading: 0, listening: 0 }
+const ICON = { monoxer: Layers, reading: BookOpen, listening: Headphones }
+function bump(x: Extra, by: number) {
+  const n = Math.max(0, Math.min(EXTRA_MAX, pickedExtras.value[x] + by))
+  if (n !== pickedExtras.value[x]) emit('count', picked, x, n)
+}
 const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 
 </script>
@@ -136,41 +142,109 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
           {{ tr ? 'Bugüne dön' : 'Back to today' }}
         </button>
       </p>
-      <div v-for="x in EXTRAS" :key="x" class="flex items-center justify-between gap-2">
-        <span class="min-w-0 flex-1 text-sm">
-          <span class="font-semibold">{{ pick2(NAMES[x]) }}</span>
-          <span class="text-ink-soft text-xs"> · {{ pick2(HINTS[x]) }}</span>
+      <div v-for="x in EXTRAS" :key="x" class="extra-row rounded-control flex items-center gap-2.5 p-1.5">
+        <span class="extra-ico rounded-control grid size-9 shrink-0 place-items-center" aria-hidden="true"
+          ><component :is="ICON[x]" class="size-[18px]"
+        /></span>
+        <span class="min-w-0 flex-1 text-sm leading-tight">
+          <span class="block font-semibold">{{ pick2(NAMES[x]) }}</span>
+          <span class="text-ink-soft block text-xs">{{ pick2(HINTS[x]) }}</span>
         </span>
-        <NumberInput
-          class="extra-step shrink-0"
-          size="sm"
-          :model-value="pickedExtras[x]"
-          :min="0"
-          :max="EXTRA_MAX"
-          :step="1"
-          :label="`${pick2(NAMES[x])} · ${pickedLabel}`"
-          label-hidden
-          :decrement-label="tr ? 'Bir azalt' : 'One less'"
-          :increment-label="tr ? 'Bir artır' : 'One more'"
-          @update:model-value="(n?: number) => emit('count', picked, x, n ?? 0)"
-        />
+        <span class="flex shrink-0 items-center gap-1" role="group" :aria-label="`${pick2(NAMES[x])} · ${pickedLabel}`">
+          <button
+            type="button"
+            class="step-btn focus-ring rounded-control"
+            :disabled="pickedExtras[x] <= 0"
+            :aria-label="tr ? 'Bir azalt' : 'One less'"
+            @click="bump(x, -1)"
+          >
+            <Minus class="size-4" aria-hidden="true" />
+          </button>
+          <output :key="pickedExtras[x]" class="step-val tabular-nums" aria-live="polite">{{ pickedExtras[x] }}</output>
+          <button
+            type="button"
+            class="step-btn is-plus focus-ring rounded-control"
+            :disabled="pickedExtras[x] >= EXTRA_MAX"
+            :aria-label="tr ? 'Bir artır' : 'One more'"
+            @click="bump(x, 1)"
+          >
+            <Plus class="size-4" aria-hidden="true" />
+          </button>
+        </span>
       </div>
     </div>
   </BaseCard>
 </template>
 
 <style scoped>
-/* Tinted in the calendar's own green, very light, like the home cells. */
+/* In the page's own palette, like the home cells: a faint wash of the
+   primary colour, the extras panel a touch deeper. */
 .act-card {
-  background: color-mix(in oklab, #40c463 7%, var(--color-surface));
-  border-color: color-mix(in oklab, #40c463 22%, var(--color-hair));
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--color-accent) 9%, transparent), transparent 60%),
+    color-mix(in oklab, var(--color-primary) 5%, var(--color-surface));
+  border-color: color-mix(in oklab, var(--color-primary) 18%, var(--color-hair));
 }
 .extras-panel {
-  background: color-mix(in oklab, #40c463 11%, var(--color-surface));
-  border: 1px solid color-mix(in oklab, #40c463 26%, var(--color-hair));
+  background: color-mix(in oklab, var(--color-primary) 7%, var(--color-surface));
+  border: 1px solid color-mix(in oklab, var(--color-primary) 18%, var(--color-hair));
 }
-.extra-step {
-  width: 8.5rem;
+.extra-row {
+  transition: background-color 0.35s var(--ease-out-soft);
+}
+.extra-row:hover {
+  background: color-mix(in oklab, var(--color-primary) 6%, transparent);
+}
+.extra-ico {
+  color: var(--color-primary);
+  background: color-mix(in oklab, var(--color-primary) 14%, var(--color-surface));
+}
+/* The steppers: rounded plates like every other control. */
+.step-btn {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, var(--color-primary) 22%, var(--color-hair));
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  transition:
+    background-color 0.35s var(--ease-out-soft),
+    color 0.35s var(--ease-out-soft),
+    border-color 0.35s var(--ease-out-soft),
+    scale 0.15s var(--ease-out-soft);
+}
+.step-btn.is-plus {
+  background: color-mix(in oklab, var(--color-primary) 16%, var(--color-surface));
+  color: var(--color-primary);
+}
+.step-btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.step-btn:active:not(:disabled) {
+  scale: 0.88;
+}
+.step-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.step-val {
+  min-width: 1.75rem;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step-val {
+    animation: step-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+@keyframes step-pop {
+  from {
+    scale: 1.45;
+    color: var(--color-primary);
+  }
 }
 /* Room above each row for a day's badge to sit on its square like a hat. */
 .act-grid :deep(.rk-activity-table) {
