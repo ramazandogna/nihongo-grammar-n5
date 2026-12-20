@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, BaseSwitch, PageContainer, useTheme } from 'rei-kit'
-import { DatabaseBackup, Languages, Menu, Monitor, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
+import { ChevronRight, DatabaseBackup, Languages, Menu, Monitor, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
 import { LANG_LABEL } from '@/lib/i18n'
 import { usePageContext } from '@/lib/page'
@@ -13,7 +13,7 @@ import { bootSync, syncCode } from '@/lib/sync'
 import { markBack } from '@/lib/nav-direction'
 import BackButton, { SECTION_BACK } from './BackButton.vue'
 import BackupSheet from './BackupSheet.vue'
-import BrandMark from './BrandMark.vue'
+import BrandLogo from './BrandLogo.vue'
 import SiteFooter from './SiteFooter.vue'
 
 /**
@@ -94,16 +94,6 @@ const shownLang = computed({
   set: (v) => (lang.value = v),
 })
 
-// The header button is a quick light/dark flip; the menu offers all three.
-const isDark = computed(
-  () =>
-    theme.value === 'dark' ||
-    (theme.value === 'system' &&
-      typeof matchMedia !== 'undefined' &&
-      matchMedia('(prefers-color-scheme: dark)').matches),
-)
-const themeIcon = computed(() => (isDark.value ? Moon : Sun))
-const themeLabel = computed(() => `${t.value.theme}: ${isDark.value ? t.value.dark : t.value.light}`)
 /**
  * Changes the theme through a view transition, so the whole page crossfades
  * slowly instead of snapping. Without the API, or with less motion, it
@@ -116,9 +106,6 @@ function setTheme(v: typeof theme.value) {
     theme.value = v
     await nextTick()
   })
-}
-function cycleTheme() {
-  setTheme(isDark.value ? 'light' : 'dark')
 }
 /* Menu tiles: one tap moves to the next language / theme. */
 const THEMES = ['system', 'light', 'dark'] as const
@@ -136,6 +123,10 @@ function nextLang() {
 }
 
 /* ── Backup ── */
+const BACKUP_SUB = [
+  ['Dışa aktar · yükle · eşitle', 'Export · import · sync'],
+  ['Bulut eşitleme açık', 'Cloud sync on'],
+] as const
 const backupOpen = ref(false)
 function openBackup() {
   closeMenu()
@@ -196,9 +187,7 @@ function dismissReminder() {
         >
           <!-- Home: the wordmark beside the name; elsewhere the page's own kanji on a soft chip. -->
           <template v-if="page.path === '/'">
-            <BrandMark :size="22" />
-            <!-- Written in capitals in the source: CSS uppercase under lang="tr" would dot the I's (İ). -->
-            <span class="brand-word font-bold" lang="en">REINIHONGO</span>
+            <BrandLogo />
           </template>
           <template v-else>
             <span
@@ -209,9 +198,6 @@ function dismissReminder() {
             <span class="truncate text-base font-bold">{{ page.title }}</span>
           </template>
         </RouterLink>
-        <button type="button" class="back-btn is-ghost focus-ring press" :aria-label="themeLabel" :title="themeLabel" @click="cycleTheme">
-          <component :is="themeIcon" class="size-5" aria-hidden="true" />
-        </button>
         <button
           v-if="hasSettings"
           ref="menuButton"
@@ -274,9 +260,14 @@ function dismissReminder() {
           </div>
           <BaseSwitch v-if="furiganaSwitch" v-model="furigana" :label="t.furigana" />
           <BaseSwitch v-if="hideSwitch" v-model="hideAnswers" :label="t.hide" />
-          <BaseButton variant="ghost" size="sm" class="justify-start" @click="openBackup">
-            <DatabaseBackup class="size-4" aria-hidden="true" />{{ t.backup }}
-          </BaseButton>
+          <button type="button" class="menu-tile is-wide focus-ring rounded-control" @click="openBackup">
+            <span class="menu-tile-ico rounded-control" aria-hidden="true"><DatabaseBackup class="size-5" /></span>
+            <span class="grid min-w-0 flex-1 text-start leading-tight">
+              <span class="truncate text-sm font-bold">{{ t.backup }}</span>
+              <span class="text-ink-soft truncate text-[11px] font-semibold">{{ BACKUP_SUB[syncCode ? 1 : 0][shownLang === 'en' ? 1 : 0] }}</span>
+            </span>
+            <ChevronRight class="menu-tile-go size-4 shrink-0" aria-hidden="true" />
+          </button>
         </div>
       </PageContainer>
     </header>

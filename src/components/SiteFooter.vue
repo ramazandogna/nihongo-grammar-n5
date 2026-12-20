@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { PageContainer } from 'rei-kit'
-import { TextShimmer } from 'rei-kit/motion'
 import { ArrowUp, ArrowUpRight, Component, Github, Globe, Heart, Mail, Scale } from 'lucide-vue-next'
 
-import BrandMark from './BrandMark.vue'
+import BrandLogo from './BrandLogo.vue'
 import { usePageContext } from '@/lib/page'
 
 /**
@@ -79,9 +78,8 @@ function toTop() {
     <PageContainer width="reading" class="text-ink-soft grid gap-8 pt-10 pb-6 text-sm">
       <!-- Brand -->
       <div class="grid gap-2">
-        <p class="flex items-center gap-2.5">
-          <BrandMark :size="30" class="text-primary" />
-          <TextShimmer class="sf-word font-bold" :duration="18" lang="en">REINIHONGO</TextShimmer>
+        <p class="sf-brand text-ink">
+          <BrandLogo shimmer />
         </p>
         <p class="text-[13px] leading-relaxed">{{ pick(ABOUT.what) }}</p>
       </div>
@@ -202,11 +200,12 @@ function toTop() {
 }
 /* The shimmer fills the letters with a clipped background: a roomy line
    box, so nothing below the baseline is cut off. */
-.sf-word {
-  font-size: 1.5rem;
-  line-height: 1.35;
-  letter-spacing: -0.05em;
-  padding-block: 0.05em 0.1em;
+.sf-brand {
+  /* The same logo as the header, one step larger: never the mark bigger than the word. */
+  --logo-h: 34px;
+}
+.sf-brand :deep(.brand-logo) {
+  --logo-h: inherit;
 }
 .sf-inline {
   color: var(--color-primary);

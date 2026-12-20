@@ -79,7 +79,7 @@ export const createApp = ViteSSG(
     if (isClient) useTheme()
 
     // The boot screen (index.html) leaves once the first page is ready and its
-    // sequence has played (about 3.4 s from the start of the load).
+    // sequence has played (about 2.5 s from the start of the load).
     if (isClient)
       router.isReady().then(() => {
         const boot = document.getElementById('boot')
@@ -91,7 +91,7 @@ export const createApp = ViteSSG(
         setTimeout(() => {
           boot.classList.add('is-done')
           setTimeout(() => boot.remove(), 800)
-        }, Math.max(0, 3400 - performance.now()))
+        }, Math.max(0, 2500 - performance.now()))
       })
 
     // After hydration, so the first client render matches the prerendered HTML.
