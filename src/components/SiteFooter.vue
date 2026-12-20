@@ -58,23 +58,39 @@ function toTop() {
 </script>
 
 <template>
-  <footer id="about" class="sf mt-10 scroll-mt-16">
+  <footer id="about" class="mt-10 scroll-mt-16">
+    <!-- Legal: its own band, right above the footer, set apart from it. -->
+    <section class="sf-legal" :aria-label="pick(ABOUT.legal)">
+      <PageContainer width="reading" class="text-ink-soft grid gap-1.5 py-5 text-xs">
+        <p class="text-ink flex items-center gap-2 text-[13px] font-bold">
+          <Scale class="size-4 shrink-0" aria-hidden="true" />
+          <span>© 2026 Ramazan Doğan · {{ pick(ABOUT.rights) }}</span>
+        </p>
+        <p class="leading-relaxed">{{ pick(ABOUT.short) }}</p>
+        <details class="sf-details">
+          <summary class="focus-ring rounded-control inline-flex min-h-11 cursor-pointer items-center gap-1 font-semibold">
+            {{ pick(ABOUT.licenseLabel) }}
+          </summary>
+          <p class="leading-relaxed">{{ pick(ABOUT.license) }}</p>
+        </details>
+      </PageContainer>
+    </section>
+    <div class="sf">
     <PageContainer width="reading" class="text-ink-soft grid gap-8 pt-10 pb-6 text-sm">
       <!-- Brand -->
       <div class="grid gap-2">
         <p class="flex items-center gap-2.5">
           <BrandMark :size="30" class="text-primary" />
-          <TextShimmer class="brand-word text-xl font-bold" :duration="9" lang="en">REINIHONGO</TextShimmer>
-          <span class="font-jp text-primary" lang="ja">日本語</span>
+          <TextShimmer class="sf-word font-bold" :duration="18" lang="en">REINIHONGO</TextShimmer>
         </p>
         <p class="text-[13px] leading-relaxed">{{ pick(ABOUT.what) }}</p>
       </div>
 
       <!-- Link columns -->
-      <div class="grid gap-6">
+      <div class="grid grid-cols-2 gap-4">
         <nav :aria-label="pick(ABOUT.links)">
           <h2 class="sf-title">{{ pick(ABOUT.links) }}</h2>
-          <ul class="mt-3 grid gap-1">
+          <ul class="mt-3 grid gap-1.5">
             <li v-for="l in LINKS" :key="l.label">
               <a
                 :href="l.href"
@@ -85,23 +101,22 @@ function toTop() {
               >
                 <span class="sf-icon" aria-hidden="true"><component :is="l.icon" /></span>
                 <span class="grid min-w-0 leading-tight">
-                  <span class="sf-label">{{ l.label }}</span>
-                  <small class="text-[11px]">{{ pick(l.note) }}</small>
+                  <span class="sf-label flex items-center gap-1 truncate text-[13px]"
+                    >{{ l.label }}<ArrowUpRight class="sf-out" aria-hidden="true"
+                  /></span>
+                  <small class="truncate text-[11px]">{{ pick(l.note) }}</small>
                 </span>
-                <ArrowUpRight class="sf-out" aria-hidden="true" />
               </a>
             </li>
           </ul>
         </nav>
         <div>
           <h2 class="sf-title">{{ pick(ABOUT.reach) }}</h2>
-          <p class="sf-link mt-3">
+          <div class="mt-3 grid gap-2">
             <span class="sf-icon" aria-hidden="true"><Mail /></span>
-            <span class="grid min-w-0 leading-tight">
-              <span class="text-[11px]">{{ pick(ABOUT.contact) }}</span>
-              <span class="sf-label font-mono text-xs select-all">doganrmzn40 [ at ] gmail [ . ] com</span>
-            </span>
-          </p>
+            <p class="text-[11px] leading-snug">{{ pick(ABOUT.contact) }}</p>
+            <p class="sf-label font-mono text-xs leading-relaxed select-all">doganrmzn40<br />[ at ] gmail [ . ] com</p>
+          </div>
         </div>
       </div>
 
@@ -126,23 +141,7 @@ function toTop() {
         </button>
       </div>
     </PageContainer>
-
-    <!-- Legal: its own band, set apart from the footer above. -->
-    <section class="sf-legal" :aria-label="pick(ABOUT.legal)">
-      <PageContainer width="reading" class="text-ink-soft grid gap-1.5 py-5 text-xs">
-        <p class="text-ink flex items-center gap-2 text-[13px] font-bold">
-          <Scale class="size-4 shrink-0" aria-hidden="true" />
-          <span>© 2026 Ramazan Doğan · {{ pick(ABOUT.rights) }}</span>
-        </p>
-        <p class="leading-relaxed">{{ pick(ABOUT.short) }}</p>
-        <details class="sf-details">
-          <summary class="focus-ring rounded-control inline-flex min-h-11 cursor-pointer items-center gap-1 font-semibold">
-            {{ pick(ABOUT.licenseLabel) }}
-          </summary>
-          <p class="leading-relaxed">{{ pick(ABOUT.license) }}</p>
-        </details>
-      </PageContainer>
-    </section>
+    </div>
   </footer>
 </template>
 
@@ -196,11 +195,18 @@ function toTop() {
   height: 1rem;
 }
 .sf-out {
-  width: 0.875rem;
-  height: 0.875rem;
-  margin-inline-start: auto;
+  width: 0.75rem;
+  height: 0.75rem;
   flex: none;
   opacity: 0.5;
+}
+/* The shimmer fills the letters with a clipped background: a roomy line
+   box, so nothing below the baseline is cut off. */
+.sf-word {
+  font-size: 1.5rem;
+  line-height: 1.35;
+  letter-spacing: -0.05em;
+  padding-block: 0.05em 0.1em;
 }
 .sf-inline {
   color: var(--color-primary);
@@ -226,7 +232,7 @@ function toTop() {
   transition: color 0.35s var(--ease-out-soft);
 }
 .sf-legal {
-  border-top: 1px dashed color-mix(in oklab, var(--color-ink) 18%, transparent);
+  border-block: 1px dashed color-mix(in oklab, var(--color-ink) 18%, transparent);
   background: color-mix(in oklab, var(--color-ink) 5%, var(--color-muted));
 }
 .sf-details summary::after {
