@@ -7,6 +7,7 @@ import { CalendarDays, Check, ChevronRight, CircleAlert, Hourglass, Info, ListCh
 import JpText from '@/components/JpText.vue'
 import StampSeal from '@/components/StampSeal.vue'
 import LeaveTestSheet from '@/components/LeaveTestSheet.vue'
+import { providePageLeaveGuard } from '@/lib/test-route'
 import MasteryQuiz from '@/components/MasteryQuiz.vue'
 import RevealText from '@/components/RevealText.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
@@ -128,6 +129,8 @@ const tab = computed<Tab>({
 })
 
 /* ── Leaving a running test asks first (the choice tests resume anyway) ── */
+// This page asks “leave the test?” itself: its quizzes stay quiet.
+providePageLeaveGuard()
 const pendingLeave = ref<string | null>(null)
 let leaveOk = false
 let runDone = false

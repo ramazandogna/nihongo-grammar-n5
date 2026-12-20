@@ -4,6 +4,7 @@ import { Info } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
+import { askBeforeLeaving } from '@/lib/test-route'
 import BackButton, { registerSectionBack } from './BackButton.vue'
 import FloatingTabs from './FloatingTabs.vue'
 
@@ -44,7 +45,7 @@ onBeforeUnmount(() => {
   <!-- `contents`: the header row sits straight in the page's flow. -->
   <div class="contents">
     <div class="flex min-h-11 items-center gap-1" :class="tabs ? 'mb-1' : 'mb-4'">
-      <BackButton :label="t.back" variant="inline" @click="emit('back')" />
+      <BackButton :label="t.back" variant="inline" @click="askBeforeLeaving(() => emit('back'))" />
       <h1 class="jp min-w-0 truncate text-xl font-bold" v-html="notation(title)" />
       <div v-if="sub" ref="infoRoot" class="relative shrink-0">
         <button

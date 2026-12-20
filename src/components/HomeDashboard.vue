@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import type { RouteLocationRaw } from 'vue-router'
 import { CalendarCheck, ChevronDown, Flame, Play, RotateCcw, Trophy } from 'lucide-vue-next'
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
@@ -8,6 +8,7 @@ import GlowNumber from '@/components/GlowNumber.vue'
 import LiquidCell from '@/components/LiquidCell.vue'
 import { examShort, summarize, type Summary } from '@/lib/dashboard'
 import DayBadgeIcon from '@/components/DayBadgeIcon.vue'
+import StartTestSheet from '@/components/StartTestSheet.vue'
 import { setCount, type Extra } from '@/lib/study-log'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
@@ -94,6 +95,25 @@ const chips = computed(() => {
   if (t.minutes) out.push({ key: 'min', text: `${t.minutes} ${pick(S.minutes)}` })
   return out
 })
+/**
+ * Continue and the words to review never drop the reader into a test at
+ * once: a tap asks first (StartTestSheet).
+ */
+const asking = ref<{ to: RouteLocationRaw; title: string; note?: string; badge?: string } | null>(null)
+function askResume() {
+  const r = sum.value?.resume
+  if (!r) return
+  asking.value = {
+    to: r.place.to,
+    title: pageTitle(r.place.page),
+    note: pick(r.place.exact ? S.exact : S.page),
+    badge: `${r.percent}%`,
+  }
+}
+function askWeak(w: { label: string; n: number; place?: { to: RouteLocationRaw; page: { title: string; en: { title: string } } } | null }) {
+  if (!w.place) return
+  asking.value = { to: w.place.to, title: notation(w.label), note: pageTitle(w.place.page), badge: `${w.n}×` }
+}
 /** Today's card deepens with the day's level, in the palette's green; the text stays ink, readable at every level. */
 const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 </script>
@@ -139,10 +159,12 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     </div>
 
     <!-- Continue -->
-    <RouterLink
+    <button
       v-if="sum?.resume"
-      :to="sum.resume.place.to"
-      class="surface rounded-card focus-ring press lift border-primary rise-in flex items-center gap-4 border-s-4 p-4"
+      type="button"
+      class="surface rounded-card focus-ring press lift resume-card w-full text-start border-primary rise-in flex items-center gap-4 border-s-4 p-4"
+      aria-haspopup="dialog"
+      @click.prevent="askResume"
     >
       <span class="relative grid size-14 shrink-0 place-items-center">
         <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90" aria-hidden="true">
@@ -166,7 +188,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <span class="text-ink-soft block text-xs">{{ pick(sum.resume.place.exact ? S.exact : S.page) }}</span>
       </span>
       <Play class="text-primary size-6 shrink-0" aria-hidden="true" />
-    </RouterLink>
+    </button>
 
     <ActivityStreak
       v-if="sum && picked"
@@ -247,9 +269,11 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <ul class="grid grid-cols-[minmax(0,1fr)] gap-2">
           <li v-for="(w, i) in sum.weak" :key="w.label + w.n" class="weak-item" :style="{ '--i': i }">
             <component
-              :is="w.place ? RouterLink : 'div'"
-              :to="w.place?.to"
-              class="weak-chip focus-ring rounded-control flex min-h-12 items-center gap-3 px-3 py-2"
+              :is="w.place ? 'button' : 'div'"
+              :type="w.place ? 'button' : undefined"
+              :aria-haspopup="w.place ? 'dialog' : undefined"
+              @click.prevent="askWeak(w)"
+              class="weak-chip focus-ring rounded-control flex min-h-12 w-full text-start items-center gap-3 px-3 py-2"
             >
               <span class="jp min-w-0 flex-1 truncate" v-html="notation(w.label)" />
               <span class="weak-dots flex shrink-0 gap-0.5" aria-hidden="true">
@@ -262,6 +286,14 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         </ul>
       </div>
     </details>
+
+    <StartTestSheet
+      :to="asking?.to ?? null"
+      :title="asking?.title ?? ''"
+      :note="asking?.note"
+      :badge="asking?.badge"
+      @close="asking = null"
+    />
   </div>
 </template>
 
@@ -319,13 +351,19 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
   color: var(--color-ink-soft);
 }
 @media (hover: hover) {
-  a.weak-chip:hover {
+  button.weak-chip:hover {
     translate: 4px 0;
     border-color: var(--color-negative);
     box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-negative) 50%, transparent);
   }
-  a.weak-chip:hover .weak-go {
+  button.weak-chip:hover .weak-go {
     color: var(--color-negative);
+  }
+}
+@media (hover: none) {
+  button.weak-chip:active {
+    translate: 4px 0;
+    border-color: var(--color-negative);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, provide, ref, type InjectionKey } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter, type RouteLocationRaw } from 'vue-router'
 
 /**
@@ -12,6 +12,7 @@ import { onBeforeRouteLeave, onBeforeRouteUpdate, useRoute, useRouter, type Rout
 export function useTestRoute() {
   const route = useRoute()
   const router = useRouter()
+  providePageLeaveGuard()
 
   /** Id of the open test, or null. */
   const testId = computed(() => (typeof route.query.test === 'string' ? route.query.test : null))
@@ -84,4 +85,81 @@ export function useTestRoute() {
     leftOnPurpose,
     markFinished,
   }
+}
+
+/**
+ * A page that asks “leave the test?” itself (useTestRoute, chukyu1, past-n3)
+ * says so here, so a quiz inside it does not ask a second time.
+ */
+const PAGE_GUARD: InjectionKey<true> = Symbol('page-leave-guard')
+export function providePageLeaveGuard() {
+  provide(PAGE_GUARD, true)
+}
+
+/**
+ * The quiz engine's own “leave the test?”: while a run has answers and is not
+ * finished, any way out — a link, the header's back, the browser's back —
+ * stops on a question first. Used by MasteryQuiz and TypedQuiz, so every test
+ * on the site asks the same way; quiet inside a page that already asks.
+ * The run is saved after every answer, so leaving only closes it.
+ */
+export function useQuizLeaveGuard(running: () => boolean) {
+  const router = useRouter()
+  /** Where to go once the reader says leave: a route, or an in-page step back. */
+  const pending = ref<string | (() => void) | null>(null)
+  let confirmed = false
+  if (!inject(PAGE_GUARD, false)) {
+    const guard = (
+      to: { path: string; fullPath: string; query: Record<string, unknown> },
+      from: { path: string; query: Record<string, unknown> },
+    ) => {
+      // A hash-only move (an anchor) is not leaving.
+      const same = to.path === from.path && JSON.stringify(to.query) === JSON.stringify(from.query)
+      if (confirmed || same || !running()) {
+        confirmed = false
+        return true
+      }
+      pending.value = to.fullPath
+      return false
+    }
+    onBeforeRouteLeave(guard)
+    onBeforeRouteUpdate(guard)
+    // In-page backs (StudyHeader) that close a test without a route change.
+    const entry = {
+      ask(go: () => void) {
+        if (!running()) return false
+        pending.value = go
+        return true
+      },
+    }
+    onMounted(() => openRuns.add(entry))
+    onBeforeUnmount(() => openRuns.delete(entry))
+  }
+  return {
+    asking: computed(() => pending.value !== null),
+    leave() {
+      const to = pending.value
+      pending.value = null
+      if (!to) return
+      confirmed = true
+      if (typeof to === 'function') {
+        to()
+        confirmed = false
+      } else void router.push(to)
+    },
+    stay() {
+      pending.value = null
+    },
+  }
+}
+
+/** Quizzes on screen that would ask before an in-page back closes them. */
+const openRuns = new Set<{ ask: (go: () => void) => boolean }>()
+/**
+ * An in-page back (StudyHeader) closing a section: when a test in it has
+ * answers and is not finished, its quiz asks first; otherwise `go` runs now.
+ */
+export function askBeforeLeaving(go: () => void) {
+  for (const r of openRuns) if (r.ask(go)) return
+  go()
 }

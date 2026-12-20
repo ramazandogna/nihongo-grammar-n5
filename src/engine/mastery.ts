@@ -60,6 +60,11 @@ export interface RunState<K> {
 
 export const MASTERY = 2
 
+/** The run has at least one answer in it: leaving it now leaves work behind. */
+export function started<K>(s: RunState<K>): boolean {
+  return s.wrong > 0 || s.misses.size > 0 || [...s.counts.values()].some((n) => n > 0)
+}
+
 export function shuffleWith<T>(a: readonly T[], rng: Rng): T[] {
   const r = [...a]
   for (let i = r.length - 1; i > 0; i--) {

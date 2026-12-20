@@ -1806,6 +1806,10 @@ tr:has(> .rk-activity-corner) th {
     transform: translateY(105%);
   }
 }
+/* A question sheet (start / leave a test) is as tall as its content. */
+#sheet-root .sheet-panel:has(.short-sheet) {
+  min-height: 0;
+}
 /* A sheet opened from a coloured block wears a wash of that colour. */
 #sheet-root.is-toned .sheet-panel {
   background:

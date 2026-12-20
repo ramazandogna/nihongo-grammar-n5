@@ -8,6 +8,8 @@ import { accuracy, addAttempt, groupMisses, loadHistory, loadRun, saveRun, type 
 import { notation, plain } from '@/lib/ruby'
 import { isAccepted, orderRight, type TypedItem } from '@/pages/chukyu1/lib'
 import MissList from '@/components/MissList.vue'
+import LeaveTestSheet from '@/components/LeaveTestSheet.vue'
+import { useQuizLeaveGuard } from '@/lib/test-route'
 import QuizResults from '@/components/QuizResults.vue'
 
 /**
@@ -35,6 +37,8 @@ const byId = computed(() => new Map(items.map((x) => [x.id, x])))
 const item = computed(() => (current.value === null ? null : (byId.value.get(current.value) ?? null)))
 const first = new Map<string, boolean>()
 const finished = ref(false)
+/** Leaving a run with answers in it asks first (test-route.ts). */
+const leaveGuard = useQuizLeaveGuard(() => !finished.value && engine.started(run))
 
 /* The answer being made: typed text, or the pieces placed so far (indexes into `shuffled`). */
 const typed = ref('')
@@ -412,5 +416,6 @@ const answers = computed(() => {
         <slot name="actions" />
       </div>
     </div>
+    <LeaveTestSheet :open="leaveGuard.asking.value" @leave="leaveGuard.leave" @stay="leaveGuard.stay" />
   </div>
 </template>

@@ -8,6 +8,8 @@ import { accuracy, addAttempt, groupMisses, loadHistory, loadRun, saveRun, type 
 import { notation, plain } from '@/lib/ruby'
 import * as engine from '@/engine/mastery'
 import MissList from './MissList.vue'
+import LeaveTestSheet from './LeaveTestSheet.vue'
+import { useQuizLeaveGuard } from '@/lib/test-route'
 import QuizHistory from './QuizHistory.vue'
 import QuizResults from './QuizResults.vue'
 
@@ -53,6 +55,8 @@ const run = reactive(engine.emptyState<K>()) as engine.RunState<K>
 const { queue, counts, current, question, order, picked, tries, wrong, streak, best, misses, retry } = toRefs(run)
 const rng = Math.random
 const finished = ref(false)
+/** Leaving a run with answers in it asks first (test-route.ts). */
+const leaveGuard = useQuizLeaveGuard(() => !finished.value && engine.started(run))
 /** Set for one answer: what to celebrate (re-keyed by `tries` so it replays). */
 const burst = ref<'right' | 'mastered' | 'wrong' | null>(null)
 const resumed = ref(false)
@@ -540,5 +544,6 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
         <QuizHistory :storage-key="storageKey" />
       </BaseCard>
     </div>
+    <LeaveTestSheet :open="leaveGuard.asking.value" @leave="leaveGuard.leave" @stay="leaveGuard.stay" />
   </div>
 </template>

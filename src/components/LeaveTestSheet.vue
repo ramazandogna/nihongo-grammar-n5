@@ -19,7 +19,7 @@ const model = computed({
 
 <template>
   <BaseSheet v-model="model" :title="t.leaveTitle" :close-label="t.close">
-    <p class="text-ink-soft text-[15px]">{{ t.leaveText }}</p>
+    <p class="short-sheet text-ink-soft text-[15px]">{{ t.leaveText }}</p>
     <div class="mt-4 grid grid-cols-2 gap-3 pb-2">
       <BaseButton variant="secondary" @click="emit('leave')">{{ t.leave }}</BaseButton>
       <BaseButton @click="emit('stay')">{{ t.stay }}</BaseButton>
