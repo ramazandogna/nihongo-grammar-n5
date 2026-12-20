@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { BaseButton, BaseSwitch, PageContainer, useTheme } from 'rei-kit'
-import { ChevronRight, DatabaseBackup, Languages, Menu, Monitor, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
+import { BaseButton, PageContainer, useTheme } from 'rei-kit'
+import { ChevronRight, DatabaseBackup, Eye, EyeOff, Languages, Menu, Monitor, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
 import { LANG_LABEL } from '@/lib/i18n'
 import { usePageContext } from '@/lib/page'
@@ -52,9 +52,14 @@ function goTop() {
 const playing = computed(() => typeof route.query.test === 'string')
 
 /** One back button on screen: a section header with its own back (StudyHeader) hides this one. */
-const sectionBacks = ref(0)
+const sectionBacks = ref<(() => void)[]>([])
 provide(SECTION_BACK, sectionBacks)
-const showBack = computed(() => page.path !== '/' && !playing.value && sectionBacks.value === 0)
+const showBack = computed(() => page.path !== '/' && (!playing.value || sectionBacks.value.length > 0))
+function back() {
+  const section = sectionBacks.value.at(-1)
+  if (section) return section()
+  goUp()
+}
 
 /* ── Settings menu: language, furigana, hidden answers ──
    Behind one button, so a phone keeps its screen for the content. */
@@ -122,6 +127,9 @@ function nextLang() {
   shownLang.value = ls[(ls.indexOf(shownLang.value) + 1) % ls.length]!
 }
 
+/** A toggle tile's state, in the menu's language. */
+const ON_OFF = computed(() => (shownLang.value === 'en' ? ['On', 'Off'] : ['Açık', 'Kapalı']))
+const ANSWERS = computed(() => (shownLang.value === 'en' ? ['Answers', 'Shown', 'Hidden'] : ['Cevaplar', 'Görünür', 'Gizli']))
 /* ── Backup ── */
 const BACKUP_SUB = [
   ['Dışa aktar · yükle · eşitle', 'Export · import · sync'],
@@ -179,7 +187,7 @@ function dismissReminder() {
   <div class="app-frame flex min-h-dvh flex-col" :data-playing="playing || undefined">
     <header class="border-hair bg-surface/80 sticky top-0 z-20 border-b backdrop-blur">
       <PageContainer width="reading" class="relative flex h-14 items-center gap-1.5">
-        <BackButton v-if="showBack" :label="inner ? t.back : t.home" @click="goUp" />
+        <BackButton v-if="showBack" :label="inner || sectionBacks.length ? t.back : t.home" @click="back" />
         <RouterLink
           :to="page.path"
           class="site-title focus-ring rounded-control flex min-w-0 flex-1 items-center gap-2.5"
@@ -223,7 +231,7 @@ function dismissReminder() {
           v-if="menuOpen"
           id="site-settings"
           ref="menuPanel"
-          class="surface rounded-card absolute end-4 top-[calc(100%+8px)] z-40 grid w-64 gap-3 p-3 shadow-lg"
+          class="surface rounded-card absolute end-4 top-[calc(100%+8px)] z-40 grid w-[19rem] max-w-[calc(100vw-2rem)] gap-2 p-3 shadow-lg"
         >
           <!-- Language and theme: icon tiles, a tap moves to the next choice. -->
           <div class="grid grid-cols-2 gap-2">
@@ -258,8 +266,44 @@ function dismissReminder() {
               </span>
             </button>
           </div>
-          <BaseSwitch v-if="furiganaSwitch" v-model="furigana" :label="t.furigana" />
-          <BaseSwitch v-if="hideSwitch" v-model="hideAnswers" :label="t.hide" />
+          <!-- Furigana and hidden answers: tiles like the others, a tap flips them; the plate lights up when on. -->
+          <div v-if="furiganaSwitch || hideSwitch" class="grid grid-cols-2 gap-2">
+            <button
+              v-if="furiganaSwitch"
+              type="button"
+              role="switch"
+              :aria-checked="furigana"
+              class="menu-tile focus-ring rounded-control"
+              :class="{ 'is-on': furigana, 'col-span-2': !hideSwitch }"
+              @click="furigana = !furigana"
+            >
+              <span class="menu-tile-ico font-jp rounded-control text-[15px] font-bold" aria-hidden="true"
+                ><span :key="String(furigana)" class="menu-tile-spin">{{ furigana ? 'あ' : '亜' }}</span></span
+              >
+              <span class="grid min-w-0 text-start leading-tight">
+                <span class="text-ink-soft truncate text-[11px] font-semibold">{{ t.furigana }}</span>
+                <span class="truncate text-sm font-bold">{{ furigana ? ON_OFF[0] : ON_OFF[1] }}</span>
+              </span>
+            </button>
+            <button
+              v-if="hideSwitch"
+              type="button"
+              role="switch"
+              :aria-checked="hideAnswers"
+              :aria-label="t.hide"
+              class="menu-tile focus-ring rounded-control"
+              :class="{ 'is-on': hideAnswers, 'col-span-2': !furiganaSwitch }"
+              @click="hideAnswers = !hideAnswers"
+            >
+              <span class="menu-tile-ico rounded-control" aria-hidden="true"
+                ><component :is="hideAnswers ? EyeOff : Eye" :key="String(hideAnswers)" class="menu-tile-spin size-5"
+              /></span>
+              <span class="grid min-w-0 text-start leading-tight">
+                <span class="text-ink-soft truncate text-[11px] font-semibold">{{ ANSWERS[0] }}</span>
+                <span class="truncate text-sm font-bold">{{ hideAnswers ? ANSWERS[2] : ANSWERS[1] }}</span>
+              </span>
+            </button>
+          </div>
           <button type="button" class="menu-tile is-wide focus-ring rounded-control" @click="openBackup">
             <span class="menu-tile-ico rounded-control" aria-hidden="true"><DatabaseBackup class="size-5" /></span>
             <span class="grid min-w-0 flex-1 text-start leading-tight">
@@ -279,7 +323,7 @@ function dismissReminder() {
           role="alert"
           class="border-warning bg-muted rounded-control mb-4 flex items-start gap-2 border-s-4 px-3 py-2 text-sm"
         >
-          <TriangleAlert class="text-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />{{ t.storageError }}
+          <TriangleAlert class="text-ink-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />{{ t.storageError }}
         </p>
         <div
           v-if="syncTip && !syncCode && !playing"

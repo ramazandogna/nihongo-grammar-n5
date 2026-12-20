@@ -5,7 +5,7 @@ import { Info } from 'lucide-vue-next'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
 import { askBeforeLeaving } from '@/lib/test-route'
-import BackButton, { registerSectionBack } from './BackButton.vue'
+import { registerSectionBack } from './BackButton.vue'
 import FloatingTabs from './FloatingTabs.vue'
 
 /**
@@ -20,7 +20,8 @@ const { sub } = defineProps<{ title: string; sub?: string; tabs?: readonly { val
 const view = defineModel<V>()
 const emit = defineEmits<{ back: [] }>()
 const { t } = usePageContext()
-registerSectionBack()
+// The site header's back steps out of this section (asking first inside a running test).
+registerSectionBack(() => askBeforeLeaving(() => emit('back')))
 
 /* Tap to open (hover does not exist on a phone); outside tap or Esc closes. */
 const infoOpen = ref(false)
@@ -45,7 +46,6 @@ onBeforeUnmount(() => {
   <!-- `contents`: the header row sits straight in the page's flow. -->
   <div class="contents">
     <div class="flex min-h-11 items-center gap-1" :class="tabs ? 'mb-1' : 'mb-4'">
-      <BackButton :label="t.back" variant="inline" @click="askBeforeLeaving(() => emit('back'))" />
       <h1 class="jp min-w-0 truncate text-xl font-bold" v-html="notation(title)" />
       <div v-if="sub" ref="infoRoot" class="relative shrink-0">
         <button

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PageContainer } from 'rei-kit'
+import { TextShimmer } from 'rei-kit/motion'
 import { ArrowUp, ArrowUpRight, Component, Github, Globe, Heart, Mail, Scale } from 'lucide-vue-next'
 
 import BrandLogo from './BrandLogo.vue'
@@ -37,8 +38,9 @@ const ABOUT = {
   top: ['Başa dön', 'Back to top'],
   links: ['Bağlantılar', 'Links'],
   reach: ['İletişim', 'Contact'],
+  imprint: ['Künye', 'Credits'],
   made: ['Tasarlayan ve geliştiren', 'Designed and built by'],
-  builtWith: ['ile yapıldı', 'built with'],
+  builtWith: ['ile yapıldı', 'made with'],
   legal: ['Yasal', 'Legal'],
   github: ['Kaynak ve diğer projeler', 'Source and other projects'],
   kitNote: ['Arayüz kiti', 'The UI kit'],
@@ -79,12 +81,12 @@ function toTop() {
       <!-- Brand -->
       <div class="grid gap-2">
         <p class="sf-brand text-ink">
-          <BrandLogo shimmer />
+          <BrandLogo wave />
         </p>
         <p class="text-[13px] leading-relaxed">{{ pick(ABOUT.what) }}</p>
       </div>
 
-      <!-- Link columns -->
+      <!-- Links on the left, the credit on the right. -->
       <div class="grid grid-cols-2 gap-4">
         <nav :aria-label="pick(ABOUT.links)">
           <h2 class="sf-title">{{ pick(ABOUT.links) }}</h2>
@@ -108,33 +110,38 @@ function toTop() {
             </li>
           </ul>
         </nav>
-        <div>
-          <h2 class="sf-title">{{ pick(ABOUT.reach) }}</h2>
-          <div class="mt-3 grid gap-2">
-            <span class="sf-icon" aria-hidden="true"><Mail /></span>
-            <p class="text-[11px] leading-snug">{{ pick(ABOUT.contact) }}</p>
-            <p class="sf-label font-mono text-xs leading-relaxed select-all">doganrmzn40<br />[ at ] gmail [ . ] com</p>
+        <div class="sf-credit">
+          <h2 class="sf-title">{{ pick(ABOUT.imprint) }}</h2>
+          <div class="mt-3 grid gap-2 text-xs leading-snug">
+            <p class="flex items-center gap-1.5">
+              <Heart class="sf-heart size-3.5 shrink-0" aria-hidden="true" />{{ pick(ABOUT.made) }}
+            </p>
+            <p class="text-ink text-[13px] font-bold">Ramazan Doğan</p>
+            <p class="flex flex-wrap items-center gap-x-1">
+              <a
+                href="https://ramazandogna.github.io/rei-kit/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="sf-kit focus-ring rounded-control"
+                :title="pick(ABOUT.kit)"
+                ><TextShimmer :duration="9" class="font-extrabold">rei-kit</TextShimmer></a
+              >
+              {{ pick(ABOUT.builtWith) }}
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Credit row: who made it, the kit, the way back up. -->
-      <div class="sf-bottom flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-4">
-        <p class="flex flex-wrap items-center gap-x-1.5 text-xs">
-          <Heart class="text-negative size-3.5" aria-hidden="true" />
-          {{ pick(ABOUT.made) }} <b class="text-ink font-semibold">Ramazan Doğan</b> ·
-          <a
-            href="https://ramazandogna.github.io/rei-kit/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="sf-inline focus-ring rounded-control"
-            :title="pick(ABOUT.kit)"
-            >rei-kit</a
-          >
-          {{ pick(ABOUT.builtWith) }}
-        </p>
-        <button type="button" class="sf-top focus-ring rounded-control ms-auto" @click="toTop">
-          {{ pick(ABOUT.top) }}
+      <!-- Bottom: the address on the left, the way back up on the right. -->
+      <div class="sf-bottom flex items-end justify-between gap-4 pt-4">
+        <div class="flex min-w-0 items-center gap-2.5">
+          <span class="sf-icon" aria-hidden="true"><Mail /></span>
+          <span class="grid min-w-0 leading-tight">
+            <small class="text-[11px]">{{ pick(ABOUT.contact) }}</small>
+            <span class="sf-label font-mono text-xs select-all">doganrmzn40 [ at ] gmail [ . ] com</span>
+          </span>
+        </div>
+        <button type="button" class="sf-top focus-ring rounded-control shrink-0" :aria-label="pick(ABOUT.top)" @click="toTop">
           <span class="sf-icon" aria-hidden="true"><ArrowUp /></span>
         </button>
       </div>
@@ -152,6 +159,44 @@ function toTop() {
     color-mix(in oklab, var(--color-primary) 5%, var(--color-canvas, var(--color-bg))),
     color-mix(in oklab, var(--color-accent) 7%, var(--color-canvas, var(--color-bg)))
   );
+}
+.sf-heart {
+  color: var(--color-negative);
+}
+/* rei-kit in the credit: a slow band runs through it, it lifts on hover/press. */
+.sf-kit {
+  display: inline-block;
+  font-size: 0.9375rem;
+  transition: translate 0.35s var(--ease-out-soft);
+}
+.sf-kit :deep(.rk-shimmer) {
+  --shimmer-base: var(--color-primary);
+  --shimmer-band: var(--color-ink);
+}
+.sf-kit:hover,
+.sf-kit:active {
+  translate: 0 -2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sf-heart {
+    animation: sf-beat 2.4s ease-in-out infinite;
+  }
+}
+@keyframes sf-beat {
+  0%,
+  60%,
+  100% {
+    scale: 1;
+  }
+  68% {
+    scale: 1.25;
+  }
+  76% {
+    scale: 1;
+  }
+  84% {
+    scale: 1.15;
+  }
 }
 .sf-title {
   font-size: 0.75rem;
@@ -202,7 +247,7 @@ function toTop() {
    box, so nothing below the baseline is cut off. */
 .sf-brand {
   /* The same logo as the header, one step larger: never the mark bigger than the word. */
-  --logo-h: 34px;
+  --logo-h: 26px;
 }
 .sf-brand :deep(.brand-logo) {
   --logo-h: inherit;
@@ -225,7 +270,7 @@ function toTop() {
   min-height: 2.75rem;
   align-items: center;
   gap: 0.5rem;
-  padding-inline: 0.5rem 0;
+  padding-inline: 0;
   font-size: 0.8125rem;
   font-weight: 600;
   transition: color 0.35s var(--ease-out-soft);

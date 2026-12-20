@@ -2,17 +2,20 @@
 import { inject, onBeforeUnmount, onMounted, type InjectionKey, type Ref } from 'vue'
 
 /**
- * Only one back button on screen. SiteLayout provides a counter; a section
- * header with its own back (StudyHeader — some pages keep their level in
- * local state, so only it knows how to step up) registers while mounted, and
- * the site header hides its back arrow meanwhile.
+ * One back button on screen, always in the sticky site header, so it is
+ * never scrolled away. A section with its own level in local state
+ * (StudyHeader) registers how to step up while mounted; the header's back
+ * then closes that section first, and goes up a page only when none is open.
  */
-export const SECTION_BACK: InjectionKey<Ref<number>> = Symbol('section-back')
-export function registerSectionBack() {
-  const count = inject(SECTION_BACK, null)
-  if (!count) return
-  onMounted(() => count.value++)
-  onBeforeUnmount(() => count.value--)
+export const SECTION_BACK: InjectionKey<Ref<(() => void)[]>> = Symbol('section-back')
+export function registerSectionBack(back: () => void) {
+  const stack = inject(SECTION_BACK, null)
+  if (!stack) return
+  onMounted(() => stack.value.push(back))
+  onBeforeUnmount(() => {
+    const i = stack.value.lastIndexOf(back)
+    if (i >= 0) stack.value.splice(i, 1)
+  })
 }
 </script>
 
