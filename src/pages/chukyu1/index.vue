@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseBadge, BaseButton, BaseCard, CircularProgress, SegmentedControl } from 'rei-kit'
-import { CalendarDays, ChevronRight, CircleAlert, Hourglass, Info, ListChecks, RotateCcw } from 'lucide-vue-next'
+import { CalendarDays, Check, ChevronRight, CircleAlert, Hourglass, Info, ListChecks, RotateCcw } from 'lucide-vue-next'
 
 import JpText from '@/components/JpText.vue'
 import StampSeal from '@/components/StampSeal.vue'
