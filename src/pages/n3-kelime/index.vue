@@ -13,7 +13,9 @@ import StudyHeader from '@/components/StudyHeader.vue'
 import StudyTabs from '@/components/StudyTabs.vue'
 import { usePage } from '@/lib/page'
 import { rubyWord } from '@/lib/ruby'
+import { loadRun } from '@/lib/quiz-store'
 import { shuffle } from '@/lib/shuffle'
+import { requestSync } from '@/lib/sync'
 import { GROUPS, readingTraps, type Group, type Word } from './data'
 
 usePage('/n3-kelime/')
@@ -40,6 +42,7 @@ function toggleLearned(w: string) {
   learned.value = s
   try {
     localStorage.setItem(LEARNED_KEY, JSON.stringify([...s]))
+    requestSync()
   } catch {
     /* depolama yok */
   }
@@ -65,10 +68,14 @@ const keyOf = (g: Group, w: Word) => `${g.id}:${w.w}`
 const byKey = new Map(ALL.map((x) => [keyOf(x.g, x.w), x]))
 function start(g: Group | null) {
   const pool = shuffle(g ? g.words.map((w) => keyOf(g, w)) : ALL.map((x) => keyOf(x.g, x.w)))
+  // The general test draws 40 at random: an open run keeps its own 40, so it
+  // resumes on the same question like every other test.
+  const open = g ? null : loadRun<string>('kelime:all')
+  const keep = open?.current != null && open.pool.every((k) => byKey.has(k)) ? open.pool : null
   running.value = {
     key: g ? `kelime:${g.id}` : 'kelime:all',
     title: g ? `${g.jp} · ${g.title} testi` : 'Genel test',
-    pool: g ? pool : pool.slice(0, 40),
+    pool: g ? pool : (keep ?? pool.slice(0, 40)),
   }
   window.scrollTo({ top: 0 })
 }
