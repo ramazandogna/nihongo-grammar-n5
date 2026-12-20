@@ -4,7 +4,7 @@ import { BaseButton, BaseCard } from 'rei-kit'
 import { Check, CircleX, Eye, PartyPopper, RotateCcw, Undo2, X } from 'lucide-vue-next'
 
 import * as engine from '@/engine/mastery'
-import { accuracy, addAttempt, groupMisses, loadHistory, type Attempt, type Miss } from '@/lib/quiz-store'
+import { accuracy, addAttempt, groupMisses, loadHistory, loadRun, saveRun, type Attempt, type Miss } from '@/lib/quiz-store'
 import { notation, plain } from '@/lib/ruby'
 import { isAccepted, orderRight, type TypedItem } from '@/pages/chukyu1/lib'
 import MissList from '@/components/MissList.vue'
@@ -18,6 +18,8 @@ import QuizResults from '@/components/QuizResults.vue'
  * into the same history, so the dashboard counts them too.
  *
  * The order is the caller's: items it puts first (the mistakes) come first.
+ * Like MasteryQuiz, the run is saved after every answer (same format, same
+ * key) and a reload resumes on the same question.
  */
 
 const { items, storageKey } = defineProps<{ items: readonly TypedItem[]; storageKey?: string }>()
@@ -64,15 +66,69 @@ function start() {
 }
 function show() {
   const ok = engine.next(run, () => ({ prompt: '', options: ['✓', '✗'], answer: 0 }), rng)
+  if (!ok) return finish()
+  prepare()
+  persist()
+}
+/** Clears the answer area for the current item. */
+function prepare() {
   typed.value = ''
   placed.value = []
   revealed.value = false
   verdict.value = null
   overruled.value = false
-  if (!ok) return finish()
   const x = item.value
   shuffled.value = x?.mode === 'order' ? engine.shuffleWith(x.pieces ?? [], rng) : []
   if (x?.mode === 'type') nextTick(() => input.value?.focus({ preventScroll: true }))
+}
+
+/* ── Saved run: the same store and format as MasteryQuiz ── */
+function persist() {
+  if (!storageKey || finished.value) return
+  saveRun<string>(storageKey, {
+    pool: items.map((x) => x.id),
+    queue: [...run.queue],
+    counts: [...run.counts],
+    current: run.current,
+    question: run.question,
+    order: [...run.order],
+    picked: null,
+    tries: run.tries,
+    wrong: run.wrong,
+    misses: [...run.misses],
+    retry: [...run.retry],
+    streak: run.streak,
+    best: run.best,
+    at: new Date().toISOString(),
+  })
+}
+/** The saved run, if it belongs to this same set of items. */
+function resume(): boolean {
+  if (!storageKey) return false
+  const s = loadRun<string>(storageKey)
+  const ids = items.map((x) => x.id)
+  if (!s || s.current === null || s.pool.length !== ids.length || !s.pool.every((k) => ids.includes(k))) return false
+  if (!s.misses.every(([, m]) => typeof m === 'object')) return false
+  run.queue = s.queue
+  run.counts = new Map(s.counts)
+  run.current = s.current
+  run.question = s.question as engine.RunState<string>['question']
+  run.order = s.order
+  run.picked = null
+  run.tries = s.tries
+  run.wrong = s.wrong
+  run.misses = new Map(s.misses as [string, Miss][])
+  run.retry = new Map((s.retry ?? []) as [string, engine.Retry][])
+  run.streak = s.streak ?? 0
+  run.best = s.best ?? 0
+  first.clear()
+  finished.value = false
+  lastAttempt.value = null
+  prepare()
+  return true
+}
+function begin() {
+  if (!resume()) start()
 }
 
 /* ── Answering ── */
@@ -132,6 +188,7 @@ const lastMisses = ref<Miss[]>([])
 const showDetail = ref(false)
 function finish() {
   finished.value = true
+  if (storageKey) saveRun(storageKey, null)
   lastMisses.value = [...misses.value.values()]
   const attempt: Attempt = { at: new Date().toISOString(), tries: tries.value, wrong: wrong.value, misses: lastMisses.value }
   lastAttempt.value = attempt
@@ -142,15 +199,17 @@ function finish() {
   } else pastRuns.value = [attempt]
   emit(
     'finish',
-    items.map((x) => ({ id: x.id, ok: first.get(x.id) ?? false })),
+    // After a resume the first answers of earlier questions are gone: an
+    // item never missed in this run counts as right the first time.
+    items.map((x) => ({ id: x.id, ok: first.get(x.id) ?? !misses.value.has(label(x.id)) })),
     { tries: tries.value, wrong: wrong.value },
   )
 }
 
-onMounted(start)
+onMounted(begin)
 watch(
   () => items.map((x) => x.id).join('|'),
-  () => start(),
+  () => begin(),
 )
 defineExpose({ start })
 
