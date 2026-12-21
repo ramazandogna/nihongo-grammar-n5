@@ -15,7 +15,7 @@ import { usePage } from '@/lib/page'
 import { accuracy, loadHistory } from '@/lib/quiz-store'
 import { notation } from '@/lib/ruby'
 import { toTop } from '@/lib/scroll'
-import type { ExamSection } from '@/pages/past-n3/types'
+import type { ExamSection } from '@/lib/exam-types'
 import {
   EXAM_ID,
   examTopicScores,

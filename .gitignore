@@ -1,7 +1,8 @@
 pdf/
 data-ss/
 ss_data/
-# /assets/past-n3/
+# Copyrighted past exam papers: never commit them.
+/assets/past-n3/
 
 # macOS
 .DS_Store

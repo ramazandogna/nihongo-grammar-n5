@@ -186,20 +186,6 @@ export const PAGES: readonly SitePage[] = [
     },
   },
   {
-    path: '/past-n3/',
-    icon: '過',
-    title: 'N3 Çıkmış Sorular',
-    description: 'Çıkmış JLPT N3 sınavları: her soru çözümüyle, okuma metinleri satır satır, dinleme sesli ve metinli.',
-    palette: 'solarized',
-    langs: ['tr'],
-    group: 'grammar',
-    en: {
-      title: 'Past N3 Papers',
-      description:
-        'Past JLPT N3 exams: every question explained, readings line by line, listening with audio and script.',
-    },
-  },
-  {
     path: '/n3-kelime/',
     icon: '体',
     title: 'Temel Kelime Grupları',

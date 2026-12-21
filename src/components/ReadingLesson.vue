@@ -3,7 +3,7 @@ import { reactive, ref, watch } from 'vue'
 import { Check, Lightbulb, X } from 'lucide-vue-next'
 import { BaseCard } from 'rei-kit'
 
-import type { ExamGroup } from '@/pages/past-n3/types'
+import type { ExamGroup } from '@/lib/exam-types'
 import { toTop } from '@/lib/scroll'
 import JpText from './JpText.vue'
 import LearnedStamp from './LearnedStamp.vue'

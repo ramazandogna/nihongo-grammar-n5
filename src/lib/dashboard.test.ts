@@ -53,7 +53,6 @@ describe('dashboard', () => {
       to: { path: '/radikaller/', query: { test: 'kan15-3' } },
       exact: true,
     })
-    expect(placeOf('past-n3:2023-12:c1')?.to.path).toBe('/past-n3/')
     expect(placeOf('/blue-book/1-1:quiz')?.to.path).toBe('/blue-book/')
     expect(placeOf('/n4/13-15/x')?.to.path).toBe('/n4/13-15/')
     expect(placeOf('nothing')).toBeNull()

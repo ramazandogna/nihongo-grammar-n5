@@ -34,7 +34,6 @@ The home menu has four blocks.
 
 | Page | Content | Languages |
 | --- | --- | --- |
-| [Past N3 Papers](https://reinihongo.vercel.app/past-n3/) | Past JLPT N3 exams, fully explained, with audio | TR |
 | [N3 Reading · Listening](https://reinihongo.vercel.app/kanji-n3-book/) | Reading (問題4・5) and listening lessons from the N3 Kanji Book | TR |
 
 ### 🖌️ Kanji
@@ -50,8 +49,6 @@ The home menu has four blocks.
 | --- | --- | --- |
 | [Matsuya](https://reinihongo.vercel.app/matsuya/) | Menu, customer dialogues, order slips, online orders | TR |
 | [Business Nihongo](https://reinihongo.vercel.app/business-nihongo/) | ISI ビジネス日本語 中級Ⅰ: notices, 敬語, business writing | TR |
-
-> The past exam papers and their audio are copyrighted. They are kept out of the repository (`assets/past-n3/` is gitignored), so the public site shows that page without its content.
 
 ## Tech stack
 

@@ -85,7 +85,6 @@ export interface Place {
 export function placeOf(key: string): Place | null {
   const by = (path: string) => PAGES.find((p) => p.path === path)
   const prefixes: [string, string][] = [
-    ['past-n3:', '/past-n3/'],
     ['matsuya:', '/matsuya/'],
     ['kanji-n3:', '/kanji-n3-book/'],
     ['kb2:', '/kanji-book-2/'],

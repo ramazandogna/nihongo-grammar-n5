@@ -1,4 +1,4 @@
-import type { ExamGroup } from '@/pages/past-n3/types'
+import type { ExamGroup } from '@/lib/exam-types'
 
 /**
  * The book's reading section (言語知識（文法）・読解 問題4・5), from the

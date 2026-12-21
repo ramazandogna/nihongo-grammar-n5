@@ -88,7 +88,7 @@ export function useTestRoute() {
 }
 
 /**
- * A page that asks “leave the test?” itself (useTestRoute, chukyu1, past-n3)
+ * A page that asks “leave the test?” itself (useTestRoute, chukyu1)
  * says so here, so a quiz inside it does not ask a second time.
  */
 const PAGE_GUARD: InjectionKey<true> = Symbol('page-leave-guard')

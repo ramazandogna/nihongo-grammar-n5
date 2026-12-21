@@ -1,5 +1,5 @@
 import { isExamState, score, type ExamItem } from '@/engine/exam'
-import type { ExamSection } from '@/pages/past-n3/types'
+import type { ExamSection } from '@/lib/exam-types'
 
 /** Data shapes of src/pages/n3-final/data/*.json (Turkish text, site notation). */
 export interface MiniQ {
