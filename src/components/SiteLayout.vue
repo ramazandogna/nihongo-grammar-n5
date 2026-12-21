@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, PageContainer, useTheme } from 'rei-kit'
-import { ChevronRight, DatabaseBackup, Eye, EyeOff, Languages, Menu, Monitor, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
+import { ChevronRight, DatabaseBackup, Eye, EyeOff, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
 import { LANG_LABEL } from '@/lib/i18n'
 import { usePageContext } from '@/lib/page'
@@ -112,15 +112,24 @@ function setTheme(v: typeof theme.value) {
     await nextTick()
   })
 }
-/* Menu tiles: one tap moves to the next language / theme. */
-const THEMES = ['system', 'light', 'dark'] as const
+/*
+ * Menu tiles: one tap moves to the next language / theme. The theme starts
+ * as the visitor's system theme, shown as light or dark (never "System");
+ * a tap flips it to the other one.
+ */
+const sysDark = ref(false)
+onMounted(() => {
+  const mq = matchMedia('(prefers-color-scheme: dark)')
+  sysDark.value = mq.matches
+  mq.addEventListener('change', (e) => (sysDark.value = e.matches))
+})
 const themeTile = computed(() => {
-  const v = (theme.value as (typeof THEMES)[number]) ?? 'system'
-  return { value: v, label: t.value[v], icon: v === 'dark' ? Moon : v === 'light' ? Sun : Monitor }
+  const v: 'light' | 'dark' =
+    theme.value === 'dark' || theme.value === 'light' ? theme.value : sysDark.value ? 'dark' : 'light'
+  return { value: v, label: t.value[v], icon: v === 'dark' ? Moon : Sun }
 })
 function nextTheme() {
-  const i = THEMES.indexOf(themeTile.value.value)
-  setTheme(THEMES[(i + 1) % THEMES.length]!)
+  setTheme(themeTile.value.value === 'dark' ? 'light' : 'dark')
 }
 function nextLang() {
   const ls = page.langs
