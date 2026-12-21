@@ -2,9 +2,8 @@
 import BrandMark from './BrandMark.vue'
 
 /**
- * The full logo: the mark (レイ over 日本語, the two lines the same width) on
- * the left, REINIHONGO on the right with its capitals as tall as the two
- * lines together.
+ * The full logo on one line: レイ, then 日本語 turned 90° to the same height,
+ * then REINIHONGO with its capitals as tall as the mark.
  *
  * The word is one word, set like a stack of cut-out letters: each letter
  * sits a little over the one before (R at the back, E on it, I on E…), so
@@ -65,16 +64,16 @@ const NIHONGO = ['N', 'I', 'H', 'O', 'N', 'G', 'O']
 }
 /* The stack breaks once: the letters stop overlapping and a hair of air shows. */
 .brand-nihongo {
-  margin-inline-start: 0.1em;
+  margin-inline-start: 0.12em;
 }
 .brand-ch {
   position: relative;
   display: inline-block;
   /* Each letter laid over the one before (later letters paint on top). */
-  margin-inline-start: -0.085em;
+  margin-inline-start: -0.12em;
   text-shadow:
     /* the cut: the ground colour just left of the letter, carving it off the one beneath */
-    -0.045em 0 0 var(--cut),
+    -0.04em 0 0 var(--cut),
     -0.03em 0.02em 0 var(--cut),
     /* the extruded edge falling back-right, and its soft shade */
     0.025em 0.03em 0 var(--edge),
