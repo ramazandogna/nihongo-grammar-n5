@@ -81,20 +81,21 @@ export const createApp = ViteSSG(
     // every component, it lives as long as the app.
     if (isClient) useTheme()
 
-    // The boot screen (index.html) leaves once the first page is ready and its
-    // sequence has played (about 2.5 s from the start of the load).
+    // The boot screen (index.html): once the first page is ready and the logo
+    // has come in (about 2.2 s from the start of the load), its pieces leave
+    // one by one (.is-going, about 1.1 s), then it lifts.
     if (isClient)
       router.isReady().then(() => {
         const boot = document.getElementById('boot')
         if (!boot) return
-        if (document.documentElement.classList.contains('boot-en')) {
-          const t = document.getElementById('boot-text')
-          if (t?.firstChild) t.firstChild.textContent = 'loading'
-        }
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches
         setTimeout(() => {
-          boot.classList.add('is-done')
-          setTimeout(() => boot.remove(), 800)
-        }, Math.max(0, 2500 - performance.now()))
+          boot.classList.add('is-going')
+          setTimeout(() => {
+            boot.classList.add('is-done')
+            setTimeout(() => boot.remove(), 700)
+          }, still ? 0 : 1100)
+        }, Math.max(0, 2200 - performance.now()))
       })
 
     // After hydration, so the first client render matches the prerendered HTML.
