@@ -104,7 +104,28 @@ const chips = computed(() => {
  * Continue and the words to review never drop the reader into a test at
  * once: a tap asks first (StartTestSheet).
  */
-const weakOpen = ref(true)
+/*
+ * What to review: closed at first, the items in two columns. Opening, the
+ * left column flows down card by card, then the right; closing, the right
+ * goes up first (bottom card first), then the left, then the panel folds.
+ */
+const weakOpen = ref(false)
+const STEP = 0.14
+const weakCols = computed(() => {
+  const w = sum.value?.weak ?? []
+  const nl = Math.ceil(w.length / 2)
+  const nr = w.length - nl
+  const at = (side: 0 | 1, j: number) =>
+    side === 0
+      ? { '--open': `${j * STEP}s`, '--close': `${(nr + nl - 1 - j) * STEP}s` }
+      : { '--open': `${(nl + j) * STEP}s`, '--close': `${(nr - 1 - j) * STEP}s` }
+  return {
+    fold: `${w.length * STEP + 0.2}s`,
+    cols: [w.slice(0, nl), w.slice(nl)].map((list, side) =>
+      list.map((x, j) => ({ w: x, style: at(side as 0 | 1, j) })),
+    ),
+  }
+})
 const asking = ref<{ to: RouteLocationRaw; title: string; note?: string; badge?: string } | null>(null)
 function askResume() {
   const r = sum.value?.resume
@@ -130,8 +151,9 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
          and under them "continue": a tight grid of small plates. -->
     <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,9.25rem)] gap-3">
       <slot name="tiles" />
-      <div class="grid content-start gap-2">
-        <dl class="grid grid-cols-2 gap-2 text-center">
+      <!-- As tall as the blocks: equal rows (2 · 2 · continue) that together fill the column. -->
+      <div class="grid grid-cols-2 gap-2" :style="{ gridTemplateRows: `repeat(${sum?.resume ? 3 : 2}, minmax(0, 1fr))` }">
+        <dl class="contents text-center">
           <!-- The streak: flame red, still a soft wash like the others. -->
           <div class="lc-host stat-flame stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
@@ -144,7 +166,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
             </dd>
             <dt class="stat-label lc-soft">{{ pick(S.streak) }}</dt>
           </div>
-          <div class="lc-host stat-cell rounded-card" style="--tone: var(--tone-violet)">
+          <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" :drops="1" :energy="0.6" />
             <dd class="stat-num">
               <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" tone="host" :locale="locale" />
@@ -152,7 +174,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
             </dd>
             <dt class="stat-label lc-soft">{{ pick(S.accuracyAll) }}</dt>
           </div>
-          <div class="lc-host stat-cell rounded-card" style="--tone: var(--tone-gold)">
+          <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
             <dd class="stat-num">
               <Trophy class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
@@ -163,7 +185,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
             </dd>
             <dt class="stat-label lc-soft">{{ pick(S.finished) }}</dt>
           </div>
-          <div class="lc-host stat-cell rounded-card" style="--tone: var(--tone-teal)">
+          <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" :drops="1" :energy="0.6" />
             <dd class="stat-num">
               <GraduationCap class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
@@ -179,11 +201,12 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <button
           v-if="sum?.resume"
           type="button"
-          class="resume-tile rounded-card focus-ring press rise-in flex min-w-0 items-center gap-2 p-2 text-start"
+          class="lc-host resume-tile rounded-card focus-ring press rise-in col-span-2 flex min-w-0 items-center gap-2 p-2 text-start"
           aria-haspopup="dialog"
           :aria-label="`${pick(S.resume)}: ${pageTitle(sum.resume.place.page)}, ${sum.resume.percent}%`"
           @click.prevent="askResume"
         >
+          <LiquidCell :level="Math.max(0.2, sum.resume.percent / 100)" :seed="11.4" :drops="1" :energy="0.6" />
           <span class="relative grid size-10 shrink-0 place-items-center" aria-hidden="true">
             <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90">
               <circle cx="18" cy="18" r="15" fill="none" class="resume-track" stroke-width="3.5" />
@@ -276,7 +299,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
       @count="count"
     />
 
-    <!-- Weak items: open, each a card that rises in; an item leaves once it is solved again. -->
+    <!-- Weak items: closed at first; an item leaves once it is solved again. -->
     <section v-if="sum?.weak.length" class="weak rounded-card" :class="{ 'is-open': weakOpen }">
       <button
         type="button"
@@ -295,27 +318,24 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <span class="weak-count rounded-full px-2.5 py-0.5 text-sm tabular-nums">{{ sum.weak.length }}</span>
         <ChevronDown class="weak-chev text-ink-soft size-5 shrink-0" aria-hidden="true" />
       </button>
-      <!-- Opening, the cards fall in one after another; closing, they gather
-           upward and the panel folds after them. -->
-      <div id="weak-list" class="weak-body" :inert="!weakOpen" :style="{ '--n': sum.weak.length }">
-        <ul class="weak-list grid grid-cols-[minmax(0,1fr)] gap-2 px-4 pb-4">
-          <li v-for="(w, i) in sum.weak" :key="w.label + w.n" class="weak-item" :style="{ '--i': i }">
-            <component
-              :is="w.place ? 'button' : 'div'"
-              :type="w.place ? 'button' : undefined"
-              :aria-haspopup="w.place ? 'dialog' : undefined"
-              @click.prevent="askWeak(w)"
-              class="weak-chip focus-ring rounded-control flex min-h-12 w-full text-start items-center gap-3 px-3 py-2"
-            >
-              <span class="jp min-w-0 flex-1 truncate" v-html="notation(w.label)" />
-              <span class="weak-dots flex shrink-0 gap-0.5" aria-hidden="true">
-                <span v-for="d in Math.min(w.n, 5)" :key="d" class="size-1.5 rounded-full" />
-              </span>
-              <span class="weak-n rounded-full px-2 py-0.5 text-xs font-bold tabular-nums">{{ w.n }}×</span>
-              <Play v-if="w.place" class="weak-go size-4 shrink-0" aria-hidden="true" />
-            </component>
-          </li>
-        </ul>
+      <!-- Two columns: left flows down first, then right; closing, right first, then left. -->
+      <div id="weak-list" class="weak-body" :inert="!weakOpen" :style="{ '--fold': weakCols.fold }">
+        <div class="weak-list grid min-h-0 grid-cols-2 items-start gap-2 overflow-hidden px-4 pb-4">
+          <ul v-for="(col, ci) in weakCols.cols" :key="ci" class="grid min-w-0 gap-2">
+            <li v-for="x in col" :key="x.w.label + x.w.n" class="weak-item" :style="x.style">
+              <component
+                :is="x.w.place ? 'button' : 'div'"
+                :type="x.w.place ? 'button' : undefined"
+                :aria-haspopup="x.w.place ? 'dialog' : undefined"
+                @click.prevent="askWeak(x.w)"
+                class="weak-chip focus-ring rounded-control flex min-h-12 w-full items-center gap-2 px-2.5 py-2 text-start"
+              >
+                <span class="jp min-w-0 flex-1 truncate" v-html="notation(x.w.label)" />
+                <span class="weak-n shrink-0 rounded-full px-1.5 py-0.5 text-xs font-bold tabular-nums">{{ x.w.n }}×</span>
+              </component>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -333,13 +353,18 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 /* The three numbers wear colours of their own, outside the page's palette
    (main.css --tone-flame / --tone-violet / --tone-gold), so they never read
    as one of the blocks beside them. The streak: a clear flame red. */
-.stat-flame {
+.stat-cell.stat-flame {
   --tone: var(--tone-flame);
 }
 /* The four numbers: small square plates, the number over a two-line label. */
+/* All in the page's colour like the blocks beside them; only the streak keeps its flame. */
+.stat-cell,
+.resume-tile {
+  --tone: var(--color-primary);
+}
 .stat-cell {
   display: grid;
-  aspect-ratio: 1;
+  min-height: 0;
   align-content: center;
   justify-items: center;
   gap: 0.15rem;
@@ -357,12 +382,6 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
   font-size: 10px;
   line-height: 1.15;
   font-weight: 700;
-}
-.resume-tile {
-  background:
-    radial-gradient(120% 120% at 0% 0%, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 70%),
-    color-mix(in oklab, var(--color-primary) 6%, var(--color-surface));
-  border: 1px solid color-mix(in oklab, var(--color-primary) 26%, var(--color-hair));
 }
 .resume-track {
   stroke: color-mix(in oklab, var(--color-primary) 18%, transparent);
@@ -418,24 +437,15 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     border-color 0.35s var(--ease-out-soft),
     box-shadow 0.35s var(--ease-out-soft);
 }
-.weak-dots span {
-  background: color-mix(in oklab, var(--color-negative) 70%, transparent);
-}
 .weak-n {
   background: color-mix(in oklab, var(--color-negative) 14%, transparent);
   color: var(--color-negative);
-}
-.weak-go {
-  color: var(--color-ink-soft);
 }
 @media (hover: hover) {
   button.weak-chip:hover {
     translate: 4px 0;
     border-color: var(--color-negative);
     box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-negative) 50%, transparent);
-  }
-  button.weak-chip:hover .weak-go {
-    color: var(--color-negative);
   }
 }
 @media (hover: none) {
@@ -444,44 +454,40 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     border-color: var(--color-negative);
   }
 }
-/* The panel folds with grid rows (0fr ↔ 1fr). Opening: it unfolds at once
-   and the cards fall in, one after another. Closing: the cards gather upward
-   (last first) and only then does the panel fold. */
+/* The panel folds with grid rows (0fr ↔ 1fr): it unfolds at once on opening,
+   and folds only after the last card has gone up on closing. The cards move
+   slowly, each on its own delay (--open / --close, set in the script). */
 .weak-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.5s var(--ease-out-soft) calc(0.12s + var(--n) * 0.03s);
+  transition: grid-template-rows 0.7s var(--ease-out-soft) var(--fold);
 }
 .weak.is-open .weak-body {
   grid-template-rows: 1fr;
-  transition-delay: 0s;
-}
-.weak-list {
-  min-height: 0;
-  overflow: hidden;
+  transition: grid-template-rows 0.6s var(--ease-out-soft);
 }
 .weak-item {
   opacity: 0;
-  translate: 0 -14px;
+  translate: 0 -18px;
   scale: 0.94;
   transition:
-    opacity 0.3s ease,
-    translate 0.35s cubic-bezier(0.55, 0, 1, 0.45),
-    scale 0.35s ease;
-  transition-delay: calc((var(--n) - var(--i)) * 0.03s);
+    opacity 0.5s ease,
+    translate 0.6s cubic-bezier(0.55, 0, 0.8, 0.4),
+    scale 0.6s ease;
+  transition-delay: var(--close);
 }
 .weak.is-open .weak-item {
   opacity: 1;
   translate: 0 0;
   scale: 1;
   transition:
-    opacity 0.45s ease,
-    translate 0.7s cubic-bezier(0.34, 1.4, 0.64, 1),
-    scale 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
-  transition-delay: calc(0.08s + var(--i) * 0.06s);
+    opacity 0.7s ease,
+    translate 1s cubic-bezier(0.34, 1.3, 0.64, 1),
+    scale 1s cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition-delay: calc(0.15s + var(--open));
 }
 .weak-chev {
-  transition: rotate 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+  transition: rotate 0.9s cubic-bezier(0.34, 1.3, 0.64, 1);
 }
 .weak.is-open .weak-chev {
   rotate: 180deg;

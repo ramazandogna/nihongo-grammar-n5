@@ -203,7 +203,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
           >
           <button
             type="button"
-            class="lc-host cell-notched focus-ring rounded-card flex w-full min-h-0 flex-col items-start justify-between p-2.5 text-start"
+            class="lc-host focus-ring rounded-card flex w-full min-h-0 flex-col items-start justify-between p-2.5 text-start"
             :class="[gi === 0 ? 'aspect-[2/1]' : 'aspect-square', { 'is-active': opening === g.id }]"
             :aria-haspopup="'dialog'"
             @click="(e: MouseEvent) => tap(g.id, gi, e)"
@@ -249,10 +249,18 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
             }}</span>
           </button>
-          <!-- How many pages the block holds: a round drop broken off the tile's corner, with a gap between. -->
-          <span class="cell-drop" :style="{ '--d': `${0.9 + gi * 0.35}s` }" :aria-label="dropLabel(g.id)" role="img"
-            ><span class="cell-drop-num" aria-hidden="true">{{ inGroup(g.id).length }}</span></span
+          <!-- How many pages the block holds: a little square of the same water, broken off the
+               tile's corner, a ring of the page's ground between them. -->
+          <span
+            class="cell-drop lc-host"
+            :class="{ 'is-active': opening === g.id }"
+            :style="{ '--d': `${0.9 + gi * 0.35}s` }"
+            :aria-label="dropLabel(g.id)"
+            role="img"
           >
+            <LiquidCell :level="0.5" :seed="gi * 2.3 + 1.1" :drops="0" :energy="0.7" :active="opening === g.id" />
+            <span class="cell-drop-num" aria-hidden="true">{{ inGroup(g.id).length }}</span>
+          </span>
           </div>
         </nav>
       </template>
@@ -363,76 +371,36 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     background: color-mix(in oklab, var(--tone) 40%, transparent);
   }
 }
-/* The count drop: a round drop broken off the tile's bottom-right corner.
-   The tile keeps the bite it left (a mask), the drop sits in it with a thin
-   ring of air between. On arrival it pulls away from the corner; then it only
-   breathes, and hops when its tile is pressed. */
-.cell-wrap {
-  --dr: 0.8rem; /* the drop's radius */
-  --gap: 3px; /* air between the drop and the bite */
-  --at: 5px; /* the drop's centre, in from the tile's corner */
-}
-.cell-notched {
-  --bite: radial-gradient(
-    circle at calc(100% - var(--at)) calc(100% - var(--at)),
-    #0000 calc(var(--dr) + var(--gap)),
-    #000 calc(var(--dr) + var(--gap) + 0.5px)
-  );
-  -webkit-mask: var(--bite);
-  mask: var(--bite);
-}
-/* The mask would cut the focus outline away: the ring goes on the wrapper. */
-.cell-notched:focus-visible {
-  outline: none;
-}
-.cell-wrap:has(> .cell-notched:focus-visible) {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-  border-radius: var(--radius-card);
-}
+/* The count drop: a small square of the tile's own water, broken off its
+   bottom-right corner. A ring of the page's ground round it is the gap (and
+   reads as the bite it left). It waves like its tile, pulls away from the
+   corner on arrival, and hops when its tile is pressed. */
 .cell-drop {
   position: absolute;
-  inset-inline-end: calc(var(--at) - var(--dr));
-  bottom: calc(var(--at) - var(--dr));
+  inset-inline-end: -0.3rem;
+  bottom: -0.3rem;
   display: grid;
   place-items: center;
-  width: calc(var(--dr) * 2);
-  height: calc(var(--dr) * 2);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 36% 32%,
-    color-mix(in oklab, var(--tone) 70%, white) 0%,
-    var(--tone) 58%,
-    color-mix(in oklab, var(--tone) 80%, black) 100%
-  );
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 0.6rem;
+  overflow: hidden;
   box-shadow:
-    0 4px 10px -3px color-mix(in oklab, var(--tone) 65%, transparent),
-    inset 0 -2px 3px color-mix(in oklab, black 18%, transparent);
-  color: var(--color-on-primary);
+    0 0 0 3px var(--color-canvas, var(--color-bg)),
+    0 6px 12px -6px color-mix(in oklab, var(--tone) 50%, transparent);
   pointer-events: none;
 }
-.cell-drop::after {
-  /* The little highlight that makes it read as water. */
-  content: '';
-  position: absolute;
-  top: 18%;
-  inset-inline-start: 22%;
-  width: 0.24rem;
-  height: 0.38rem;
-  border-radius: 50%;
-  background: color-mix(in oklab, white 72%, transparent);
-  rotate: 35deg;
-}
 .cell-drop-num {
-  font-size: 0.72rem;
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 @media (prefers-reduced-motion: no-preference) {
   .cell-drop {
     animation:
-      drop-off 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards,
-      drop-breathe 5s ease-in-out calc(var(--d) + 1s) infinite;
+      drop-off 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards;
   }
   .cell-wrap.is-active .cell-drop {
     animation: drop-hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -457,15 +425,6 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   85% {
     translate: 0 0;
     scale: 1.03 0.97;
-  }
-}
-@keyframes drop-breathe {
-  0%,
-  100% {
-    scale: 1;
-  }
-  50% {
-    scale: 1.06 0.95;
   }
 }
 @keyframes drop-hop {
