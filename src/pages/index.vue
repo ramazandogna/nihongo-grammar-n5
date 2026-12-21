@@ -54,7 +54,6 @@ const ORDER = [
   '/n3-final/',
   '/n3-acil/',
   '/n3-kelime/',
-  '/past-n3/',
   '/kanji-n3-book/',
   '/n4/',
   '/n5/',
@@ -152,7 +151,6 @@ const TAG: Record<string, readonly [string, string]> = {
   '/n3-final/': ['Son tekrar', 'Final review'],
   '/n3-acil/': ['Sınav öncesi', 'Night before'],
   '/n3-kelime/': ['Kelime kartları', 'Word cards'],
-  '/past-n3/': ['Gerçek sınavlar', 'Real papers'],
   '/kanji-n3-book/': ['Metin ve ses', 'Texts and audio'],
   '/n4/': ['Ders ders', 'Lesson by lesson'],
   '/n5/': ['Temeller', 'The basics'],
@@ -176,11 +174,19 @@ function go(p: SitePage, e: MouseEvent) {
 }
 
 const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
+const HEAD = ['Çalışılacak yerler', 'Places to study']
 </script>
 
 <template>
   <SiteLayout :furigana-switch="false" :hide-switch="false">
-    <h1 class="sr-only">{{ pick(LEAD) }}</h1>
+    <!-- What the tiles below are: the places to study, like a contents page. -->
+    <header class="home-head mb-3 flex items-end justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-ink-soft text-xs font-bold tracking-[0.14em] uppercase">{{ pick(LEAD) }}</p>
+        <h1 class="text-2xl leading-tight font-extrabold">{{ pick(HEAD) }}</h1>
+      </div>
+      <span class="home-head-jp text-ink-soft shrink-0 font-bold" lang="ja" aria-hidden="true">勉強</span>
+    </header>
     <HomeDashboard class="mb-4" @summary="(x: Summary) => (progress = x.progress)">
       <template #tiles>
         <!-- One tile per block; the first spans the row. Each opens its pages in the sheet. -->
@@ -286,6 +292,15 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
 </template>
 
 <style scoped>
+.home-head h1 {
+  letter-spacing: -0.01em;
+}
+.home-head-jp {
+  font-size: 1.5rem;
+  line-height: 1;
+  opacity: 0.35;
+  writing-mode: vertical-rl;
+}
 .sheet-kanji {
   color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
   background: color-mix(in oklab, var(--tone) 16%, var(--color-surface));
