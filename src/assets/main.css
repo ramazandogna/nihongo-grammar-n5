@@ -1402,12 +1402,12 @@ tr:has(> .rk-activity-corner) th {
 .lc-host {
   position: relative;
   isolation: isolate;
-  /* Calm at rest; a touch, a press or a pointer brings the colour up. */
-  --lc-fill: color-mix(in oklab, var(--tone) 10%, var(--color-surface));
-  --lc-wave: color-mix(in oklab, var(--tone) 24%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 13%, transparent);
+  /* Clear colour at rest (never washed out); a touch, a press or a pointer deepens it. */
+  --lc-fill: color-mix(in oklab, var(--tone) 16%, var(--color-surface));
+  --lc-wave: color-mix(in oklab, var(--tone) 40%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 24%, transparent);
   --lc-text: var(--color-ink);
-  --lc-soft: var(--color-ink-soft);
+  --lc-soft: color-mix(in oklab, var(--color-ink-soft) 45%, var(--color-ink));
   color: var(--lc-text);
   transition:
     --lc-fill 1.4s var(--ease-out-soft, ease),
@@ -1422,13 +1422,13 @@ tr:has(> .rk-activity-corner) th {
 .lc-host.is-active,
 .lc-host.is-pressed,
 .lc-host:focus-visible {
-  --lc-wave: color-mix(in oklab, var(--tone) 42%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 26%, transparent);
+  --lc-wave: color-mix(in oklab, var(--tone) 58%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 38%, transparent);
 }
 @media (hover: hover) {
   .lc-host:hover {
-    --lc-wave: color-mix(in oklab, var(--tone) 42%, transparent);
-    --lc-wave2: color-mix(in oklab, var(--tone) 26%, transparent);
+    --lc-wave: color-mix(in oklab, var(--tone) 58%, transparent);
+    --lc-wave2: color-mix(in oklab, var(--tone) 38%, transparent);
   }
 }
 .lc-host.is-active {
@@ -1437,23 +1437,23 @@ tr:has(> .rk-activity-corner) th {
 .lc-host.is-pressed:not(.is-active) {
   scale: 0.985;
 }
-/* Dark: calmer water, so ink-coloured numbers and labels keep 4.5:1 on it. */
+/* Dark: the water stays deep enough that ink-coloured labels keep 4.5:1 on it. */
 .dark .lc-host {
-  --lc-fill: color-mix(in oklab, var(--tone) 12%, var(--color-surface));
-  --lc-wave: color-mix(in oklab, var(--tone) 20%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 12%, transparent);
+  --lc-fill: color-mix(in oklab, var(--tone) 18%, var(--color-surface));
+  --lc-wave: color-mix(in oklab, var(--tone) 32%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 19%, transparent);
   --lc-soft: var(--color-ink);
 }
 .dark .lc-host.is-active,
 .dark .lc-host.is-pressed,
 .dark .lc-host:focus-visible {
-  --lc-wave: color-mix(in oklab, var(--tone) 24%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 14%, transparent);
+  --lc-wave: color-mix(in oklab, var(--tone) 40%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 25%, transparent);
 }
 @media (hover: hover) {
   .dark .lc-host:hover {
-    --lc-wave: color-mix(in oklab, var(--tone) 24%, transparent);
-    --lc-wave2: color-mix(in oklab, var(--tone) 14%, transparent);
+    --lc-wave: color-mix(in oklab, var(--tone) 40%, transparent);
+    --lc-wave2: color-mix(in oklab, var(--tone) 25%, transparent);
   }
 }
 .lc-soft {
@@ -1468,7 +1468,7 @@ tr:has(> .rk-activity-corner) th {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.4s ease;
-  filter: drop-shadow(0 8px 14px color-mix(in oklab, var(--tone) 18%, transparent));
+  filter: drop-shadow(0 8px 14px color-mix(in oklab, var(--tone) 26%, transparent));
 }
 .lc-svg.is-ready {
   opacity: 1;

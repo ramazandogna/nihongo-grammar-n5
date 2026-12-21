@@ -248,6 +248,8 @@ function toTop() {
 .sf-brand {
   /* The same logo as the header, one step larger: never the mark bigger than the word. */
   --logo-h: 26px;
+  /* The letters are carved apart in the footer's own ground (BrandLogo). */
+  --logo-cut: color-mix(in oklab, var(--color-primary) 5%, var(--color-canvas, var(--color-bg)));
 }
 .sf-brand :deep(.brand-logo) {
   --logo-h: inherit;

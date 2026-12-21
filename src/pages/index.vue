@@ -76,6 +76,10 @@ const ringLabel = (g: Group) => {
     ? pick([`Testlerin %${p.percent}’i bitti (${p.done}/${p.total})`, `${p.percent}% of tests finished (${p.done}/${p.total})`])
     : ''
 }
+const dropLabel = (g: Group) => {
+  const n = inGroup(g).length
+  return pick([`${n} bölüm`, `${n} ${n === 1 ? 'section' : 'sections'}`])
+}
 
 /**
  * The block tiles are liquid cells (LiquidCell.vue), each in a palette colour,
@@ -228,15 +232,13 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
                 <span class="text-[11px] font-bold tabular-nums">{{ progress[g.id].percent }}%</span>
               </span>
             </span>
-            <span class="w-full">
-              <span
-                class="flex flex-wrap items-center gap-x-1.5 leading-tight font-extrabold"
-                :class="gi === 0 ? 'text-xl' : 'text-base'"
-                >{{ text(g).title.replace(' · ', '\u00a0·\u00a0') }}<span class="cell-count rounded-control px-1.5 py-0.5 text-xs font-bold tabular-nums">{{
-                  inGroup(g.id).length
-                }}</span></span
-              >
-            </span>
+            <span class="block w-full pe-4 leading-tight font-extrabold" :class="gi === 0 ? 'text-xl' : 'text-base'">{{
+              gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
+            }}</span>
+            <!-- How many pages the block holds: a drop that has run out of the water and come to rest in the corner. -->
+            <span class="cell-drop" :style="{ '--d': `${0.9 + gi * 0.35}s` }" :aria-label="dropLabel(g.id)" role="img"
+              ><span class="cell-drop-num" aria-hidden="true">{{ inGroup(g.id).length }}</span></span
+            >
           </button>
         </nav>
       </template>
@@ -321,8 +323,8 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
   }
 }
 .cell-icon {
-  color: var(--tone);
-  background: color-mix(in oklab, var(--tone) 20%, transparent);
+  color: color-mix(in oklab, var(--tone) 82%, var(--color-ink));
+  background: color-mix(in oklab, var(--tone) 24%, transparent);
   transition:
     color 0.7s var(--ease-out-soft),
     background-color 0.7s var(--ease-out-soft),
@@ -338,9 +340,95 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
     background: color-mix(in oklab, var(--tone) 40%, transparent);
   }
 }
-.cell-count {
-  background: color-mix(in oklab, var(--lc-text) 10%, transparent);
-  color: var(--lc-soft);
+/* The count drop: a teardrop whose tail points back up into the water it ran
+   from. It slides out of the wave on arrival, lands with a squash, then only
+   breathes. Filled with the tile colour, its number in the matching on-colour. */
+.cell-drop {
+  position: absolute;
+  /* Sitting on the very corner, a little over the edge, as if it had just run off. */
+  inset-inline-end: -0.3rem;
+  bottom: -0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0 50% 50% 50%;
+  background: radial-gradient(
+    circle at 38% 34%,
+    color-mix(in oklab, var(--tone) 78%, white) 0%,
+    var(--tone) 55%,
+    color-mix(in oklab, var(--tone) 82%, black) 100%
+  );
+  box-shadow: 0 4px 10px -2px color-mix(in oklab, var(--tone) 60%, transparent);
+  color: var(--color-on-primary);
+  transform-origin: 30% 30%;
+}
+.cell-drop::after {
+  /* The little highlight that makes it read as water. */
+  content: '';
+  position: absolute;
+  top: 22%;
+  inset-inline-start: 24%;
+  width: 0.28rem;
+  height: 0.44rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, white 70%, transparent);
+  rotate: 35deg;
+}
+.cell-drop-num {
+  font-size: 0.8rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  translate: 1px 1px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cell-drop {
+    animation:
+      drop-run 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards,
+      drop-breathe 6s ease-in-out calc(var(--d) + 1.1s) infinite;
+  }
+  .lc-host.is-active .cell-drop {
+    animation: drop-hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+@keyframes drop-run {
+  0% {
+    opacity: 0;
+    translate: -2.6rem 0.4rem;
+    scale: 0.3 0.25;
+  }
+  45% {
+    opacity: 1;
+    translate: -0.6rem 0;
+    scale: 1.25 0.75;
+  }
+  70% {
+    translate: 0 0;
+    scale: 0.88 1.12;
+  }
+  85% {
+    scale: 1.05 0.95;
+  }
+}
+@keyframes drop-breathe {
+  0%,
+  100% {
+    border-radius: 0 50% 50% 50%;
+  }
+  50% {
+    border-radius: 6% 46% 54% 48%;
+  }
+}
+@keyframes drop-hop {
+  40% {
+    translate: 0 -5px;
+    scale: 0.9 1.12;
+  }
+}
+@media (forced-colors: active) {
+  .cell-drop {
+    border: 1px solid CanvasText;
+  }
 }
 .cell-tile-ring,
 .cell-ring {
@@ -348,7 +436,7 @@ const LEAD = ['Bugün ne çalışalım?', 'What shall we study today?']
   height: 2.6rem;
 }
 .ring-track {
-  stroke: color-mix(in oklab, var(--lc-text) 14%, transparent);
+  stroke: color-mix(in oklab, var(--tone) 22%, transparent);
 }
 .ring-bar {
   stroke: var(--tone);
