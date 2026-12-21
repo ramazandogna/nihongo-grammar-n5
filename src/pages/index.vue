@@ -192,18 +192,18 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     </header>
     <HomeDashboard class="mb-4" @summary="(x: Summary) => ((progress = x.progress), (summary = x))">
       <template #tiles>
-        <!-- One tile per block; the first spans the row. Each opens its pages in the sheet. -->
+        <!-- One tile per block: the smaller ones side by side on top, the first (Gramer) under them across the row. Each opens its pages in the sheet. -->
         <nav aria-label="reinihongo" class="grid grid-cols-2 gap-3">
           <div
             v-for="(g, gi) in GROUPS"
             :key="g.id"
             class="cell-wrap rise-in relative"
-            :class="[gi === 0 ? 'col-span-2' : '', { 'is-active': opening === g.id }]"
+            :class="[gi === 0 ? 'col-span-2 order-last' : '', { 'is-active': opening === g.id }]"
             :style="tileStyle(gi, g.id)"
           >
           <button
             type="button"
-            class="lc-host focus-ring rounded-card flex w-full min-h-0 flex-col items-start justify-between p-2.5 text-start"
+            class="lc-host focus-ring rounded-card flex w-full min-h-0 flex-col items-start justify-between p-3 text-start"
             :class="[gi === 0 ? 'aspect-[2/1]' : 'aspect-square', { 'is-active': opening === g.id }]"
             :aria-haspopup="'dialog'"
             @click="(e: MouseEvent) => tap(g.id, gi, e)"
@@ -217,8 +217,8 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               :active="opening === g.id"
             />
             <span class="flex w-full items-start justify-between gap-1">
-              <span class="cell-icon rounded-control grid size-8 place-items-center" aria-hidden="true"
-                ><component :is="groupIcon(g.icon, opening === g.id)" class="size-5" aria-hidden="true"
+              <span class="cell-icon rounded-control grid size-10 place-items-center" aria-hidden="true"
+                ><component :is="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
               /></span>
               <!-- Share of the block's tests finished at least once. -->
               <span
@@ -245,7 +245,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
                 <span class="text-[11px] font-bold tabular-nums">{{ progress[g.id].percent }}%</span>
               </span>
             </span>
-            <span class="block w-full leading-tight font-extrabold" :class="gi === 0 ? 'pe-5 text-lg' : 'pe-3 text-[13px]'">{{
+            <span class="block w-full leading-tight font-extrabold" :class="gi === 0 ? 'pe-5 text-xl' : 'pe-5 text-base'">{{
               gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
             }}</span>
           </button>
@@ -381,9 +381,9 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   bottom: -0.3rem;
   display: grid;
   place-items: center;
-  width: 1.8rem;
-  height: 1.8rem;
-  border-radius: 0.6rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 0.7rem;
   overflow: hidden;
   box-shadow:
     0 0 0 3px var(--color-canvas, var(--color-bg)),
@@ -393,7 +393,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 .cell-drop-num {
   position: relative;
   z-index: 1;
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
@@ -443,8 +443,8 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   height: 2.6rem;
 }
 .cell-ring {
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 2.6rem;
+  height: 2.6rem;
 }
 .ring-track {
   stroke: color-mix(in oklab, var(--tone) 22%, transparent);

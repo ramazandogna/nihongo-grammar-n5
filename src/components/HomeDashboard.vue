@@ -147,18 +147,17 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 
 <template>
   <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
-    <!-- The blocks on the left; on the right the four headline numbers two by two,
-         and under them "continue": a tight grid of small plates. -->
-    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,9.25rem)] gap-3">
+    <!-- One column: the blocks, then the four headline numbers two by two at the
+         same width, then "continue" across the row. -->
+    <div class="grid gap-3">
       <slot name="tiles" />
-      <!-- As tall as the blocks: equal rows (2 · 2 · continue) that together fill the column. -->
-      <div class="grid grid-cols-2 gap-2" :style="{ gridTemplateRows: `repeat(${sum?.resume ? 3 : 2}, minmax(0, 1fr))` }">
+      <div class="grid grid-cols-2 gap-3">
         <dl class="contents text-center">
           <!-- The streak: flame red, still a soft wash like the others. -->
           <div class="lc-host stat-flame stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <Flame class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
+              <Flame class="stat-ico size-5 shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.streakDays ?? 0"
                 tone="host"
                 :locale="locale"
@@ -177,7 +176,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <Trophy class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
+              <Trophy class="stat-ico size-5 shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.finished ?? 0"
                 tone="host"
                 :locale="locale"
@@ -188,7 +187,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <GraduationCap class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
+              <GraduationCap class="stat-ico size-5 shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.learnedTotal ?? 0"
                 tone="host"
                 :locale="locale"
@@ -201,13 +200,13 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <button
           v-if="sum?.resume"
           type="button"
-          class="lc-host resume-tile rounded-card focus-ring press rise-in col-span-2 flex min-w-0 items-center gap-2 p-2 text-start"
+          class="lc-host resume-tile rounded-card focus-ring press rise-in col-span-2 flex min-w-0 items-center gap-3 p-3 text-start"
           aria-haspopup="dialog"
           :aria-label="`${pick(S.resume)}: ${pageTitle(sum.resume.place.page)}, ${sum.resume.percent}%`"
           @click.prevent="askResume"
         >
           <LiquidCell :level="Math.max(0.2, sum.resume.percent / 100)" :seed="11.4" :drops="1" :energy="0.6" />
-          <span class="relative grid size-10 shrink-0 place-items-center" aria-hidden="true">
+          <span class="relative grid size-12 shrink-0 place-items-center" aria-hidden="true">
             <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90">
               <circle cx="18" cy="18" r="15" fill="none" class="resume-track" stroke-width="3.5" />
               <circle
@@ -224,8 +223,8 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
             <Play class="resume-play text-primary size-4" />
           </span>
           <span class="min-w-0 flex-1 leading-tight" aria-hidden="true">
-            <span class="block text-sm font-extrabold">{{ pick(S.go) }}</span>
-            <span class="text-ink-soft block truncate text-[11px] font-semibold">{{ pageTitle(sum.resume.place.page) }}</span>
+            <span class="block font-extrabold">{{ pick(S.go) }}</span>
+            <span class="text-ink-soft block truncate text-xs font-semibold">{{ pageTitle(sum.resume.place.page) }}</span>
           </span>
         </button>
       </div>
@@ -364,23 +363,23 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 }
 .stat-cell {
   display: grid;
-  min-height: 0;
+  min-height: 5.5rem;
   align-content: center;
   justify-items: center;
-  gap: 0.15rem;
-  padding: 0.25rem;
+  gap: 0.3rem;
+  padding: 0.75rem 0.5rem;
 }
 .stat-num {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
-  font-size: 1.25rem;
+  gap: 0.3rem;
+  font-size: 1.75rem;
   line-height: 1;
   font-weight: 800;
 }
 .stat-label {
-  font-size: 10px;
-  line-height: 1.15;
+  font-size: 0.8rem;
+  line-height: 1.2;
   font-weight: 700;
 }
 .resume-track {
