@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
-import { CalendarCheck, ChevronDown, Flame, Play, RotateCcw, Trophy } from 'lucide-vue-next'
+import { CalendarCheck, ChevronDown, Flame, GraduationCap, Play, RotateCcw, Trophy } from 'lucide-vue-next'
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
 import GlowNumber from '@/components/GlowNumber.vue'
@@ -9,16 +9,16 @@ import LiquidCell from '@/components/LiquidCell.vue'
 import { examShort, summarize, type Summary } from '@/lib/dashboard'
 import DayBadgeIcon from '@/components/DayBadgeIcon.vue'
 import StartTestSheet from '@/components/StartTestSheet.vue'
-import { setCount, type Extra } from '@/lib/study-log'
+import { EXTRAS, setCount, type Extra } from '@/lib/study-log'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
 
 /**
- * The home page, top to bottom: the streak strip, the block tiles (the page's
- * `tiles` slot) with the three headline numbers beside them, continue where
- * you stopped, the study calendar (with the Monoxer, reading and listening
- * counters), what was done today and what to review. The summary is also
- * handed to the page (`summary` event) so its tiles can show progress rings.
+ * The home page, top to bottom: the block tiles (the page's `tiles` slot)
+ * beside the four headline numbers two by two and "continue"; then "your
+ * progress": today, the study calendar (with the four outside counters) and
+ * what to review. The summary is also handed to the page (`summary` event)
+ * for its progress rings and the mentor's note.
  *
  * Browser-only data, read after mount; the prerendered page shows nothing of
  * it, so it never disagrees with the hydrated one.
@@ -33,9 +33,13 @@ const S = {
   accuracy: ['Doğruluk', 'Accuracy'],
   accuracyAll: ['doğru oranı', 'accuracy'],
   finished: ['bitirilen test', 'tests finished'],
+  learnedAll: ['öğrenilen konu', 'topics learned'],
+  go: ['Devam et', 'Continue'],
   weak: ['Tekrar etmen gerekenler', 'Worth reviewing'],
   weakSub: ['En çok yanlış yaptıkların', 'What you miss most'],
   today: ['Bugün', 'Today'],
+  progressLead: ['Nasıl gidiyor?', 'How is it going?'],
+  progressHead: ['İlerlemen', 'Your progress'],
   points: ['Puan', 'Points'],
   did: ['Neler yaptım', 'What I did'],
   nothing: ['Henüz yok', 'Nothing yet'],
@@ -52,9 +56,10 @@ const S = {
   },
 } as const
 const EXTRA_NAME: Record<Extra, readonly [string, string]> = {
-  monoxer: ['Monoxer', 'Monoxer'],
+  monoxer: ['Test', 'Test'],
   reading: ['Okuma', 'Reading'],
   listening: ['Dinleme', 'Listening'],
+  watching: ['İzleme', 'Watching'],
 }
 const sum = ref<Summary | null>(null)
 const picked = ref('')
@@ -90,7 +95,7 @@ const chips = computed(() => {
   if (t.examSessions) out.push({ key: 'exams', text: `${t.examSessions} ${pick(S.examSessions)}` })
   for (const e of t.exams) out.push({ key: `exam-${e}`, text: examShort(e), jp: true })
   if (t.learned) out.push({ key: 'learned', text: `${t.learned} ${pick(S.learned)}` })
-  for (const x of ['monoxer', 'reading', 'listening'] as const)
+  for (const x of EXTRAS)
     if (t.extras[x]) out.push({ key: x, text: `${pick(EXTRA_NAME[x])} ×${t.extras[x]}` })
   if (t.minutes) out.push({ key: 'min', text: `${t.minutes} ${pick(S.minutes)}` })
   return out
@@ -99,6 +104,7 @@ const chips = computed(() => {
  * Continue and the words to review never drop the reader into a test at
  * once: a tap asks first (StartTestSheet).
  */
+const weakOpen = ref(true)
 const asking = ref<{ to: RouteLocationRaw; title: string; note?: string; badge?: string } | null>(null)
 function askResume() {
   const r = sum.value?.resume
@@ -120,84 +126,93 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 
 <template>
   <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
-    <!-- The blocks, with the headline numbers in a narrow column on their right. -->
-    <div class="grid grid-cols-[minmax(0,1fr)_5.25rem] gap-3">
+    <!-- The blocks on the left; on the right the four headline numbers two by two,
+         and under them "continue": a tight grid of small plates. -->
+    <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,9.25rem)] gap-3">
       <slot name="tiles" />
-      <dl class="grid grid-rows-3 gap-2 text-center">
-        <!-- The streak: flame red, still a soft wash like the others. -->
-        <div class="lc-host stat-flame rounded-card grid content-center gap-0.5 px-1 py-2">
-          <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
-          <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
-            <Flame class="stat-ico size-4 shrink-0" aria-hidden="true" /><GlowNumber
-              :value="sum?.streakDays ?? 0"
-              tone="host"
-              :locale="locale"
-            />
-          </dd>
-          <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.streak) }}</dt>
-        </div>
-        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--tone-violet)">
-          <LiquidCell :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" :drops="1" :energy="0.6" />
-          <dd class="text-2xl font-bold">
-            <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" tone="host" :locale="locale" />
-            <span v-else class="lc-soft">–</span>
-          </dd>
-          <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.accuracyAll) }}</dt>
-        </div>
-        <div class="lc-host rounded-card grid content-center gap-0.5 px-1 py-2" style="--tone: var(--tone-gold)">
-          <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
-          <dd class="flex items-center justify-center gap-0.5 text-2xl font-bold">
-            <Trophy class="stat-ico size-4 shrink-0" aria-hidden="true" /><GlowNumber
-              :value="sum?.finished ?? 0"
-              tone="host"
-              :locale="locale"
-            />
-          </dd>
-          <dt class="lc-soft text-xs leading-tight font-semibold">{{ pick(S.finished) }}</dt>
-        </div>
-      </dl>
+      <div class="grid content-start gap-2">
+        <dl class="grid grid-cols-2 gap-2 text-center">
+          <!-- The streak: flame red, still a soft wash like the others. -->
+          <div class="lc-host stat-flame stat-cell rounded-card">
+            <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
+            <dd class="stat-num">
+              <Flame class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
+                :value="sum?.streakDays ?? 0"
+                tone="host"
+                :locale="locale"
+              />
+            </dd>
+            <dt class="stat-label lc-soft">{{ pick(S.streak) }}</dt>
+          </div>
+          <div class="lc-host stat-cell rounded-card" style="--tone: var(--tone-violet)">
+            <LiquidCell :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" :drops="1" :energy="0.6" />
+            <dd class="stat-num">
+              <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" tone="host" :locale="locale" />
+              <span v-else class="lc-soft">–</span>
+            </dd>
+            <dt class="stat-label lc-soft">{{ pick(S.accuracyAll) }}</dt>
+          </div>
+          <div class="lc-host stat-cell rounded-card" style="--tone: var(--tone-gold)">
+            <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
+            <dd class="stat-num">
+              <Trophy class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
+                :value="sum?.finished ?? 0"
+                tone="host"
+                :locale="locale"
+              />
+            </dd>
+            <dt class="stat-label lc-soft">{{ pick(S.finished) }}</dt>
+          </div>
+          <div class="lc-host stat-cell rounded-card" style="--tone: var(--tone-teal)">
+            <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" :drops="1" :energy="0.6" />
+            <dd class="stat-num">
+              <GraduationCap class="stat-ico size-3.5 shrink-0" aria-hidden="true" /><GlowNumber
+                :value="sum?.learnedTotal ?? 0"
+                tone="host"
+                :locale="locale"
+              />
+            </dd>
+            <dt class="stat-label lc-soft">{{ pick(S.learnedAll) }}</dt>
+          </div>
+        </dl>
+        <!-- Continue where you stopped: the whole row, its progress ringed round the play sign. -->
+        <button
+          v-if="sum?.resume"
+          type="button"
+          class="resume-tile rounded-card focus-ring press rise-in flex min-w-0 items-center gap-2 p-2 text-start"
+          aria-haspopup="dialog"
+          :aria-label="`${pick(S.resume)}: ${pageTitle(sum.resume.place.page)}, ${sum.resume.percent}%`"
+          @click.prevent="askResume"
+        >
+          <span class="relative grid size-10 shrink-0 place-items-center" aria-hidden="true">
+            <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90">
+              <circle cx="18" cy="18" r="15" fill="none" class="resume-track" stroke-width="3.5" />
+              <circle
+                cx="18"
+                cy="18"
+                r="15"
+                fill="none"
+                stroke="var(--color-primary)"
+                stroke-width="3.5"
+                stroke-linecap="round"
+                :stroke-dasharray="`${(sum.resume.percent / 100) * 94.2} 94.2`"
+              />
+            </svg>
+            <Play class="resume-play text-primary size-4" />
+          </span>
+          <span class="min-w-0 flex-1 leading-tight" aria-hidden="true">
+            <span class="block text-sm font-extrabold">{{ pick(S.go) }}</span>
+            <span class="text-ink-soft block truncate text-[11px] font-semibold">{{ pageTitle(sum.resume.place.page) }}</span>
+          </span>
+        </button>
+      </div>
     </div>
 
-    <!-- Continue -->
-    <button
-      v-if="sum?.resume"
-      type="button"
-      class="surface rounded-card focus-ring press lift resume-card w-full text-start border-primary rise-in flex items-center gap-4 border-s-4 p-4"
-      aria-haspopup="dialog"
-      @click.prevent="askResume"
-    >
-      <span class="relative grid size-14 shrink-0 place-items-center">
-        <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90" aria-hidden="true">
-          <circle cx="18" cy="18" r="15" fill="none" stroke="var(--color-hair)" stroke-width="4" />
-          <circle
-            cx="18"
-            cy="18"
-            r="15"
-            fill="none"
-            stroke="var(--color-primary)"
-            stroke-width="4"
-            stroke-linecap="round"
-            :stroke-dasharray="`${(sum.resume.percent / 100) * 94.2} 94.2`"
-          />
-        </svg>
-        <span class="text-sm font-bold">{{ sum.resume.percent }}%</span>
-      </span>
-      <span class="min-w-0 flex-1">
-        <span class="text-ink-soft block text-xs font-semibold">{{ pick(S.resume) }}</span>
-        <span class="block truncate font-bold">{{ pageTitle(sum.resume.place.page) }}</span>
-        <span class="text-ink-soft block text-xs">{{ pick(sum.resume.place.exact ? S.exact : S.page) }}</span>
-      </span>
-      <Play class="text-primary size-6 shrink-0" aria-hidden="true" />
-    </button>
-
-    <ActivityStreak
-      v-if="sum && picked"
-      :days="sum.days"
-      :picked="picked"
-      :tr="lang === 'tr'"
-      @pick="(k: string) => (picked = k)"
-      @count="count"
-    />
+    <!-- The second part of the page: how it is going, in the same heading style as "places to study". -->
+    <header class="mt-3">
+      <p class="text-ink-soft text-xs font-bold tracking-[0.14em] uppercase">{{ pick(S.progressLead) }}</p>
+      <h2 class="text-2xl leading-tight font-extrabold">{{ pick(S.progressHead) }}</h2>
+    </header>
 
     <!-- Today at a glance, tinted with today's calendar green. -->
     <section v-if="sum" class="today-card rounded-card grid gap-3 p-4" :style="tint" aria-labelledby="today-title">
@@ -252,9 +267,24 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
       <p v-if="!sum.today.points" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
     </section>
 
+    <ActivityStreak
+      v-if="sum && picked"
+      :days="sum.days"
+      :picked="picked"
+      :tr="lang === 'tr'"
+      @pick="(k: string) => (picked = k)"
+      @count="count"
+    />
+
     <!-- Weak items: open, each a card that rises in; an item leaves once it is solved again. -->
-    <details v-if="sum?.weak.length" class="weak rounded-card group" open>
-      <summary class="focus-ring rounded-card flex min-h-12 cursor-pointer items-center gap-3 p-4 font-bold">
+    <section v-if="sum?.weak.length" class="weak rounded-card" :class="{ 'is-open': weakOpen }">
+      <button
+        type="button"
+        class="focus-ring rounded-card flex min-h-12 w-full cursor-pointer items-center gap-3 p-4 text-start font-bold"
+        :aria-expanded="weakOpen"
+        aria-controls="weak-list"
+        @click="weakOpen = !weakOpen"
+      >
         <span class="weak-ico rounded-control grid size-9 shrink-0 place-items-center" aria-hidden="true"
           ><RotateCcw class="size-[18px]"
         /></span>
@@ -264,9 +294,11 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         </span>
         <span class="weak-count rounded-full px-2.5 py-0.5 text-sm tabular-nums">{{ sum.weak.length }}</span>
         <ChevronDown class="weak-chev text-ink-soft size-5 shrink-0" aria-hidden="true" />
-      </summary>
-      <div class="grid gap-3 px-4 pb-4">
-        <ul class="grid grid-cols-[minmax(0,1fr)] gap-2">
+      </button>
+      <!-- Opening, the cards fall in one after another; closing, they gather
+           upward and the panel folds after them. -->
+      <div id="weak-list" class="weak-body" :inert="!weakOpen" :style="{ '--n': sum.weak.length }">
+        <ul class="weak-list grid grid-cols-[minmax(0,1fr)] gap-2 px-4 pb-4">
           <li v-for="(w, i) in sum.weak" :key="w.label + w.n" class="weak-item" :style="{ '--i': i }">
             <component
               :is="w.place ? 'button' : 'div'"
@@ -285,7 +317,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           </li>
         </ul>
       </div>
-    </details>
+    </section>
 
     <StartTestSheet
       :to="asking?.to ?? null"
@@ -303,6 +335,50 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
    as one of the blocks beside them. The streak: a clear flame red. */
 .stat-flame {
   --tone: var(--tone-flame);
+}
+/* The four numbers: small square plates, the number over a two-line label. */
+.stat-cell {
+  display: grid;
+  aspect-ratio: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+}
+.stat-num {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 800;
+}
+.stat-label {
+  font-size: 10px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.resume-tile {
+  background:
+    radial-gradient(120% 120% at 0% 0%, color-mix(in oklab, var(--color-primary) 16%, transparent), transparent 70%),
+    color-mix(in oklab, var(--color-primary) 6%, var(--color-surface));
+  border: 1px solid color-mix(in oklab, var(--color-primary) 26%, var(--color-hair));
+}
+.resume-track {
+  stroke: color-mix(in oklab, var(--color-primary) 18%, transparent);
+}
+.resume-play {
+  fill: currentColor;
+  translate: 1px 0;
+  transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.resume-tile:active .resume-play {
+  scale: 1.2;
+}
+@media (hover: hover) {
+  .resume-tile:hover .resume-play {
+    scale: 1.2;
+  }
 }
 /* Icons need 3:1: their tone darkened toward ink. */
 .stat-ico {
@@ -368,30 +444,55 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     border-color: var(--color-negative);
   }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .weak[open] .weak-item {
-    animation: weak-in 0.6s var(--ease-out-soft) backwards;
-    animation-delay: calc(var(--i) * 70ms);
-  }
+/* The panel folds with grid rows (0fr ↔ 1fr). Opening: it unfolds at once
+   and the cards fall in, one after another. Closing: the cards gather upward
+   (last first) and only then does the panel fold. */
+.weak-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--ease-out-soft) calc(0.12s + var(--n) * 0.03s);
 }
-@keyframes weak-in {
-  from {
-    opacity: 0;
-    translate: -10px 6px;
-  }
+.weak.is-open .weak-body {
+  grid-template-rows: 1fr;
+  transition-delay: 0s;
 }
-.weak summary {
-  list-style: none;
+.weak-list {
+  min-height: 0;
+  overflow: hidden;
 }
-.weak summary::-webkit-details-marker {
-  display: none;
+.weak-item {
+  opacity: 0;
+  translate: 0 -14px;
+  scale: 0.94;
+  transition:
+    opacity 0.3s ease,
+    translate 0.35s cubic-bezier(0.55, 0, 1, 0.45),
+    scale 0.35s ease;
+  transition-delay: calc((var(--n) - var(--i)) * 0.03s);
 }
-.weak[open] .weak-chev {
+.weak.is-open .weak-item {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 0.45s ease,
+    translate 0.7s cubic-bezier(0.34, 1.4, 0.64, 1),
+    scale 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+  transition-delay: calc(0.08s + var(--i) * 0.06s);
+}
+.weak-chev {
+  transition: rotate 0.7s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.weak.is-open .weak-chev {
   rotate: 180deg;
 }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: reduce) {
+  .weak-body,
+  .weak-item,
+  .weak.is-open .weak-item,
   .weak-chev {
-    transition: rotate 0.2s ease;
+    transition-duration: 0.01s;
+    transition-delay: 0s;
   }
 }
 </style>

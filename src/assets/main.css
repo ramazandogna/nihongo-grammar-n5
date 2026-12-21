@@ -1699,12 +1699,14 @@ tr:has(> .rk-activity-corner) th {
   --tone-flame: #e2452b;
   --tone-violet: #7357e8;
   --tone-gold: #d18a06;
+  --tone-teal: #0d8f84;
 }
 .dark {
   --tone-kanji: #f08fb4;
   --tone-flame: #ff7452;
   --tone-violet: #a993ff;
   --tone-gold: #f2b84b;
+  --tone-teal: #4fd1c5;
 }
 
 /* ── Sheets (rei-kit BaseSheet, every one on the site) ──

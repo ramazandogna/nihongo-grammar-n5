@@ -3,6 +3,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import { BaseSheet } from 'rei-kit'
 
 import HomeDashboard from '@/components/HomeDashboard.vue'
+import MentorNote from '@/components/MentorNote.vue'
 import LiquidCell from '@/components/LiquidCell.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
@@ -68,6 +69,7 @@ const inGroup = (g: Group) =>
 
 /** Each block's tests finished at least once (dashboard.ts groupProgress), once the dashboard has read storage. */
 const progress = ref<Record<Group, GroupProgress> | null>(null)
+const summary = ref<Summary | null>(null)
 const RING = 2 * Math.PI * 15
 const ringLabel = (g: Group) => {
   const p = progress.value?.[g]
@@ -179,6 +181,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 
 <template>
   <SiteLayout :furigana-switch="false" :hide-switch="false">
+    <MentorNote :sum="summary" :tr="lang !== 'en'" />
     <!-- What the tiles below are: the places to study, like a contents page. -->
     <header class="home-head mb-3 flex items-end justify-between gap-3">
       <div class="min-w-0">
@@ -187,17 +190,21 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
       </div>
       <span class="home-head-jp text-ink-soft shrink-0 font-bold" lang="ja" aria-hidden="true">勉強</span>
     </header>
-    <HomeDashboard class="mb-4" @summary="(x: Summary) => (progress = x.progress)">
+    <HomeDashboard class="mb-4" @summary="(x: Summary) => ((progress = x.progress), (summary = x))">
       <template #tiles>
         <!-- One tile per block; the first spans the row. Each opens its pages in the sheet. -->
         <nav aria-label="reinihongo" class="grid grid-cols-2 gap-3">
-          <button
+          <div
             v-for="(g, gi) in GROUPS"
             :key="g.id"
-            type="button"
-            class="lc-host rise-in focus-ring rounded-card flex min-h-0 flex-col items-start justify-between p-3 text-start"
-            :class="[gi === 0 ? 'col-span-2 aspect-[2/1]' : 'aspect-square', { 'is-active': opening === g.id }]"
+            class="cell-wrap rise-in relative"
+            :class="[gi === 0 ? 'col-span-2' : '', { 'is-active': opening === g.id }]"
             :style="tileStyle(gi, g.id)"
+          >
+          <button
+            type="button"
+            class="lc-host cell-notched focus-ring rounded-card flex w-full min-h-0 flex-col items-start justify-between p-2.5 text-start"
+            :class="[gi === 0 ? 'aspect-[2/1]' : 'aspect-square', { 'is-active': opening === g.id }]"
             :aria-haspopup="'dialog'"
             @click="(e: MouseEvent) => tap(g.id, gi, e)"
           >
@@ -210,8 +217,8 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               :active="opening === g.id"
             />
             <span class="flex w-full items-start justify-between gap-1">
-              <span class="cell-icon rounded-control grid size-10 place-items-center" aria-hidden="true"
-                ><component :is="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
+              <span class="cell-icon rounded-control grid size-8 place-items-center" aria-hidden="true"
+                ><component :is="groupIcon(g.icon, opening === g.id)" class="size-5" aria-hidden="true"
               /></span>
               <!-- Share of the block's tests finished at least once. -->
               <span
@@ -238,14 +245,15 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
                 <span class="text-[11px] font-bold tabular-nums">{{ progress[g.id].percent }}%</span>
               </span>
             </span>
-            <span class="block w-full pe-4 leading-tight font-extrabold" :class="gi === 0 ? 'text-xl' : 'text-base'">{{
+            <span class="block w-full leading-tight font-extrabold" :class="gi === 0 ? 'pe-5 text-lg' : 'pe-3 text-[13px]'">{{
               gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
             }}</span>
-            <!-- How many pages the block holds: a drop that has run out of the water and come to rest in the corner. -->
-            <span class="cell-drop" :style="{ '--d': `${0.9 + gi * 0.35}s` }" :aria-label="dropLabel(g.id)" role="img"
-              ><span class="cell-drop-num" aria-hidden="true">{{ inGroup(g.id).length }}</span></span
-            >
           </button>
+          <!-- How many pages the block holds: a round drop broken off the tile's corner, with a gap between. -->
+          <span class="cell-drop" :style="{ '--d': `${0.9 + gi * 0.35}s` }" :aria-label="dropLabel(g.id)" role="img"
+            ><span class="cell-drop-num" aria-hidden="true">{{ inGroup(g.id).length }}</span></span
+          >
+          </div>
         </nav>
       </template>
     </HomeDashboard>
@@ -355,89 +363,115 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     background: color-mix(in oklab, var(--tone) 40%, transparent);
   }
 }
-/* The count drop: a teardrop whose tail points back up into the water it ran
-   from. It slides out of the wave on arrival, lands with a squash, then only
-   breathes. Filled with the tile colour, its number in the matching on-colour. */
+/* The count drop: a round drop broken off the tile's bottom-right corner.
+   The tile keeps the bite it left (a mask), the drop sits in it with a thin
+   ring of air between. On arrival it pulls away from the corner; then it only
+   breathes, and hops when its tile is pressed. */
+.cell-wrap {
+  --dr: 0.8rem; /* the drop's radius */
+  --gap: 3px; /* air between the drop and the bite */
+  --at: 5px; /* the drop's centre, in from the tile's corner */
+}
+.cell-notched {
+  --bite: radial-gradient(
+    circle at calc(100% - var(--at)) calc(100% - var(--at)),
+    #0000 calc(var(--dr) + var(--gap)),
+    #000 calc(var(--dr) + var(--gap) + 0.5px)
+  );
+  -webkit-mask: var(--bite);
+  mask: var(--bite);
+}
+/* The mask would cut the focus outline away: the ring goes on the wrapper. */
+.cell-notched:focus-visible {
+  outline: none;
+}
+.cell-wrap:has(> .cell-notched:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-card);
+}
 .cell-drop {
   position: absolute;
-  /* Sitting on the very corner, a little over the edge, as if it had just run off. */
-  inset-inline-end: -0.3rem;
-  bottom: -0.3rem;
+  inset-inline-end: calc(var(--at) - var(--dr));
+  bottom: calc(var(--at) - var(--dr));
   display: grid;
   place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
-  border-radius: 0 50% 50% 50%;
+  width: calc(var(--dr) * 2);
+  height: calc(var(--dr) * 2);
+  border-radius: 50%;
   background: radial-gradient(
-    circle at 38% 34%,
-    color-mix(in oklab, var(--tone) 78%, white) 0%,
-    var(--tone) 55%,
-    color-mix(in oklab, var(--tone) 82%, black) 100%
+    circle at 36% 32%,
+    color-mix(in oklab, var(--tone) 70%, white) 0%,
+    var(--tone) 58%,
+    color-mix(in oklab, var(--tone) 80%, black) 100%
   );
-  box-shadow: 0 4px 10px -2px color-mix(in oklab, var(--tone) 60%, transparent);
+  box-shadow:
+    0 4px 10px -3px color-mix(in oklab, var(--tone) 65%, transparent),
+    inset 0 -2px 3px color-mix(in oklab, black 18%, transparent);
   color: var(--color-on-primary);
-  transform-origin: 30% 30%;
+  pointer-events: none;
 }
 .cell-drop::after {
   /* The little highlight that makes it read as water. */
   content: '';
   position: absolute;
-  top: 22%;
-  inset-inline-start: 24%;
-  width: 0.28rem;
-  height: 0.44rem;
+  top: 18%;
+  inset-inline-start: 22%;
+  width: 0.24rem;
+  height: 0.38rem;
   border-radius: 50%;
-  background: color-mix(in oklab, white 70%, transparent);
+  background: color-mix(in oklab, white 72%, transparent);
   rotate: 35deg;
 }
 .cell-drop-num {
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  translate: 1px 1px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .cell-drop {
     animation:
-      drop-run 1.1s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards,
-      drop-breathe 6s ease-in-out calc(var(--d) + 1.1s) infinite;
+      drop-off 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards,
+      drop-breathe 5s ease-in-out calc(var(--d) + 1s) infinite;
   }
-  .lc-host.is-active .cell-drop {
+  .cell-wrap.is-active .cell-drop {
     animation: drop-hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 }
-@keyframes drop-run {
+/* Still part of the corner, stretched toward it, then free with a wobble. */
+@keyframes drop-off {
   0% {
     opacity: 0;
-    translate: -2.6rem 0.4rem;
-    scale: 0.3 0.25;
+    translate: -7px -7px;
+    scale: 0.4;
   }
-  45% {
+  40% {
     opacity: 1;
-    translate: -0.6rem 0;
-    scale: 1.25 0.75;
+    translate: -3px -3px;
+    scale: 1.15 0.85;
   }
   70% {
-    translate: 0 0;
-    scale: 0.88 1.12;
+    translate: 1px 1px;
+    scale: 0.92 1.08;
   }
   85% {
-    scale: 1.05 0.95;
+    translate: 0 0;
+    scale: 1.03 0.97;
   }
 }
 @keyframes drop-breathe {
   0%,
   100% {
-    border-radius: 0 50% 50% 50%;
+    scale: 1;
   }
   50% {
-    border-radius: 6% 46% 54% 48%;
+    scale: 1.06 0.95;
   }
 }
 @keyframes drop-hop {
   40% {
-    translate: 0 -5px;
-    scale: 0.9 1.12;
+    translate: 2px 3px;
+    scale: 1.12 0.9;
   }
 }
 @media (forced-colors: active) {
@@ -445,10 +479,13 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     border: 1px solid CanvasText;
   }
 }
-.cell-tile-ring,
-.cell-ring {
+.cell-tile-ring {
   width: 2.6rem;
   height: 2.6rem;
+}
+.cell-ring {
+  width: 2.3rem;
+  height: 2.3rem;
 }
 .ring-track {
   stroke: color-mix(in oklab, var(--tone) 22%, transparent);
