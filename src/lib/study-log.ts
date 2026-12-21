@@ -2,7 +2,7 @@ import { toDateKey } from 'rei-kit'
 
 /**
  * The study diary: what was studied on which local day, beyond the tests the
- * quiz engine already records. Monoxer, reading and listening (done outside
+ * quiz engine already records. Monoxer, reading, listening and watching (done outside
  * the site) are counted by hand per day; the
  * term-exam module logs its sessions here. The home calendar adds these to the
  * finished tests to colour each day — more things studied, darker square.
@@ -22,10 +22,10 @@ export interface Session {
   correct?: number
   total?: number
 }
-/** Things studied outside the site, counted per day: Monoxer tests, reading units, listening units. */
-export type Extra = 'monoxer' | 'reading' | 'listening'
+/** Things studied outside the site, counted per day: Monoxer tests, reading units, listening units, watching (Netflix, YouTube…). */
+export type Extra = 'monoxer' | 'reading' | 'listening' | 'watching'
 export type Extras = Record<Extra, number>
-export const EXTRAS: readonly Extra[] = ['monoxer', 'reading', 'listening']
+export const EXTRAS: readonly Extra[] = ['monoxer', 'reading', 'listening', 'watching']
 /** Most a stepper goes up to in one day. */
 export const EXTRA_MAX = 20
 
@@ -88,6 +88,7 @@ export function extrasOf(d: Partial<DayLog> | null | undefined): Extras {
     monoxer: 'monoxer' in c ? clampCount(c.monoxer) : d?.monoxer === true ? 1 : 0,
     reading: clampCount(c.reading),
     listening: clampCount(c.listening),
+    watching: clampCount(c.watching),
   }
 }
 

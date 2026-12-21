@@ -18,7 +18,7 @@ type Store = Pick<Storage, 'getItem' | 'key' | 'length'>
 /**
  * What one thing studied is worth. A finished app test (or handed-in JLPT
  * sitting) 1, a started-but-unfinished one 0.5, a term-exam diary session 1,
- * a "learned" section 1; each Monoxer test, reading unit and listening unit
+ * a "learned" section 1; each Monoxer test, reading unit, listening unit and watching session
  * done outside the site is a full session of its own, so 3.
  */
 export const POINTS = {
@@ -29,11 +29,12 @@ export const POINTS = {
   monoxer: 3,
   reading: 3,
   listening: 3,
+  watching: 3,
 } as const
 
 /** Points for the outside-the-site counts of one day. */
 export const extrasPoints = (e: Extras) =>
-  e.monoxer * POINTS.monoxer + e.reading * POINTS.reading + e.listening * POINTS.listening
+  e.monoxer * POINTS.monoxer + e.reading * POINTS.reading + e.listening * POINTS.listening + e.watching * POINTS.watching
 
 /** What one day's points are made of. */
 export interface DayParts {
@@ -59,17 +60,17 @@ export function pointsLevel(points: number): 0 | 1 | 2 | 3 | 4 | 5 {
 /** @deprecated The same as pointsLevel; the calendar shades by points now. */
 export const activityLevel = pointsLevel
 
-/** Points that make a perfect day (with all three extras done). */
+/** Points that make a perfect day (with three or more extras done). */
 export const PERFECT_POINTS = 15
 /**
- * A day's badge: two of the three extras (Monoxer, reading, listening) done → 'star',
- * all three → 'shine', all three and PERFECT_POINTS or more → 'crown' (perfect day).
+ * A day's badge: two of the four extras (Monoxer, reading, listening, watching) done → 'star',
+ * three or more → 'shine', and with PERFECT_POINTS or more too → 'crown' (perfect day).
  * DayBadgeIcon.vue and main.css draw them.
  */
 export type Badge = 'star' | 'shine' | 'crown' | null
 export function badgeOf(e: Extras, points: number): Badge {
-  const done = [e.monoxer, e.reading, e.listening].filter((n) => n > 0).length
-  if (done === 3) return points >= PERFECT_POINTS ? 'crown' : 'shine'
+  const done = [e.monoxer, e.reading, e.listening, e.watching].filter((n) => n > 0).length
+  if (done >= 3) return points >= PERFECT_POINTS ? 'crown' : 'shine'
   return done === 2 ? 'star' : null
 }
 
@@ -260,6 +261,8 @@ export interface Summary {
   today: Today
   accuracy: number | null
   finished: number
+  /** Sections marked learned or studied, all days together. */
+  learnedTotal: number
   answers: number
   groups: Record<Group, { finished: number; last: string | null }>
   /** Share of each block's tests finished at least once (groupProgress). */
@@ -267,7 +270,7 @@ export interface Summary {
   weak: { label: string; n: number; place: Place | null }[]
 }
 
-const NO_EXTRAS: Extras = { monoxer: 0, reading: 0, listening: 0 }
+const NO_EXTRAS: Extras = { monoxer: 0, reading: 0, listening: 0, watching: 0 }
 const emptyParts = (): DayParts => ({ tests: 0, runs: 0, examSessions: 0, learned: 0, extras: { ...NO_EXTRAS } })
 function statOf(p: DayParts): DayStat {
   const points = dayPoints(p)
@@ -296,6 +299,7 @@ export function summarize(s: Store | null, now = new Date()): Summary {
     today: blankToday,
     accuracy: null,
     finished: 0,
+    learnedTotal: 0,
     answers: 0,
     groups,
     progress: groupProgress([], []),
@@ -370,11 +374,15 @@ export function summarize(s: Store | null, now = new Date()): Summary {
   // The study diary: 'learned' sections and term-exam sessions, and the outside counts.
   const log = readLog(s)
   const monoxer: Summary['monoxer'] = {}
+  let learnedTotal = 0
   for (const [k, d] of Object.entries(log)) {
     if (!d || typeof d !== 'object') continue
     const p = partsOf(k)
     for (const x of Array.isArray(d.sessions) ? d.sessions : []) {
-      if (x?.kind === 'learned') p.learned++
+      if (x?.kind === 'learned') {
+        p.learned++
+        learnedTotal++
+      }
       // A 'quiz' session repeats a test already in its history (counted
       // above); it only adds its minutes and exam to the day.
       else if (x?.kind !== 'quiz') p.examSessions++
@@ -426,6 +434,7 @@ export function summarize(s: Store | null, now = new Date()): Summary {
     today,
     accuracy: tries ? Math.round(((tries - wrong) / tries) * 100) : null,
     finished,
+    learnedTotal,
     answers: tries,
     groups,
     progress: groupProgress(finishedKeys, started),

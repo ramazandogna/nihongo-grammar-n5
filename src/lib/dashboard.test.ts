@@ -137,23 +137,23 @@ describe('dashboard', () => {
   })
 
   it('points model', () => {
-    expect(POINTS).toEqual({ test: 1, run: 0.5, exam: 1, learned: 1, monoxer: 3, reading: 3, listening: 3 })
+    expect(POINTS).toEqual({ test: 1, run: 0.5, exam: 1, learned: 1, monoxer: 3, reading: 3, listening: 3, watching: 3 })
     expect(
       dayPoints({
         tests: 2,
         runs: 1,
         examSessions: 1,
         learned: 2,
-        extras: { monoxer: 2, reading: 1, listening: 0 },
+        extras: { monoxer: 2, reading: 1, listening: 0, watching: 0 },
       }),
     ).toBe(2 + 0.5 + 1 + 2 + 6 + 3)
   })
 
   it('badges: two extras ⭐, three 🌟, three and 15+ points 👑', () => {
-    expect(badgeOf({ monoxer: 1, reading: 0, listening: 0 }, 20)).toBeNull()
-    expect(badgeOf({ monoxer: 1, reading: 1, listening: 0 }, 6)).toBe('star')
-    expect(badgeOf({ monoxer: 1, reading: 1, listening: 1 }, 9)).toBe('shine')
-    expect(badgeOf({ monoxer: 2, reading: 2, listening: 1 }, 15)).toBe('crown')
+    expect(badgeOf({ monoxer: 1, reading: 0, listening: 0, watching: 0 }, 20)).toBeNull()
+    expect(badgeOf({ monoxer: 1, reading: 1, listening: 0, watching: 0 }, 6)).toBe('star')
+    expect(badgeOf({ monoxer: 1, reading: 1, listening: 1, watching: 0 }, 9)).toBe('shine')
+    expect(badgeOf({ monoxer: 2, reading: 2, listening: 1, watching: 0 }, 15)).toBe('crown')
   })
 
   it('diary: old monoxer:true is one Monoxer test; counts, learned sessions and badges', () => {
@@ -163,7 +163,7 @@ describe('dashboard', () => {
       JSON.stringify({
         '2026-12-08': { monoxer: true, sessions: [] },
         '2026-12-09': {
-          counts: { monoxer: 2, reading: 1, listening: 1 },
+          counts: { monoxer: 2, reading: 1, listening: 1, watching: 0 },
           sessions: [
             { at: '2026-12-09T11:00:00', kind: 'learned' },
             { at: '2026-12-09T12:00:00', kind: 'roleplay', exam: 'biz_roleplay' },
@@ -182,17 +182,17 @@ describe('dashboard', () => {
   it('study log: steppers keep the old tick readable and in step', () => {
     const s = new Mem()
     s.setItem(STUDY_LOG, JSON.stringify({ '2026-12-01': { monoxer: true, sessions: [{ at: 'x', kind: 'quiz' }] } }))
-    expect(extrasOf(readLog(s)['2026-12-01'])).toEqual({ monoxer: 1, reading: 0, listening: 0 })
+    expect(extrasOf(readLog(s)['2026-12-01'])).toEqual({ monoxer: 1, reading: 0, listening: 0, watching: 0 })
     setCount('reading', 3, '2026-12-01', s)
     let d = readLog(s)['2026-12-01']!
-    expect(d.counts).toEqual({ monoxer: 1, reading: 3, listening: 0 })
+    expect(d.counts).toEqual({ monoxer: 1, reading: 3, listening: 0, watching: 0 })
     expect(d.monoxer).toBe(true)
     expect(d.sessions).toHaveLength(1)
     setCount('monoxer', 0, '2026-12-01', s)
     setCount('listening', 99, '2026-12-01', s)
     d = readLog(s)['2026-12-01']!
     expect(d.monoxer).toBe(false)
-    expect(extrasOf(d)).toEqual({ monoxer: 0, reading: 3, listening: 20 })
+    expect(extrasOf(d)).toEqual({ monoxer: 0, reading: 3, listening: 20, watching: 0 })
     setMonoxer(true, '2026-12-02', s)
     expect(extrasOf(readLog(s)['2026-12-02'])).toMatchObject({ monoxer: 1 })
   })

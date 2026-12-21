@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ActivityGrid, BaseCard, formatDate, fromDateKey, lastNDays, toDateKey } from 'rei-kit'
-import { BookOpen, Headphones, Layers, Minus, Plus } from 'lucide-vue-next'
+import { BookOpen, Headphones, Layers, Minus, Plus, Tv } from 'lucide-vue-next'
 
 import { PERFECT_POINTS, type DayStat } from '@/lib/dashboard'
 import DayBadgeIcon from './DayBadgeIcon.vue'
@@ -10,8 +10,8 @@ import { EXTRA_MAX, EXTRAS, type Extra, type Extras } from '@/lib/study-log'
 /**
  * Study days on a calendar grid, shaded by the day's points (dashboard.ts
  * POINTS), with a badge sitting on top of a square when the outside work
- * (Monoxer, reading, listening) was done. Tapping a day picks it for the three
- * counters below (today by default).
+ * (Monoxer, reading, listening, watching) was done. Tapping a day picks it for
+ * the four counters below, two by two (today by default).
  */
 const { days, tr, picked } = defineProps<{
   days: Record<string, DayStat>
@@ -36,20 +36,22 @@ function levelFor(k: string) {
 }
 const num = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', tr ? ',' : '.'))
 const NAMES: Record<Extra, [string, string]> = {
-  monoxer: ['Monoxer', 'Monoxer'],
+  monoxer: ['Test', 'Test'],
   reading: ['Okuma', 'Reading'],
   listening: ['Dinleme', 'Listening'],
+  watching: ['İzleme', 'Watching'],
 }
 const HINTS: Record<Extra, [string, string]> = {
-  monoxer: ['test uygulaması', 'test app'],
+  monoxer: ['Monoxer', 'Monoxer'],
   reading: ['ünite', 'units'],
   listening: ['ünite', 'units'],
+  watching: ['Netflix, YouTube…', 'Netflix, YouTube…'],
 }
 const pick2 = (x: [string, string]) => (tr ? x[0] : x[1])
 const BADGE_TEXT = {
   star: ['2 ekstra', '2 extras'],
-  shine: ['3 ekstra', 'All 3 extras'],
-  crown: [`3 ekstra + ${PERFECT_POINTS} puan`, `All 3 + ${PERFECT_POINTS} pts`],
+  shine: ['3+ ekstra', '3+ extras'],
+  crown: [`3+ ekstra + ${PERFECT_POINTS} puan`, `3+ extras + ${PERFECT_POINTS} pts`],
 } as const
 /** The four special looks a day's square can take, mildest first. */
 const MARKS = [
@@ -78,8 +80,8 @@ const pickedLabel = computed(() =>
       : 'Today'
     : formatDate(fromDateKey(picked), { weekday: 'short', month: 'short', day: 'numeric' }),
 )
-const ZERO: Extras = { monoxer: 0, reading: 0, listening: 0 }
-const ICON = { monoxer: Layers, reading: BookOpen, listening: Headphones }
+const ZERO: Extras = { monoxer: 0, reading: 0, listening: 0, watching: 0 }
+const ICON = { monoxer: Layers, reading: BookOpen, listening: Headphones, watching: Tv }
 function bump(x: Extra, by: number) {
   const n = Math.max(0, Math.min(EXTRA_MAX, pickedExtras.value[x] + by))
   if (n !== pickedExtras.value[x]) emit('count', picked, x, n)
@@ -145,35 +147,40 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
           {{ tr ? 'Bugüne dön' : 'Back to today' }}
         </button>
       </p>
-      <div v-for="x in EXTRAS" :key="x" class="extra-row rounded-control -mx-1.5 flex items-center gap-2.5 p-1.5">
-        <span class="extra-ico rounded-control grid size-9 shrink-0 place-items-center" aria-hidden="true"
-          ><component :is="ICON[x]" class="size-[18px]"
-        /></span>
-        <span class="min-w-0 flex-1 leading-tight">
-          <span class="block text-sm font-bold">{{ pick2(NAMES[x]) }}</span>
-          <span class="extra-hint block text-xs font-medium">{{ pick2(HINTS[x]) }}</span>
-        </span>
-        <span class="flex shrink-0 items-center gap-1" role="group" :aria-label="`${pick2(NAMES[x])} · ${pickedLabel}`">
-          <button
-            type="button"
-            class="step-btn focus-ring rounded-control"
-            :disabled="pickedExtras[x] <= 0"
-            :aria-label="tr ? 'Bir azalt' : 'One less'"
-            @click="bump(x, -1)"
-          >
-            <Minus class="size-4" aria-hidden="true" />
-          </button>
-          <output :key="pickedExtras[x]" class="step-val tabular-nums" aria-live="polite">{{ pickedExtras[x] }}</output>
-          <button
-            type="button"
-            class="step-btn is-plus focus-ring rounded-control"
-            :disabled="pickedExtras[x] >= EXTRA_MAX"
-            :aria-label="tr ? 'Bir artır' : 'One more'"
-            @click="bump(x, 1)"
-          >
-            <Plus class="size-4" aria-hidden="true" />
-          </button>
-        </span>
+      <!-- Two by two: each a small plate, name on top, its counter below. -->
+      <div class="grid grid-cols-2 gap-2">
+        <div v-for="x in EXTRAS" :key="x" class="extra-tile rounded-control grid gap-2 p-2.5" :class="{ 'is-on': pickedExtras[x] > 0 }">
+          <span class="flex min-w-0 items-center gap-2">
+            <span class="extra-ico rounded-control grid size-8 shrink-0 place-items-center" aria-hidden="true"
+              ><component :is="ICON[x]" class="size-4"
+            /></span>
+            <span class="min-w-0 leading-tight">
+              <span class="block truncate text-sm font-bold">{{ pick2(NAMES[x]) }}</span>
+              <span class="extra-hint block truncate text-[11px] font-medium">{{ pick2(HINTS[x]) }}</span>
+            </span>
+          </span>
+          <span class="flex items-center justify-between gap-1" role="group" :aria-label="`${pick2(NAMES[x])} · ${pickedLabel}`">
+            <button
+              type="button"
+              class="step-btn focus-ring rounded-control"
+              :disabled="pickedExtras[x] <= 0"
+              :aria-label="tr ? 'Bir azalt' : 'One less'"
+              @click="bump(x, -1)"
+            >
+              <Minus class="size-4" aria-hidden="true" />
+            </button>
+            <output :key="pickedExtras[x]" class="step-val tabular-nums" aria-live="polite">{{ pickedExtras[x] }}</output>
+            <button
+              type="button"
+              class="step-btn is-plus focus-ring rounded-control"
+              :disabled="pickedExtras[x] >= EXTRA_MAX"
+              :aria-label="tr ? 'Bir artır' : 'One more'"
+              @click="bump(x, 1)"
+            >
+              <Plus class="size-4" aria-hidden="true" />
+            </button>
+          </span>
+        </div>
       </div>
     </div>
   </BaseCard>
@@ -207,12 +214,17 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 .act-extras {
   border-top: 1px solid color-mix(in oklab, var(--color-primary) 16%, var(--color-hair));
 }
-.extra-row {
-  transition: background-color 0.35s var(--ease-out-soft);
+.extra-tile {
+  background: var(--color-surface);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 14%, var(--color-hair));
+  transition:
+    background-color 0.5s var(--ease-out-soft),
+    border-color 0.5s var(--ease-out-soft);
 }
-.extra-row:hover,
-.extra-row:active {
-  background: color-mix(in oklab, var(--color-primary) 6%, transparent);
+/* Done at least once that day: the plate takes the calendar's green. */
+.extra-tile.is-on {
+  background: color-mix(in oklab, var(--color-positive) 9%, var(--color-surface));
+  border-color: color-mix(in oklab, var(--color-positive) 34%, var(--color-hair));
 }
 .extra-ico {
   color: var(--color-primary);
