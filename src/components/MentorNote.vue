@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { X } from 'lucide-vue-next'
 
 import type { Summary } from '@/lib/dashboard'
@@ -10,30 +10,58 @@ import { dayKey } from '@/lib/study-log'
  * time of day, then the one thing worth doing now, read from the reader's own
  * progress (a streak about to break, a test left half-way, words that keep
  * going wrong, a quiet day), and a second, gentler note when there is one.
- * Warm, short, never scolding. Closed, it stays closed until tomorrow.
+ * Warm, short, never scolding.
+ *
+ * It floats over everything (sheets included) at the top of the screen like
+ * a toast, never pushing the page down, and leaves by itself after a while
+ * (held while pointed at or focused). Once a visit: it comes back in a new
+ * browser session.
  *
  * Browser-only (it needs the summary); the prerendered page has no note.
  */
 const { sum, tr } = defineProps<{ sum: Summary | null; tr: boolean }>()
-const CLOSED = 'nihongo-mentor:closed'
+const SEEN = 'nihongo-mentor:seen'
+/** How long it stays, in ms. */
+const STAY = 9000
 
 const hour = ref<number | null>(null)
 const closed = ref(true)
+const held = ref(false)
+let timer = 0
+let left = STAY
+let since = 0
+function run() {
+  window.clearTimeout(timer)
+  since = Date.now()
+  timer = window.setTimeout(close, left)
+}
+function hold(on: boolean) {
+  if (closed.value || held.value === on) return
+  held.value = on
+  if (on) {
+    window.clearTimeout(timer)
+    left = Math.max(1500, left - (Date.now() - since))
+  } else run()
+}
 onMounted(() => {
   hour.value = new Date().getHours()
   try {
-    closed.value = localStorage.getItem(CLOSED) === dayKey()
+    closed.value = sessionStorage.getItem(SEEN) === dayKey()
+    sessionStorage.setItem(SEEN, dayKey())
   } catch {
     closed.value = false
   }
 })
+// Starts its clock once there is something to say.
+watch(
+  () => !!sum && !closed.value && hour.value !== null,
+  (on) => on && run(),
+  { immediate: true },
+)
+onBeforeUnmount(() => window.clearTimeout(timer))
 function close() {
+  window.clearTimeout(timer)
   closed.value = true
-  try {
-    localStorage.setItem(CLOSED, dayKey())
-  } catch {
-    // Closed for this visit only.
-  }
 }
 
 const L = (t: string, e: string) => (tr ? t : e)
@@ -111,8 +139,20 @@ const notes = computed(() => {
 </script>
 
 <template>
+  <Teleport to="body">
   <Transition name="mentor" appear>
-    <aside v-if="sum && hour !== null && !closed" class="mentor rounded-card mb-4 flex gap-3 p-3.5" :aria-label="L('Hoca notu', 'A note from your teacher')">
+    <aside
+      v-if="sum && hour !== null && !closed"
+      class="mentor rounded-card flex gap-3 p-3.5"
+      :class="{ 'is-held': held }"
+      role="status"
+      :aria-label="L('Hoca notu', 'A note from your teacher')"
+      :style="{ '--stay': `${STAY}ms` }"
+      @pointerenter="hold(true)"
+      @pointerleave="hold(false)"
+      @focusin="hold(true)"
+      @focusout="hold(false)"
+    >
       <span class="mentor-seal font-jp grid size-10 shrink-0 place-items-center rounded-full text-lg font-bold" aria-hidden="true">先</span>
       <div class="min-w-0 flex-1">
         <p class="text-sm font-extrabold">{{ greeting }}</p>
@@ -122,20 +162,32 @@ const notes = computed(() => {
       <button
         type="button"
         class="mentor-x focus-ring rounded-control -me-1 -mt-1 grid size-9 shrink-0 place-items-center"
-        :aria-label="L('Bugünlük kapat', 'Close for today')"
+        :aria-label="L('Kapat', 'Close')"
         @click="close"
       >
         <X class="size-4" aria-hidden="true" />
       </button>
+      <!-- How long is left before it goes. -->
+      <span class="mentor-time" aria-hidden="true" />
     </aside>
   </Transition>
+  </Teleport>
 </template>
 
 <style scoped>
 .mentor {
+  position: fixed;
+  z-index: 80;
+  top: max(0.75rem, env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% 0;
+  width: min(30rem, calc(100vw - 1.5rem));
+  overflow: hidden;
+  box-shadow: 0 18px 40px -16px color-mix(in oklab, var(--color-ink) 45%, transparent);
   background:
     radial-gradient(90% 120% at 0% 0%, color-mix(in oklab, var(--color-warning) 14%, transparent), transparent 70%),
     color-mix(in oklab, var(--color-warning) 5%, var(--color-surface));
+  backdrop-filter: blur(10px);
   border: 1px solid color-mix(in oklab, var(--color-warning) 28%, var(--color-hair));
 }
 /* A small red hanko: 先 (sensei). */
@@ -148,6 +200,23 @@ const notes = computed(() => {
 .mentor-soft,
 .mentor-x {
   color: var(--color-ink-soft);
+}
+.mentor-time {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 3px;
+  transform-origin: left;
+  background: color-mix(in oklab, var(--color-warning) 60%, transparent);
+  animation: mentor-time var(--stay) linear forwards;
+}
+.mentor.is-held .mentor-time {
+  animation-play-state: paused;
+}
+@keyframes mentor-time {
+  to {
+    scale: 0 1;
+  }
 }
 .mentor-enter-active {
   transition:
@@ -162,7 +231,7 @@ const notes = computed(() => {
 .mentor-enter-from,
 .mentor-leave-to {
   opacity: 0;
-  translate: 0 -8px;
+  translate: -50% -16px;
 }
 @media (prefers-reduced-motion: no-preference) {
   .mentor-enter-active .mentor-seal {
