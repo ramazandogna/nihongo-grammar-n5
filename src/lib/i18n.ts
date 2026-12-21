@@ -117,6 +117,7 @@ const tr = {
   backupReminder: (d: number | null) =>
     d === null ? 'Henüz hiç yedek almadın.' : `Son yedeğin üzerinden ${d} gün geçti.`,
   backupNow: 'Şimdi yedekle',
+  toTop: 'Yukarı çık',
   dismiss: 'Kapat',
 }
 type Dict = typeof tr
@@ -235,6 +236,7 @@ const en: Dict = {
   backupReminder: (d: number | null) =>
     d === null ? 'You have never made a backup.' : `Your last backup was ${d} days ago.`,
   backupNow: 'Back up now',
+  toTop: 'Back to top',
   dismiss: 'Dismiss',
 }
 

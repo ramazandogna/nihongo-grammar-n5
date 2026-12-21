@@ -12,6 +12,7 @@ import { storageError } from '@/lib/quiz-store'
 import { bootSync, syncCode } from '@/lib/sync'
 import { markBack } from '@/lib/nav-direction'
 import BackButton, { SECTION_BACK } from './BackButton.vue'
+import BackToTop from './BackToTop.vue'
 import BackupSheet from './BackupSheet.vue'
 import BrandLogo from './BrandLogo.vue'
 import SiteFooter from './SiteFooter.vue'
@@ -325,7 +326,7 @@ function dismissReminder() {
       </PageContainer>
     </header>
 
-    <main class="flex-1">
+    <main class="flex-1 outline-none" tabindex="-1">
       <PageContainer width="reading" class="py-6">
         <p
           v-if="storageError"
@@ -358,6 +359,7 @@ function dismissReminder() {
 
     <!-- In the flow, not fixed: a credit line should not cover a quiz on a phone. -->
     <SiteFooter v-if="!playing" />
+    <BackToTop v-if="!playing" :label="t.toTop" />
     <BackupSheet v-model="backupOpen" @exported="remindBackup = false" />
   </div>
 </template>
