@@ -30,8 +30,8 @@ const S = {
   exact: ['Aynı sorudan', 'Same question'],
   page: ['Sayfasından', 'From its page'],
   streak: ['gün üst üste', 'days in a row'],
-  accuracy: ['Doğruluk', 'Accuracy'],
-  accuracyAll: ['doğru oranı', 'accuracy'],
+  accuracy: ['Bugünkü doğruluk', 'Accuracy today'],
+  accuracyAll: ['genel doğruluk', 'overall accuracy'],
   finished: ['bitirilen test', 'tests finished'],
   learnedAll: ['öğrenilen konu', 'topics learned'],
   go: ['Devam et', 'Continue'],
@@ -266,7 +266,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <div class="today-stat rounded-control px-3 py-2">
           <p class="text-ink-soft text-xs font-semibold">{{ pick(S.points) }}</p>
           <p class="text-3xl leading-tight font-bold">
-            <GlowNumber :value="sum.today.points" :decimals="1" tone="warning" :locale="locale" />
+            <GlowNumber :value="sum.today.points" :decimals="1" :locale="locale" />
           </p>
         </div>
         <div class="today-stat rounded-control px-3 py-2">

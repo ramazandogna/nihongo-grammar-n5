@@ -331,7 +331,13 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
             <ChevronRight class="sheet-go size-6 shrink-0" aria-hidden="true" />
           </button>
         </li>
-        <li v-for="(p, pi) in sheetPages" :key="p.path" class="sheet-item" :style="{ '--i': pi + (showN3 ? 1 : 0) }">
+        <li
+          v-for="(p, pi) in sheetPages"
+          :key="p.path"
+          class="sheet-item"
+          :class="{ 'col-span-2': pi === sheetPages.length - 1 && sheetPages.length % 2 === 1 }"
+          :style="{ '--i': pi + (showN3 ? 1 : 0) }"
+        >
           <RouterLink
             :to="p.path"
             class="lc-host sheet-tile focus-ring rounded-card flex h-full min-h-36 flex-col justify-between gap-3 p-3"
