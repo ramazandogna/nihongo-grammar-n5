@@ -474,6 +474,39 @@ function toggleLearned(c: string) {
     // No storage: the tick lasts for this visit.
   }
 }
+/**
+ * A radical test passed (75% or more) proves its kanji: they count as learned
+ * and the radical as studied, so progress shown never lags behind a test the
+ * reader has already passed. Nothing is ever unticked here.
+ */
+function onFinish() {
+  const test = running.value
+  markFinished()
+  if (!test?.radical) return
+  const h = loadHistory(storageKey(test))
+  const last = h.at(-1)
+  if (!last || accuracy(last) < 75) return
+  const r = radicals.find((x) => `r-${x.id}` === test.id)
+  if (!r) return
+  const s = new Set(learned.value)
+  const st = new Set(studied.value)
+  try {
+    for (const k of r.kanji) {
+      s.add(k.kanji)
+      localStorage.setItem(KANJI_KEY(k.kanji), '1')
+    }
+    if (!st.has(r.id)) {
+      st.add(r.id)
+      localStorage.setItem(STUDIED, JSON.stringify([...st]))
+      logLearnedOnce(learnedKey('/radikaller/', r.id))
+    }
+    requestSync()
+  } catch {
+    // No storage: the ticks last for this visit.
+  }
+  learned.value = s
+  studied.value = st
+}
 const learnedOf = (r: Radical) => r.kanji.filter((k) => learned.value.has(k.kanji)).length
 const allLearned = (r: Radical) => learnedOf(r) === r.kanji.length
 /**
@@ -670,7 +703,7 @@ const itemLabel = (i: number) => {
           :pool="quizPool"
           :build="quizBuild"
           :storage-key="storageKey(running)"
-          @finish="markFinished"
+          @finish="onFinish"
           :label="quizLabel"
         >
           <template #feedback="{ item }">

@@ -278,6 +278,7 @@ Used by: router (`src/site.ts` L257).
 Key parts: `usePage` (L3 import), `learnedKey`/`logLearnedOnce` (L3), `StampToggle` (L15 import), MasteryQuiz via prepTests, ScorePills, QuizHistory.
 Notes: uses MasteryQuiz, StampToggle, ScorePills (components/radikaller). OWN-TYPE: 63 font-size hits (check against the study scale). No emoji, no PERSONAL, no KEIGO.
 - Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
+- `onFinish`: a radical test passed at 75% or more marks all its kanji learned and the radical studied (then `requestSync`).
 
 ### src/pages/radikaller/guide.ts
 Purpose: Turkish radical guide: position names and per-radical explanations.
