@@ -13,18 +13,21 @@ import StampToggle from './StampToggle.vue'
  * first tick of a section on a day writes a 'learned' session to the study
  * diary, so it counts on the calendar. Unticking only clears the mark.
  */
-const { sectionId, label = 'Bu bölümü öğrendim' } = defineProps<{ sectionId: string; label?: string }>()
+const props = defineProps<{ sectionId: string; label?: string }>()
 
-function pagePath() {
+function pageInfo() {
   try {
-    return usePageContext().page.path
+    const c = usePageContext()
+    return { path: c.page.path, en: computed(() => c.lang.value !== 'tr') }
   } catch {
-    return useRoute().path
+    return { path: useRoute().path, en: computed(() => false) }
   }
 }
-const path = pagePath()
+const { path, en } = pageInfo()
+const label = computed(() => props.label ?? (en.value ? 'I learned this section' : 'Bu bölümü öğrendim'))
+const sectionId = computed(() => props.sectionId)
 // The same stamp can be reused as the reader moves between sections.
-const key = computed(() => learnedKey(path, sectionId))
+const key = computed(() => learnedKey(path, sectionId.value))
 
 const learned = ref(false)
 function read() {

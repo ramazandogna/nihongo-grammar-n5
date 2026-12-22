@@ -427,7 +427,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
               class="quiz-stamp absolute -end-2 -top-2 grid size-6 place-items-center rounded-full font-sans text-sm font-bold shadow"
               :class="optState(i) === 'miss' ? 'bg-negative text-on-negative' : 'bg-positive text-on-positive'"
               role="img"
-              :aria-label="optState(i) === 'miss' ? 'yanlış' : 'doğru'"
+              :aria-label="optState(i) === 'miss' ? (lang === 'tr' ? 'yanlış' : 'wrong') : lang === 'tr' ? 'doğru' : 'right'"
               ><AppIcon name="x" v-if="optState(i) === 'miss'" class="size-4" aria-hidden="true" /><AppIcon name="check" v-else class="size-4" aria-hidden="true" /></span
             >
             <span v-if="optState(i) === 'hit'" :key="`p${tries}`" class="opt-burst" aria-hidden="true">
