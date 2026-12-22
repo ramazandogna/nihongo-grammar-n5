@@ -91,7 +91,7 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 </script>
 
 <template>
-  <BaseCard as="section" class="act-card rise-in" aria-labelledby="act-title">
+  <BaseCard as="section" class="act-card" aria-labelledby="act-title">
     <div class="mb-2 flex items-baseline justify-between gap-3">
       <h2 id="act-title" class="font-bold">{{ tr ? 'Çalışma takvimi' : 'Activity' }}</h2>
       <span class="act-sum text-xs font-semibold tabular-nums">

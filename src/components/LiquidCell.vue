@@ -311,11 +311,13 @@ function draw() {
 /**
  * Behind an open sheet the page is `inert` (rei-kit inertOutside): its cells
  * stop, so the sheet's own tiles and the blurred scrim get the frames, and
- * look again now and then until the sheet has gone.
+ * look again now and then until the sheet has gone. A section still waiting
+ * to fall in (lib/drop-in.ts) holds its cells the same way: they fill once
+ * it is on screen.
  */
 let nap = 0
 function napped() {
-  if (!host?.closest('[inert]')) return false
+  if (!host?.closest('[inert], [data-drop="wait"]')) return false
   raf = 0
   clearTimeout(nap)
   nap = window.setTimeout(() => (napped() ? undefined : run()), 400)

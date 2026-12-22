@@ -470,14 +470,14 @@ Data: localStorage progress keys via backup lib; sync code.
 Notes: own font size `text-[..px]` (1 hit).
 
 ### src/components/BrandLogo.vue
-Purpose: SVG wordmark logo; optional waving letters.
+Purpose: wordmark: BrandMark + REINIHONGO as stacked cut-out letters (I and the letter after it overlap further: `fit`). No animation.
 Used by: SiteFooter.vue, SiteLayout.vue.
-Key parts: props `wave` (L19); font-size calc (L57); color ink (L60).
+Key parts: `fit()` (is-i / after-i); `--logo-h`, `--logo-cut`.
 Data: none.
 Notes: uses BrandMark.
 
 ### src/components/BrandMark.vue
-Purpose: mark (glyph) of the brand at a given size.
+Purpose: レイ + turned 日本語 as baked Noto Sans CJK JP paths (Bold / Black, OFL), viewBox 1844×784, coloured with the palette primary. index.html's boot screen uses the same three paths; favicon/PNG icons still use the older Klee One outlines.
 Used by: BrandLogo.vue.
 Key parts: props `size, label` (L21); `width` (L22).
 Data: none.
@@ -913,6 +913,10 @@ Used by: 3 files. Key parts: `similarKanji()` L22. Notes: no test file.
 ### src/lib/reveal.ts
 Purpose: provide/inject "reveal all" flag for hidden answers.
 Used by: 2 files. Key parts: `provideRevealAll()` L9, `useRevealAll()` L14. Notes: no test file.
+
+### src/lib/drop-in.ts
+Purpose: sections fall in top to bottom after the boot screen, then as they scroll into view. State in `data-drop` (`wait` / `in` / `fade`), CSS in main.css. Targets: direct children of the root, or the `data-drop` sections a child marks (home).
+Used by: SiteLayout.vue (content and footer); main.ts `markBooted()`; LiquidCell waits while its section is `wait`.
 
 ### src/lib/paged.ts
 Purpose: paging over id lists with aliases.

@@ -10,6 +10,7 @@ import { daysSinceExport, needsBackup } from '@/lib/backup'
 import { storageError } from '@/lib/quiz-store'
 import { bootSync, syncCode } from '@/lib/sync'
 import { markBack } from '@/lib/nav-direction'
+import { useDropIn } from '@/lib/drop-in'
 import BackButton, { SECTION_BACK } from './BackButton.vue'
 import BackToTop from './BackToTop.vue'
 import BackupSheet from './BackupSheet.vue'
@@ -68,6 +69,12 @@ function back() {
 
 /* ── Settings menu: language, furigana, hidden answers ──
    Behind one button, so a phone keeps its screen for the content. */
+/* Sections fall in, top to bottom, the content and then the footer (lib/drop-in.ts). */
+const content = ref<InstanceType<typeof PageContainer> | null>(null)
+const footer = ref<InstanceType<typeof SiteFooter> | null>(null)
+useDropIn(content)
+useDropIn(footer)
+
 const hasSettings = true
 const menuOpen = ref(false)
 const menuButton = ref<HTMLButtonElement | null>(null)
@@ -333,7 +340,7 @@ function dismissReminder() {
     </header>
 
     <main id="main" class="flex-1 outline-none" tabindex="-1">
-      <PageContainer width="reading" class="py-6" :class="{ 'study-type': page.path !== '/' }">
+      <PageContainer ref="content" width="reading" class="py-6" :class="{ 'study-type': page.path !== '/' }">
         <p
           v-if="storageError"
           role="alert"
@@ -364,7 +371,7 @@ function dismissReminder() {
     </main>
 
     <!-- In the flow, not fixed: a credit line should not cover a quiz on a phone. -->
-    <SiteFooter v-if="!playing" />
+    <SiteFooter v-if="!playing" ref="footer" />
     <BackToTop v-if="!playing" :label="t.toTop" />
     <BackupSheet v-model="backupOpen" @exported="remindBackup = false" />
   </div>

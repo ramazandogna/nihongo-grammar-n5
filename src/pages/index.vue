@@ -141,7 +141,7 @@ const SHEET_TONE: Record<Group, string> = {
   kanji: 'var(--tone-kanji)',
   phrases: 'var(--color-positive)',
 }
-/** Each tile's place in the rise-in order and its colour. */
+/** Each tile's colour. */
 const tileStyle = (gi: number, g: Group) => ({
   '--stagger': gi,
   '--tone': TONE[g],
@@ -225,11 +225,11 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     <HomeDashboard class="mb-4" @summary="(x: Summary) => ((progress = x.progress), (summary = x))">
       <template #tiles>
         <!-- One tile per block: the smaller ones side by side on top, the first (Gramer) under them across the row. Each opens its pages in the sheet. -->
-        <nav aria-label="reinihongo" class="grid grid-cols-2 gap-3">
+        <nav data-drop aria-label="reinihongo" class="grid grid-cols-2 gap-3">
           <div
             v-for="[g, gi] in tileOrder"
             :key="g.id"
-            class="cell-wrap rise-in relative"
+            class="cell-wrap relative"
             :class="[gi === 0 ? 'col-span-2' : '', { 'is-active': opening === g.id }]"
             :style="tileStyle(gi, g.id)"
           >

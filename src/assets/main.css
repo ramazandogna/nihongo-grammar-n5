@@ -440,15 +440,29 @@ u.target {
     opacity: 0;
     transform: translateY(6px);
   }
-  .rise-in {
-    animation: rise-in var(--motion-slow) var(--ease-out-soft) both;
-    animation-delay: calc(var(--stagger, 0) * 60ms);
-  }
 }
-@keyframes rise-in {
+
+/* Sections falling into place (lib/drop-in.ts): hidden while they wait,
+   then a short fall from above. `backwards` only: no translate is left on a
+   section once it lands (fixed bars inside must keep the viewport). */
+[data-drop='wait'] {
+  opacity: 0;
+}
+[data-drop='in'] {
+  animation: drop-fall 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--drop-at, 0s) backwards;
+}
+[data-drop='fade'] {
+  animation: drop-fade 0.5s ease var(--drop-at, 0s) backwards;
+}
+@keyframes drop-fall {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    translate: 0 -18px;
+  }
+}
+@keyframes drop-fade {
+  from {
+    opacity: 0;
   }
 }
 

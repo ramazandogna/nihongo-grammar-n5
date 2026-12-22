@@ -7,6 +7,7 @@ import { loadPrefs } from './lib/prefs'
 import { installErrorBar, showError } from './lib/error-bar'
 import { importTransfer, showTransferNotice, takeTransferFromUrl } from './lib/transfer'
 import { printSignature } from './signature'
+import { markBooted } from './lib/drop-in'
 
 import './assets/main.css'
 
@@ -111,6 +112,8 @@ export const createApp = ViteSSG(
           boot.classList.add('is-going')
           setTimeout(() => {
             boot.classList.add('is-done')
+            // The page's sections start falling in as the screen lifts (lib/drop-in.ts).
+            markBooted()
             setTimeout(() => boot.remove(), 700)
           }, still ? 0 : 1100)
         }, Math.max(0, 2200 - performance.now()))

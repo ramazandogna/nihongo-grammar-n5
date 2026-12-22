@@ -161,8 +161,8 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
          plate exactly as high as the two rows. -->
     <div class="grid gap-3">
       <slot name="tiles" />
-      <HomeHeading :lead="pick(S.progressLead)" :title="pick(S.progressHead)" kanji="進歩" :level="2" />
-      <div class="grid grid-cols-3 gap-3">
+      <HomeHeading data-drop :lead="pick(S.progressLead)" :title="pick(S.progressHead)" kanji="進歩" :level="2" />
+      <div data-drop class="grid grid-cols-3 gap-3">
         <dl class="contents text-center">
           <!-- The streak: flame red, still a soft wash like the others. -->
           <div class="lc-host stat-flame stat-cell rounded-card">
@@ -211,7 +211,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <button
           v-if="sum?.resume"
           type="button"
-          class="lc-host resume-tile tap rounded-card focus-ring rise-in"
+          class="lc-host resume-tile tap rounded-card focus-ring"
           aria-haspopup="dialog"
           :aria-label="`${pick(S.resume)}: ${resumeLine}`"
           @click.prevent="askResume"
@@ -239,7 +239,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 
     <!-- Today at a glance: a compact card. One header line, two equal numbers
          (label left, number right, same size), then what was done as chips. -->
-    <section v-if="sum" class="today-card rounded-card grid gap-2.5 p-3.5" :style="tint" aria-labelledby="today-title">
+    <section v-if="sum" data-drop class="today-card rounded-card grid gap-2.5 p-3.5" :style="tint" aria-labelledby="today-title">
       <h2 id="today-title" class="flex items-center gap-2.5">
         <span class="icon-plate size-9" style="--tone: var(--color-positive)" aria-hidden="true"
           ><AppIcon name="calendar-check" class="size-5"
@@ -275,6 +275,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 
     <ActivityStreak
       v-if="sum && picked"
+      data-drop
       :days="sum.days"
       :picked="picked"
       :tr="lang === 'tr'"
@@ -283,7 +284,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     />
 
     <!-- Weak items: closed at first; an item leaves once it is solved again. -->
-    <section v-if="sum?.weak.length" class="weak rounded-card" :class="{ 'is-open': weakOpen }">
+    <section v-if="sum?.weak.length" data-drop class="weak rounded-card" :class="{ 'is-open': weakOpen }">
       <button
         type="button"
         class="weak-head tap focus-ring rounded-card flex min-h-12 w-full cursor-pointer items-center gap-3 p-4 text-start font-bold"
