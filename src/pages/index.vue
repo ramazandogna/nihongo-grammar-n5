@@ -498,10 +498,6 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     border: 1px solid CanvasText;
   }
 }
-.cell-tile-ring {
-  width: 2.6rem;
-  height: 2.6rem;
-}
 .cell-ring {
   width: 2.6rem;
   height: 2.6rem;
