@@ -36,6 +36,8 @@ Write these in Notes, so the clean-up work can find them:
 - `PERSONAL`: text aimed at one person (weakness analysis, own exam plan).
 - `KEIGO`: keigo or business-language content outside /business-nihongo/.
 - `DEAD`: exports or files nothing imports.
+- `ICON`: imports `lucide-vue-next` directly (only `AppIcon.vue` may), or draws a standalone icon without `.icon-plate`.
+- `LOOK`: sets its own palette, hard-codes a UI hex colour, or has its own hover/entrance animation instead of `.tap` / drop-in.
 
 ## How
 
