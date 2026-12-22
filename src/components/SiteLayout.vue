@@ -258,7 +258,7 @@ function dismissReminder() {
               aria-hidden="true"
               >{{ page.icon }}</span
             >
-            <span class="truncate text-base font-bold">{{ page.title }}</span>
+            <span class="truncate text-base font-bold">{{ shownLang === 'tr' ? page.title : page.en.title }}</span>
           </template>
         </RouterLink>
         <button

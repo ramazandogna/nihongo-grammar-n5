@@ -150,7 +150,7 @@ const U = {
   familyLabel: [(r: string) => `${r} radikalli diğer kanjiler`, (r: string) => `Other kanji with ${r}`],
   kMean: ['意味 · bu kanjinin anlamı (benzer kanjiler arasından)', '意味 · this kanji’s meaning (among look-alikes)'],
   yomi: [KIND_LABEL.yomi, '問題1 漢字読み · reading of the underlined word'],
-  studied: ['çalıştım', 'studied'],
+  studied: ['çalıştım', 'done'],
   groupTest: [(a: string) => `${a}. radikal testi`, (a: string) => `Radicals ${a} test`],
   groupSub: [(rs: string) => `${rs} radikallerinin tüm kanjileri`, (rs: string) => `All kanji of ${rs}`],
   genel: [(n: number) => `Genel hazırlık ${n}`, (n: number) => `General review ${n}`],
