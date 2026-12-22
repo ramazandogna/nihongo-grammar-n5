@@ -62,8 +62,8 @@ function open(n: number | null) {
       <p v-if="g.label" class="text-ink-soft mb-1 text-sm font-semibold">{{ g.label }}</p>
       <ul class="grid gap-1 sm:grid-cols-2">
         <li v-for="l in g.links" :key="l.id">
-          <a :href="`#${l.id}`" class="jump-link focus-ring rounded-control hover:bg-muted px-2 py-1 text-[15px]">
-            <AppIcon :name="l.icon" class="size-5 shrink-0" /><span class="jp">{{ l.label }}</span>
+          <a :href="`#${l.id}`" class="jump-link tap tap-tint focus-ring rounded-control px-2 py-1 text-[15px]">
+            <span class="icon-plate tap-ico size-8"><AppIcon :name="l.icon" class="size-[18px]" /></span><span class="jp">{{ l.label }}</span>
           </a>
         </li>
       </ul>

@@ -33,10 +33,11 @@ const unmark = (s: string) => s.replace(/\[\[([^\]]+)\]\]/g, '$1')
   <template v-for="(g, i) in groups" :key="i">
     <div v-if="page === i" class="grid gap-4">
       <BaseCard v-if="how?.(g)" class="border-warning border-s-4">
-        <p class="text-[15px]">
-          <Lightbulb class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
-            how(g)
-          }}
+        <p class="flex items-start gap-2.5 text-[15px]">
+          <span class="icon-plate size-8" style="--tone: var(--color-warning)" aria-hidden="true"
+            ><Lightbulb class="size-[18px]"
+          /></span>
+          <span class="min-w-0 self-center">{{ how(g) }}</span>
         </p>
       </BaseCard>
       <BaseCard>

@@ -806,20 +806,16 @@ const itemLabel = (i: number) => {
                 <dd>{{ guide(r.radical)!.lends }}</dd>
               </div>
               <div class="border-primary border-s-4 ps-3">
-                <dt class="font-bold">
-                  <Lightbulb
-                    class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
-                    aria-hidden="true"
-                  />{{ u('hook') }}
+                <dt class="flex items-center gap-2 font-bold">
+                  <span class="icon-plate size-7" aria-hidden="true"><Lightbulb class="size-4" /></span>{{ u('hook') }}
                 </dt>
                 <dd>{{ guide(r.radical)!.hook }}</dd>
               </div>
               <div v-if="guide(r.radical)!.confuse" class="border-negative border-s-4 ps-3">
-                <dt class="font-bold">
-                  <TriangleAlert
-                    class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
-                    aria-hidden="true"
-                  />{{ u('confuse') }}
+                <dt class="flex items-center gap-2 font-bold">
+                  <span class="icon-plate size-7" style="--tone: var(--color-negative)" aria-hidden="true"
+                    ><TriangleAlert class="size-4"
+                  /></span>{{ u('confuse') }}
                 </dt>
                 <dd>{{ guide(r.radical)!.confuse }}</dd>
               </div>

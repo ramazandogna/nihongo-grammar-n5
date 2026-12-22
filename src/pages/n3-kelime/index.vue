@@ -203,7 +203,7 @@ const label = (key: string) => {
         <div v-if="tab === g.id" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-4">
           <BaseCard>
             <div class="flex items-center gap-3">
-              <AppIcon :name="g.icon" class="text-primary size-12 shrink-0" />
+              <span class="icon-plate size-14"><AppIcon :name="g.icon" class="size-8" /></span>
               <div class="min-w-0">
                 <h2 class="jp text-xl font-bold">{{ g.jp }} · {{ g.title }}</h2>
                 <p class="text-ink-soft text-sm">{{ g.lead }}</p>
@@ -218,14 +218,14 @@ const label = (key: string) => {
               <BaseCard
                 v-for="w in s.words"
                 :key="w.w"
-                class="kanji-card relative min-w-0 cursor-pointer text-center"
+                class="kanji-card tap relative min-w-0 cursor-pointer text-center"
                 :class="learned.has(w.w) ? 'kanji-learned' : ''"
                 role="button"
                 tabindex="0"
                 @click="open = w"
                 @keydown.enter="open = w"
               >
-                <AppIcon :name="w.icon" class="text-primary mx-auto size-10" />
+                <span class="icon-plate tap-ico mx-auto size-12"><AppIcon :name="w.icon" class="size-7" /></span>
                 <div class="jp word-ruby mt-1 text-2xl leading-[1.9] break-all" lang="ja" v-html="rubyWord(w.w, w.r)" />
                 <div class="text-sm" @click.stop><RevealText :text="w.tr" /></div>
                 <span v-if="learned.has(w.w)" class="text-ink-positive absolute top-1 right-2 text-sm font-bold">済</span>
@@ -235,7 +235,7 @@ const label = (key: string) => {
 
           <BaseCard>
             <h3 class="mb-2 flex items-center gap-2 text-lg font-bold">
-              <Lightbulb class="size-5" /> Sınavda nasıl çözülür
+              <span class="icon-plate size-8" aria-hidden="true"><Lightbulb class="size-5" /></span> Sınavda nasıl çözülür
             </h3>
             <div class="grid gap-3">
               <div v-for="b in g.exam" :key="b.title">
@@ -269,7 +269,7 @@ const label = (key: string) => {
     <BaseSheet v-model="sheet" :title="open ? open.w : ''" close-label="Kapat">
       <div v-if="open" class="grid gap-3 pb-2">
         <div class="flex items-center gap-4">
-          <AppIcon :name="open.icon" class="text-primary size-14 shrink-0" />
+          <span class="icon-plate size-16"><AppIcon :name="open.icon" class="size-9" /></span>
           <div class="min-w-0">
             <div class="jp word-ruby text-3xl leading-[1.9]" lang="ja" v-html="rubyWord(open.w, open.r)" />
             <p class="text-lg font-semibold">{{ open.tr }}</p>

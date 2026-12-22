@@ -20,7 +20,7 @@ const TONE: Record<string, string> = {
 <template>
   <template v-for="(b, i) in blocks" :key="i">
     <div v-if="b.t === 'header'" class="mb-4 flex items-start gap-3">
-      <span class="bg-muted rounded-control grid size-11 shrink-0 place-items-center">
+      <span class="icon-plate size-11">
         <AppIcon :name="b.icon" class="size-6" />
       </span>
       <div class="min-w-0">

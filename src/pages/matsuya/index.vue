@@ -236,11 +236,8 @@ function build(i: number): Question {
           </div>
         </BaseCard>
         <BaseCard>
-          <p class="mb-2 font-bold">
-            <Lightbulb
-              class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
-              aria-hidden="true"
-            />İpuçları
+          <p class="mb-2 flex items-center gap-2 font-bold">
+            <span class="icon-plate size-8" aria-hidden="true"><Lightbulb class="size-[18px]" /></span>İpuçları
           </p>
           <ul class="grid gap-1.5 text-[15px]">
             <li v-for="(tip, j) in sc.tips" :key="j" class="border-primary border-s-4 ps-3" v-html="tip" />

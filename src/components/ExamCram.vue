@@ -262,7 +262,7 @@ function start(bi: number | null) {
           <p class="font-jp font-bold">{{ p.g }}</p>
           <p>→ {{ p.m }}</p>
           <p class="font-jp">例: {{ p.ex }}</p>
-          <p class="text-ink-soft flex items-start gap-1 text-sm"><TriangleAlert class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" /><span>{{ p.tip }}</span></p>
+          <p class="text-ink-soft flex items-start gap-2 text-sm"><span class="icon-plate size-6" style="--tone: var(--color-warning)" aria-hidden="true"><TriangleAlert class="size-3.5" /></span><span class="min-w-0 self-center">{{ p.tip }}</span></p>
         </li>
       </ul>
       <BaseButton variant="secondary" block class="mt-2" @click="start(bi)">

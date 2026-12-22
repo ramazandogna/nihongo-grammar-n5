@@ -154,6 +154,7 @@ Purpose: basic word groups: group list, word detail, per-word learned toggle, re
 Used by: router (`src/site.ts` L189, `/n3-kelime/`).
 Key parts: `usePage` (L23), `learnedKey`/`logLearnedOnce` (L15, L45, `toggleLearned`), `learned` set (L286 `StampToggle` "öğrendim"), `LearnedStamp :section-id="g.id"` per group (L250), reading/spelling option builders with `✗` feedback (L120, L141), `h1` (L197).
 Notes: uses LearnedStamp, StampToggle. Own font sizes (17 hits, to check against the study scale). Typographic `✗` in feedback text (not an icon).
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/pages/n3-kelime/data.ts
 Purpose: word groups (`Word`, `Group`, `GROUPS` at L137) and reading-trap helper (`readingTraps` L252).
@@ -275,6 +276,7 @@ Purpose: Radical (部首) study page: learn cards per radical, tests, progress a
 Used by: router (`src/site.ts` L257).
 Key parts: `usePage` (L3 import), `learnedKey`/`logLearnedOnce` (L3), `StampToggle` (L15 import), MasteryQuiz via prepTests, ScorePills, QuizHistory.
 Notes: uses MasteryQuiz, StampToggle, ScorePills (components/radikaller). OWN-TYPE: 63 font-size hits (check against the study scale). No emoji, no PERSONAL, no KEIGO.
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/pages/radikaller/guide.ts
 Purpose: Turkish radical guide: position names and per-radical explanations.
@@ -311,6 +313,7 @@ Purpose: restaurant work-Japanese study: word categories, scenes, order slips, l
 Used by: router (`src/site.ts` L270).
 Key parts: `usePage` (L40), `source`/`all`/`cats` (L42–45), tabs (L55), `LEARNED` key `nihongo-matsuya:learned` (L71), `toggleLearned`/`learnedIn` (L94–111), `logLearnedOnce(learnedKey('/matsuya/', k))` (L101), `LearnedStamp` scene/slip/category sections (L262, L296, L333), `StampToggle` per word (L323), `MasteryQuiz` pool build (L145–146).
 Notes: 25 font-size hits. No emoji. Words have a learned toggle (StampToggle) and sections have LearnedStamp.
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/pages/matsuya/menu.ts
 Purpose: menu categories and online order slips (`MENU_CATEGORIES`, `ONLINE_SLIPS`).
@@ -344,6 +347,7 @@ Purpose: business-Japanese exam prep hub: bunpo, rp, yazili, keigo, sakubun, spe
 Used by: router (`src/site.ts` L106).
 Key parts: `usePage` (L29), `App` type (L31), `APPS` (L32, with keigo icon glyph `敬`), `TESTS` (L40), `MasteryQuiz` (L123), `LearnedStamp` (L241, L271, L280, L335, L362, L372, L421, L480), keigo tab (L424–480), `h1` (L489).
 Notes: keigo here is the business-exam content (correct place). Own font sizes (70 hits). No emoji now.
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/pages/is-sinavi/prep.ts
 Purpose: data for RP (role-play sets), blanks, definitions, verbs, polite pairs, rules, converting, easy steps.
@@ -533,6 +537,7 @@ Used by: n3-acil/index.vue (also n3-acil/glance.ts via word match only).
 Key parts: types `Pill, Q, Block` (L16-18); keyword data `★` titles (L40, L53, L66, L79, L92); `build` (L217); `start` (L232); .
 Data: inline cram data (no separate file).
 Notes: EMOJI: `🔥` (L255), `⚠` (L267), `★` in titles (L40-92). PERSONAL: "Senin zayıfların" (your weaknesses) at L40, L53, L66. KEIGO: moved out. NO-LEARNED: learning section with no learned toggle. Own font sizes (2 hits).
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/components/ExampleSentence.vue
 Purpose: one example line: Japanese, meaning, romaji, tag.
@@ -561,6 +566,7 @@ Used by: guide/GuidePage.vue.
 Key parts: props `blocks: Block[]` (L6); `AppIcon` for block icons (L24).
 Data: block types from guide/types.ts.
 Notes: uses ExampleSentence and AppIcon. Own font sizes (6 hits).
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/components/guide/GuidePage.vue
 Purpose: full grammar guide page: sections, jump links with icons, learned stamp, quiz per section.
@@ -568,6 +574,7 @@ Used by: n4/index.vue, n5/index.vue.
 Key parts: props `data: GuideData` (L15); `build` (L42); `open` (L46); toc links with `AppIcon :name="l.icon"` (L66); `LearnedStamp` per section.
 Data: GuideData from guide/types.ts.
 Notes: uses LearnedStamp, MasteryQuiz, PagerNav, AppIcon. Own font sizes (9 hits).
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/components/guide/types.ts
 Purpose: types for guide blocks and page data.
@@ -702,6 +709,7 @@ Used by: pages/kanji-n3-book/index.vue.
 Key parts: props `groups, how, learnId` (L19); `page` (L25); `answered` (L28); `unmark` (L29).
 Data: `learnId` used for learned key.
 Notes: uses LearnedStamp, PagerNav, RevealText, RevealAll. Own font sizes `text-[15px]` (L36, L48, L77).
+- Icons sit on `.icon-plate` (tone plate, control radius); tappable rows/cards use `.tap`.
 
 ### src/components/ResumePrompt.vue
 Purpose: "continue where you left off" bar.

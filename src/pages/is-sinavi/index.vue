@@ -229,8 +229,8 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
                   Önce kendin söyle, sonra dokun
                 </button>
                 <JpText v-else :text="st.say" as="p" class="jp text-lg leading-[2.1]" />
-                <p v-if="st.tip" class="text-ink-soft flex items-start gap-1 text-sm">
-                  <Lightbulb class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />{{ st.tip }}
+                <p v-if="st.tip" class="text-ink-soft flex items-start gap-2 text-sm">
+                  <span class="icon-plate size-6" aria-hidden="true"><Lightbulb class="size-3.5" /></span><span class="min-w-0 self-center">{{ st.tip }}</span>
                 </p>
               </div>
             </li>
@@ -259,7 +259,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
                 <li v-for="b in BLANKS.filter((x) => x.sheet === sh.id)" :key="b.id">
                   <JpText :text="`${b.id.slice(1)}. ${filled(b.q, b.show)}`" as="p" class="leading-[2.1]" />
                   <p class="text-ink-soft text-sm">{{ b.tr }}</p>
-                  <p v-if="b.note" class="flex items-start gap-2 text-sm"><Lightbulb class="mt-1 size-4 shrink-0" aria-hidden="true" /><span>{{ b.note }}</span></p>
+                  <p v-if="b.note" class="flex items-start gap-2 text-sm"><span class="icon-plate size-7" aria-hidden="true"><Lightbulb class="size-4" /></span><span class="min-w-0 self-center">{{ b.note }}</span></p>
                 </li>
               </ol>
               <div v-if="sh.id === 'B'" class="border-line mt-3 border-t pt-2">
