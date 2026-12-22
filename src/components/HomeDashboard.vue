@@ -167,44 +167,44 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <!-- The streak: flame red, still a soft wash like the others. -->
           <div class="df-host stat-flame stat-cell rounded-card">
             <DotField :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" />
-            <dd class="stat-num">
+            <dd class="stat-num df-chip">
               <AppIcon name="fire" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.streakDays ?? 0"
                 tone="host"
                 :locale="locale"
               />
             </dd>
-            <dt class="stat-label df-soft">{{ pick(S.streak) }}</dt>
+            <dt class="stat-label df-soft df-chip">{{ pick(S.streak) }}</dt>
           </div>
           <div class="df-host stat-cell rounded-card">
             <DotField :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" />
-            <dd class="stat-num">
+            <dd class="stat-num df-chip">
               <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" tone="host" :locale="locale" />
               <span v-else class="df-soft">–</span>
             </dd>
-            <dt class="stat-label df-soft">{{ pick(S.accuracyAll) }}</dt>
+            <dt class="stat-label df-soft df-chip">{{ pick(S.accuracyAll) }}</dt>
           </div>
           <div class="df-host stat-cell rounded-card">
             <DotField :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" />
-            <dd class="stat-num">
+            <dd class="stat-num df-chip">
               <AppIcon name="trophy" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.finished ?? 0"
                 tone="host"
                 :locale="locale"
               />
             </dd>
-            <dt class="stat-label df-soft">{{ pick(S.finished) }}</dt>
+            <dt class="stat-label df-soft df-chip">{{ pick(S.finished) }}</dt>
           </div>
           <div class="df-host stat-cell rounded-card">
             <DotField :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" />
-            <dd class="stat-num">
+            <dd class="stat-num df-chip">
               <AppIcon name="school" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.learnedTotal ?? 0"
                 tone="host"
                 :locale="locale"
               />
             </dd>
-            <dt class="stat-label df-soft">{{ pick(S.learnedAll) }}</dt>
+            <dt class="stat-label df-soft df-chip">{{ pick(S.learnedAll) }}</dt>
           </div>
         </dl>
         <!-- Continue where you stopped: a tall plate in the third column, across both rows. -->
@@ -218,7 +218,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         >
           <DotField :level="Math.max(0.2, sum.resume.percent / 100)" :seed="11.4" />
           <span class="icon-plate tap-ico size-12" aria-hidden="true"><AppIcon name="play" class="resume-play size-5" /></span>
-          <span class="grid min-w-0 gap-1 text-center leading-tight" aria-hidden="true">
+          <span class="df-chip grid min-w-0 gap-1 text-center leading-tight" aria-hidden="true">
             <span class="font-extrabold">{{ pick(S.go) }}</span>
             <span class="text-ink-soft line-clamp-3 text-xs font-semibold">{{ resumeLine }}</span>
           </span>
@@ -229,7 +229,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <span class="resume-ghost relative grid size-14 place-items-center rounded-full" aria-hidden="true">
             <AppIcon name="play" class="size-5" />
           </span>
-          <span class="text-ink-soft grid gap-0.5 text-center text-xs leading-tight font-semibold">
+          <span class="df-chip text-ink-soft grid gap-0.5 text-center text-xs leading-tight font-semibold">
             <span class="text-ink text-sm font-extrabold">{{ pick(S.go) }}</span>
             {{ pick(S.noResume) }}
           </span>

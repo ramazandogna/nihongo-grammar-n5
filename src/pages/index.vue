@@ -250,7 +250,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               ><AppIcon :name="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
             /></span>
             <!-- The title right under the icon, on the dry part of the tile; the ink and the count square keep the bottom. -->
-            <span class="block w-full pe-2 leading-tight font-extrabold" :class="gi === 0 ? 'text-xl' : 'text-lg'">{{
+            <span class="df-chip block w-fit max-w-full leading-tight font-extrabold" :class="gi === 0 ? 'text-xl' : 'text-lg'">{{
               gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
             }}</span>
           </button>
@@ -297,11 +297,11 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
           >
             <DotField :level="0.45" :seed="0.7" />
             <span class="sheet-kanji font-jp rounded-control grid size-14 shrink-0 place-items-center text-3xl" aria-hidden="true">三</span>
-            <span class="grid min-w-0 flex-1 gap-0.5">
+            <span class="df-chip grid min-w-0 gap-0.5">
               <span class="text-xl leading-tight font-extrabold">{{ pick(N3_TEXT.title) }}</span>
               <span class="sheet-tag text-xs font-semibold">{{ n3Pages.length }} {{ pick(N3_TEXT.tag) }}</span>
             </span>
-            <AppIcon name="chevron-right" class="sheet-go size-6 shrink-0" aria-hidden="true" />
+            <AppIcon name="chevron-right" class="df-chip sheet-go ms-auto box-content size-6 shrink-0" aria-hidden="true" />
           </button>
         </li>
         <li
@@ -328,9 +328,9 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               <span class="sheet-kanji font-jp rounded-control grid size-12 place-items-center text-2xl" aria-hidden="true">{{
                 p.icon
               }}</span>
-              <AppIcon name="chevron-right" class="sheet-go size-5 shrink-0" aria-hidden="true" />
+              <AppIcon name="chevron-right" class="df-chip sheet-go box-content size-5 shrink-0" aria-hidden="true" />
             </span>
-            <span class="grid gap-0.5">
+            <span class="df-chip grid gap-0.5 self-start">
               <span class="text-[15px] leading-tight font-extrabold">{{ text(p).title }}</span>
               <span class="sheet-tag text-xs font-semibold">{{ tag(p) }}</span>
             </span>

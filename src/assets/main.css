@@ -1507,12 +1507,13 @@ tr:has(> .rk-activity-corner) th {
 .df-soft {
   color: var(--df-soft);
 }
-/* Pointed at, pressed or opening, the dots swell everywhere: each word block
-   and icon in the tile then sits on a frosted patch of the plate, the dots
-   behind it blurred to a soft mosaic, so words and icons stay sharp. The
-   patch reaches a little past the words (padding, cancelled by an equal
-   negative margin), so nothing moves. */
-.df-host > :not(.df-canvas, .icon-plate, .sheet-kanji, .resume-ghost) {
+/* Pointed at, pressed or opening, the dots swell everywhere: each word,
+   number and arrow marked `.df-chip` then sits on a frosted patch the size
+   of the words, the dots behind it blurred to a soft mosaic, and the icon
+   plates turn solid, so words and icons stay sharp. The patch reaches a
+   little past the words (padding, cancelled by an equal negative margin),
+   so nothing moves. */
+.df-chip {
   padding: 0.2rem 0.45rem;
   margin: -0.2rem -0.45rem;
   border-radius: var(--radius-control);
@@ -1520,23 +1521,23 @@ tr:has(> .rk-activity-corner) th {
     background-color 0.35s var(--ease-out-soft, ease),
     backdrop-filter 0.35s var(--ease-out-soft, ease);
 }
-.df-host:is(.is-pressed, .is-active) > :not(.df-canvas, .icon-plate, .sheet-kanji, .resume-ghost) {
+.df-host:is(.is-pressed, .is-active) .df-chip {
   background-color: color-mix(in oklab, var(--color-surface) 66%, transparent);
   -webkit-backdrop-filter: blur(5px) saturate(1.3);
   backdrop-filter: blur(5px) saturate(1.3);
 }
-.df-host.df-host:is(.is-pressed, .is-active) > :is(.icon-plate, .sheet-kanji, .resume-ghost) {
+.df-host.df-host:is(.is-pressed, .is-active) :is(.icon-plate, .sheet-kanji, .resume-ghost) {
   background-color: color-mix(in oklab, var(--tone) 22%, var(--color-surface));
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 @media (hover: hover) {
-  .df-host:hover > :not(.df-canvas, .icon-plate, .sheet-kanji, .resume-ghost) {
+  .df-host:hover .df-chip {
     background-color: color-mix(in oklab, var(--color-surface) 66%, transparent);
     -webkit-backdrop-filter: blur(5px) saturate(1.3);
     backdrop-filter: blur(5px) saturate(1.3);
   }
-  .df-host.df-host:hover > :is(.icon-plate, .sheet-kanji, .resume-ghost) {
+  .df-host.df-host:hover :is(.icon-plate, .sheet-kanji, .resume-ghost) {
     background-color: color-mix(in oklab, var(--tone) 22%, var(--color-surface));
     -webkit-backdrop-filter: blur(5px);
     backdrop-filter: blur(5px);
