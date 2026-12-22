@@ -5,7 +5,7 @@ import { BaseSheet } from 'rei-kit'
 import HomeDashboard from '@/components/HomeDashboard.vue'
 import HomeHeading from '@/components/HomeHeading.vue'
 import MentorNote from '@/components/MentorNote.vue'
-import LiquidCell from '@/components/LiquidCell.vue'
+import DotField from '@/components/DotField.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
 import { navDir } from '@/lib/nav-direction'
@@ -123,9 +123,9 @@ const dropLabel = (g: Group) => {
 }
 
 /**
- * The block tiles are liquid cells (LiquidCell.vue), each in a palette colour,
- * filled to the share of its tests finished. A tap plays the cell first (it
- * turns, splashes and sloshes) and opens the block a moment later, so a phone,
+ * The block tiles are dot fields (DotField.vue), each in a palette colour,
+ * inked to the share of its tests finished. A tap plays the tile first (a
+ * shock wave runs through its dots) and opens the block a moment later, so a phone,
  * which has no hover, still sees it. Less motion: it opens at once.
  */
 /** The three block tiles share the theme's own blue; the sheet each opens wears its block's tone. */
@@ -146,7 +146,7 @@ const tileStyle = (gi: number, g: Group) => ({
   '--stagger': gi,
   '--tone': TONE[g],
 })
-const cells = ref<(InstanceType<typeof LiquidCell> | null)[]>([])
+const cells = ref<(InstanceType<typeof DotField> | null)[]>([])
 const opening = ref<Group | null>(null)
 let openTimer = 0
 function tap(g: Group, gi: number, e: MouseEvent) {
@@ -196,10 +196,10 @@ const TAG: Record<string, readonly [string, string]> = {
   '/business-nihongo/': ['İş yeri dili', 'Office talk'],
 }
 const tag = (p: SitePage) => (TAG[p.path] ? pick(TAG[p.path]!) : '')
-/** A tile in the sheet: its liquid splashes, then the page opens. */
+/** A tile in the sheet: a wave runs through its dots, then the page opens. */
 const router = useRouter()
 const going = ref('')
-const itemCells: Record<string, InstanceType<typeof LiquidCell> | null> = {}
+const itemCells: Record<string, InstanceType<typeof DotField> | null> = {}
 function go(p: SitePage, e: MouseEvent) {
   if (going.value) return
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -235,37 +235,34 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
           >
           <button
             type="button"
-            class="lc-host tap cell-bitten rounded-card flex w-full min-h-0 flex-col items-start justify-start gap-2.5 p-3 text-start"
+            class="df-host tap cell-bitten rounded-card flex w-full min-h-0 flex-col items-start justify-start gap-2.5 p-3 text-start"
             :class="[gi === 0 ? 'aspect-[5/2]' : 'aspect-[5/4]', { 'is-active': opening === g.id }]"
             :aria-haspopup="'dialog'"
             @click="(e: MouseEvent) => tap(g.id, gi, e)"
           >
-            <LiquidCell
-              :ref="(c) => (cells[gi] = c as InstanceType<typeof LiquidCell> | null)"
+            <DotField
+              :ref="(c) => (cells[gi] = c as InstanceType<typeof DotField> | null)"
               :level="Math.max(0.16 + gi * 0.07, (progress?.[g.id].percent ?? 0) / 100)"
               :seed="gi * 1.7 + 0.4"
-              :drops="gi === 0 ? 3 : 2"
-              :energy="gi === 0 ? 1.15 : 0.9"
               :active="opening === g.id"
             />
             <span class="icon-plate tap-ico ico-float size-10" :style="{ '--float-at': `${-gi * 1.7}s` }" aria-hidden="true"
               ><AppIcon :name="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
             /></span>
-            <!-- The title right under the icon, on the dry part of the tile; the water and the drop keep the bottom. -->
+            <!-- The title right under the icon, on the dry part of the tile; the ink and the count square keep the bottom. -->
             <span class="block w-full pe-2 leading-tight font-extrabold" :class="gi === 0 ? 'text-xl' : 'text-lg'">{{
               gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
             }}</span>
           </button>
-          <!-- How many pages the block holds: a little square of the same water, broken off the
+          <!-- How many pages the block holds: a little square of the tile's tone, broken off the
                tile's corner, a ring of the page's ground between them. -->
           <span
-            class="cell-drop lc-host"
+            class="cell-drop df-host"
             :class="{ 'is-active': opening === g.id }"
             :style="{ '--d': `${0.9 + gi * 0.35}s` }"
             :aria-label="dropLabel(g.id)"
             role="img"
           >
-            <LiquidCell :level="0.5" :seed="gi * 2.3 + 1.1" :drops="0" :energy="0.7" :active="opening === g.id" />
             <span class="cell-drop-num" aria-hidden="true">{{ inGroup(g.id).length }}</span>
           </span>
           </div>
@@ -279,7 +276,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
       :close-label="pick(['Kapat', 'Close'])"
       @update:model-value="(v: boolean) => !v && toggle(open!)"
     >
-      <!-- The block's pages: liquid tiles two by two, each rising in after the sheet has arrived. -->
+      <!-- The block's pages: dot tiles two by two, each rising in after the sheet has arrived. -->
       <!-- One step in (N3): the way back to the top of the block. -->
       <button
         v-if="open && level"
@@ -294,11 +291,11 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
         <li v-if="showN3" class="sheet-item col-span-2" style="--i: 0">
           <button
             type="button"
-            class="lc-host sheet-tile focus-ring rounded-card flex w-full min-h-32 items-center gap-4 p-4 text-start"
+            class="df-host sheet-tile focus-ring rounded-card flex w-full min-h-32 items-center gap-4 p-4 text-start"
             :style="{ '--tone': SHEET_TONE[open] }"
             @click="level = 'n3'"
           >
-            <LiquidCell :level="0.45" :seed="0.7" :drops="2" :energy="0.9" />
+            <DotField :level="0.45" :seed="0.7" />
             <span class="sheet-kanji font-jp rounded-control grid size-14 shrink-0 place-items-center text-3xl" aria-hidden="true">三</span>
             <span class="grid min-w-0 flex-1 gap-0.5">
               <span class="text-xl leading-tight font-extrabold">{{ pick(N3_TEXT.title) }}</span>
@@ -316,17 +313,15 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
         >
           <RouterLink
             :to="p.path"
-            class="lc-host sheet-tile focus-ring rounded-card flex h-full min-h-36 flex-col justify-between gap-3 p-3"
+            class="df-host sheet-tile focus-ring rounded-card flex h-full min-h-36 flex-col justify-between gap-3 p-3"
             :class="{ 'is-active': going === p.path }"
             :style="{ '--tone': SHEET_TONE[open] }"
             @click.prevent="(e: MouseEvent) => go(p, e)"
           >
-            <LiquidCell
-              :ref="(c) => (itemCells[p.path] = c as InstanceType<typeof LiquidCell> | null)"
+            <DotField
+              :ref="(c) => (itemCells[p.path] = c as InstanceType<typeof DotField> | null)"
               :level="0.28 + ((pi * 37) % 23) / 100"
               :seed="pi * 2.3 + 1.1"
-              :drops="1"
-              :energy="0.75"
               :active="going === p.path"
             />
             <span class="flex items-start justify-between gap-2">
@@ -355,7 +350,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   color: var(--color-primary);
 }
 .sheet-tag {
-  color: var(--lc-soft);
+  color: var(--df-soft);
 }
 .sheet-go {
   color: color-mix(in oklab, var(--tone) 60%, var(--color-ink-soft));
@@ -385,11 +380,11 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     translate: 0 14px;
   }
 }
-/* The count drop: a small square of the tile's own water, broken off its
+/* The count drop: a small square of the tile's tone, broken off its
    bottom-right corner. The tile keeps the bite it left (a rounded-square
    hole in its mask) and the drop sits in that hole with a thin gap all round.
-   It bobs gently and waves like its tile; when the tile is pointed at or
-   pressed it fills right up: one flat colour, the tile's water colour. */
+   It bobs gently; when the tile is pointed at or pressed it deepens to a
+   firmer step of the same tone. */
 .cell-bitten {
   --bite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect width='46' height='46' rx='15'/%3E%3C/svg%3E");
   -webkit-mask:
@@ -421,25 +416,19 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   border-radius: 11px;
   overflow: hidden;
   pointer-events: none;
-  --lc-full: color-mix(in oklab, var(--tone) 46%, var(--color-surface));
+  background: color-mix(in oklab, var(--tone) 24%, var(--color-surface));
   transition:
-    --lc-fill 0.6s var(--ease-out-soft, ease),
-    --lc-wave 0.6s var(--ease-out-soft, ease),
-    --lc-wave2 0.6s var(--ease-out-soft, ease),
+    background-color 0.6s var(--ease-out-soft, ease),
     scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .cell-wrap.is-active .cell-drop,
 .cell-wrap:has(> .cell-bitten:active) .cell-drop {
-  --lc-fill: var(--lc-full);
-  --lc-wave: var(--lc-full);
-  --lc-wave2: var(--lc-full);
+  background-color: color-mix(in oklab, var(--tone) 46%, var(--color-surface));
   scale: 1.08;
 }
 @media (hover: hover) {
   .cell-wrap:hover .cell-drop {
-    --lc-fill: var(--lc-full);
-    --lc-wave: var(--lc-full);
-    --lc-wave2: var(--lc-full);
+    background-color: color-mix(in oklab, var(--tone) 46%, var(--color-surface));
     scale: 1.08;
   }
 }

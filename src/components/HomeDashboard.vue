@@ -5,7 +5,7 @@ import type { RouteLocationRaw } from 'vue-router'
 import ActivityStreak from '@/components/ActivityStreak.vue'
 import GlowNumber from '@/components/GlowNumber.vue'
 import HomeHeading from '@/components/HomeHeading.vue'
-import LiquidCell from '@/components/LiquidCell.vue'
+import DotField from '@/components/DotField.vue'
 import { examShort, summarize, type Summary } from '@/lib/dashboard'
 import DayBadgeIcon from '@/components/DayBadgeIcon.vue'
 import StartTestSheet from '@/components/StartTestSheet.vue'
@@ -165,8 +165,8 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
       <div data-drop class="grid grid-cols-3 gap-3">
         <dl class="contents text-center">
           <!-- The streak: flame red, still a soft wash like the others. -->
-          <div class="lc-host stat-flame stat-cell rounded-card">
-            <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
+          <div class="df-host stat-flame stat-cell rounded-card">
+            <DotField :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" />
             <dd class="stat-num">
               <AppIcon name="fire" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.streakDays ?? 0"
@@ -174,18 +174,18 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
                 :locale="locale"
               />
             </dd>
-            <dt class="stat-label lc-soft">{{ pick(S.streak) }}</dt>
+            <dt class="stat-label df-soft">{{ pick(S.streak) }}</dt>
           </div>
-          <div class="lc-host stat-cell rounded-card">
-            <LiquidCell :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" :drops="1" :energy="0.6" />
+          <div class="df-host stat-cell rounded-card">
+            <DotField :level="Math.max(0.15, (sum?.accuracy ?? 0) / 100)" :seed="7.3" />
             <dd class="stat-num">
               <GlowNumber v-if="sum?.accuracy != null" :value="sum.accuracy" suffix="%" tone="host" :locale="locale" />
-              <span v-else class="lc-soft">–</span>
+              <span v-else class="df-soft">–</span>
             </dd>
-            <dt class="stat-label lc-soft">{{ pick(S.accuracyAll) }}</dt>
+            <dt class="stat-label df-soft">{{ pick(S.accuracyAll) }}</dt>
           </div>
-          <div class="lc-host stat-cell rounded-card">
-            <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
+          <div class="df-host stat-cell rounded-card">
+            <DotField :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" />
             <dd class="stat-num">
               <AppIcon name="trophy" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.finished ?? 0"
@@ -193,10 +193,10 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
                 :locale="locale"
               />
             </dd>
-            <dt class="stat-label lc-soft">{{ pick(S.finished) }}</dt>
+            <dt class="stat-label df-soft">{{ pick(S.finished) }}</dt>
           </div>
-          <div class="lc-host stat-cell rounded-card">
-            <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" :drops="1" :energy="0.6" />
+          <div class="df-host stat-cell rounded-card">
+            <DotField :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" />
             <dd class="stat-num">
               <AppIcon name="school" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.learnedTotal ?? 0"
@@ -204,19 +204,19 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
                 :locale="locale"
               />
             </dd>
-            <dt class="stat-label lc-soft">{{ pick(S.learnedAll) }}</dt>
+            <dt class="stat-label df-soft">{{ pick(S.learnedAll) }}</dt>
           </div>
         </dl>
         <!-- Continue where you stopped: a tall plate in the third column, across both rows. -->
         <button
           v-if="sum?.resume"
           type="button"
-          class="lc-host resume-tile tap rounded-card focus-ring"
+          class="df-host resume-tile tap rounded-card focus-ring"
           aria-haspopup="dialog"
           :aria-label="`${pick(S.resume)}: ${resumeLine}`"
           @click.prevent="askResume"
         >
-          <LiquidCell :level="Math.max(0.2, sum.resume.percent / 100)" :seed="11.4" :drops="1" :energy="0.6" />
+          <DotField :level="Math.max(0.2, sum.resume.percent / 100)" :seed="11.4" />
           <span class="icon-plate tap-ico size-12" aria-hidden="true"><AppIcon name="play" class="resume-play size-5" /></span>
           <span class="grid min-w-0 gap-1 text-center leading-tight" aria-hidden="true">
             <span class="font-extrabold">{{ pick(S.go) }}</span>
@@ -224,8 +224,8 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           </span>
         </button>
         <!-- Nothing left half-way: the same plate, quiet, saying where "continue" will appear. -->
-        <div v-else class="lc-host resume-tile rounded-card is-empty">
-          <LiquidCell :level="0.15" :seed="11.4" :drops="0" :energy="0.4" />
+        <div v-else class="df-host resume-tile rounded-card is-empty">
+          <DotField :level="0.15" :seed="11.4" />
           <span class="resume-ghost relative grid size-14 place-items-center rounded-full" aria-hidden="true">
             <AppIcon name="play" class="size-5" />
           </span>

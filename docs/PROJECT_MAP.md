@@ -58,7 +58,7 @@ Notes:
 - Tiles: `tap cell-bitten` button (title under the `icon-plate tap-ico ico-float` icon; 5:4, Gramer 5:2). The count drop `.cell-drop` sits in a rounded hole cut into the tile's corner (`.cell-bitten` mask), bobs (`drop-bob`), and on hover/press fills dark with a white number. The ring has no spark; at 0% no bar is drawn.
 - Heading: `<HomeHeading kanji="勉強">`.
 - No progress ring on tiles. The sheet (block + N3 step) is saved on `go()` (`nihongo-home:sheet`, sessionStorage) and reopened when the reader comes back (`navDir === 'back'`).
-- Hover: LiquidCell tiles keep their colour; `.sheet-tile` hover only moves the arrow.
+- Hover: DotField tiles keep their colour (only the dots move); `.sheet-tile` hover only moves the arrow.
 
 ### src/pages/n5/index.vue
 Purpose: N5 page; renders the shared guide from data.json.
@@ -585,8 +585,8 @@ Key parts: `Block` (L2; `header` block has `icon`, L3); `GuideData` (L13); toc e
 Data: type-only.
 
 ### src/components/ThemePicker.vue
-Purpose: the app's one look: rei-kit material (soft / quiet / glass, `SegmentedControl`) and palette (`PALETTES`, four-colour rounded squares; menu 2 columns with names, footer 3 columns of squares). Stored by rei-kit; index.html applies them before first paint.
-Used by: SiteLayout.vue menu (full), SiteFooter.vue credit (`palettes-only`, 44px squares).
+Purpose: the app's one look: rei-kit material (soft / quiet / glass, `SegmentedControl`) and palette (`PALETTES`, four-colour rounded squares; menu 2 columns with names, footer one row of ten squares across the width). Stored by rei-kit; index.html applies them before first paint.
+Used by: SiteLayout.vue menu (full), SiteFooter.vue (`palettes-only`, own row above the mail line, 44px-tall targets).
 Key parts: props `palettesOnly`, `lang`; `shownMaterial` (brutal not offered).
 
 ### src/components/HomeHeading.vue
@@ -647,12 +647,11 @@ Key parts: props `open` (L13); emit `leave, stay` (L14); `model` (L17).
 Data: none.
 Notes: own font sizes (1 hit).
 
-### src/components/LiquidCell.vue
-Purpose: liquid tile: water rises on pointer hover and press; colours stay (solid layers, main.css `.lc-host`). Stops while its page is `inert` behind an open sheet (`napped`).
+### src/components/DotField.vue
+Purpose: halftone tile background (canvas): lower `level` inked, pointer swells nearby dots, `splash()` sends a shock wave, `active` inks it all. Follows the rei-kit material (quiet square dots, soft round, glass glowing) and palette via main.css `.df-host` / `--df-dot`; re-reads on theme change. Draws only while moving; pauses off screen, under `inert` or `data-drop="wait"` (`napped`); still for reduced motion.
 Used by: HomeDashboard.vue, pages/index.vue.
-Key parts: props (L36); `layout` (L112); `makeDrops` (L147); `step` (L231); `splash` (L333); `onEnter` (L385); `onLeave` (L390); `onDown` (L401); `onUp` (L410).
+Key parts: props `level`/`seed`/`active`; `LOOKS` per material; `draw`; `splash` (exposed); `onDown`/`onUp` (touch = hover + wave).
 Data: none.
-Notes: follows the CLAUDE rule (no dark on hover). Touch has no hover (L396 comment). No gloss highlight (removed: it made the tiles look dim).
 
 ### src/components/ListeningLesson.vue
 Purpose: listening (chōkai) lesson: intro, pictures, options, text, quiz per item.
@@ -740,7 +739,7 @@ Data: global hide-answers setting.
 Notes: none.
 
 ### src/components/SiteFooter.vue
-Purpose: footer: about (general tagline), links, credit (Ramazan Doğan ♥ → LinkedIn, rei-kit ile yapıldı ↗, palette squares), hairline between links and credit, mailto with a ready subject/body built only on the client, back-to-top. Logo does not wave.
+Purpose: footer: about (general tagline), links, credit (Ramazan Doğan ♥ → LinkedIn, rei-kit ile yapıldı ↗), hairline between links and credit, the ten palette squares in a full-width row, a rule, then mailto with a ready subject/body built only on the client, back-to-top. Logo does not wave.
 Used by: SiteLayout.vue.
 Key parts: `toTop` (L55); `.sf-kit:hover` translate (L176); hover rules (L292-311).
 Data: none.
@@ -918,7 +917,7 @@ Used by: 2 files. Key parts: `provideRevealAll()` L9, `useRevealAll()` L14. Note
 
 ### src/lib/drop-in.ts
 Purpose: sections fall in top to bottom after the boot screen, then as they scroll into view. State in `data-drop` (`wait` / `in` / `fade`), CSS in main.css. Targets: direct children of the root, or the `data-drop` sections a child marks (home).
-Used by: SiteLayout.vue (content and footer); main.ts `markBooted()`; LiquidCell waits while its section is `wait`.
+Used by: SiteLayout.vue (content and footer); main.ts `markBooted()`; DotField waits while its section is `wait`.
 
 ### src/lib/paged.ts
 Purpose: paging over id lists with aliases.
@@ -986,7 +985,7 @@ Sections (comment headers, line numbers):
 - L1321 Toasts
 - L1333 Grammar app: larger text (`.bunpo-big`)
 - L1337 One interaction language: `.icon-plate` (tone 16% plate, control radius), `.tap` / `.tap-ico` (hover-press tint and icon tilt), `.tap-tint`, `.ico-float`
-- L1341 Liquid cells (LiquidCell.vue)
+- Dot tiles (DotField.vue): `.df-host` plate per material, `.df-canvas`, `.df-soft`
 - L1474 One standard for every control
 - L1490 Touch: hover vs press
 - L1524 rei-kit NumberInput steppers
@@ -1015,7 +1014,7 @@ Hover/active rules (HOVER-DARK check):
 - L207 `.veiled:hover` primary 18% tint: OK.
 - L417 `.press:active`, L427 `.lift:hover` (shadow only): OK.
 - L1287–1306 `.back-btn:hover` and `:active`: primary/muted tint: OK.
-- L1398, L1423 `.lc-host:hover` (liquid tile): OK by design.
+- `.df-host`: hover/press only scale; the plate never darkens.
 - L1485–1518 control hover/active, `.menu-tile:active` L1507 (primary 11% on surface): OK.
 - L1537, L1541 `.rk-number-step` hover/active: primary 18% on muted: OK.
 - L1565, L1594, L1640, L1666–1681 seg, jump-link, menu-tile hovers: primary tints: OK.

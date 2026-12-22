@@ -25,7 +25,7 @@ Do not scan `src/` from scratch, and do not ask a sub-agent to "explore the code
 - **General audience.** Nothing personal (no "my weaknesses", no one person's exam analysis). Write to any learner.
 - **Keigo and business language belong in `/business-nihongo/`.**
 - **No dead code.** Remove what a change makes unused (imports, CSS, data, i18n strings).
-- **Hover and press never turn a surface black or ink-coloured.** A liquid tile (`.lc-host` + `LiquidCell`) keeps its colour; only its water rises.
+- **Hover and press never turn a surface black or ink-coloured.** A dot tile (`.df-host` + `DotField`) keeps its colour; only its dots move.
 - **Icons only through `AppIcon.vue`.** No file imports `lucide-vue-next` except `AppIcon.vue`. A new icon: add it to `ICONS` there, then `<AppIcon name="...">` (dynamic: `:name="ok ? 'check' : 'x'"`). A standalone icon sits on `.icon-plate` (tone wash, control radius), never bare.
 - **One interaction language** (main.css "One interaction language"): anything tappable is `.tap` (plain plates add `.tap-tint`), its icon plate `.tap-ico`. Hover on a desktop and press on a phone show the same thing. Never write a page-only hover.
 - **One look for the whole app.** Colours come from the rei-kit palette and material the reader picks in the menu (`ThemePicker.vue`). A page never sets its own palette, and nothing hard-codes a hex colour for UI: use the palette roles (`--color-primary`, `--color-positive`…).

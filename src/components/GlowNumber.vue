@@ -6,7 +6,7 @@ import { CountUp } from 'rei-kit/motion'
  * in one colour, nothing sweeping across it.
  *
  * Readable first: ink with a touch of its tone (35% in light, 20% in dark) and
- * a tight halo in the surface colour that lifts it off the liquid behind, so
+ * a tight halo in the surface colour that lifts it off the dots behind, so
  * it stays at 4.5:1 or better on the cells and the cards.
  * Plain, still text for a reader who asked for less motion (the kit's rule).
  */
