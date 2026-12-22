@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { BaseCard } from 'rei-kit'
+import { Check } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
 import { accuracy, diffRuns, type Attempt } from '@/lib/quiz-store'
@@ -71,7 +72,7 @@ const sections = computed(() =>
   [
     { key: 'still', title: s.value.still, items: diff.value.still, chip: 'res-chip-warning', mark: '×2' },
     { key: 'fresh', title: s.value.fresh, items: diff.value.fresh, chip: 'res-chip-negative', mark: '' },
-    { key: 'fixed', title: s.value.fixed, items: diff.value.fixed, chip: 'res-chip-positive', mark: '✓' },
+    { key: 'fixed', title: s.value.fixed, items: diff.value.fixed, chip: 'res-chip-positive', mark: 'ok' },
   ].filter((x) => x.items.length),
 )
 function confetti(n: number) {
@@ -175,9 +176,9 @@ const barFill = (v: number) => (v >= 75 ? 'var(--color-positive)' : 'var(--color
           <span v-html="notation(l)" />
           <span
             v-if="sec.mark"
-            class="absolute -top-1.5 -end-1.5 rounded-full bg-[var(--color-surface)] px-1 font-sans text-[10px] leading-4 font-bold"
+            class="absolute -top-1.5 -end-1.5 inline-flex items-center rounded-full bg-[var(--color-surface)] px-1 font-sans text-[10px] leading-4 font-bold"
             aria-hidden="true"
-            >{{ sec.mark }}</span
+            ><Check v-if="sec.mark === 'ok'" class="size-3" /><template v-else>{{ sec.mark }}</template></span
           >
         </li>
       </ul>

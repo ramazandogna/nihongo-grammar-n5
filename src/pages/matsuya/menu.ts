@@ -14,7 +14,7 @@ const W = (w: string, r: string, romaji: string, tr: string, note = '') => ({ w,
 export const MENU_CATEGORIES: WordCategory[] = [
   {
     id: 'menu-kanji',
-    title: '🈷️ Menü kanjileri',
+    title: 'Menü kanjileri',
     note: 'Ekranda ve fişte tek başına geçen kanjiler. Bunları tanıyınca her ürün adını parçalarından okuyabilirsin: 牛 + 焼 + 肉 + 定食 = 牛焼肉定食.',
     words: [
       W('牛', 'ぎゅう', 'gyū', 'sığır (eti)', '牛めし · 牛皿 · 牛焼肉'),
@@ -55,7 +55,7 @@ export const MENU_CATEGORIES: WordCategory[] = [
   },
   {
     id: 'menu-dish',
-    title: '🍛 Menü · yemekler',
+    title: 'Menü · yemekler',
     note: 'Sabit menü. Önce 牛めし (sığır pilav kasesi) — yanında miso çorbası bedava gelir. 定食’de pilav büyütmek (ご飯大盛) genelde ücretsiz.',
     words: [
       W('牛めし', 'ぎゅうめし', 'gyūmeshi', 'sığır etli pilav kasesi (Matsuya’nın gyūdon’u)', 'みそ汁付'),
@@ -86,7 +86,7 @@ export const MENU_CATEGORIES: WordCategory[] = [
   },
   {
     id: 'menu-side',
-    title: '🥚 Topping & yan ürün',
+    title: 'Topping & yan ürün',
     note: 'Ek olarak satılan şeyler. Fişte ürünün altında “└” ile gelir: o ürüne eklenecek demektir.',
     words: [
       W('生玉子', 'なまたまご', 'nama tamago', 'çiğ yumurta'),
@@ -115,7 +115,7 @@ export const MENU_CATEGORIES: WordCategory[] = [
   },
   {
     id: 'menu-option',
-    title: '✍️ Sipariş seçenekleri',
+    title: 'Sipariş seçenekleri',
     note: '汁 burada つゆ okunur: et pişen sos. つゆだく = bol sos, つゆ抜き = sossuz. Online siparişte bunlar fişte ayrı satır olarak gelir.',
     words: [
       W('つゆだく', 'つゆだく', 'tsuyudaku', 'bol sos (ekstra et suyu)'),

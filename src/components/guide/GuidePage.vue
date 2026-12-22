@@ -8,6 +8,7 @@ import { usePaged } from '@/lib/paged'
 import LearnedStamp from '../LearnedStamp.vue'
 import PagerNav from '../PagerNav.vue'
 import MasteryQuiz, { type Question } from '../MasteryQuiz.vue'
+import AppIcon from '../AppIcon.vue'
 import GuideBlocks from './GuideBlocks.vue'
 import type { GuideData } from './types'
 
@@ -62,8 +63,7 @@ function open(n: number | null) {
       <ul class="grid gap-1 sm:grid-cols-2">
         <li v-for="l in g.links" :key="l.id">
           <a :href="`#${l.id}`" class="jump-link focus-ring rounded-control hover:bg-muted px-2 py-1 text-[15px]">
-            <span aria-hidden="true">{{ l.emoji }}</span
-            ><span class="jp">{{ l.label }}</span>
+            <AppIcon :name="l.icon" class="size-5 shrink-0" /><span class="jp">{{ l.label }}</span>
           </a>
         </li>
       </ul>

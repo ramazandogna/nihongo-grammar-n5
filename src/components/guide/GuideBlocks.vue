@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from '../AppIcon.vue'
 import ExampleSentence from '../ExampleSentence.vue'
 import type { Block } from './types'
 
@@ -19,9 +20,9 @@ const TONE: Record<string, string> = {
 <template>
   <template v-for="(b, i) in blocks" :key="i">
     <div v-if="b.t === 'header'" class="mb-4 flex items-start gap-3">
-      <span class="bg-muted rounded-control grid size-11 shrink-0 place-items-center text-2xl" aria-hidden="true">{{
-        b.icon
-      }}</span>
+      <span class="bg-muted rounded-control grid size-11 shrink-0 place-items-center">
+        <AppIcon :name="b.icon" class="size-6" />
+      </span>
       <div class="min-w-0">
         <h2 class="jp text-2xl leading-snug font-bold" v-html="b.title" />
         <p v-if="b.sub" class="text-ink-soft mt-1 text-[15px]" v-html="b.sub" />

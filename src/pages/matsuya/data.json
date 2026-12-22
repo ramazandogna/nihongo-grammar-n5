@@ -1,7 +1,7 @@
 [
  {
   "id": "yemek",
-  "title": "🍱 Yemekler",
+  "title": "Yemekler",
   "note": "Matsuya’da gyudon’a <b>牛めし</b> denir. 牛 (sığır), 豚 (domuz), 鶏 (tavuk), 魚 (balık) harflerini tanırsan menünün çoğunu çözersin.",
   "words": [
    {
@@ -211,7 +211,7 @@
  },
  {
   "id": "corba",
-  "title": "🥣 Miso & Tonjiru",
+  "title": "Miso & Tonjiru",
   "note": "<b>Miso çorbası</b>: beyaz küp = <b>tofu</b>, yeşil yumuşak yaprak = <b>wakame</b>, üstteki halkalar = <b>negi</b>. <b>Tonjiru</b>: domuz + daikon + havuç + gobo + konnyaku (+ tofu, negi).",
   "words": [
    {
@@ -309,7 +309,7 @@
  },
  {
   "id": "siparis",
-  "title": "🧾 Sipariş & Boyut",
+  "title": "Sipariş & Boyut",
   "note": "<b>盛</b> görürsen porsiyon boyutu yazıyordur: 並盛 normal, 大盛 büyük, 特盛 extra.",
   "words": [
    {
@@ -477,7 +477,7 @@
  },
  {
   "id": "fis",
-  "title": "💴 Fiş & Ödeme",
+  "title": "Fiş & Ödeme",
   "note": "Fişte önce <b>合計</b> (toplam) ve <b>税込</b> (vergi dahil) bak. お預かり = alınan para, お釣り = para üstü.",
   "words": [
    {
@@ -610,7 +610,7 @@
  },
  {
   "id": "alet",
-  "title": "🍽️ Mutfak & Eşya",
+  "title": "Mutfak & Eşya",
   "note": "Talimatlarda geçen nesneler. Bunları bilirsen “tepsiyi getir” gibi cümleleri anlarsın.",
   "words": [
    {
@@ -750,7 +750,7 @@
  },
  {
   "id": "fiil",
-  "title": "🏃 Fiiller",
+  "title": "Fiiller",
   "note": "Sözlük hâli. Sonraki bölümde iş yerinde duyacağın emir (〜て) hâlleri var.",
   "words": [
    {
@@ -974,7 +974,7 @@
  },
  {
   "id": "emir",
-  "title": "📣 İş Talimatları",
+  "title": "İş Talimatları",
   "note": "〜て + ください = rica. İş yerinde genelde sadece 〜て denir: <b>取って</b> = al/uzat.",
   "words": [
    {
@@ -1142,7 +1142,7 @@
  },
  {
   "id": "fraz",
-  "title": "💬 Kalıplar",
+  "title": "Kalıplar",
   "note": "Müşteriye ve ekibe en çok söylenen cümleler.",
   "words": [
    {

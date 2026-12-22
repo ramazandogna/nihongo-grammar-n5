@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { requestSync } from '@/lib/sync'
 import { computed, onMounted, ref, watch } from 'vue'
+import { learnedKey, logLearnedOnce } from '@/lib/learned'
 import { CircleHelp, Lightbulb, MessageCircle, MessagesSquare, ReceiptText } from 'lucide-vue-next'
 import { BaseButton, BaseCard, CircularProgress } from 'rei-kit'
 
@@ -95,7 +96,10 @@ function toggleLearned(i: number) {
   const k = wordKey(all[i]!)
   const s = new Set(learned.value)
   if (s.has(k)) s.delete(k)
-  else s.add(k)
+  else {
+    s.add(k)
+    logLearnedOnce(learnedKey('/matsuya/', k))
+  }
   learned.value = s
   try {
     localStorage.setItem(LEARNED, JSON.stringify([...s]))

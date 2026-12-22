@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ResumePrompt from '@/components/ResumePrompt.vue'
+import { RotateCcw } from 'lucide-vue-next'
 import { learnedKey, logLearnedOnce } from '@/lib/learned'
 import { requestSync } from '@/lib/sync'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -574,7 +575,6 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
           <div class="grid gap-2">
             <StampToggle
               class="justify-self-start"
-              glyph="✓"
               :checked="studied.has(ui)"
               :disabled="!canTick(ui)"
               label="çalıştım"
@@ -688,7 +688,6 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
                 class="surface rounded-card w-16"
                 layout="stack"
                 size="sm"
-                glyph="✓"
                 :checked="studied.has(ui)"
                 :disabled="!canTick(ui)"
                 label="çalıştım"
@@ -775,7 +774,7 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
                   :aria-label="t.restartTest"
                   :title="t.restartTest"
                   @click="startOver(x)"
-                  >↺</BaseButton
+                  ><RotateCcw class="size-5" aria-hidden="true" /></BaseButton
                 >
               </template>
               <BaseButton v-else size="sm" class="flex-1" @click="openTest(x.id)">{{ t.start }} →</BaseButton>

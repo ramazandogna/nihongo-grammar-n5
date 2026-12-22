@@ -1,306 +1,306 @@
 {
  "hero": {
-  "title": "🌻 <span>N4 Japonca</span> Rehberim",
-  "lead": "Ramazan'a özel — JLPT N4 dilbilgisi (tam liste), N4 kanji &amp; kelime, romaji + Türkçe. Her konuda 5-6 örnek cümle, konu grupları için sınavlar.",
-  "badge": "🎓 N5 tamamlandı → şimdi N4! · Sağ alttaki 🌻 ile menü"
+  "title": "<span>N4 Japonca</span> Rehberi",
+  "lead": "JLPT N4 dilbilgisi (tam liste), N4 kanji &amp; kelime, romaji + Türkçe. Her konuda 5-6 örnek cümle, konu grupları için sınavlar.",
+  "badge": "N5 sonrası sıradaki adım"
  },
  "toc": [
   {
-   "label": "🈹 Fiil Formları (N4 belkemiği)",
+   "label": "Fiil Formları (N4 belkemiği)",
    "links": [
     {
      "id": "potential",
-     "emoji": "⚡",
+     "icon": "energy",
      "label": "可能形 — Yapabilmek (〜られる/せる)"
     },
     {
      "id": "volitional",
-     "emoji": "🙋",
+     "icon": "hand",
      "label": "意向形 — 〜よう + と思う/とする"
     },
     {
      "id": "imperative",
-     "emoji": "🗯️",
+     "icon": "talk",
      "label": "命令形・禁止形 — Emir & sert yasak"
     },
     {
      "id": "passive",
-     "emoji": "🎭",
+     "icon": "dialogue",
      "label": "受身形 — Edilgen (〜られる)"
     },
     {
      "id": "causative",
-     "emoji": "👉",
+     "icon": "arrow",
      "label": "使役形 — Ettirgen (〜させる)"
     },
     {
      "id": "caus-passive",
-     "emoji": "😣",
+     "icon": "warning",
      "label": "使役受身 — Zorunda bırakılmak"
     }
    ]
   },
   {
-   "label": "🔀 Koşullar",
+   "label": "Koşullar",
    "links": [
     {
      "id": "tara",
-     "emoji": "🔀",
+     "icon": "swap",
      "label": "〜たら — ...sa / ...ınca"
     },
     {
      "id": "ba",
-     "emoji": "➰",
+     "icon": "repeat",
      "label": "〜ば — ...sa (koşul)"
     },
     {
      "id": "nara",
-     "emoji": "💡",
+     "icon": "tip",
      "label": "〜なら — ...ysa / konusundaysa"
     }
    ]
   },
   {
-   "label": "🤝 Verme & Alma",
+   "label": "Verme & Alma",
    "links": [
     {
      "id": "ageru",
-     "emoji": "🎁",
+     "icon": "gift",
      "label": "あげる・くれる・もらう"
     },
     {
      "id": "te-juyo",
-     "emoji": "🤝",
+     "icon": "deal",
      "label": "〜てあげる・てくれる・てもらう"
     }
    ]
   },
   {
-   "label": "🔵 て形 Uzantıları",
+   "label": "て形 Uzantıları",
    "links": [
     {
      "id": "te-oku",
-     "emoji": "📦",
+     "icon": "package",
      "label": "〜ておく — Önceden hazırlık"
     },
     {
      "id": "te-shimau",
-     "emoji": "💥",
+     "icon": "sparkle",
      "label": "〜てしまう — Bitirme / pişmanlık"
     },
     {
      "id": "te-miru",
-     "emoji": "🧪",
+     "icon": "puzzle",
      "label": "〜てみる — Deneme"
     },
     {
      "id": "te-iku-kuru",
-     "emoji": "🚶",
+     "icon": "person",
      "label": "〜ていく・〜てくる"
     },
     {
      "id": "te-aru",
-     "emoji": "🪧",
+     "icon": "announce",
      "label": "〜てある — Hazırlanmış durum"
     }
    ]
   },
   {
-   "label": "🔮 Tahmin & Kip",
+   "label": "Tahmin & Kip",
    "links": [
     {
      "id": "sou-densetsu",
-     "emoji": "📻",
+     "icon": "listen",
      "label": "〜そうです — Söylenene göre"
     },
     {
      "id": "sou-mitame",
-     "emoji": "👀",
+     "icon": "eye",
      "label": "〜そうです — Görünüşe göre"
     },
     {
      "id": "you-mitai",
-     "emoji": "🌫️",
+     "icon": "weather",
      "label": "〜ようだ・〜みたいだ — ...gibi"
     },
     {
      "id": "rashii",
-     "emoji": "🧩",
+     "icon": "puzzle",
      "label": "〜らしい — Anlaşılan / tipik"
     },
     {
      "id": "hazu",
-     "emoji": "✔️",
+     "icon": "check",
      "label": "〜はず — Olması gerek"
     },
     {
      "id": "kamo",
-     "emoji": "🎲",
+     "icon": "puzzle",
      "label": "〜かもしれない — Olabilir"
     },
     {
      "id": "darou",
-     "emoji": "🔮",
+     "icon": "sparkle",
      "label": "〜だろう・でしょう — Herhalde"
     }
    ]
   },
   {
-   "label": "⛔ Zorunluluk & İzin",
+   "label": "Zorunluluk & İzin",
    "links": [
     {
      "id": "nakereba",
-     "emoji": "⛔",
+     "icon": "no",
      "label": "〜なければならない — Zorunluluk"
     },
     {
      "id": "nakutemo",
-     "emoji": "🆗",
+     "icon": "book",
      "label": "〜なくてもいい — Gerek yok"
     },
     {
      "id": "permission",
-     "emoji": "✋",
+     "icon": "hand",
      "label": "〜てもいい・〜てはいけない"
     }
    ]
   },
   {
-   "label": "🔗 Sebep & Zıtlık",
+   "label": "Sebep & Zıtlık",
    "links": [
     {
      "id": "node",
-     "emoji": "🔗",
+     "icon": "link",
      "label": "〜ので — Çünkü (nazik)"
     },
     {
      "id": "noni",
-     "emoji": "😤",
+     "icon": "warning",
      "label": "〜のに — ...masına rağmen"
     },
     {
      "id": "shi",
-     "emoji": "➕",
+     "icon": "plus",
      "label": "〜し — Hem...hem (sebep)"
     },
     {
      "id": "tame",
-     "emoji": "🎯",
+     "icon": "target",
      "label": "〜ために・ため — Amaç & sebep"
     }
    ]
   },
   {
-   "label": "🔄 Amaç, Değişim & Karar",
+   "label": "Amaç, Değişim & Karar",
    "links": [
     {
      "id": "youni",
-     "emoji": "🙏",
+     "icon": "smile",
      "label": "〜ように — ...sın diye"
     },
     {
      "id": "youni-suru-naru",
-     "emoji": "🔄",
+     "icon": "repeat",
      "label": "〜ようにする・〜ようになる"
     },
     {
      "id": "koto-ni",
-     "emoji": "🧭",
+     "icon": "compass",
      "label": "〜ことにする・〜ことになる"
     },
     {
      "id": "tsumori",
-     "emoji": "📝",
+     "icon": "write",
      "label": "〜つもり — Niyet"
     },
     {
      "id": "yotei",
-     "emoji": "📅",
+     "icon": "calendar",
      "label": "〜予定 — Plan"
     }
    ]
   },
   {
-   "label": "🧱 Diğer Temel N4",
+   "label": "Diğer Temel N4",
    "links": [
     {
      "id": "nagara",
-     "emoji": "🎧",
+     "icon": "listen",
      "label": "〜ながら — Aynı anda"
     },
     {
      "id": "sugiru",
-     "emoji": "🈵",
+     "icon": "book",
      "label": "〜すぎる — Aşırı / fazla"
     },
     {
      "id": "yasui-nikui",
-     "emoji": "⚖️",
+     "icon": "compare",
      "label": "〜やすい・〜にくい"
     },
     {
      "id": "kata",
-     "emoji": "🛠️",
+     "icon": "settings",
      "label": "〜方 — Yapılış şekli"
     },
     {
      "id": "kadouka",
-     "emoji": "❓",
+     "icon": "question",
      "label": "〜かどうか — ...olup olmadığı"
     },
     {
      "id": "to-omou",
-     "emoji": "💭",
+     "icon": "talk",
      "label": "〜と思う・〜と言っていた"
     },
     {
      "id": "mama",
-     "emoji": "🔒",
+     "icon": "key",
      "label": "〜まま — ...haliyle"
     },
     {
      "id": "bahodo",
-     "emoji": "📈",
+     "icon": "grow",
      "label": "〜ば〜ほど — ...dıkça"
     },
     {
      "id": "gimonshi",
-     "emoji": "✳️",
+     "icon": "star",
      "label": "疑問詞＋も/でも/か"
     },
     {
      "id": "jita",
-     "emoji": "🔁",
+     "icon": "repeat",
      "label": "自動詞・他動詞 — Geçişli/geçişsiz"
     },
     {
      "id": "keigo",
-     "emoji": "🎎",
+     "icon": "people",
      "label": "敬語 — Saygı dili (giriş)"
     }
    ]
   },
   {
-   "label": "🈁 Kanji & Kelime",
+   "label": "Kanji & Kelime",
    "links": [
     {
      "id": "kanji-n4",
-     "emoji": "🈵",
+     "icon": "book",
      "label": "N4 Kanji — Liste"
     },
     {
      "id": "vocab-n4",
-     "emoji": "📝",
+     "icon": "write",
      "label": "N4 Kelime — Temaya göre"
     }
    ]
   },
   {
-   "label": "🎓 Sınav Merkezi",
+   "label": "Sınav Merkezi",
    "links": [
     {
      "id": "exam-center",
-     "emoji": "🎓",
+     "icon": "school",
      "label": "Sınav Merkezi — Tüm quizler"
     }
    ]
@@ -312,7 +312,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⚡",
+     "icon": "energy",
      "title": "<ruby>可能形<rt>かのうけい</rt></ruby> — Yapabilmek (Potansiyel)",
      "sub": "\"...abilmek / ...ebilmek\" — bir şeyi yapma yeteneği/imkânı."
     },
@@ -324,11 +324,11 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>⚠️ Partikel değişir:</strong> nesne <code>を</code> çoğunlukla <code>が</code> olur → <ruby>日本語<rt>にほんご</rt></ruby><u>を</u><ruby>話<rt>はな</rt></ruby>す → <ruby>日本語<rt>にほんご</rt></ruby><u>が</u><ruby>話<rt>はな</rt></ruby>せる."
+     "html": "<strong>Partikel değişir:</strong> nesne <code>を</code> çoğunlukla <code>が</code> olur → <ruby>日本語<rt>にほんご</rt></ruby><u>を</u><ruby>話<rt>はな</rt></ruby>す → <ruby>日本語<rt>にほんご</rt></ruby><u>が</u><ruby>話<rt>はな</rt></ruby>せる."
     },
     {
      "t": "card",
-     "title": "📊 Çekim tablosu",
+     "title": "Çekim tablosu",
      "blocks": [
       {
        "t": "table",
@@ -338,7 +338,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -380,7 +380,7 @@
      "jp": "<ruby>納豆<rt>なっとう</rt></ruby>が<mark><ruby>食<rt>た</rt></ruby>べられますか</mark>。 — いいえ、<mark><ruby>食<rt>た</rt></ruby>べられません</mark>。",
      "romaji": "Nattō ga taberaremasu ka? — Iie, taberaremasen.",
      "tr": "Natto yiyebiliyor musun? — Hayır, yiyemiyorum.",
-     "tag": "⚡ Potansiyel"
+     "tag": "Potansiyel"
     }
    ]
   },
@@ -389,7 +389,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🙋",
+     "icon": "hand",
      "title": "<ruby>意向形<rt>いこうけい</rt></ruby> — 〜(よ)う (\"Hadi... / ...ayım\")",
      "sub": "İrade formu: teklif, niyet (〜と<ruby>思<rt>おも</rt></ruby>う), çaba (〜とする)."
     },
@@ -405,7 +405,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -447,7 +447,7 @@
      "jp": "<ruby>大学<rt>だいがく</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<mark><ruby>勉強<rt>べんきょう</rt></ruby>しようと<ruby>思<rt>おも</rt></ruby>っています</mark>。",
      "romaji": "Daigaku de nihongo o benkyō shiyō to omotte imasu.",
      "tr": "Üniversitede Japonca çalışmayı düşünüyorum.",
-     "tag": "🙋 İrade / niyet"
+     "tag": "İrade / niyet"
     }
    ]
   },
@@ -456,7 +456,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🗯️",
+     "icon": "talk",
      "title": "<ruby>命令形<rt>めいれいけい</rt></ruby>・<ruby>禁止形<rt>きんしけい</rt></ruby> — Emir &amp; Sert Yasak",
      "sub": "Kaba/güçlü emir (erkek dili, tabela, spor, aktarım) ve 〜な yasağı."
     },
@@ -468,11 +468,11 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>禁止形 (yasak):</strong> <code><ruby>辞書形<rt>じしょけい</rt></ruby> + な</code> → <ruby>行<rt>い</rt></ruby>く<u>な</u> (gitme!) · <ruby>見<rt>み</rt></ruby>る<u>な</u> (bakma!).<br> 💡 Yumuşak emir: <code>ますkökü + なさい</code> → <ruby>食<rt>た</rt></ruby>べなさい · <ruby>静<rt>しず</rt></ruby>かにしなさい (anne/öğretmen tonu)."
+     "html": "<strong>禁止形 (yasak):</strong> <code><ruby>辞書形<rt>じしょけい</rt></ruby> + な</code> → <ruby>行<rt>い</rt></ruby>く<u>な</u> (gitme!) · <ruby>見<rt>み</rt></ruby>る<u>な</u> (bakma!).<br> Yumuşak emir: <code>ますkökü + なさい</code> → <ruby>食<rt>た</rt></ruby>べなさい · <ruby>静<rt>しず</rt></ruby>かにしなさい (anne/öğretmen tonu)."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -514,7 +514,7 @@
      "jp": "<ruby>先生<rt>せんせい</rt></ruby>は「<mark><ruby>逃<rt>に</rt></ruby>げろ</mark>」と<ruby>言<rt>い</rt></ruby>いました。",
      "romaji": "Sensei wa \"nigero\" to iimashita.",
      "tr": "Öğretmen \"kaçın!\" dedi. (aktarımda emir sık kullanılır)",
-     "tag": "🗯️ Sert emir"
+     "tag": "Sert emir"
     }
    ]
   },
@@ -523,7 +523,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎭",
+     "icon": "dialogue",
      "title": "<ruby>受身形<rt>うけみけい</rt></ruby> — Edilgen (\"...ıldı / ...e maruz kaldım\")",
      "sub": "Eylemi yapan <code>に</code> ile gösterilir. Sık: başına iş gelme (<ruby>迷惑<rt>めいわく</rt></ruby>)."
     },
@@ -535,11 +535,11 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>Yapı:</strong> <code>A は B に [fiil-受身]</code> → \"A, B tarafından ...ıldı\".<br> 😣 <strong>Zarar edilgeni:</strong> <ruby>雨<rt>あめ</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>られた (yağmura yakalandım) gibi, başına gelen olumsuzluk."
+     "html": "<strong>Yapı:</strong> <code>A は B に [fiil-受身]</code> → \"A, B tarafından ...ıldı\".<br> <strong>Zarar edilgeni:</strong> <ruby>雨<rt>あめ</rt></ruby>に<ruby>降<rt>ふ</rt></ruby>られた (yağmura yakalandım) gibi, başına gelen olumsuzluk."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -581,7 +581,7 @@
      "jp": "みんなに<mark><ruby>笑<rt>わら</rt></ruby>われました</mark>。",
      "romaji": "Minna ni warawaremashita.",
      "tr": "Herkes bana güldü.",
-     "tag": "🎭 Edilgen"
+     "tag": "Edilgen"
     }
    ]
   },
@@ -590,7 +590,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "👉",
+     "icon": "arrow",
      "title": "<ruby>使役形<rt>しえきけい</rt></ruby> — Ettirgen (\"...tırmak / izin vermek\")",
      "sub": "Birine bir şey yaptırmak veya yapmasına izin vermek."
     },
@@ -602,11 +602,11 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>Yapı:</strong> geçişsiz fiilde yaptırılan kişi <code>を</code> ya da <code>に</code>; geçişlide <code>に</code> +nesne <code>を</code>.<br> 🙏 <code>〜(さ)せてください</code> = \"...mama izin verin\" (kibar izin isteme)."
+     "html": "<strong>Yapı:</strong> geçişsiz fiilde yaptırılan kişi <code>を</code> ya da <code>に</code>; geçişlide <code>に</code> +nesne <code>を</code>.<br> <code>〜(さ)せてください</code> = \"...mama izin verin\" (kibar izin isteme)."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -648,7 +648,7 @@
      "jp": "<ruby>待<rt>ま</rt></ruby><mark>たせて</mark>ごめんね。",
      "romaji": "Matasete gomen ne.",
      "tr": "Beklettiğim için özür dilerim.",
-     "tag": "👉 Ettirgen"
+     "tag": "Ettirgen"
     }
    ]
   },
@@ -657,7 +657,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "😣",
+     "icon": "warning",
      "title": "<ruby>使役受身<rt>しえきうけみ</rt></ruby> — Zorunda Bırakılmak",
      "sub": "\"İstemeden ...mek zorunda kaldım\" — ettirgen + edilgen birleşimi."
     },
@@ -673,7 +673,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -715,7 +715,7 @@
      "jp": "<ruby>会議<rt>かいぎ</rt></ruby>で<ruby>長<rt>なが</rt></ruby>い<ruby>話<rt>はなし</rt></ruby>を<mark><ruby>聞<rt>き</rt></ruby>かされました</mark>。",
      "romaji": "Kaigi de nagai hanashi o kikasaremashita.",
      "tr": "Toplantıda uzun bir konuşma dinlemek zorunda kaldım.",
-     "tag": "😣 Zorunda bırakılma"
+     "tag": "Zorunda bırakılma"
     }
    ]
   },
@@ -724,7 +724,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔀",
+     "icon": "swap",
      "title": "〜たら — \"...sa / ...ınca\" (en esnek koşul)",
      "sub": "Hem koşul hem \"X olduktan sonra Y\". En çok kullanılan koşul."
     },
@@ -736,11 +736,11 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "💡 <code>もし</code> (eğer) sık eklenir. Sonuç kısmında <u>rica/emir/teklif serbesttir</u> (と'den farkı budur)."
+     "html": "<code>もし</code> (eğer) sık eklenir. Sonuç kısmında <u>rica/emir/teklif serbesttir</u> (と'den farkı budur)."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -782,7 +782,7 @@
      "jp": "<ruby>宿題<rt>しゅくだい</rt></ruby>が<mark><ruby>終<rt>お</rt></ruby>わったら</mark>、<ruby>遊<rt>あそ</rt></ruby>びに<ruby>行<rt>い</rt></ruby>こう。",
      "romaji": "Shukudai ga owattara, asobi ni ikō.",
      "tr": "Ödev bitince oynamaya gidelim.",
-     "tag": "🔀 Koşul / sonra"
+     "tag": "Koşul / sonra"
     }
    ]
   },
@@ -791,7 +791,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "➰",
+     "icon": "repeat",
      "title": "〜ば — \"...sa\" (varsayımsal / genel koşul)",
      "sub": "Genel doğrular, tavsiye (〜ばいい), varsayım. Sonuçta emir/rica olmaz."
     },
@@ -802,7 +802,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -844,7 +844,7 @@
      "jp": "<ruby>天気<rt>てんき</rt></ruby>がよ<mark>ければ</mark>、<ruby>散歩<rt>さんぽ</rt></ruby>します。",
      "romaji": "Tenki ga yokereba, sanpo shimasu.",
      "tr": "Hava güzelse yürüyüş yaparım. (いい→よければ)",
-     "tag": "➰ Varsayım"
+     "tag": "Varsayım"
     }
    ]
   },
@@ -853,7 +853,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "💡",
+     "icon": "tip",
      "title": "〜なら — \"...ysa / ...konusundaysa\"",
      "sub": "Karşının söylediği konuya/duruma göre şart. Tavsiye verirken sık."
     },
@@ -864,7 +864,7 @@
     },
     {
      "t": "card",
-     "title": "📊 4 koşul — farkları (çok önemli!)",
+     "title": "4 koşul — farkları (çok önemli!)",
      "blocks": [
       {
        "t": "table",
@@ -874,7 +874,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -916,7 +916,7 @@
      "jp": "A:<ruby>寒<rt>さむ</rt></ruby>いです。 B:<ruby>寒<rt>さむ</rt></ruby>い<mark>なら</mark>、<ruby>窓<rt>まど</rt></ruby>を<ruby>閉<rt>し</rt></ruby>めましょう。",
      "romaji": "A: Samui desu. B: Samui nara, mado o shimemashō.",
      "tr": "A: Üşüyorum. B: Üşüyorsan pencereyi kapatalım.",
-     "tag": "💡 Konuya göre şart"
+     "tag": "Konuya göre şart"
     }
    ]
   },
@@ -925,7 +925,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎁",
+     "icon": "gift",
      "title": "あげる・くれる・もらう — Verme &amp; Alma",
      "sub": "Yön çok önemli: <code>くれる</code> hep BANA doğru gelir!"
     },
@@ -941,7 +941,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -983,7 +983,7 @@
      "jp": "<ruby>部長<rt>ぶちょう</rt></ruby>にお<ruby>土産<rt>みやげ</rt></ruby>を<mark>いただきました</mark>。",
      "romaji": "Buchō ni omiyage o itadakimashita.",
      "tr": "Müdürden hediye aldım. (kibar もらう)",
-     "tag": "🎁 Verme/alma"
+     "tag": "Verme/alma"
     }
    ]
   },
@@ -992,7 +992,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🤝",
+     "icon": "deal",
      "title": "〜てあげる・〜てくれる・〜てもらう — İyilik/Eylem",
      "sub": "Bir <u>eylemi</u> birinin lehine yapmak / birine yaptırmak."
     },
@@ -1004,11 +1004,11 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "🙏 Rica kalıpları: <code>〜てくれませんか</code> / <code>〜てもらえますか</code> = \"...yapabilir misiniz?\" (kibar)."
+     "html": "Rica kalıpları: <code>〜てくれませんか</code> / <code>〜てもらえますか</code> = \"...yapabilir misiniz?\" (kibar)."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1050,7 +1050,7 @@
      "jp": "<ruby>母<rt>はは</rt></ruby>にセーターを<ruby>作<rt>つく</rt></ruby><mark>ってもらいました</mark>。",
      "romaji": "Haha ni sētā o tsukutte moraimashita.",
      "tr": "Annem bana kazak ördü (benim için).",
-     "tag": "🤝 İyilik"
+     "tag": "İyilik"
     }
    ]
   },
@@ -1059,7 +1059,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📦",
+     "icon": "package",
      "title": "〜ておく — Önceden Hazırlık / Öylece Bırakma",
      "sub": "Bir amaç için önceden yapmak, ya da durumu olduğu gibi bırakmak."
     },
@@ -1070,7 +1070,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1112,7 +1112,7 @@
      "jp": "<ruby>暑<rt>あつ</rt></ruby>いので、その<ruby>窓<rt>まど</rt></ruby>は<ruby>開<rt>あ</rt></ruby><mark>けておいて</mark>ください。",
      "romaji": "Atsui node, sono mado wa akete oite kudasai.",
      "tr": "Sıcak olduğu için o pencereyi açık bırakın.",
-     "tag": "📦 Hazırlık"
+     "tag": "Hazırlık"
     }
    ]
   },
@@ -1121,18 +1121,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "💥",
+     "icon": "sparkle",
      "title": "〜てしまう — Tamamlama / Pişmanlık (\"...ıverdi, ah!\")",
      "sub": "① Tam bitirme, ② istemeden olan/pişmanlık. Günlük: 〜ちゃう/〜じゃう."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>て形 + しまう</code>.<br> ① Tamamen bitirmek: <ruby>読<rt>よ</rt></ruby>んでしまった (okuyup bitirdim).<br> ② Kaza/pişmanlık: <ruby>忘<rt>わす</rt></ruby>れてしまった (unutuverdim — of!).<br> 💬 Kısaltma: <code>〜てしまう→〜ちゃう</code> · <code>〜でしまう→〜じゃう</code>."
+     "html": "<strong>Yapım:</strong> <code>て形 + しまう</code>.<br> ① Tamamen bitirmek: <ruby>読<rt>よ</rt></ruby>んでしまった (okuyup bitirdim).<br> ② Kaza/pişmanlık: <ruby>忘<rt>わす</rt></ruby>れてしまった (unutuverdim — of!).<br> Kısaltma: <code>〜てしまう→〜ちゃう</code> · <code>〜でしまう→〜じゃう</code>."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1174,7 +1174,7 @@
      "jp": "あ、また<ruby>遅刻<rt>ちこく</rt></ruby>し<mark>ちゃった</mark>。",
      "romaji": "A, mata chikoku shichatta.",
      "tr": "Ah, yine geç kaldım. (してしまった→しちゃった)",
-     "tag": "💥 Pişmanlık/bitirme"
+     "tag": "Pişmanlık/bitirme"
     }
    ]
   },
@@ -1183,7 +1183,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🧪",
+     "icon": "puzzle",
      "title": "〜てみる — Deneme (\"bir yapayım / deneyeyim\")",
      "sub": "Nasıl olduğunu görmek için bir şeyi denemek."
     },
@@ -1194,7 +1194,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1236,7 +1236,7 @@
      "jp": "<ruby>一度<rt>いちど</rt></ruby><ruby>自分<rt>じぶん</rt></ruby>で<mark>やってみなければ</mark>、<ruby>分<rt>わ</rt></ruby>かりません。",
      "romaji": "Ichido jibun de yatte minakereba, wakarimasen.",
      "tr": "Bir kez kendin denemezsen anlayamazsın.",
-     "tag": "🧪 Deneme"
+     "tag": "Deneme"
     }
    ]
   },
@@ -1245,7 +1245,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🚶",
+     "icon": "person",
      "title": "〜ていく・〜てくる — Yön &amp; Zaman Akışı",
      "sub": "いく = uzaklaşan/geleceğe · くる = bize doğru/şimdiye kadar/gidip gelme."
     },
@@ -1256,7 +1256,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1298,7 +1298,7 @@
      "jp": "<ruby>朝<rt>あさ</rt></ruby>ごはんを<ruby>食<rt>た</rt></ruby><mark>べてきました</mark>。",
      "romaji": "Asagohan o tabete kimashita.",
      "tr": "Kahvaltıyı (evde) yapıp geldim.",
-     "tag": "🚶 Yön/zaman"
+     "tag": "Yön/zaman"
     }
    ]
   },
@@ -1307,18 +1307,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🪧",
+     "icon": "announce",
      "title": "〜てある — Hazırlanmış / Yapılmış Durum",
      "sub": "Biri bilerek yapmış ve o durum sürüyor. Partikel <code>が</code>."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>他動詞 て形 + ある</code> → \"...yapılmış (hâlâ öyle)\".<br> ⚖️ <strong>ている vs てある:</strong> <ruby>窓<rt>まど</rt></ruby>が<u>開いている</u> = pencere açık (durum). <ruby>窓<rt>まど</rt></ruby>が<u>開けてある</u> = pencere (biri tarafından) <u>bilerek</u> açılmış."
+     "html": "<strong>Yapım:</strong> <code>他動詞 て形 + ある</code> → \"...yapılmış (hâlâ öyle)\".<br> <strong>ている vs てある:</strong> <ruby>窓<rt>まど</rt></ruby>が<u>開いている</u> = pencere açık (durum). <ruby>窓<rt>まど</rt></ruby>が<u>開けてある</u> = pencere (biri tarafından) <u>bilerek</u> açılmış."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1360,7 +1360,7 @@
      "jp": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>にビールが<ruby>入<rt>い</rt></ruby><mark>れてあります</mark>。",
      "romaji": "Reizōko ni bīru ga irete arimasu.",
      "tr": "Buzdolabına bira konulmuş (hazır duruyor).",
-     "tag": "🪧 Hazır durum"
+     "tag": "Hazır durum"
     }
    ]
   },
@@ -1369,23 +1369,23 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📻",
+     "icon": "listen",
      "title": "〜そうです — Söylenene Göre (Aktarım)",
      "sub": "Başkasından duyduğunu aktarmak: \"...mış / ...ymış\"."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>[Sade form] + そうです</code> (değişmez! N/なadj sonuna <code>だ</code> gelir).<br> <ruby>降<rt>ふ</rt></ruby>る→<ruby>降<rt>ふ</rt></ruby>るそうだ · おいしい→おいしいそうだ · <ruby>元気<rt>げんき</rt></ruby><u>だ</u>そうだ · <ruby>学生<rt>がくせい</rt></ruby><u>だ</u>そうだ<br> 💡 Kaynak: <code>〜によると</code> (...e göre)."
+     "html": "<strong>Yapım:</strong> <code>[Sade form] + そうです</code> (değişmez! N/なadj sonuna <code>だ</code> gelir).<br> <ruby>降<rt>ふ</rt></ruby>る→<ruby>降<rt>ふ</rt></ruby>るそうだ · おいしい→おいしいそうだ · <ruby>元気<rt>げんき</rt></ruby><u>だ</u>そうだ · <ruby>学生<rt>がくせい</rt></ruby><u>だ</u>そうだ<br> Kaynak: <code>〜によると</code> (...e göre)."
     },
     {
      "t": "rule",
      "tone": "orange",
-     "html": "⚠️ Bu <code>そう</code>, \"görünüş\" <code>そう</code>'suyla karışır! Aktarımda <u>sade form + そう</u>, görünüşte <u>kök + そう</u>."
+     "html": "Bu <code>そう</code>, \"görünüş\" <code>そう</code>'suyla karışır! Aktarımda <u>sade form + そう</u>, görünüşte <u>kök + そう</u>."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1427,7 +1427,7 @@
      "jp": "<ruby>佐藤<rt>さとう</rt></ruby>さんは<ruby>子<rt>こ</rt></ruby>どものとき、アメリカにいた<mark>そうです</mark>。",
      "romaji": "Satō-san wa kodomo no toki, Amerika ni ita sō desu.",
      "tr": "Sato çocukken Amerika'da yaşamış (diyorlar).",
-     "tag": "📻 Aktarım"
+     "tag": "Aktarım"
     }
    ]
   },
@@ -1436,7 +1436,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "👀",
+     "icon": "eye",
      "title": "〜そうです — Görünüşe Göre (\"...gibi görünüyor\")",
      "sub": "Gözle görüp tahmin: \"...acak gibi / ...görünüyor\"."
     },
@@ -1448,11 +1448,11 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ İstisnalar:</strong> いい→<u>よさ</u>そう · ない→<u>なさ</u>そう."
+     "html": "<strong>İstisnalar:</strong> いい→<u>よさ</u>そう · ない→<u>なさ</u>そう."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1494,7 +1494,7 @@
      "jp": "この<ruby>仕事<rt>しごと</rt></ruby>は<ruby>大変<rt>たいへん</rt></ruby><mark>そうです</mark>が、おもしろ<mark>そうです</mark>。",
      "romaji": "Kono shigoto wa taihensō desu ga, omoshirosō desu.",
      "tr": "Bu iş zor görünüyor ama ilginç görünüyor.",
-     "tag": "👀 Görünüş"
+     "tag": "Görünüş"
     }
    ]
   },
@@ -1503,7 +1503,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🌫️",
+     "icon": "weather",
      "title": "〜ようだ・〜みたいだ — \"...gibi görünüyor / sanki...\"",
      "sub": "Kanıta/duyuya dayalı tahmin, ya da benzetme. みたい = samimi."
     },
@@ -1519,7 +1519,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1561,7 +1561,7 @@
      "jp": "まるで<ruby>夢<rt>ゆめ</rt></ruby>の<mark>ようです</mark>。",
      "romaji": "Marude yume no yō desu.",
      "tr": "Sanki rüya gibi. (まるで〜ようだ)",
-     "tag": "🌫️ Çıkarım/benzetme"
+     "tag": "Çıkarım/benzetme"
     }
    ]
   },
@@ -1570,7 +1570,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🧩",
+     "icon": "puzzle",
      "title": "〜らしい — \"Anlaşılan / ...vari (tipik)\"",
      "sub": "① Bilgiye dayalı çıkarım. ② \"-e yakışır, tam bir ...\" tipiklik."
     },
@@ -1581,7 +1581,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1623,7 +1623,7 @@
      "jp": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby><mark>らしくない</mark>。",
      "romaji": "Kanojo wa senseirashikunai.",
      "tr": "O öğretmene yakışmıyor / öğretmen gibi değil.",
-     "tag": "🧩 Çıkarım/tipiklik"
+     "tag": "Çıkarım/tipiklik"
     }
    ]
   },
@@ -1632,7 +1632,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "✔️",
+     "icon": "check",
      "title": "〜はずです — \"Olması gerek / beklenir\"",
      "sub": "Mantıken böyle olmalı (dayanağı olan güçlü beklenti)."
     },
@@ -1643,7 +1643,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1685,7 +1685,7 @@
      "jp": "<ruby>鍵<rt>かぎ</rt></ruby>はここに<ruby>置<rt>お</rt></ruby>いたから、ある<mark>はずだ</mark>。",
      "romaji": "Kagi wa koko ni oita kara, aru hazu da.",
      "tr": "Anahtarı buraya koydum, burada olması lazım.",
-     "tag": "✔️ Mantıklı beklenti"
+     "tag": "Mantıklı beklenti"
     }
    ]
   },
@@ -1694,18 +1694,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎲",
+     "icon": "puzzle",
      "title": "〜かもしれない — \"Olabilir / belki\"",
      "sub": "Düşük-orta olasılık. <code>はず</code>'dan çok daha zayıf."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>[Sade form] + かもしれない/かもしれません</code>.<br> N/なadj sonuna <code>だ</code> GELMEZ → <ruby>雨<rt>あめ</rt></ruby>かもしれない · <ruby>元気<rt>げんき</rt></ruby>かもしれない.<br> 💬 Günlük kısaltma: <code>〜かも</code>."
+     "html": "<strong>Yapım:</strong> <code>[Sade form] + かもしれない/かもしれません</code>.<br> N/なadj sonuna <code>だ</code> GELMEZ → <ruby>雨<rt>あめ</rt></ruby>かもしれない · <ruby>元気<rt>げんき</rt></ruby>かもしれない.<br> Günlük kısaltma: <code>〜かも</code>."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1747,7 +1747,7 @@
      "jp": "それは<ruby>本当<rt>ほんとう</rt></ruby><mark>かも</mark>。",
      "romaji": "Sore wa hontō kamo.",
      "tr": "O doğru olabilir. (günlük kısaltma)",
-     "tag": "🎲 Olasılık"
+     "tag": "Olasılık"
     }
    ]
   },
@@ -1756,18 +1756,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔮",
+     "icon": "sparkle",
      "title": "〜だろう・でしょう — \"Herhalde / ...dır\"",
      "sub": "Tahmin/kanaat. <code>でしょう</code> kibar; yükselen tonla teyit."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>[Sade form] + だろう/でしょう</code> (N/なadj'de だ düşer → <ruby>雨<rt>あめ</rt></ruby>だろう).<br> 💡 Sık <code>たぶん</code> (muhtemelen) ile. Yükselen ton: <code>〜でしょう？</code> = \"...değil mi?\" (teyit)."
+     "html": "<strong>Yapım:</strong> <code>[Sade form] + だろう/でしょう</code> (N/なadj'de だ düşer → <ruby>雨<rt>あめ</rt></ruby>だろう).<br> Sık <code>たぶん</code> (muhtemelen) ile. Yükselen ton: <code>〜でしょう？</code> = \"...değil mi?\" (teyit)."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1809,7 +1809,7 @@
      "jp": "もう<ruby>遅<rt>おそ</rt></ruby>いから、<ruby>寝<rt>ね</rt></ruby>ている<mark>でしょう</mark>。",
      "romaji": "Mō osoi kara, nete iru deshō.",
      "tr": "Geç oldu, uyuyordur herhalde.",
-     "tag": "🔮 Tahmin"
+     "tag": "Tahmin"
     }
    ]
   },
@@ -1818,18 +1818,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⛔",
+     "icon": "no",
      "title": "〜なければならない — Zorunluluk (\"...mak zorundayım\")",
      "sub": "Yapmak mecburiyeti. Günlük: 〜なきゃ / 〜なくちゃ."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>ない形 (い at) + ければならない</code> → <ruby>行<rt>い</rt></ruby>かない→<ruby>行<rt>い</rt></ruby>か<u>なければならない</u>.<br> Eş anlamlı: <code>〜なくてはいけない</code>. 💬 Kısaltma: <code>〜なきゃ</code> · <code>〜なくちゃ</code>."
+     "html": "<strong>Yapım:</strong> <code>ない形 (い at) + ければならない</code> → <ruby>行<rt>い</rt></ruby>かない→<ruby>行<rt>い</rt></ruby>か<u>なければならない</u>.<br> Eş anlamlı: <code>〜なくてはいけない</code>. Kısaltma: <code>〜なきゃ</code> · <code>〜なくちゃ</code>."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1871,7 +1871,7 @@
      "jp": "もう<ruby>行<rt>い</rt></ruby>か<mark>なきゃ</mark>。",
      "romaji": "Mō ika-nakya.",
      "tr": "Artık gitmem lazım. (günlük kısaltma)",
-     "tag": "⛔ Zorunluluk"
+     "tag": "Zorunluluk"
     }
    ]
   },
@@ -1880,7 +1880,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🆗",
+     "icon": "book",
      "title": "〜なくてもいい — \"Yapmasan da olur\"",
      "sub": "Gereksizlik: yapmak zorunda değilsin."
     },
@@ -1891,7 +1891,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1933,7 +1933,7 @@
      "jp": "<ruby>心配<rt>しんぱい</rt></ruby>し<mark>なくてもいいよ</mark>。",
      "romaji": "Shinpai shi-nakute mo ii yo.",
      "tr": "Endişelenmene gerek yok.",
-     "tag": "🆗 Gerek yok"
+     "tag": "Gerek yok"
     }
    ]
   },
@@ -1942,7 +1942,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "✋",
+     "icon": "hand",
      "title": "〜てもいい・〜てはいけない — İzin &amp; Yasak",
      "sub": "İzin isteme/verme ve yasaklama (N5 tekrarı + pekiştirme)."
     },
@@ -1953,7 +1953,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -1995,7 +1995,7 @@
      "jp": "ここでタバコを<ruby>吸<rt>す</rt></ruby><mark>ってはいけません</mark>。",
      "romaji": "Koko de tabako o sutte wa ikemasen.",
      "tr": "Burada sigara içmek yasak.",
-     "tag": "✋ İzin/yasak"
+     "tag": "İzin/yasak"
     }
    ]
   },
@@ -2004,18 +2004,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔗",
+     "icon": "link",
      "title": "〜ので — \"Çünkü / ...dığı için\" (nazik)",
      "sub": "Objektif, yumuşak sebep. から'dan daha kibar."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>[Sade form] + ので</code> · <code>N/なadj + な + ので</code> (<ruby>元気<rt>げんき</rt></ruby><u>な</u>ので).<br> ⚖️ <code>から</code> = öznel/güçlü sebep; <code>ので</code> = nazik/açıklayıcı (rica ve özürde tercih)."
+     "html": "<strong>Yapım:</strong> <code>[Sade form] + ので</code> · <code>N/なadj + な + ので</code> (<ruby>元気<rt>げんき</rt></ruby><u>な</u>ので).<br> <code>から</code> = öznel/güçlü sebep; <code>ので</code> = nazik/açıklayıcı (rica ve özürde tercih)."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2057,7 +2057,7 @@
      "jp": "<ruby>忙<rt>いそが</rt></ruby>しい<mark>ので</mark>、また<ruby>今度<rt>こんど</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
      "romaji": "Isogashii node, mata kondo onegai shimasu.",
      "tr": "Meşgul olduğum için başka sefere rica edeyim.",
-     "tag": "🔗 Nazik sebep"
+     "tag": "Nazik sebep"
     }
    ]
   },
@@ -2066,18 +2066,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "😤",
+     "icon": "warning",
      "title": "〜のに — \"...masına rağmen\" (beklenmedik)",
      "sub": "Beklenenin tersi olduğunda; sitem/şaşkınlık tonu var."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>[Sade form] + のに</code> · <code>N/なadj + な + のに</code>.<br> ⚖️ <code>けど/が</code>'dan farkı: <code>のに</code>'de <u>hayal kırıklığı / beklenmedik</u> hissi güçlüdür."
+     "html": "<strong>Yapım:</strong> <code>[Sade form] + のに</code> · <code>N/なadj + な + のに</code>.<br> <code>けど/が</code>'dan farkı: <code>のに</code>'de <u>hayal kırıklığı / beklenmedik</u> hissi güçlüdür."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2119,7 +2119,7 @@
      "jp": "この<ruby>店<rt>みせ</rt></ruby>は<ruby>高<rt>たか</rt></ruby>い<mark>のに</mark>、あまりおいしくない。",
      "romaji": "Kono mise wa takai noni, amari oishikunai.",
      "tr": "Bu dükkân pahalı olmasına rağmen pek lezzetli değil.",
-     "tag": "😤 Zıtlık/sitem"
+     "tag": "Zıtlık/sitem"
     }
    ]
   },
@@ -2128,7 +2128,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "➕",
+     "icon": "plus",
      "title": "〜し — \"Hem...hem / üstelik\" (sebep sıralama)",
      "sub": "Birden fazla sebep/özellik sıralar; \"ayrıca\" nüansı verir."
     },
@@ -2139,7 +2139,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2181,7 +2181,7 @@
      "jp": "<ruby>彼<rt>かれ</rt></ruby>は<ruby>仕事<rt>しごと</rt></ruby>もできる<mark>し</mark>、みんなに<ruby>人気<rt>にんき</rt></ruby>があります。",
      "romaji": "Kare wa shigoto mo dekiru shi, minna ni ninki ga arimasu.",
      "tr": "Hem işini iyi yapar hem herkes tarafından sevilir.",
-     "tag": "➕ Sebep sıralama"
+     "tag": "Sebep sıralama"
     }
    ]
   },
@@ -2190,7 +2190,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎯",
+     "icon": "target",
      "title": "〜ために・〜ため — Amaç &amp; Sebep",
      "sub": "\"...mak için\" (amaç) veya \"...nedeniyle\" (sebep)."
     },
@@ -2202,11 +2202,11 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "💡 <code>ために</code> (amaç) ile <code>ように</code> (amaç) farkı: <code>ために</code> = <u>iradeli</u> fiil (aynı özne); <code>ように</code> = potansiyel/iradesiz fiil."
+     "html": "<code>ために</code> (amaç) ile <code>ように</code> (amaç) farkı: <code>ために</code> = <u>iradeli</u> fiil (aynı özne); <code>ように</code> = potansiyel/iradesiz fiil."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2248,7 +2248,7 @@
      "jp": "<ruby>大雨<rt>おおあめ</rt></ruby>の<mark>ため</mark>、<ruby>試合<rt>しあい</rt></ruby>は<ruby>中止<rt>ちゅうし</rt></ruby>になりました。",
      "romaji": "Ōame no tame, shiai wa chūshi ni narimashita.",
      "tr": "Şiddetli yağmur nedeniyle maç iptal edildi.",
-     "tag": "🎯 Amaç/sebep"
+     "tag": "Amaç/sebep"
     }
    ]
   },
@@ -2257,7 +2257,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🙏",
+     "icon": "smile",
      "title": "〜ように — \"...sın diye / ...mak için\" (amaç)",
      "sub": "İradesiz/potansiyel fiil sonrası amaç. 〜ように言う = \"...masını söylemek\"."
     },
@@ -2268,7 +2268,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2310,7 +2310,7 @@
      "jp": "<ruby>病気<rt>びょうき</rt></ruby>が<ruby>早<rt>はや</rt></ruby>く<ruby>治<rt>なお</rt></ruby>る<mark>ように</mark>、<ruby>祈<rt>いの</rt></ruby>っています。",
      "romaji": "Byōki ga hayaku naoru yō ni, inotte imasu.",
      "tr": "Hastalığın çabuk geçsin diye dua ediyorum.",
-     "tag": "🙏 Amaç"
+     "tag": "Amaç"
     }
    ]
   },
@@ -2319,7 +2319,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔄",
+     "icon": "repeat",
      "title": "〜ようにする・〜ようになる — Çaba &amp; Hale Gelme",
      "sub": "する = çaba/alışkanlık. なる = durum değişimi (...abilir oldu)."
     },
@@ -2330,7 +2330,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2372,7 +2372,7 @@
      "jp": "<ruby>子<rt>こ</rt></ruby>どもは<ruby>一人<rt>ひとり</rt></ruby>で<ruby>歩<rt>ある</rt></ruby>ける<mark>ようになった</mark>。",
      "romaji": "Kodomo wa hitori de arukeru yō ni natta.",
      "tr": "Çocuk tek başına yürüyebilir oldu.",
-     "tag": "🔄 Çaba/değişim"
+     "tag": "Çaba/değişim"
     }
    ]
   },
@@ -2381,7 +2381,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🧭",
+     "icon": "compass",
      "title": "〜ことにする・〜ことになる — Karar",
      "sub": "する = kendi kararım. なる = (dışarıdan) kararlaştırıldı."
     },
@@ -2392,7 +2392,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2434,7 +2434,7 @@
      "jp": "<ruby>二人<rt>ふたり</rt></ruby>は<ruby>結婚<rt>けっこん</rt></ruby>する<mark>ことになりました</mark>。",
      "romaji": "Futari wa kekkon suru koto ni narimashita.",
      "tr": "İkisinin evlenmesine karar verildi / evleniyorlar.",
-     "tag": "🧭 Karar"
+     "tag": "Karar"
     }
    ]
   },
@@ -2443,7 +2443,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📝",
+     "icon": "write",
      "title": "〜つもり — Niyet (\"...mayı düşünüyorum\")",
      "sub": "Kişisel niyet/plan (henüz kesin olmayabilir)."
     },
@@ -2454,7 +2454,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2496,7 +2496,7 @@
      "jp": "<ruby>車<rt>くるま</rt></ruby>を<ruby>買<rt>か</rt></ruby>う<mark>つもりでした</mark>が、やめました。",
      "romaji": "Kuruma o kau tsumori deshita ga, yamemashita.",
      "tr": "Araba almaya niyetliydim ama vazgeçtim.",
-     "tag": "📝 Niyet"
+     "tag": "Niyet"
     }
    ]
   },
@@ -2505,18 +2505,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📅",
+     "icon": "calendar",
      "title": "〜<ruby>予定<rt>よてい</rt></ruby> — Plan/Program",
      "sub": "Kesinleşmiş, programlanmış plan (つもり'den daha objektif)."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code><ruby>辞書形<rt>じしょけい</rt></ruby> + <ruby>予定<rt>よてい</rt></ruby></code> · <code>N + の + <ruby>予定<rt>よてい</rt></ruby></code>.<br> ⚖️ <code>つもり</code> = kişisel niyet; <code>予定</code> = takvime bağlı, dışarıdan da belli program."
+     "html": "<strong>Yapım:</strong> <code><ruby>辞書形<rt>じしょけい</rt></ruby> + <ruby>予定<rt>よてい</rt></ruby></code> · <code>N + の + <ruby>予定<rt>よてい</rt></ruby></code>.<br> <code>つもり</code> = kişisel niyet; <code>予定</code> = takvime bağlı, dışarıdan da belli program."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2558,7 +2558,7 @@
      "jp": "パーティーは<ruby>何時<rt>なんじ</rt></ruby>に<ruby>終<rt>お</rt></ruby>わる<mark><ruby>予定<rt>よてい</rt></ruby>ですか</mark>。",
      "romaji": "Pātī wa nan-ji ni owaru yotei desu ka?",
      "tr": "Parti kaçta bitecek (planda)?",
-     "tag": "📅 Program"
+     "tag": "Program"
     }
    ]
   },
@@ -2567,7 +2567,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎧",
+     "icon": "listen",
      "title": "〜ながら — \"...arak / aynı anda\"",
      "sub": "Aynı kişi iki eylemi aynı anda yapar (asıl eylem sonda)."
     },
@@ -2578,7 +2578,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2620,7 +2620,7 @@
      "jp": "<ruby>彼女<rt>かのじょ</rt></ruby>は<ruby>泣<rt>な</rt></ruby>き<mark>ながら</mark>、<ruby>話<rt>はな</rt></ruby>しました。",
      "romaji": "Kanojo wa nakinagara, hanashimashita.",
      "tr": "O ağlayarak konuştu.",
-     "tag": "🎧 Aynı anda"
+     "tag": "Aynı anda"
     }
    ]
   },
@@ -2629,7 +2629,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🈵",
+     "icon": "book",
      "title": "〜すぎる — \"Aşırı / çok fazla\"",
      "sub": "Gereğinden fazla; genelde olumsuz sonuç."
     },
@@ -2640,7 +2640,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2682,7 +2682,7 @@
      "jp": "この<ruby>部屋<rt>へや</rt></ruby>は<ruby>静<rt>しず</rt></ruby>か<mark>すぎて</mark>、<ruby>寂<rt>さび</rt></ruby>しいです。",
      "romaji": "Kono heya wa shizukasugite, sabishii desu.",
      "tr": "Bu oda fazla sessiz, iç sıkıcı.",
-     "tag": "🈵 Aşırılık"
+     "tag": "Aşırılık"
     }
    ]
   },
@@ -2691,7 +2691,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⚖️",
+     "icon": "compare",
      "title": "〜やすい・〜にくい — \"...ması kolay / zor\"",
      "sub": "Bir eylemin kolay/zor oluşu. いadj gibi çekilir."
     },
@@ -2702,7 +2702,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2744,7 +2744,7 @@
      "jp": "この<ruby>肉<rt>にく</rt></ruby>は<ruby>硬<rt>かた</rt></ruby>くて、<ruby>食<rt>た</rt></ruby>べ<mark>にくい</mark>です。",
      "romaji": "Kono niku wa katakute, tabenikui desu.",
      "tr": "Bu et sert, yemesi zor.",
-     "tag": "⚖️ Kolay/zor"
+     "tag": "Kolay/zor"
     }
    ]
   },
@@ -2753,7 +2753,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🛠️",
+     "icon": "settings",
      "title": "〜<ruby>方<rt>かた</rt></ruby> — \"...yapılış şekli / nasıl ...ılır\"",
      "sub": "Bir eylemin yöntemi/biçimi."
     },
@@ -2764,7 +2764,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2806,7 +2806,7 @@
      "jp": "<ruby>彼<rt>かれ</rt></ruby>の<ruby>考<rt>かんが</rt></ruby>え<mark><ruby>方<rt>かた</rt></ruby></mark>が<ruby>好<rt>す</rt></ruby>きです。",
      "romaji": "Kare no kangaekata ga suki desu.",
      "tr": "Onun düşünce tarzını seviyorum.",
-     "tag": "🛠️ Yöntem"
+     "tag": "Yöntem"
     }
    ]
   },
@@ -2815,18 +2815,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "❓",
+     "icon": "question",
      "title": "〜かどうか — \"...olup olmadığı\"",
      "sub": "Evet/hayır sorusunu cümleye gömme."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Yapım:</strong> <code>[Sade form] + かどうか</code> (N/なadj sonuna <code>だ</code> GELMEZ).<br> 💡 Soru kelimesi varsa <code>かどうか</code> yerine sadece <code>か</code>: <ruby>誰<rt>だれ</rt></ruby>が<ruby>来<rt>く</rt></ruby>るか<ruby>分<rt>わ</rt></ruby>からない."
+     "html": "<strong>Yapım:</strong> <code>[Sade form] + かどうか</code> (N/なadj sonuna <code>だ</code> GELMEZ).<br> Soru kelimesi varsa <code>かどうか</code> yerine sadece <code>か</code>: <ruby>誰<rt>だれ</rt></ruby>が<ruby>来<rt>く</rt></ruby>るか<ruby>分<rt>わ</rt></ruby>からない."
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2868,7 +2868,7 @@
      "jp": "<ruby>本当<rt>ほんとう</rt></ruby><mark>かどうか</mark>、<ruby>確<rt>たし</rt></ruby>かめます。",
      "romaji": "Hontō ka dō ka, tashikamemasu.",
      "tr": "Doğru mu değil mi kontrol ederim.",
-     "tag": "❓ Olup olmadığı"
+     "tag": "Olup olmadığı"
     }
    ]
   },
@@ -2877,7 +2877,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "💭",
+     "icon": "talk",
      "title": "〜と<ruby>思<rt>おも</rt></ruby>う・〜と<ruby>言<rt>い</rt></ruby>っていた — Görüş &amp; Aktarım",
      "sub": "Fikir belirtme ve başkasının sözünü aktarma."
     },
@@ -2888,7 +2888,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2930,7 +2930,7 @@
      "jp": "これが<ruby>一番<rt>いちばん</rt></ruby>いい<mark>と<ruby>思<rt>おも</rt></ruby>います</mark>。",
      "romaji": "Kore ga ichiban ii to omoimasu.",
      "tr": "Bunun en iyisi olduğunu düşünüyorum.",
-     "tag": "💭 Görüş/aktarım"
+     "tag": "Görüş/aktarım"
     }
    ]
   },
@@ -2939,7 +2939,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔒",
+     "icon": "key",
      "title": "〜まま — \"...haliyle / ...bırakarak\"",
      "sub": "Bir durum değişmeden başka bir şey yapmak/kalmak."
     },
@@ -2950,7 +2950,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -2992,7 +2992,7 @@
      "jp": "テレビを つけた<mark>まま</mark>にしないでください。",
      "romaji": "Terebi o tsuketa mama ni shinaide kudasai.",
      "tr": "TV'yi açık bırakmayın.",
-     "tag": "🔒 Değişmeyen hal"
+     "tag": "Değişmeyen hal"
     }
    ]
   },
@@ -3001,7 +3001,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📈",
+     "icon": "grow",
      "title": "〜ば〜ほど — \"...dıkça (daha da)...\"",
      "sub": "Bir şey arttıkça diğerinin de artması."
     },
@@ -3012,7 +3012,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -3054,7 +3054,7 @@
      "jp": "<ruby>道具<rt>どうぐ</rt></ruby>は<ruby>便利<rt>べんり</rt></ruby><mark>なら<ruby>便利<rt>べんり</rt></ruby>なほど</mark>いいです。",
      "romaji": "Dōgu wa benri nara benri na hodo ii desu.",
      "tr": "Alet ne kadar pratikse o kadar iyi.",
-     "tag": "📈 ...dıkça"
+     "tag": "...dıkça"
     }
    ]
   },
@@ -3063,7 +3063,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "✳️",
+     "icon": "star",
      "title": "<ruby>疑問詞<rt>ぎもんし</rt></ruby>＋も／でも／か — Herkes / Hiç / Bir şey",
      "sub": "Soru kelimesi + ek → belgisiz/kapsayıcı anlam."
     },
@@ -3074,7 +3074,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -3116,7 +3116,7 @@
      "jp": "<mark>いつでも</mark><ruby>来<rt>き</rt></ruby>てください。",
      "romaji": "Itsu demo kite kudasai.",
      "tr": "İstediğin zaman gel.",
-     "tag": "✳️ Belgisiz"
+     "tag": "Belgisiz"
     }
    ]
   },
@@ -3125,7 +3125,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔁",
+     "icon": "repeat",
      "title": "<ruby>自動詞<rt>じどうし</rt></ruby>・<ruby>他動詞<rt>たどうし</rt></ruby> — Geçişsiz / Geçişli Çiftler",
      "sub": "他動詞 (özne yapar, を) vs 自動詞 (kendiliğinden olur, が)."
     },
@@ -3136,7 +3136,7 @@
     },
     {
      "t": "card",
-     "title": "📊 Sık çiftler",
+     "title": "Sık çiftler",
      "blocks": [
       {
        "t": "table",
@@ -3146,7 +3146,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -3188,7 +3188,7 @@
      "jp": "エアコンを<mark><ruby>消<rt>け</rt></ruby>して</mark>ください。",
      "romaji": "Eakon o keshite kudasai.",
      "tr": "Klimayı kapatın. (他動詞)",
-     "tag": "🔁 Geçişli/geçişsiz"
+     "tag": "Geçişli/geçişsiz"
     }
    ]
   },
@@ -3197,7 +3197,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎎",
+     "icon": "people",
      "title": "<ruby>敬語<rt>けいご</rt></ruby> — Saygı Dili (Giriş)",
      "sub": "尊敬語 (karşıyı yükselt) · 謙譲語 (kendini alçalt) · 丁寧語 (です/ます)."
     },
@@ -3208,7 +3208,7 @@
     },
     {
      "t": "card",
-     "title": "📊 Özel fiiller (ezberle)",
+     "title": "Özel fiiller (ezberle)",
      "blocks": [
       {
        "t": "table",
@@ -3218,7 +3218,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler"
+     "html": "Örnek cümleler"
     },
     {
      "t": "example",
@@ -3260,7 +3260,7 @@
      "jp": "<ruby>資料<rt>しりょう</rt></ruby>を<mark><ruby>拝見<rt>はいけん</rt></ruby>しました</mark>。",
      "romaji": "Shiryō o haiken shimashita.",
      "tr": "Belgeyi inceledim/gördüm. (謙譲語)",
-     "tag": "🎎 Saygı dili"
+     "tag": "Saygı dili"
     }
    ]
   },
@@ -3269,18 +3269,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🈵",
+     "icon": "book",
      "title": "N4 Kanji — Çekirdek Liste (~150)",
      "sub": "N5'in üstüne gelen yeni kanjiler. Okunuş (kana) + anlam + örnek kelime."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "💡 Sınavda kanji hem <u>okunuş</u> (kanji→kana) hem <u>yazım/anlam</u> (kelime→kanji) olarak çıkar. Örnek kelimeleri sesli oku."
+     "html": "Sınavda kanji hem <u>okunuş</u> (kanji→kana) hem <u>yazım/anlam</u> (kelime→kanji) olarak çıkar. Örnek kelimeleri sesli oku."
     },
     {
      "t": "card",
-     "title": "🧑‍🤝‍🧑 İnsan · Aile · Toplum",
+     "title": "İnsan · Aile · Toplum",
      "blocks": [
       {
        "t": "table",
@@ -3290,7 +3290,7 @@
     },
     {
      "t": "card",
-     "title": "🏙️ Yer · Yön · Ulaşım",
+     "title": "Yer · Yön · Ulaşım",
      "blocks": [
       {
        "t": "table",
@@ -3300,7 +3300,7 @@
     },
     {
      "t": "card",
-     "title": "🕐 Zaman · Doğa · Sayı",
+     "title": "Zaman · Doğa · Sayı",
      "blocks": [
       {
        "t": "table",
@@ -3310,7 +3310,7 @@
     },
     {
      "t": "card",
-     "title": "🏃 Fiil Kanjileri",
+     "title": "Fiil Kanjileri",
      "blocks": [
       {
        "t": "table",
@@ -3320,7 +3320,7 @@
     },
     {
      "t": "card",
-     "title": "🧠 Kavram · Sıfat · Soyut",
+     "title": "Kavram · Sıfat · Soyut",
      "blocks": [
       {
        "t": "table",
@@ -3330,7 +3330,7 @@
     },
     {
      "t": "card",
-     "title": "🏥 Beden · Sağlık · İş",
+     "title": "Beden · Sağlık · İş",
      "blocks": [
       {
        "t": "table",
@@ -3341,7 +3341,7 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "📌 Bu liste çekirdek N4 kanjilerini kapsar. Tam N4 seti ~180 kanjidir; sınavda en sık çıkanlara odaklandık. Örnek kelimeleri quizlerle pekiştir (aşağıda Sınav Merkezi)."
+     "html": "Bu liste çekirdek N4 kanjilerini kapsar. Tam N4 seti ~180 kanjidir; sınavda en sık çıkanlara odaklandık. Örnek kelimeleri quizlerle pekiştir (aşağıda Sınav Merkezi)."
     }
    ]
   },
@@ -3350,13 +3350,13 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📝",
+     "icon": "write",
      "title": "N4 Kelime — Temaya Göre",
      "sub": "Sık çıkan N4 kelimeleri: okunuş + anlam. Sesli tekrar et."
     },
     {
      "t": "card",
-     "title": "🏃 Fiiller (1)",
+     "title": "Fiiller (1)",
      "blocks": [
       {
        "t": "table",
@@ -3366,7 +3366,7 @@
     },
     {
      "t": "card",
-     "title": "🏃 Fiiller (2)",
+     "title": "Fiiller (2)",
      "blocks": [
       {
        "t": "table",
@@ -3376,7 +3376,7 @@
     },
     {
      "t": "card",
-     "title": "🎨 Sıfatlar (い / な)",
+     "title": "Sıfatlar (い / な)",
      "blocks": [
       {
        "t": "table",
@@ -3386,7 +3386,7 @@
     },
     {
      "t": "card",
-     "title": "📦 İsimler",
+     "title": "İsimler",
      "blocks": [
       {
        "t": "table",
@@ -3396,7 +3396,7 @@
     },
     {
      "t": "card",
-     "title": "⏱️ Zarflar &amp; Bağlaçlar",
+     "title": "Zarflar &amp; Bağlaçlar",
      "blocks": [
       {
        "t": "table",
@@ -3618,7 +3618,7 @@
       "飲まれる",
       "飲ませる",
       "飲まされる",
-      "飲ませられる ✓ ikisi de"
+      "飲ませられる ikisi de"
      ],
      "ans": 3,
      "exp": "飲まされる / 飲ませられる"
@@ -3711,7 +3711,7 @@
      "q": "「まっすぐ<ruby>行<rt>い</rt></ruby>く（　）、<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください」— hangisi YANLIŞ?",
      "opts": [
       "たら OK",
-      "と ✗ (sonra emir olmaz)",
+      "と (sonra emir olmaz)",
       "ば OK",
       "なら OK"
      ],
@@ -4158,7 +4158,7 @@
      "opts": [
       "はずです",
       "かもしれません",
-      "だろう ✗",
+      "だろう ",
       "つもり"
      ],
      "ans": 1,
@@ -4541,7 +4541,7 @@
      "q": "「<ruby>国<rt>くに</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>る（　）です」(niyetindeyim)",
      "opts": [
       "つもり",
-      "予定 ✗",
+      "予定 ",
       "はず",
       "よう"
      ],
@@ -4819,7 +4819,7 @@
   },
   {
    "n": 13,
-   "title": "Quiz 13 — N4 KANJI 🈵",
+   "title": "Quiz 13 — N4 KANJI ",
    "sub": "Kanji → doğru okunuş",
    "items": [
     {
@@ -4958,7 +4958,7 @@
   },
   {
    "n": 14,
-   "title": "Quiz 14 — N4 KELİME 📝",
+   "title": "Quiz 14 — N4 KELİME ",
    "sub": "Kelime → anlam",
    "items": [
     {
@@ -5097,7 +5097,7 @@
   },
   {
    "n": 15,
-   "title": "Quiz 15 — KARMA / Achievement 🏆",
+   "title": "Quiz 15 — KARMA / Achievement ",
    "sub": "Tüm N4 konuları karışık",
    "items": [
     {
@@ -5149,7 +5149,7 @@
      "opts": [
       "あるたら",
       "あったら",
-      "あれば ✗",
+      "あれば ",
       "ありたら"
      ],
      "ans": 1,

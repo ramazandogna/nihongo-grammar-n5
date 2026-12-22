@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { BaseButton, BaseCard, BaseSheet } from 'rei-kit'
 import { Lightbulb, Target } from 'lucide-vue-next'
 
+import AppIcon from '@/components/AppIcon.vue'
 import JpText from '@/components/JpText.vue'
 import LearnedStamp from '@/components/LearnedStamp.vue'
 import MasteryQuiz, { type Question } from '@/components/MasteryQuiz.vue'
@@ -11,6 +12,7 @@ import SiteLayout from '@/components/SiteLayout.vue'
 import StampToggle from '@/components/StampToggle.vue'
 import StudyHeader from '@/components/StudyHeader.vue'
 import StudyTabs from '@/components/StudyTabs.vue'
+import { learnedKey, logLearnedOnce } from '@/lib/learned'
 import { usePage } from '@/lib/page'
 import { rubyWord } from '@/lib/ruby'
 import { loadRun } from '@/lib/quiz-store'
@@ -22,7 +24,7 @@ usePage('/n3-kelime/')
 
 type Tab = Group['id'] | 'test'
 const tab = ref<Tab>('body')
-const tabs = [...GROUPS.map((g) => ({ value: g.id as Tab, label: `${g.icon} ${g.title}` })), { value: 'test' as Tab, label: 'Test' }]
+const tabs = [...GROUPS.map((g) => ({ value: g.id as Tab, label: g.title })), { value: 'test' as Tab, label: 'Test' }]
 
 /* ── öğrendim ── */
 const LEARNED_KEY = 'nihongo-kelime:learned'
@@ -38,7 +40,10 @@ onMounted(() => {
 function toggleLearned(w: string) {
   const s = new Set(learned.value)
   if (s.has(w)) s.delete(w)
-  else s.add(w)
+  else {
+    s.add(w)
+    logLearnedOnce(learnedKey('/n3-kelime/', w))
+  }
   learned.value = s
   try {
     localStorage.setItem(LEARNED_KEY, JSON.stringify([...s]))
@@ -94,7 +99,7 @@ const blankOf = (w: Word) => {
 function build(key: string): Question {
   const { g, w } = byKey.get(key)!
   const peers = g.words.filter((x) => x !== w)
-  const explain = `<b class="jp">${rubyWord(w.w, w.r)}</b> ${w.emoji} = ${w.tr}<br><span class="jp">${w.ex}</span><br>${w.exTr}${w.tip ? `<br>💡 ${w.tip}` : ''}`
+  const explain = `<b class="jp">${rubyWord(w.w, w.r)}</b> = ${w.tr}<br><span class="jp">${w.ex}</span><br>${w.exTr}${w.tip ? `<br>${w.tip}` : ''}`
   const stat = { label: `{${w.w}|${w.r}} ${w.tr}`, path: [g.title] }
   const types: string[] = ['meaning']
   if (!kana(w)) types.push('reading', 'spelling')
@@ -158,7 +163,7 @@ function build(key: string): Question {
   const ws = [w, ...pick3(peers, (x) => x.tr === w.tr)]
   return {
     kind: 'Anlam · hangi kelime?',
-    prompt: `${w.emoji} ${w.tr}`,
+    prompt: w.tr,
     size: 'text',
     options: ws.map((x) => rubyWord(x.w, x.r)),
     glosses: ws.map(gloss),
@@ -198,7 +203,7 @@ const label = (key: string) => {
         <div v-if="tab === g.id" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-4">
           <BaseCard>
             <div class="flex items-center gap-3">
-              <span class="text-5xl leading-none">{{ g.icon }}</span>
+              <AppIcon :name="g.icon" class="text-primary size-12 shrink-0" />
               <div class="min-w-0">
                 <h2 class="jp text-xl font-bold">{{ g.jp }} · {{ g.title }}</h2>
                 <p class="text-ink-soft text-sm">{{ g.lead }}</p>
@@ -220,7 +225,7 @@ const label = (key: string) => {
                 @click="open = w"
                 @keydown.enter="open = w"
               >
-                <div class="text-5xl leading-tight" aria-hidden="true">{{ w.emoji }}</div>
+                <AppIcon :name="w.icon" class="text-primary mx-auto size-10" />
                 <div class="jp word-ruby mt-1 text-2xl leading-[1.9] break-all" lang="ja" v-html="rubyWord(w.w, w.r)" />
                 <div class="text-sm" @click.stop><RevealText :text="w.tr" /></div>
                 <span v-if="learned.has(w.w)" class="text-ink-positive absolute top-1 right-2 text-sm font-bold">済</span>
@@ -251,20 +256,20 @@ const label = (key: string) => {
         <BaseCard>
           <p class="mb-1 font-semibold">Soru tipleri</p>
           <p class="text-ink-soft text-sm">
-            漢字読み (゛ ve uzun ünlü tuzakları), 表記 (benzer kanji), anlam (emoji/Türkçe → kelime) ve 文脈規定 (（　）).
+            漢字読み (゛ ve uzun ünlü tuzakları), 表記 (benzer kanji), anlam (Türkçe → kelime) ve 文脈規定 (（　）).
           </p>
         </BaseCard>
         <BaseButton v-for="g in GROUPS" :key="g.id" variant="secondary" @click="start(g)">
-          {{ g.icon }} {{ g.title }} ({{ g.words.length }} kelime)
+          {{ g.title }} ({{ g.words.length }} kelime)
         </BaseButton>
         <BaseButton @click="start(null)"><Target class="size-4" /> Genel test (karışık 40)</BaseButton>
       </div>
     </template>
 
-    <BaseSheet v-model="sheet" :title="open ? `${open.emoji} ${open.w}` : ''" close-label="Kapat">
+    <BaseSheet v-model="sheet" :title="open ? open.w : ''" close-label="Kapat">
       <div v-if="open" class="grid gap-3 pb-2">
         <div class="flex items-center gap-4">
-          <span class="text-6xl leading-none">{{ open.emoji }}</span>
+          <AppIcon :name="open.icon" class="text-primary size-14 shrink-0" />
           <div class="min-w-0">
             <div class="jp word-ruby text-3xl leading-[1.9]" lang="ja" v-html="rubyWord(open.w, open.r)" />
             <p class="text-lg font-semibold">{{ open.tr }}</p>
@@ -274,9 +279,9 @@ const label = (key: string) => {
           <JpText :text="open.ex" as="p" class="text-lg leading-[2]" />
           <p class="text-ink-soft text-sm">{{ open.exTr }}</p>
         </div>
-        <p v-if="open.tip" class="text-sm"><b>💡 İpucu:</b> <span class="jp">{{ open.tip }}</span></p>
+        <p v-if="open.tip" class="text-sm"><b>İpucu:</b> <span class="jp">{{ open.tip }}</span></p>
         <p v-if="open.pair" class="text-sm">
-          <b>↔ Zıt / çift:</b> <span class="jp">{{ open.pair }}</span>
+          <b>Zıt / çift:</b> <span class="jp">{{ open.pair }}</span>
         </p>
         <StampToggle :checked="learned.has(open.w)" label="öğrendim" @toggle="toggleLearned(open.w)" />
       </div>

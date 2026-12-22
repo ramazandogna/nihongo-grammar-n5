@@ -12,7 +12,7 @@ export type Block =
 
 export interface GuideData {
   hero: { title: string; lead: string; badge: string }
-  toc: { label: string; links: { id: string; emoji: string; label: string }[] }[]
+  toc: { label: string; links: { id: string; icon: string; label: string }[] }[]
   sections: { id: string; hub?: boolean; blocks: Block[] }[]
   quizzes: { n: number; title: string; sub: string; items: { q: string; opts: string[]; ans: number; exp: string }[] }[]
 }

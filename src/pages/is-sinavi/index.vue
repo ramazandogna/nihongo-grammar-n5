@@ -185,7 +185,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             <summary class="cursor-pointer font-semibold">Geçme ölçütleri (öğretmen neye bakıyor?)</summary>
             <ul class="mt-2 grid gap-2">
               <li v-for="c in CRITERIA" :key="c.jp">
-                <JpText :text="`✓ ${c.jp}`" as="p" class="leading-[2]" />
+                <JpText :text="c.jp" as="p" class="leading-[2]" />
                 <p class="text-ink-soft text-sm">{{ c.tr }}</p>
               </li>
             </ul>
@@ -259,7 +259,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
                 <li v-for="b in BLANKS.filter((x) => x.sheet === sh.id)" :key="b.id">
                   <JpText :text="`${b.id.slice(1)}. ${filled(b.q, b.show)}`" as="p" class="leading-[2.1]" />
                   <p class="text-ink-soft text-sm">{{ b.tr }}</p>
-                  <p v-if="b.note" class="text-sm">💡 {{ b.note }}</p>
+                  <p v-if="b.note" class="flex items-start gap-2 text-sm"><Lightbulb class="mt-1 size-4 shrink-0" aria-hidden="true" /><span>{{ b.note }}</span></p>
                 </li>
               </ol>
               <div v-if="sh.id === 'B'" class="border-line mt-3 border-t pt-2">
@@ -314,7 +314,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
                 <li v-for="(l, i) in sec.lines" :key="i" class="border-line border-t pt-2 first:border-0 first:pt-0">
                   <p class="jp text-[16px] leading-[2.3]"><b v-if="l.n" class="me-1">{{ l.n }}</b><span v-html="keyHtml(l.jp)" /></p>
                   <p class="text-ink-soft text-sm">{{ l.tr }}</p>
-                  <p v-if="l.note" class="jp text-sm leading-[2]" v-html="`💡 ${notation(l.note)}`" />
+                  <p v-if="l.note" class="jp text-sm leading-[2]" v-html="notation(l.note)" />
                 </li>
               </ol>
             </section>
@@ -327,7 +327,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
                 <JpText :text="it.w" as="b" class="jp text-primary text-lg leading-[2]" />
                 <span class="text-[15px]">{{ it.tr }}</span>
               </p>
-              <JpText v-if="it.note" :text="`💡 ${it.note}`" as="p" class="text-sm leading-[2]" />
+              <JpText v-if="it.note" :text="it.note" as="p" class="text-sm leading-[2]" />
               <JpText :text="it.ex" as="p" class="jp leading-[2.1]" />
               <p class="text-ink-soft text-sm">{{ it.exTr }}</p>
             </li>
@@ -357,7 +357,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
               </li>
             </ol>
             <ul class="surface rounded-card mt-3 grid gap-1 px-4 py-3 text-[15px]">
-              <li v-for="x in TIPS" :key="x">💡 {{ x }}</li>
+              <li v-for="x in TIPS" :key="x">{{ x }}</li>
             </ul>
             <LearnedStamp section-id="sakubun-template" class="mt-4" />
           </template>
@@ -433,7 +433,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             ]"
             class="seg seg mb-3"
           />
-          <p class="rounded-control border-negative bg-muted mb-3 border-s-4 px-3 py-2 text-sm">⚠️ {{ RULE_TRAP }}</p>
+          <p class="rounded-control border-negative bg-muted mb-3 border-s-4 px-3 py-2 text-sm">{{ RULE_TRAP }}</p>
 
           <div v-if="kgPart === 'verbs'" class="surface rounded-card overflow-hidden">
             <div class="text-ink-soft grid grid-cols-[1fr_1.3fr_1.3fr] gap-2 px-3 py-2 text-xs font-bold">

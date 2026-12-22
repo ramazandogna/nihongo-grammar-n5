@@ -144,7 +144,7 @@ export function build(key: string): Question {
     const opts = shuffle([st, ...others])
     const options = opts.map((x) => unmark(x.say))
     const glosses = opts.map((x) => x.tr)
-    const explain = `<span class="jp">${st.say}</span><br>${st.tr}${st.tip ? `<br>💡 ${st.tip}` : ''}`
+    const explain = `<span class="jp">${st.say}</span><br>${st.tr}${st.tip ? `<br>${st.tip}` : ''}`
     const stat = { label: `${a}: ${unmark(st.say)}`, path: [`Set ${a}`] }
     if (kind === 'rpn')
       return {
@@ -181,7 +181,7 @@ export function build(key: string): Question {
       size: 'text',
       options: final,
       answer: final.indexOf(bl.answer),
-      explain: `<span class="jp">${bl.q.replace('（　）', `[[${bl.show}]]`)}</span><br>${bl.tr}${bl.note ? `<br>💡 ${bl.note}` : ''}`,
+      explain: `<span class="jp">${bl.q.replace('（　）', `[[${bl.show}]]`)}</span><br>${bl.tr}${bl.note ? `<br>${bl.note}` : ''}`,
       stat: { label: bl.show, path: [`Kâğıt ${bl.sheet}`] },
     }
   }
@@ -304,7 +304,7 @@ export function build(key: string): Question {
     const same = BP.filter((x) => x.sec === it.sec)
     const pool = same.length >= 4 ? same : BP
     const opts = shuffle([it, ...pickOthers(pool, (x) => x === it || mark(x) === mark(it))])
-    const explain = `<span class="jp">${it.w}</span>（${it.r}）= ${it.tr}<br><span class="jp">${it.ex}</span><br>${it.exTr}${it.note ? `<br>💡 <span class="jp">${it.note}</span>` : ''}`
+    const explain = `<span class="jp">${it.w}</span>（${it.r}）= ${it.tr}<br><span class="jp">${it.ex}</span><br>${it.exTr}${it.note ? `<br><span class="jp">${it.note}</span>` : ''}`
     const stat = { label: `${it.w} ${it.tr}`, path: [`Bölüm ${it.sec}`] }
     if (kind === 'bpr')
       return { kind: 'Okunuşu?', prompt: kanjiOf(it.w), size: 'big', options: opts.map((x) => x.r), glosses: opts.map((x) => x.tr), answer: opts.indexOf(it), explain, stat }

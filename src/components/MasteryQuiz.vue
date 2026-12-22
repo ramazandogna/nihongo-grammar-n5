@@ -322,7 +322,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
     >
       <span class="quiz-seal-ring" aria-hidden="true" />
       <span class="relative block leading-none">
-        <span class="quiz-hype-fire block" aria-hidden="true">🔥</span>
+        <span class="quiz-hype-fire flex justify-center" aria-hidden="true"><Flame class="size-[1em]" /></span>
         <span class="quiz-hype-n block font-black">{{ streak }}</span>
         <span class="quiz-seal-text mt-1 block font-extrabold tracking-wide">{{ hypeText }}</span>
       </span>
@@ -428,7 +428,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
               :class="optState(i) === 'miss' ? 'bg-negative text-on-negative' : 'bg-positive text-on-positive'"
               role="img"
               :aria-label="optState(i) === 'miss' ? 'yanlış' : 'doğru'"
-              >{{ optState(i) === 'miss' ? '✕' : '✓' }}</span
+              ><X v-if="optState(i) === 'miss'" class="size-4" aria-hidden="true" /><Check v-else class="size-4" aria-hidden="true" /></span
             >
             <span v-if="optState(i) === 'hit'" :key="`p${tries}`" class="opt-burst" aria-hidden="true">
               <i v-for="n in 8" :key="n" :style="{ '--a': `${45 * n}deg`, background: n % 2 ? 'var(--color-positive)' : 'var(--color-warning)' }" />

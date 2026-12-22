@@ -1,291 +1,291 @@
 {
  "hero": {
-  "title": "🌸 <span>Japonca</span> Kişisel Rehberim",
-  "lead": "Ramazan'a özel — N5 sınıf değiştirme sınavı ve mülakat (面接) hazırlığı. Dilbilgisi, N5 kanjileri, pratik konuşma cümleleri ve süreli quizlerle bir arada.",
-  "badge": "🎓 4 Sınav haftası! → menüden <strong>Sınav Merkezi</strong> · Sağ alttaki 🌸 ile menü"
+  "title": "<span>Japonca</span> N5 Rehberi",
+  "lead": "JLPT N5 hazırlığı ve günlük konuşma (面接) pratiği. Dilbilgisi, N5 kanjileri, pratik konuşma cümleleri ve süreli quizlerle bir arada.",
+  "badge": "Sınav Merkezi menüden açılır"
  },
  "toc": [
   {
-   "label": "📖 Dilbilgisi Konuları",
+   "label": "Dilbilgisi Konuları",
    "links": [
     {
      "id": "groups",
-     "emoji": "📚",
+     "icon": "book",
      "label": "Fiil Grupları"
     },
     {
      "id": "te",
-     "emoji": "🔵",
+     "icon": "star",
      "label": "て形 — Tam bağlama & て-cümleleri"
     },
     {
      "id": "ta",
-     "emoji": "🟢",
+     "icon": "star",
      "label": "た形 — Geçmiş / Deneyim"
     },
     {
      "id": "ru",
-     "emoji": "🟠",
+     "icon": "star",
      "label": "辞書形 (る形)"
     },
     {
      "id": "nai",
-     "emoji": "🟣",
+     "icon": "star",
      "label": "ない形 — Negatif form"
     },
     {
      "id": "jisho-koto",
-     "emoji": "✅",
+     "icon": "check",
      "label": "辞書形＋ことができます"
     },
     {
      "id": "tekudasai",
-     "emoji": "🙏",
+     "icon": "smile",
      "label": "〜てください"
     },
     {
      "id": "naide",
-     "emoji": "🚫",
+     "icon": "no",
      "label": "〜ないでください"
     },
     {
      "id": "tehaikemasen",
-     "emoji": "🚷",
+     "icon": "no",
      "label": "〜てはいけません — yasak"
     },
     {
      "id": "tekara",
-     "emoji": "➡️",
+     "icon": "arrow",
      "label": "〜てから — Önce... sonra"
     },
     {
      "id": "maeni",
-     "emoji": "⬅️",
+     "icon": "book",
      "label": "〜前に — ...madan önce"
     },
     {
      "id": "teiru",
-     "emoji": "⏳",
+     "icon": "book",
      "label": "〜ています"
     },
     {
      "id": "mou-mada",
-     "emoji": "⏱️",
+     "icon": "book",
      "label": "もう／まだ＋ています"
     },
     {
      "id": "te-renzoku",
-     "emoji": "🔗",
+     "icon": "link",
      "label": "て形 で sıralama (映画を見て…)"
     },
     {
      "id": "tari",
-     "emoji": "🎲",
+     "icon": "puzzle",
      "label": "〜たり〜たりします"
     },
     {
      "id": "toki",
-     "emoji": "⏰",
+     "icon": "book",
      "label": "〜とき — \"...dığı zaman\""
     },
     {
      "id": "narimasu",
-     "emoji": "🌡️",
+     "icon": "weather",
      "label": "〜なります (değişim)"
     },
     {
      "id": "to-shizen",
-     "emoji": "⚙️",
+     "icon": "settings",
      "label": "〜と、〜 — doğal sonuç (押すと…)"
     },
     {
      "id": "futsukei",
-     "emoji": "🗣️",
+     "icon": "speak",
      "label": "普通形 — Sade/informal form"
     },
     {
      "id": "futsu-kaiwa",
-     "emoji": "👥",
+     "icon": "people",
      "label": "普通形 ile arkadaş konuşması"
     },
     {
      "id": "futsukei-master",
-     "emoji": "🎯",
+     "icon": "target",
      "label": "普通形 USTALIK — nerede/nasıl + から・けど"
     },
     {
      "id": "ndesu",
-     "emoji": "💬",
+     "icon": "dialogue",
      "label": "〜んです — açıklama/sebep"
     },
     {
      "id": "houga",
-     "emoji": "👍",
+     "icon": "like",
      "label": "〜ほうがいいです — tavsiye"
     },
     {
      "id": "mieru",
-     "emoji": "👀",
+     "icon": "eye",
      "label": "見えます／聞こえます"
     },
     {
      "id": "directions",
-     "emoji": "🗺️",
+     "icon": "compass",
      "label": "Yol tarifi (曲がって・渡って)"
     },
     {
      "id": "douyatte",
-     "emoji": "❓",
+     "icon": "question",
      "label": "どうやって — Nasıl gidilir?"
     },
     {
      "id": "counters",
-     "emoji": "🔢",
+     "icon": "list",
      "label": "Sayma birimleri (枚・匹・本…)"
     },
     {
      "id": "location",
-     "emoji": "📍",
+     "icon": "pin",
      "label": "Mekan / Konum"
     },
     {
      "id": "iruaru",
-     "emoji": "🐕",
+     "icon": "nature",
      "label": "います・あります"
     },
     {
      "id": "haga",
-     "emoji": "⚡",
+     "icon": "energy",
      "label": "は vs が"
     },
     {
      "id": "frequency",
-     "emoji": "📅",
+     "icon": "calendar",
      "label": "Sıklık zarfları"
     },
     {
      "id": "sorosoro",
-     "emoji": "🕰️",
+     "icon": "clock",
      "label": "そろそろ — Artık / yakında"
     },
     {
      "id": "nareru",
-     "emoji": "🌱",
+     "icon": "grow",
      "label": "慣れました & yaşam değişimi"
     },
     {
      "id": "family",
-     "emoji": "👨‍👩‍👧",
+     "icon": "people",
      "label": "Aile kelimeleri"
     },
     {
      "id": "describing",
-     "emoji": "💬",
+     "icon": "dialogue",
      "label": "〜くて・〜で tanımlama"
     },
     {
      "id": "noun-mod",
-     "emoji": "🧩",
+     "icon": "puzzle",
      "label": "İsim niteleme (Plain form + N)"
     },
     {
      "id": "noun-use",
-     "emoji": "🎯",
+     "icon": "target",
      "label": "İsim niteleme — cümlede kullanım (を/は/に/へ)"
     },
     {
      "id": "takoto",
-     "emoji": "🗺️",
+     "icon": "compass",
      "label": "〜たことがあります — deneyim"
     },
     {
      "id": "toiu",
-     "emoji": "🏷️",
+     "icon": "bookmark",
      "label": "AというB — \"...adında/diye\""
     },
     {
      "id": "shitte",
-     "emoji": "🧠",
+     "icon": "sparkle",
      "label": "知っています／知りません"
     },
     {
      "id": "kiteimasu",
-     "emoji": "👕",
+     "icon": "person",
      "label": "Kıyafet & durum 〜ています"
     },
     {
      "id": "koto",
-     "emoji": "🎯",
+     "icon": "target",
      "label": "〜ことです (hobiler)"
     }
    ]
   },
   {
-   "label": "🏥 Durumlar & Kelime",
+   "label": "Durumlar & Kelime",
    "links": [
     {
      "id": "hospital",
-     "emoji": "🏥",
+     "icon": "hospital",
      "label": "病気・けが — Hastanede"
     },
     {
      "id": "animals",
-     "emoji": "🦁",
+     "icon": "nature",
      "label": "動物園で — Hayvanat bahçesi"
     },
     {
      "id": "vocab",
-     "emoji": "📝",
+     "icon": "write",
      "label": "Kelime hazinesi"
     }
    ]
   },
   {
-   "label": "🈁 Kanji (N5)",
+   "label": "Kanji (N5)",
    "links": [
     {
      "id": "kanji-new",
-     "emoji": "🖌️",
+     "icon": "art",
      "label": "Son 6 Kanji (買物新古広近遠所外旅世界)"
     },
     {
      "id": "kanji-n5",
-     "emoji": "🈵",
+     "icon": "book",
      "label": "N5 Kanji — Tam Liste"
     }
    ]
   },
   {
-   "label": "🎙️ Mülakat & Pratik",
+   "label": "Mülakat & Pratik",
    "links": [
     {
      "id": "mensetsu",
-     "emoji": "🎙️",
+     "icon": "talk",
      "label": "Mülakat (面接) için cümleler"
     },
     {
      "id": "advice",
-     "emoji": "💚",
+     "icon": "heart",
      "label": "Sana özel tavsiye"
     }
    ]
   },
   {
-   "label": "🎯 Quizler (Sınava Hazırlık)",
+   "label": "Quizler (Sınava Hazırlık)",
    "links": [
     {
      "id": "quizhub",
-     "emoji": "🏁",
+     "icon": "flag",
      "label": "Quiz Merkezi — Hepsi burada"
     }
    ]
   },
   {
-   "label": "🎓 Seviye Atlama Sınavı",
+   "label": "Seviye Atlama Sınavı",
    "links": [
     {
      "id": "exam-center",
-     "emoji": "🎓",
+     "icon": "school",
      "label": "Sınav Merkezi — 4 sınav hazırlığı"
     }
    ]
@@ -297,14 +297,14 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📚",
+     "icon": "book",
      "title": "<ruby>動詞<rt>どうし</rt></ruby>グループ — Fiil Grupları",
      "sub": "Tüm fiiller 3 gruba girer. Bu temel, her çekimin (て・た・る・ない) anahtarı."
     },
     {
      "t": "rule",
      "tone": "base",
-     "html": "<strong>🌸 Özet:</strong> ます形 = fiil kökü + ます. Sondaki sese bakarak grubu buluruz."
+     "html": "<strong>Özet:</strong> ます形 = fiil kökü + ます. Sondaki sese bakarak grubu buluruz."
     },
     {
      "t": "table",
@@ -313,7 +313,7 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ 例外！</strong> い段でも 第２グループ olanlar: <ruby>起<rt>お</rt></ruby>きます・<ruby>借<rt>か</rt></ruby>ります・<ruby>見<rt>み</rt></ruby>ます・います. Bunları ezberle!"
+     "html": "<strong>例外！</strong> い段でも 第２グループ olanlar: <ruby>起<rt>お</rt></ruby>きます・<ruby>借<rt>か</rt></ruby>ります・<ruby>見<rt>み</rt></ruby>ます・います. Bunları ezberle!"
     }
    ]
   },
@@ -322,7 +322,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔵",
+     "icon": "star",
      "title": "て形（て-けい）",
      "sub": "Te-form: bağlama, rica, devam, talimat. Tüm çekimlerin kalbi."
     },
@@ -342,7 +342,7 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ <strong><ruby>行<rt>い</rt></ruby>きます → 行って</strong>！ 特別ルール（「き」なのに「いて」じゃない）"
+       "html": "<strong><ruby>行<rt>い</rt></ruby>きます → 行って</strong>！ 特別ルール（「き」なのに「いて」じゃない）"
       }
      ]
     },
@@ -351,21 +351,21 @@
      "jp": "<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>け<mark>て</mark>ください。",
      "romaji": "Mado o ake-te kudasai.",
      "tr": "Pencereyi açınız.",
-     "tag": "🎉 Rica"
+     "tag": "Rica"
     },
     {
      "t": "example",
      "jp": "<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>い<mark>て</mark>ください。",
      "romaji": "Namae o kai-te kudasai.",
      "tr": "Adınızı yazınız.",
-     "tag": "✍️ Her yerde"
+     "tag": "Her yerde"
     },
     {
      "t": "example",
      "jp": "ちょっと<ruby>待<rt>ま</rt></ruby>っ<mark>て</mark>ください。",
      "romaji": "Chotto mat-te kudasai.",
      "tr": "Biraz bekleyin.",
-     "tag": "🗣️ Günlük"
+     "tag": "Günlük"
     }
    ]
   },
@@ -374,7 +374,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "✅",
+     "icon": "check",
      "title": "<ruby>辞書形<rt>じしょけい</rt></ruby>＋ことができます",
      "sub": "\"...yapabilmek\" — yetenek/imkân ifadesi. (じしょけい＋ことができます)"
     },
@@ -420,11 +420,11 @@
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>💡 İpucu:</strong> Önce fiili <strong>辞書形</strong>'e çevir (書きます→書く), sonra <code>ことができます</code> ekle. ます形 ile asla kullanma!"
+     "html": "<strong>İpucu:</strong> Önce fiili <strong>辞書形</strong>'e çevir (書きます→書く), sonra <code>ことができます</code> ekle. ます形 ile asla kullanma!"
     },
     {
      "t": "daily",
-     "label": "🌍 Günlük hayatta",
+     "label": "Günlük hayatta",
      "blocks": [
       {
        "t": "example",
@@ -442,7 +442,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🟣",
+     "icon": "star",
      "title": "ない形 — Negatif Form",
      "sub": "〜ません'in informal/kök şekli. ないでください ve diğer kalıpların temeli."
     },
@@ -458,7 +458,7 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ G1 dikkat:</strong> 「い」biten fiiller「わ」olur — <code>使います→使わない</code>, <code>買います→買わない</code> (「あ」değil「わ」!)"
+     "html": "<strong>G1 dikkat:</strong> 「い」biten fiiller「わ」olur — <code>使います→使わない</code>, <code>買います→買わない</code> (「あ」değil「わ」!)"
     }
    ]
   },
@@ -467,7 +467,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🚫",
+     "icon": "no",
      "title": "〜ないでください",
      "sub": "\"...yapmayınız\" — nazik bir yasak / rica. (別冊P35)"
     },
@@ -510,7 +510,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Günlük hayatta görürsün",
+     "label": "Günlük hayatta görürsün",
      "blocks": [
       {
        "t": "example",
@@ -528,7 +528,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🚫",
+     "icon": "no",
      "title": "〜てはいけません — Yasak (\"...mak yasak / ...amazsın\") <span class=\"inline-badge-new\">YENİ</span>",
      "sub": "Kuralla / otoriteyle gelen güçlü yasak. (13課・別冊P42)"
     },
@@ -540,28 +540,28 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>⚠️ 〜てはいけません vs 〜ないでください — farkı bil! (sınavda çıkar)</strong><br> 🚓 <code>〜てはいけません</code> = <u>kural/yasak</u>. Polis, tabela, kanun. Sert. (\"ダメ！\")<br> 🙏 <code>〜ないでください</code> = <u>kibar rica</u>. Kişisel istek. Yumuşak. (\"お<ruby>願<rt>ねが</rt></ruby>いします\")"
+     "html": "<strong>〜てはいけません vs 〜ないでください — farkı bil! (sınavda çıkar)</strong><br> <code>〜てはいけません</code> = <u>kural/yasak</u>. Polis, tabela, kanun. Sert. (\"ダメ！\")<br> <code>〜ないでください</code> = <u>kibar rica</u>. Kişisel istek. Yumuşak. (\"お<ruby>願<rt>ねが</rt></ruby>いします\")"
     },
     {
      "t": "card",
-     "title": "📊 Tahtadan karşılaştırma (Slide)",
+     "title": "Tahtadan karşılaştırma (Slide)",
      "blocks": [
       {
        "t": "table",
-       "html": "<table class=\"group-table\"> <tr><th>Durum</th><th>Cümle</th><th>Ton</th></tr> <tr><td>🚓 Yasak (kural)</td><td>スマホを<mark>使ってはいけません</mark></td><td>Sert — \"ダメ！\"</td></tr> <tr><td>🙏 Rica (kibar)</td><td>スマホを<mark>使わないでください</mark></td><td>Yumuşak — お願いします</td></tr> </table>"
+       "html": "<table class=\"group-table\"> <tr><th>Durum</th><th>Cümle</th><th>Ton</th></tr> <tr><td>Yasak (kural)</td><td>スマホを<mark>使ってはいけません</mark></td><td>Sert — \"ダメ！\"</td></tr> <tr><td>Rica (kibar)</td><td>スマホを<mark>使わないでください</mark></td><td>Yumuşak — お願いします</td></tr> </table>"
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 Örnekler"
+     "html": "Örnekler"
     },
     {
      "t": "example",
      "jp": "<ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>携帯電話<rt>けいたいでんわ</rt></ruby>を<ruby>使<rt>つか</rt></ruby><mark>ってはいけません</mark>。",
      "romaji": "Densha de keitai denwa o tsukatte wa ikemasen.",
      "tr": "Trende cep telefonu kullanmak yasaktır. (kitap örneği)",
-     "tag": "🚆 Tabela / kural"
+     "tag": "Tabela / kural"
     },
     {
      "t": "example",
@@ -586,7 +586,7 @@
     },
     {
      "t": "daily",
-     "label": "🔑 Cevap kalıbı (izin sorusu)",
+     "label": "Cevap kalıbı (izin sorusu)",
      "blocks": [
       {
        "t": "example",
@@ -604,14 +604,14 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⏱️",
+     "icon": "book",
      "title": "もう／まだ ＋ ています",
      "sub": "\"Çoktan yaptım mı?\" — bir işin tamamlanıp tamamlanmadığını sorma."
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Mantık (Tahtadan, Slide 37-38):</strong><br> Soru: <code>もう 〜ましたか</code> (Çoktan ...yaptın mı?)<br> ✅ EVET → <code>はい、もう 〜ました</code><br> ❌ HAYIR → <code>いいえ、まだ 〜ていません</code> (henüz ...madım)"
+     "html": "<strong>Mantık (Tahtadan, Slide 37-38):</strong><br> Soru: <code>もう 〜ましたか</code> (Çoktan ...yaptın mı?)<br> EVET → <code>はい、もう 〜ました</code><br> Yanlış: HAYIR → <code>いいえ、まだ 〜ていません</code> (henüz ...madım)"
     },
     {
      "t": "card",
@@ -628,14 +628,14 @@
        "t": "example",
        "jp": "A: はい、もう<ruby>勉強<rt>べんきょう</rt></ruby>しました。",
        "romaji": "Hai, mō benkyō shimashita.",
-       "tr": "Evet, çoktan çalıştım. ✅",
+       "tr": "Evet, çoktan çalıştım. ",
        "tag": ""
       },
       {
        "t": "example",
        "jp": "A: いいえ、まだ<ruby>勉強<rt>べんきょう</rt></ruby>して<mark>いません</mark>。",
        "romaji": "Iie, mada benkyō shite imasen.",
-       "tr": "Hayır, henüz çalışmadım. ❌",
+       "tr": "Hayır, henüz çalışmadım. ",
        "tag": ""
       }
      ]
@@ -663,11 +663,11 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ Çok önemli:</strong> \"Henüz yapmadım\" için <code>まだ〜ていません</code> kullan — <code>まだ〜ませんでした</code> DEĞİL! (ています'in negatifi)"
+     "html": "<strong>Çok önemli:</strong> \"Henüz yapmadım\" için <code>まだ〜ていません</code> kullan — <code>まだ〜ませんでした</code> DEĞİL! (ています'in negatifi)"
     },
     {
      "t": "daily",
-     "label": "🌍 İşte/derste sık sorulur",
+     "label": "İşte/derste sık sorulur",
      "blocks": [
       {
        "t": "example",
@@ -685,7 +685,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "👀",
+     "icon": "eye",
      "title": "<ruby>見<rt>み</rt></ruby>えます／<ruby>聞<rt>き</rt></ruby>こえます",
      "sub": "\"görünüyor / duyuluyor\" — istemsiz algı. Partikel: <strong>が</strong>!"
     },
@@ -720,7 +720,7 @@
      "jp": "そこから<ruby>何<rt>なに</rt></ruby><mark>が</mark><ruby>見<rt>み</rt></ruby>えますか。",
      "romaji": "Soko kara nani ga miemasu ka.",
      "tr": "Oradan ne görünüyor?",
-     "tag": "📞 Yol tarifinde"
+     "tag": "Yol tarifinde"
     },
     {
      "t": "example",
@@ -750,7 +750,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🗺️",
+     "icon": "compass",
      "title": "Yol Tarifi — <ruby>曲<rt>ま</rt></ruby>がって・<ruby>渡<rt>わた</rt></ruby>って",
      "sub": "Birine yol tarif etmek/sormak. て形 + ください zincirleri."
     },
@@ -808,7 +808,7 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ Partikel:</strong> 「<ruby>角<rt>かど</rt></ruby><mark>を</mark><ruby>曲<rt>ま</rt></ruby>がる」「<ruby>橋<rt>はし</rt></ruby><mark>を</mark><ruby>渡<rt>わた</rt></ruby>る」 → を! 「<ruby>右<rt>みぎ</rt></ruby><mark>に</mark><ruby>曲<rt>ま</rt></ruby>がる」 → に"
+     "html": "<strong>Partikel:</strong> 「<ruby>角<rt>かど</rt></ruby><mark>を</mark><ruby>曲<rt>ま</rt></ruby>がる」「<ruby>橋<rt>はし</rt></ruby><mark>を</mark><ruby>渡<rt>わた</rt></ruby>る」 → を! 「<ruby>右<rt>みぎ</rt></ruby><mark>に</mark><ruby>曲<rt>ま</rt></ruby>がる」 → に"
     }
    ]
   },
@@ -817,7 +817,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔗",
+     "icon": "link",
      "title": "て形 ile Eylem Sıralama",
      "sub": "\"...yapıp, ...yapıp, ...yaptım\" — ardışık eylemleri bağlamak."
     },
@@ -855,7 +855,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Gününü anlatmak için",
+     "label": "Gününü anlatmak için",
      "blocks": [
       {
        "t": "example",
@@ -873,7 +873,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🔢",
+     "icon": "list",
      "title": "ものの<ruby>数<rt>かぞ</rt></ruby>え<ruby>方<rt>かた</rt></ruby> — Sayma Birimleri",
      "sub": "Japoncada nesneye göre farklı sayaç kullanılır. (教科書P287)"
     },
@@ -895,7 +895,7 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ Ses değişimi noktaları:</strong> 1・3・6・8・10 sayılarında 本/匹 sayaçları değişir (ぽん/ぴき). Bunlar JLPT'de çok çıkar!"
+     "html": "<strong>Ses değişimi noktaları:</strong> 1・3・6・8・10 sayılarında 本/匹 sayaçları değişir (ぽん/ぴき). Bunlar JLPT'de çok çıkar!"
     },
     {
      "t": "example",
@@ -918,7 +918,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "❓",
+     "icon": "question",
      "title": "どうやって — \"Nasıl?\"",
      "sub": "Bir yere nasıl gidileceğini / bir şeyin nasıl yapılacağını sorma."
     },
@@ -963,7 +963,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Senin için çok pratik (Tokyo'da!)",
+     "label": "Senin için çok pratik (Tokyo'da!)",
      "blocks": [
       {
        "t": "example",
@@ -981,7 +981,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🌡️",
+     "icon": "weather",
      "title": "〜なります — Değişim / Dönüşüm",
      "sub": "\"...laşmak / ...hale gelmek\" — bir durumun değiştiğini anlatır. (教科書P127)"
     },
@@ -1001,27 +1001,27 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ <strong>いい → よくなります</strong>！ (いい'nin çekimi hep よく ile başlar — istisna!)"
+       "html": "<strong>いい → よくなります</strong>！ (いい'nin çekimi hep よく ile başlar — istisna!)"
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 Cümleler"
+     "html": "Cümleler"
     },
     {
      "t": "example",
      "jp": "<ruby>寒<rt>さむ</rt></ruby>く<mark>なりました</mark>ね。",
      "romaji": "Samuku narimashita ne.",
      "tr": "Soğudu, değil mi? (hava değişimi)",
-     "tag": "🌡️ Hava durumu"
+     "tag": "Hava durumu"
     },
     {
      "t": "example",
      "jp": "<ruby>初<rt>はじ</rt></ruby>めは<ruby>少<rt>すこ</rt></ruby>し<ruby>寂<rt>さび</rt></ruby>しかったですが、<ruby>今<rt>いま</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しく<mark>なりました</mark>。",
      "romaji": "Hajime wa sukoshi sabishikatta desu ga, ima wa tanoshiku narimashita.",
      "tr": "Başta biraz yalnızdım ama şimdi keyifli hale geldi.",
-     "tag": "🌱 Senin durumun!"
+     "tag": "Senin durumun!"
     },
     {
      "t": "example",
@@ -1039,7 +1039,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Sen mutlaka kullan",
+     "label": "Sen mutlaka kullan",
      "blocks": [
       {
        "t": "example",
@@ -1057,35 +1057,35 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⚙️",
+     "icon": "settings",
      "title": "〜と、〜 — Doğal Sonuç / Koşul (\"...ınca hep...\") <span class=\"inline-badge-new\">YENİ</span>",
      "sub": "\"X olunca, mutlaka Y olur.\" Makineler, yol tarifi, doğa kuralı. (13課・別冊P50)"
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Formül:</strong> <code>V 辞書形 + と、〜</code> → \"...ınca / ...dığında her zaman ... olur\".<br> Olumsuz: <code>V ない形 + と、〜</code> (例: <ruby>食<rt>た</rt></ruby>べないと、<ruby>元気<rt>げんき</rt></ruby>になりません).<br> 💡 \"と\"den önce <u>hep 辞書形</u> gelir — ます／た DEĞİL!"
+     "html": "<strong>Formül:</strong> <code>V 辞書形 + と、〜</code> → \"...ınca / ...dığında her zaman ... olur\".<br> Olumsuz: <code>V ない形 + と、〜</code> (例: <ruby>食<rt>た</rt></ruby>べないと、<ruby>元気<rt>げんき</rt></ruby>になりません).<br> \"と\"den önce <u>hep 辞書形</u> gelir — ます／た DEĞİL!"
     },
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ EN ÖNEMLİ kural:</strong> \"と\"den sonra <u>rica/emir/davet OLMAZ</u>.<br> ❌ <s>まっすぐ行くと、<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください</s> &#160; (てください yok!)<br> ✅ まっすぐ行くと、<ruby>左<rt>ひだり</rt></ruby>にスーパーが<u>あります</u> &#160; (doğal/otomatik sonuç)"
+     "html": "<strong>EN ÖNEMLİ kural:</strong> \"と\"den sonra <u>rica/emir/davet OLMAZ</u>.<br> Yanlış: <s>まっすぐ行くと、<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください</s> &#160; (てください yok!)<br> Doğru: まっすぐ行くと、<ruby>左<rt>ひだり</rt></ruby>にスーパーが<u>あります</u> &#160; (doğal/otomatik sonuç)"
     },
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>🌡️ Çok sık: 〜と＋なります</strong> (değişim ile birlikte) → <ruby>電気<rt>でんき</rt></ruby>を<mark>けすと</mark>、<ruby>暗<rt>くら</rt></ruby><u>くなります</u>. (Işığı kapatınca kararır.)"
+     "html": "<strong>Çok sık: 〜と＋なります</strong> (değişim ile birlikte) → <ruby>電気<rt>でんき</rt></ruby>を<mark>けすと</mark>、<ruby>暗<rt>くら</rt></ruby><u>くなります</u>. (Işığı kapatınca kararır.)"
     },
     {
      "t": "heading",
-     "html": "📖 ① Makineler / mekanizma (tahtadan)"
+     "html": "① Makineler / mekanizma (tahtadan)"
     },
     {
      "t": "example",
      "jp": "このボタンを<ruby>押<rt>お</rt></ruby><mark>すと</mark>、ドアが<ruby>開<rt>あ</rt></ruby>きます。",
      "romaji": "Kono botan o osu to, doa ga akimasu.",
      "tr": "Bu düğmeye basınca kapı açılır.",
-     "tag": "⚙️ Mekanizma"
+     "tag": "Mekanizma"
     },
     {
      "t": "example",
@@ -1103,14 +1103,14 @@
     },
     {
      "t": "heading",
-     "html": "📖 ② Yol tarifi (tahtadan)"
+     "html": "② Yol tarifi (tahtadan)"
     },
     {
      "t": "example",
      "jp": "まっすぐ<ruby>行<rt>い</rt></ruby><mark>くと</mark>、<ruby>左<rt>ひだり</rt></ruby>にスーパーがあります。",
      "romaji": "Massugu iku to, hidari ni sūpā ga arimasu.",
      "tr": "Dümdüz gidince solda bir market var.",
-     "tag": "🗺️ Yol tarifi"
+     "tag": "Yol tarifi"
     },
     {
      "t": "example",
@@ -1121,7 +1121,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 ③ 〜と＋なります (değişim)"
+     "html": "③ 〜と＋なります (değişim)"
     },
     {
      "t": "example",
@@ -1146,7 +1146,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Sen kullan (mühendis için bire bir!)",
+     "label": "Sen kullan (mühendis için bire bir!)",
      "blocks": [
       {
        "t": "example",
@@ -1164,7 +1164,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎲",
+     "icon": "puzzle",
      "title": "〜たり〜たりします — Örnekleme",
      "sub": "\"... yapar, ...yaparım gibi şeyler\" — birkaç eylemi örnek olarak sıralamak. (教科書P189)"
     },
@@ -1216,13 +1216,13 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ た→たり, だ→だり (sesli fiillerde んだ→んだり)"
+       "html": "た→たり, だ→だり (sesli fiillerde んだ→んだり)"
       }
      ]
     },
     {
      "t": "daily",
-     "label": "🌍 \"Boş zamanında ne yaparsın?\" sorusuna",
+     "label": "\"Boş zamanında ne yaparsın?\" sorusuna",
      "blocks": [
       {
        "t": "example",
@@ -1240,7 +1240,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🕰️",
+     "icon": "clock",
      "title": "そろそろ — \"Artık / Yakında\"",
      "sub": "Bir şeyi yapma vaktinin geldiğini nazikçe belirtir. (教科書P181)"
     },
@@ -1286,11 +1286,11 @@
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>💡 İpucu:</strong> そろそろ çok kibar ve doğal. Bir yerden ayrılırken 「<ruby>そろそろ</ruby><ruby>失礼<rt>しつれい</rt></ruby>します」 (Artık müsaadenizi isteyeyim) demek çok Japoncadır."
+     "html": "<strong>İpucu:</strong> そろそろ çok kibar ve doğal. Bir yerden ayrılırken 「<ruby>そろそろ</ruby><ruby>失礼<rt>しつれい</rt></ruby>します」 (Artık müsaadenizi isteyeyim) demek çok Japoncadır."
     },
     {
      "t": "daily",
-     "label": "🌍 Misafirlikten ayrılırken",
+     "label": "Misafirlikten ayrılırken",
      "blocks": [
       {
        "t": "example",
@@ -1308,7 +1308,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🌱",
+     "icon": "grow",
      "title": "<ruby>慣<rt>な</rt></ruby>れました &amp; Yaşam Değişimi",
      "sub": "\"...e alıştım\", yaşamın nasıl değiştiğini anlatma. (私の生活 / 教科書P188)"
     },
@@ -1366,7 +1366,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Senin hikâyen — birebir kullanabilirsin",
+     "label": "Senin hikâyen — birebir kullanabilirsin",
      "blocks": [
       {
        "t": "example",
@@ -1384,13 +1384,13 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🦁",
+     "icon": "nature",
      "title": "<ruby>動物園<rt>どうぶつえん</rt></ruby>で — Hayvanat Bahçesinde",
      "sub": "〜ています ile hayvanların ne yaptığını anlatma + yeni kelimeler."
     },
     {
      "t": "card",
-     "title": "🐾 Hayvanlar &amp; 動物園 kelimeleri",
+     "title": "Hayvanlar &amp; 動物園 kelimeleri",
      "blocks": [
       {
        "t": "table",
@@ -1400,7 +1400,7 @@
     },
     {
      "t": "card",
-     "title": "🏃 Fiiller &amp; durumlar",
+     "title": "Fiiller &amp; durumlar",
      "blocks": [
       {
        "t": "table",
@@ -1410,7 +1410,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 〜ています ile hayvan anlatımı (P184 diyaloğu)"
+     "html": "〜ています ile hayvan anlatımı (P184 diyaloğu)"
     },
     {
      "t": "example",
@@ -1469,7 +1469,7 @@
     },
     {
      "t": "card",
-     "title": "📖 Okuma metni: 「好きなところ」(お台場) — P182",
+     "title": "Okuma metni: 「好きなところ」(お台場) — P182",
      "blocks": [
       {
        "t": "example",
@@ -1488,7 +1488,7 @@
       {
        "t": "rule",
        "tone": "sky",
-       "html": "💡 Bu metinde yeni konuların hepsi var: <strong>ことができます</strong> (浴衣を着ることができます), <strong>見えます</strong> (タワーが見えます), <strong>や〜など</strong> (örnekleme), <strong>〜てください</strong> (ぜひ行ってください)."
+       "html": "Bu metinde yeni konuların hepsi var: <strong>ことができます</strong> (浴衣を着ることができます), <strong>見えます</strong> (タワーが見えます), <strong>や〜など</strong> (örnekleme), <strong>〜てください</strong> (ぜひ行ってください)."
       }
      ]
     }
@@ -1499,7 +1499,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⏰",
+     "icon": "book",
      "title": "〜とき（時）— \"...dığı zaman / ...iken\"",
      "sub": "Bir eylem/durumun ne zaman olduğunu anlatır. (11課-ST1 &amp; ST2)"
     },
@@ -1510,7 +1510,7 @@
     },
     {
      "t": "card",
-     "title": "⚠️ En önemli ayrım: 辞書形+とき vs た形+とき",
+     "title": "En önemli ayrım: 辞書形+とき vs た形+とき",
      "blocks": [
       {
        "t": "cols",
@@ -1530,52 +1530,52 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "💡 Düşün: \"ev<u>e dönerken</u> (帰るとき)\" yoldasın → 辞書形. \"ev<u>e döndüğümde</u> (帰ったとき)\" varmışsın → た形."
+       "html": "Düşün: \"ev<u>e dönerken</u> (帰るとき)\" yoldasın → 辞書形. \"ev<u>e döndüğümde</u> (帰ったとき)\" varmışsın → た形."
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 5 örnek cümle — bol pratik"
+     "html": "5 örnek cümle — bol pratik"
     },
     {
      "t": "example",
      "jp": "<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>く</rt></ruby>る<mark>とき</mark>、<ruby>友達<rt>ともだち</rt></ruby>がくれました。",
      "romaji": "Nihon e kuru toki, tomodachi ga kuremashita.",
      "tr": "Japonya'ya gelirken (gelmeden önce), arkadaşım (bunu) verdi.",
-     "tag": "🎁 V辞書形+とき"
+     "tag": "V辞書形+とき"
     },
     {
      "t": "example",
      "jp": "<ruby>小学生<rt>しょうがくせい</rt></ruby>の<mark>とき</mark>、<ruby>水泳<rt>すいえい</rt></ruby>を<ruby>始<rt>はじ</rt></ruby>めました。",
      "romaji": "Shōgakusei no toki, suiei o hajimemashita.",
      "tr": "İlkokuldayken yüzmeye başladım.",
-     "tag": "🏫 N+の+とき"
+     "tag": "N+の+とき"
     },
     {
      "t": "example",
      "jp": "<ruby>天気<rt>てんき</rt></ruby>がいい<mark>とき</mark>、サッカーをします。",
      "romaji": "Tenki ga ii toki, sakkā o shimasu.",
      "tr": "Hava güzel olduğunda futbol oynarım.",
-     "tag": "☀️ い形+とき"
+     "tag": "い形+とき"
     },
     {
      "t": "example",
      "jp": "<ruby>暇<rt>ひま</rt></ruby>な<mark>とき</mark>、テレビを<ruby>見<rt>み</rt></ruby>ます。",
      "romaji": "Hima na toki, terebi o mimasu.",
      "tr": "Boş olduğumda televizyon izlerim.",
-     "tag": "📺 な形+な+とき"
+     "tag": "な形+な+とき"
     },
     {
      "t": "example",
      "jp": "<ruby>家<rt>いえ</rt></ruby>へ<ruby>帰<rt>かえ</rt></ruby>った<mark>とき</mark>、<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>います。",
      "romaji": "Ie e kaetta toki, te o araimasu.",
      "tr": "Eve döndüğümde ellerimi yıkarım.",
-     "tag": "🏠 Vた形+とき"
+     "tag": "Vた形+とき"
     },
     {
      "t": "card",
-     "title": "🗣️ Tahtadan: 「〜とき、どうしますか」(...durumunda ne yaparsın?)",
+     "title": "Tahtadan: 「〜とき、どうしますか」(...durumunda ne yaparsın?)",
      "blocks": [
       {
        "t": "example",
@@ -1602,7 +1602,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Sen mutlaka kullan (geçmişini anlat)",
+     "label": "Sen mutlaka kullan (geçmişini anlat)",
      "blocks": [
       {
        "t": "example",
@@ -1620,7 +1620,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🗣️",
+     "icon": "speak",
      "title": "<ruby>普通形<rt>ふつうけい</rt></ruby> — Sade / Informal Form",
      "sub": "Arkadaşlarla ve yakın kişilerle kullanılan günlük konuşma şekli. (11課)"
     },
@@ -1631,7 +1631,7 @@
     },
     {
      "t": "card",
-     "title": "📊 Fiil (V) — 普通形 tam tablo",
+     "title": "Fiil (V) — 普通形 tam tablo",
      "blocks": [
       {
        "t": "table",
@@ -1641,7 +1641,7 @@
     },
     {
      "t": "card",
-     "title": "📊 Sıfat &amp; isim — 普通形",
+     "title": "Sıfat &amp; isim — 普通形",
      "blocks": [
       {
        "t": "table",
@@ -1650,13 +1650,13 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ <strong>いい</strong> düzensiz: いい → よくない → よかった → よくなかった (hep よ!)"
+       "html": "<strong>いい</strong> düzensiz: いい → よくない → よかった → よくなかった (hep よ!)"
       }
      ]
     },
     {
      "t": "card",
-     "title": "🔄 普通形 → 丁寧形 dönüşümü (önemli kalıplar)",
+     "title": "普通形 → 丁寧形 dönüşümü (önemli kalıplar)",
      "blocks": [
       {
        "t": "rule",
@@ -1674,7 +1674,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 5 örnek cümle (sade form)"
+     "html": "5 örnek cümle (sade form)"
     },
     {
      "t": "example",
@@ -1718,7 +1718,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "👥",
+     "icon": "people",
      "title": "<ruby>普通形<rt>ふつうけい</rt></ruby> ile Arkadaş Konuşması",
      "sub": "うん／ううん ile günlük, samimi diyaloglar. (友達ことば)"
     },
@@ -1783,7 +1783,7 @@
     },
     {
      "t": "card",
-     "title": "🎬 「もう一度聞こう」diyalog kalıbı (11課-ST3)",
+     "title": "「もう一度聞こう」diyalog kalıbı (11課-ST3)",
      "blocks": [
       {
        "t": "example",
@@ -1804,11 +1804,11 @@
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>💡 Dikkat:</strong> 普通形 çok samimidir — sadece <u>arkadaş, aile, yakın kişilerle</u> kullan. Öğretmen, müşteri, yeni tanıştığın kişiyle her zaman ます/です (丁寧形) kullan!"
+     "html": "<strong>Dikkat:</strong> 普通形 çok samimidir — sadece <u>arkadaş, aile, yakın kişilerle</u> kullan. Öğretmen, müşteri, yeni tanıştığın kişiyle her zaman ます/です (丁寧形) kullan!"
     },
     {
      "t": "daily",
-     "label": "🌍 Arkadaşınla pratik",
+     "label": "Arkadaşınla pratik",
      "blocks": [
       {
        "t": "example",
@@ -1826,18 +1826,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎯",
+     "icon": "target",
      "title": "<ruby>普通形<rt>ふつうけい</rt></ruby> USTALIK — Nerede &amp; Nasıl kullanılır",
      "sub": "る・ない・た・なかった formlarının tüm kullanım alanları + 〜から・〜けど. Okulun en çok titrediği konu. (11課・12課)"
     },
     {
      "t": "rule",
      "tone": "purple",
-     "html": "<strong>🔑 Mantık:</strong> 普通形 sadece \"arkadaş dili\" değildir. <u>Birçok dilbilgisi yapısının ZEMİNİDİR</u>: <code>とき</code>・<code>から</code>・<code>けど</code>・<code>こと</code> hepsi 普通形'e bağlanır. Yani 普通形'i sağlam bilmek = bu kalıpların hepsini kurabilmek."
+     "html": "<strong>Mantık:</strong> 普通形 sadece \"arkadaş dili\" değildir. <u>Birçok dilbilgisi yapısının ZEMİNİDİR</u>: <code>とき</code>・<code>から</code>・<code>けど</code>・<code>こと</code> hepsi 普通形'e bağlanır. Yani 普通形'i sağlam bilmek = bu kalıpların hepsini kurabilmek."
     },
     {
      "t": "card",
-     "title": "⚠️ ÖNEMLİ özel durum: ある fiili (tahtadaki ※ işareti)",
+     "title": "ÖNEMLİ özel durum: ある fiili (tahtadaki ※ işareti)",
      "blocks": [
       {
        "t": "rule",
@@ -1851,13 +1851,13 @@
       {
        "t": "rule",
        "tone": "sky",
-       "html": "💡 丁寧形 karşılığı: あります / ありません / ありました / ありませんでした. Negatifte あらない değil → <strong>ない / なかった</strong> kullan!"
+       "html": "丁寧形 karşılığı: あります / ありません / ありました / ありませんでした. Negatifte あらない değil → <strong>ない / なかった</strong> kullan!"
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📍 普通形 nereye bağlanır? (kullanım alanları)"
+     "html": "普通形 nereye bağlanır? (kullanım alanları)"
     },
     {
      "t": "table",
@@ -1866,11 +1866,11 @@
     {
      "t": "rule",
      "tone": "gold",
-     "html": "⚠️ <strong>な形 / N + から・けど</strong> kullanırken <u>だ düşmez</u>: <code>暇<strong>だ</strong>から</code> ✓ · <code>雨<strong>だ</strong>けど</code> ✓. Ama <code>とき</code>'de な形 → <code>な</code>, N → <code>の</code> olur."
+     "html": "<strong>な形 / N + から・けど</strong> kullanırken <u>だ düşmez</u>: <code>暇<strong>だ</strong>から</code> · <code>雨<strong>だ</strong>けど</code> . Ama <code>とき</code>'de な形 → <code>な</code>, N → <code>の</code> olur."
     },
     {
      "t": "heading",
-     "html": "🔄 です/ます cümlesini 普通形'e çevirme (okul test formatı)"
+     "html": "です/ます cümlesini 普通形'e çevirme (okul test formatı)"
     },
     {
      "t": "card",
@@ -1927,7 +1927,7 @@
     },
     {
      "t": "heading",
-     "html": "➡️ 普通形 + から — \"...dığı için\" (sebep)"
+     "html": "普通形 + から — \"...dığı için\" (sebep)"
     },
     {
      "t": "rule",
@@ -1964,7 +1964,7 @@
     },
     {
      "t": "heading",
-     "html": "↩️ 普通形 + けど — \"...ama\" (zıtlık)"
+     "html": "↩普通形 + けど — \"...ama\" (zıtlık)"
     },
     {
      "t": "rule",
@@ -2002,11 +2002,11 @@
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>💡 から vs けど ezberi:</strong> <code>から</code> → sebep–sonuç birbirini destekler. <code>けど</code> → ikinci kısım beklenmedik/zıttır. \"高い<u>から</u>買わない\" (pahalı, o yüzden almam) ↔ \"高い<u>けど</u>買う\" (pahalı ama yine de alırım)."
+     "html": "<strong>から vs けど ezberi:</strong> <code>から</code> → sebep–sonuç birbirini destekler. <code>けど</code> → ikinci kısım beklenmedik/zıttır. \"高い<u>から</u>買わない\" (pahalı, o yüzden almam) ↔ \"高い<u>けど</u>買う\" (pahalı ama yine de alırım)."
     },
     {
      "t": "daily",
-     "label": "🌍 Sen kullan — kendi cümlelerin",
+     "label": "Sen kullan — kendi cümlelerin",
      "blocks": [
       {
        "t": "example",
@@ -2024,18 +2024,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "💬",
+     "icon": "dialogue",
      "title": "〜んです — Açıklama / Sebep / Vurgu",
      "sub": "普通形 + んです. Bir durumu açıklarken, sebep verirken veya vurgularken. (12課-ST1・教科書P206)"
     },
     {
      "t": "rule",
      "tone": "purple",
-     "html": "<strong>〜んです ne işe yarar?</strong> Bir şeyi <u>açıklamak</u>, <u>sebep/mazeret belirtmek</u> veya <u>vurgu katmak</u> için. Karşıdaki \"neden?\" diye merak ediyorsa veya sen bir durumu izah ediyorsan kullanılır. Konuşma dilinde çok sık geçer.<br> 💡 Sadece 痛いです demek \"ağrıyor\" der; <strong>痛いんです</strong> demek \"(çünkü/aslında) ağrıyor da...\" gibi açıklama/sebep havası katar."
+     "html": "<strong>〜んです ne işe yarar?</strong> Bir şeyi <u>açıklamak</u>, <u>sebep/mazeret belirtmek</u> veya <u>vurgu katmak</u> için. Karşıdaki \"neden?\" diye merak ediyorsa veya sen bir durumu izah ediyorsan kullanılır. Konuşma dilinde çok sık geçer.<br> Sadece 痛いです demek \"ağrıyor\" der; <strong>痛いんです</strong> demek \"(çünkü/aslında) ağrıyor da...\" gibi açıklama/sebep havası katar."
     },
     {
      "t": "card",
-     "title": "🧩 Kelime türüne göre bağlanma (en kritik kısım)",
+     "title": "Kelime türüne göre bağlanma (en kritik kısım)",
      "blocks": [
       {
        "t": "table",
@@ -2044,17 +2044,17 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ <strong>EN sık hata:</strong> な形 ve isimde <u>şimdiki zaman</u> → <code>だ</code> değil <code>な</code>! Doğru: 風邪<strong>な</strong>んです ✓ · Yanlış: 風邪<strong>だ</strong>んです ✗. Ama geçmişte → 風邪<strong>だった</strong>んです ✓"
+       "html": "<strong>EN sık hata:</strong> な形 ve isimde <u>şimdiki zaman</u> → <code>だ</code> değil <code>な</code>! Doğru: 風邪<strong>な</strong>んです · Yanlış: 風邪<strong>だ</strong>んです . Ama geçmişte → 風邪<strong>だった</strong>んです "
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 どうしたんですか diyalogları (sağlık)"
+     "html": "どうしたんですか diyalogları (sağlık)"
     },
     {
      "t": "card",
-     "title": "🩺 \"Neyin var?\" — \"...(çünkü) ... var\"",
+     "title": "\"Neyin var?\" — \"...(çünkü) ... var\"",
      "blocks": [
       {
        "t": "example",
@@ -2088,30 +2088,30 @@
     },
     {
      "t": "heading",
-     "html": "📖 Sebep / mazeret olarak 〜んです"
+     "html": "Sebep / mazeret olarak 〜んです"
     },
     {
      "t": "example",
      "jp": "あのう、<ruby>先生<rt>せんせい</rt></ruby>、<ruby>今日<rt>きょう</rt></ruby><ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>ってもいいですか。<ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>い<mark>んです</mark>。",
      "romaji": "Anō, sensei, kyō hayaku kaette mo ii desu ka. Atama ga itai n desu.",
      "tr": "Affedersiniz hocam, bugün erken çıkabilir miyim? Başım ağrıyor da.",
-     "tag": "🙇 İzin isterken sebep"
+     "tag": "İzin isterken sebep"
     },
     {
      "t": "example",
      "jp": "<ruby>気持<rt>きも</rt></ruby>ちが<ruby>悪<rt>わる</rt></ruby>い<mark>んです</mark>。<ruby>食欲<rt>しょくよく</rt></ruby>がない<mark>んです</mark>。",
      "romaji": "Kimochi ga warui n desu. Shokuyoku ga nai n desu.",
      "tr": "Midem bulanıyor. İştahım yok.",
-     "tag": "🤢 Durum açıklama"
+     "tag": "Durum açıklama"
     },
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>💡 İpucu:</strong> Doktorda, öğretmenden izin isterken, geç kaldığını açıklarken hep 〜んです işine yarar. \"Sadece bilgi\" değil, \"açıklama/sebep\" verdiğini hissettirir."
+     "html": "<strong>İpucu:</strong> Doktorda, öğretmenden izin isterken, geç kaldığını açıklarken hep 〜んです işine yarar. \"Sadece bilgi\" değil, \"açıklama/sebep\" verdiğini hissettirir."
     },
     {
      "t": "daily",
-     "label": "🌍 Sen kullan",
+     "label": "Sen kullan",
      "blocks": [
       {
        "t": "example",
@@ -2129,7 +2129,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "👍",
+     "icon": "like",
      "title": "〜ほうがいいです — Tavsiye (\"...sen iyi olur\")",
      "sub": "Birine ne yapması / yapmaması gerektiğini önerirken. (12課 アドバイス・教科書P210)"
     },
@@ -2141,11 +2141,11 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ DİKKAT — en sık hata:</strong> Olumlu tavsiyede <u>辞書形 değil た形</u> kullanılır!<br> Doğru: <code><ruby>寝<rt>ね</rt></ruby>たほうがいい</code> ✓ (uyusan iyi olur) · Yanlış: <code><ruby>寝<rt>ね</rt></ruby>るほうがいい</code> ✗<br> Olumsuzda ise normal ない形: <code><ruby>食<rt>た</rt></ruby>べないほうがいい</code> (yemesen iyi olur)."
+     "html": "<strong>DİKKAT — en sık hata:</strong> Olumlu tavsiyede <u>辞書形 değil た形</u> kullanılır!<br> Doğru: <code><ruby>寝<rt>ね</rt></ruby>たほうがいい</code> (uyusan iyi olur) · Yanlış: <code><ruby>寝<rt>ね</rt></ruby>るほうがいい</code> <br> Olumsuzda ise normal ない形: <code><ruby>食<rt>た</rt></ruby>べないほうがいい</code> (yemesen iyi olur)."
     },
     {
      "t": "card",
-     "title": "🔁 Çevirme alıştırması (okulun 練習 formatı)",
+     "title": "Çevirme alıştırması (okulun 練習 formatı)",
      "blocks": [
       {
        "t": "table",
@@ -2155,39 +2155,39 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnek cümleler (sağlık tavsiyesi)"
+     "html": "Örnek cümleler (sağlık tavsiyesi)"
     },
     {
      "t": "example",
      "jp": "かぜですから、<ruby>早<rt>はや</rt></ruby>く<ruby>帰<rt>かえ</rt></ruby>って、<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>ん<mark>だほうがいい</mark>ですよ。",
      "romaji": "Kaze desu kara, hayaku kaette, kusuri o nonda hō ga ii desu yo.",
      "tr": "Nezle olmuşsun, erken dönüp ilaç içsen iyi olur.",
-     "tag": "👍 た形+ほうがいい"
+     "tag": "た形+ほうがいい"
     },
     {
      "t": "example",
      "jp": "かぜの<ruby>時<rt>とき</rt></ruby>、あまりお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>ま<mark>ないほうがいい</mark>ですよ。",
      "romaji": "Kaze no toki, amari osake o nomanai hō ga ii desu yo.",
      "tr": "Nezleyken pek alkol almasan iyi olur.",
-     "tag": "🚫 ない形+ほうがいい"
+     "tag": "ない形+ほうがいい"
     },
     {
      "t": "example",
      "jp": "<ruby>歯<rt>は</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いとき、<ruby>固<rt>かた</rt></ruby>いものを<ruby>食<rt>た</rt></ruby>べ<mark>ないほうがいい</mark>です。",
      "romaji": "Ha ga itai toki, katai mono o tabenai hō ga ii desu.",
      "tr": "Dişin ağrırken sert şeyler yemesen iyi olur.",
-     "tag": "🦷 ない形+ほうがいい"
+     "tag": "ない形+ほうがいい"
     },
     {
      "t": "example",
      "jp": "<ruby>疲<rt>つか</rt></ruby>れたとき、うちでゆっくり<ruby>休<rt>やす</rt></ruby>ん<mark>だほうがいい</mark>です。",
      "romaji": "Tsukareta toki, uchi de yukkuri yasunda hō ga ii desu.",
      "tr": "Yorgunken evde rahatça dinlensen iyi olur.",
-     "tag": "😴 た形+ほうがいい"
+     "tag": "た形+ほうがいい"
     },
     {
      "t": "card",
-     "title": "🔗 〜から + ほうがいい (sebep + tavsiye birlikte)",
+     "title": "〜から + ほうがいい (sebep + tavsiye birlikte)",
      "blocks": [
       {
        "t": "rule",
@@ -2212,7 +2212,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Arkadaşına tavsiye ver",
+     "label": "Arkadaşına tavsiye ver",
      "blocks": [
       {
        "t": "example",
@@ -2230,7 +2230,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🟢",
+     "icon": "star",
      "title": "た形（た-けい）— Geçmiş / Deneyim",
      "sub": "て形の「て/で」を「た/だ」に変えるだけ。"
     },
@@ -2248,14 +2248,14 @@
      "jp": "<ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby><mark>た</mark>ことがあります。",
      "romaji": "Nihon ni kita koto ga arimasu.",
      "tr": "Japonya'ya gelmişliğim var. (deneyim)",
-     "tag": "✈️ ことがある"
+     "tag": "ことがある"
     },
     {
      "t": "example",
      "jp": "<ruby>昨日<rt>きのう</rt></ruby>ラーメンを<ruby>食<rt>た</rt></ruby>べ<mark>た</mark>。",
      "romaji": "Kinō rāmen o tabeta.",
      "tr": "Dün ramen yedim. (informal)",
-     "tag": "🍜 Günlük"
+     "tag": "Günlük"
     }
    ]
   },
@@ -2264,7 +2264,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🟠",
+     "icon": "star",
      "title": "<ruby>辞書形<rt>じしょけい</rt></ruby> — Dictionary Form",
      "sub": "Sözlük formu. こと・前に・ことができます ile kullanılır."
     },
@@ -2282,7 +2282,7 @@
      "jp": "<ruby>食<rt>た</rt></ruby>べる<mark>前に</mark>、<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>います。",
      "romaji": "Taberu mae ni, te o araimasu.",
      "tr": "Yemekten önce ellerimi yıkarım.",
-     "tag": "⏰ 〜前に"
+     "tag": "〜前に"
     }
    ]
   },
@@ -2291,7 +2291,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🙏",
+     "icon": "smile",
      "title": "〜てください — Rica / Talimat",
      "sub": "Birinden nazikçe bir şey yapmasını isteme."
     },
@@ -2328,7 +2328,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⏳",
+     "icon": "book",
      "title": "〜ています — Devam Eden Durum",
      "sub": "\"...ıyor\" ya da kalıcı durum (yaşıyor, çalışıyor)."
     },
@@ -2358,7 +2358,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📍",
+     "icon": "pin",
      "title": "場所の<ruby>表現<rt>ひょうげん</rt></ruby> — Konum",
      "sub": "前・後ろ・上・下・中・隣・横・間…"
     },
@@ -2380,13 +2380,13 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🐕",
+     "icon": "nature",
      "title": "います vs あります",
      "sub": "İki ayrı \"var\" — canlı/cansız."
     },
     {
      "t": "html",
-     "html": "<div class=\"particle-compare\"> <div class=\"particle-side wa\"> <div class=\"particle-label\">います</div> <strong>Canlı</strong> <div>✓ <ruby>人<rt>ひと</rt></ruby>・<ruby>犬<rt>いぬ</rt></ruby>・<ruby>友達<rt>ともだち</rt></ruby></div> </div> <div class=\"particle-side ga\"> <div class=\"particle-label\">あります</div> <strong>Cansız</strong> <div>✓ <ruby>本<rt>ほん</rt></ruby>・コンビニ・<ruby>木<rt>き</rt></ruby></div> </div> </div>"
+     "html": "<div class=\"particle-compare\"> <div class=\"particle-side wa\"> <div class=\"particle-label\">います</div> <strong>Canlı</strong> <div><ruby>人<rt>ひと</rt></ruby>・<ruby>犬<rt>いぬ</rt></ruby>・<ruby>友達<rt>ともだち</rt></ruby></div> </div> <div class=\"particle-side ga\"> <div class=\"particle-label\">あります</div> <strong>Cansız</strong> <div><ruby>本<rt>ほん</rt></ruby>・コンビニ・<ruby>木<rt>き</rt></ruby></div> </div> </div>"
     },
     {
      "t": "example",
@@ -2402,7 +2402,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⚡",
+     "icon": "energy",
      "title": "「は」と「が」の<ruby>違<rt>ちが</rt></ruby>い",
      "sub": "Konu (は) vs vurgu (が)."
     },
@@ -2413,7 +2413,7 @@
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>💡 が alanlar:</strong> <ruby>好<rt>す</rt></ruby>きです・<ruby>上手<rt>じょうず</rt></ruby>です・<ruby>見<rt>み</rt></ruby>えます・<ruby>聞<rt>き</rt></ruby>こえます → hep が! <code>日本語<mark>が</mark>すきです</code>"
+     "html": "<strong>が alanlar:</strong> <ruby>好<rt>す</rt></ruby>きです・<ruby>上手<rt>じょうず</rt></ruby>です・<ruby>見<rt>み</rt></ruby>えます・<ruby>聞<rt>き</rt></ruby>こえます → hep が! <code>日本語<mark>が</mark>すきです</code>"
     },
     {
      "t": "example",
@@ -2429,7 +2429,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📅",
+     "icon": "calendar",
      "title": "<ruby>頻度<rt>ひんど</rt></ruby>の<ruby>副詞<rt>ふくし</rt></ruby> — Sıklık",
      "sub": "いつも〜ぜんぜん"
     },
@@ -2456,7 +2456,7 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️</strong> あまり・ぜんぜん → <strong>必ずません形!</strong> あまり<ruby>勉強<rt>べんきょう</rt></ruby>し<strong>ません</strong>"
+     "html": "<strong></strong> あまり・ぜんぜん → <strong>必ずません形!</strong> あまり<ruby>勉強<rt>べんきょう</rt></ruby>し<strong>ません</strong>"
     }
    ]
   },
@@ -2465,7 +2465,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "👨‍👩‍👧",
+     "icon": "people",
      "title": "<ruby>家族<rt>かぞく</rt></ruby> — Aile",
      "sub": "Kendi ailen vs başkasının ailesi farklı!"
     },
@@ -2485,7 +2485,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "💬",
+     "icon": "dialogue",
      "title": "〜くて・〜で — Sıfat Bağlama",
      "sub": "\"Hem... hem de...\""
     },
@@ -2525,18 +2525,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🧩",
+     "icon": "puzzle",
      "title": "İsim Niteleme — [Plain form] + İsim",
      "sub": "Bir ismi koca bir cümleyle tarif etme (ilgi cümleciği). 13課'nin kalbi. (教科書P206〜)"
     },
     {
      "t": "rule",
      "tone": "purple",
-     "html": "<strong>Ana fikir:</strong> Türkçede \"<u>dün aldığım</u> gömlek\", \"<u>futbol oynayabildiğim</u> park\" deriz. Japoncada da ismin <u>önüne</u> bir cümle (普通形 = plain form ile biten) koyarsın. Sıra: <code>[cümle 普通形] + [İSİM]</code><br> 💡 Bu yüzden <strong>te/ru/ない/た/くない/かった çekimlerini iyi bilmek ŞART</strong> — ismi niteleyen kısım hep plain form'dur!"
+     "html": "<strong>Ana fikir:</strong> Türkçede \"<u>dün aldığım</u> gömlek\", \"<u>futbol oynayabildiğim</u> park\" deriz. Japoncada da ismin <u>önüne</u> bir cümle (普通形 = plain form ile biten) koyarsın. Sıra: <code>[cümle 普通形] + [İSİM]</code><br> Bu yüzden <strong>te/ru/ない/た/くない/かった çekimlerini iyi bilmek ŞART</strong> — ismi niteleyen kısım hep plain form'dur!"
     },
     {
      "t": "card",
-     "title": "🔧 Önce: hangi plain form ismin önüne nasıl gelir? (kritik tekrar)",
+     "title": "Önce: hangi plain form ismin önüne nasıl gelir? (kritik tekrar)",
      "blocks": [
       {
        "t": "table",
@@ -2545,13 +2545,13 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ Niteleyen cümlede özne genelde <strong>が</strong> ile gösterilir (は değil): <code>わたし<strong>が</strong>つかっているパソコン</code> = benim kullandığım bilgisayar."
+       "html": "Niteleyen cümlede özne genelde <strong>が</strong> ile gösterilir (は değil): <code>わたし<strong>が</strong>つかっているパソコン</code> = benim kullandığım bilgisayar."
       }
      ]
     },
     {
      "t": "card",
-     "title": "🪜 Nasıl kurulur — adım adım (tahtadaki mantık)",
+     "title": "Nasıl kurulur — adım adım (tahtadaki mantık)",
      "blocks": [
       {
        "t": "rule",
@@ -2562,53 +2562,53 @@
     },
     {
      "t": "heading",
-     "html": "📖 Örnekler (tahtadan + kitaptan)"
+     "html": "Örnekler (tahtadan + kitaptan)"
     },
     {
      "t": "example",
      "jp": "これは<ruby>私<rt>わたし</rt></ruby><mark>が使っている</mark>パソコンです。",
      "romaji": "Kore wa watashi ga tsukatte iru pasokon desu.",
      "tr": "Bu, benim kullandığım bilgisayar.",
-     "tag": "💻 が + ています形"
+     "tag": "が + ています形"
     },
     {
      "t": "example",
      "jp": "<mark><ruby>白<rt>しろ</rt></ruby>いシャツを着ている</mark><ruby>人<rt>ひと</rt></ruby>です。",
      "romaji": "Shiroi shatsu o kite iru hito desu.",
      "tr": "Beyaz gömlek giyen kişi.",
-     "tag": "👕 Kişi tarif etme"
+     "tag": "Kişi tarif etme"
     },
     {
      "t": "example",
      "jp": "これは<ruby>子<rt>こ</rt></ruby>どものとき、よく<mark>食べた</mark>お<ruby>菓子<rt>かし</rt></ruby>です。",
      "romaji": "Kore wa kodomo no toki, yoku tabeta okashi desu.",
      "tr": "Bu, çocukken sık yediğim şeker.",
-     "tag": "🍬 た形 + N"
+     "tag": "た形 + N"
     },
     {
      "t": "example",
      "jp": "ここはサッカーを<mark>することができる</mark><ruby>公園<rt>こうえん</rt></ruby>です。",
      "romaji": "Koko wa sakkā o suru koto ga dekiru kōen desu.",
      "tr": "Burası futbol oynayabildiğin park.",
-     "tag": "⚽ 辞書形 + N"
+     "tag": "辞書形 + N"
     },
     {
      "t": "example",
      "jp": "これは<ruby>水<rt>みず</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<mark>使うことができる</mark>カメラです。",
      "romaji": "Kore wa mizu no naka de tsukau koto ga dekiru kamera desu.",
      "tr": "Bu, suyun içinde kullanabildiğin bir kamera.",
-     "tag": "📷 辞書形 + N"
+     "tag": "辞書形 + N"
     },
     {
      "t": "example",
      "jp": "ここは<ruby>友達<rt>ともだち</rt></ruby>と<mark>よく行く</mark><ruby>喫茶店<rt>きっさてん</rt></ruby>です。",
      "romaji": "Koko wa tomodachi to yoku iku kissaten desu.",
      "tr": "Burası arkadaşımla sık gittiğim kafe.",
-     "tag": "☕ 辞書形 + N"
+     "tag": "辞書形 + N"
     },
     {
      "t": "daily",
-     "label": "🎙️ Mülakatta çok işine yarar (kendini/şeyleri tarif et)",
+     "label": "Mülakatta çok işine yarar (kendini/şeyleri tarif et)",
      "blocks": [
       {
        "t": "example",
@@ -2626,7 +2626,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎯",
+     "icon": "target",
      "title": "İsim Niteleme — Cümlede Kullanım (を/は/に/へ) <span class=\"inline-badge-new\">YENİ</span>",
      "sub": "Nitelenen isim cümlede ne görevi alır? おすすめ・教えてください pratiği. Okul bunu çok çalıştırıyor. (13課-ST3・別冊P47,49)"
     },
@@ -2637,7 +2637,7 @@
     },
     {
      "t": "card",
-     "title": "🧭 Nitelenen ismin cümledeki 4 rolü",
+     "title": "Nitelenen ismin cümledeki 4 rolü",
      "blocks": [
       {
        "t": "table",
@@ -2646,13 +2646,13 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ Niteleme bölümü hep <strong>普通形</strong> (plain) ve özne içeride <strong>が</strong> alır: <code>私<strong>が</strong>使っているパソコン</code>. Dıştaki partikel (を/は/に) ise koca ismin cümledeki rolünü gösterir."
+       "html": "Niteleme bölümü hep <strong>普通形</strong> (plain) ve özne içeride <strong>が</strong> alır: <code>私<strong>が</strong>使っているパソコン</code>. Dıştaki partikel (を/は/に) ise koca ismin cümledeki rolünü gösterir."
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 おすすめ・教えてください örnekleri"
+     "html": "おすすめ・教えてください örnekleri"
     },
     {
      "t": "example",
@@ -2691,7 +2691,7 @@
     },
     {
      "t": "card",
-     "title": "📚 Kelimeler — おすすめ・教えてください temaları",
+     "title": "Kelimeler — おすすめ・教えてください temaları",
      "blocks": [
       {
        "t": "table",
@@ -2701,7 +2701,7 @@
     },
     {
      "t": "daily",
-     "label": "🎙️ Öğretmene/birine soru sor (kendi cümlen)",
+     "label": "Öğretmene/birine soru sor (kendi cümlen)",
      "blocks": [
       {
        "t": "example",
@@ -2719,7 +2719,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🗺️",
+     "icon": "compass",
      "title": "〜たことがあります — Deneyim (\"...mışlığım var\")",
      "sub": "Hayatında bir kez yapmış olmak. (13課・経験から)"
     },
@@ -2731,11 +2731,11 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ Karıştırma:</strong> <code>食べた</code> (basit geçmiş = yedim) ≠ <code>食べたことがある</code> (deneyim = yemişliğim var). Deneyim için mutlaka <u>た形 + ことがある</u>."
+     "html": "<strong>Karıştırma:</strong> <code>食べた</code> (basit geçmiş = yedim) ≠ <code>食べたことがある</code> (deneyim = yemişliğim var). Deneyim için mutlaka <u>た形 + ことがある</u>."
     },
     {
      "t": "card",
-     "title": "📚 Kelimeler — 経験から (deneyim teması)",
+     "title": "Kelimeler — 経験から (deneyim teması)",
      "blocks": [
       {
        "t": "table",
@@ -2744,20 +2744,20 @@
       {
        "t": "rule",
        "tone": "sky",
-       "html": "💡 <strong>それはよかったですね</strong> = \"ne güzel/iyiymiş\" (birinin iyi deneyimine tepki). · <strong>また</strong> = yine/tekrar."
+       "html": "<strong>それはよかったですね</strong> = \"ne güzel/iyiymiş\" (birinin iyi deneyimine tepki). · <strong>また</strong> = yine/tekrar."
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 Örnekler"
+     "html": "Örnekler"
     },
     {
      "t": "example",
      "jp": "<ruby>富士山<rt>ふじさん</rt></ruby>に<ruby>登<rt>のぼ</rt></ruby><mark>ったことがあります</mark>。",
      "romaji": "Fujisan ni nobotta koto ga arimasu.",
      "tr": "Fuji Dağı'na tırmanmışlığım var.",
-     "tag": "⛰️ た形+ことがある"
+     "tag": "た形+ことがある"
     },
     {
      "t": "example",
@@ -2778,11 +2778,11 @@
      "jp": "お<ruby>好<rt>この</rt></ruby>み<ruby>焼<rt>や</rt></ruby>きを<ruby>食<rt>た</rt></ruby><mark>べたことがあります</mark>。",
      "romaji": "Okonomiyaki o tabeta koto ga arimasu.",
      "tr": "Okonomiyaki yemişliğim var.",
-     "tag": "🍳 Deneyim"
+     "tag": "Deneyim"
     },
     {
      "t": "daily",
-     "label": "🌍 Sen anlat",
+     "label": "Sen anlat",
      "blocks": [
       {
        "t": "example",
@@ -2800,7 +2800,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🏷️",
+     "icon": "bookmark",
      "title": "AというB — \"A adında/diye bir B\"",
      "sub": "Karşı tarafın bilmediği bir isim/yer/şeyi tanıtırken. (13課・教科書P218)"
     },
@@ -2812,25 +2812,25 @@
     {
      "t": "rule",
      "tone": "gold",
-     "html": "<strong>Ne zaman?</strong> Dinleyen kişi o adı <u>bilmiyorsa</u> kullanılır. İkiniz de iyi biliyorsanız kullanılmaz.<br> 💡 「<ruby>知<rt>し</rt></ruby>っていますか」(biliyor musun) sorusuna cevapta sık çıkar."
+     "html": "<strong>Ne zaman?</strong> Dinleyen kişi o adı <u>bilmiyorsa</u> kullanılır. İkiniz de iyi biliyorsanız kullanılmaz.<br> 「<ruby>知<rt>し</rt></ruby>っていますか」(biliyor musun) sorusuna cevapta sık çıkar."
     },
     {
      "t": "heading",
-     "html": "📖 Örnekler"
+     "html": "Örnekler"
     },
     {
      "t": "example",
      "jp": "これはタピオカミルクティー<mark>という</mark><ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>です。",
      "romaji": "Kore wa tapioka miruku tī to iu nomimono desu.",
      "tr": "Bu, \"bubble tea\" denen bir içecek.",
-     "tag": "🧋 Şey tanıtma"
+     "tag": "Şey tanıtma"
     },
     {
      "t": "example",
      "jp": "<ruby>山田<rt>やまだ</rt></ruby>さん<mark>という</mark><ruby>人<rt>ひと</rt></ruby>から<ruby>電話<rt>でんわ</rt></ruby>が<ruby>来<rt>き</rt></ruby>ましたよ。",
      "romaji": "Yamada-san to iu hito kara denwa ga kimashita yo.",
      "tr": "Yamada adında biri telefon etti.",
-     "tag": "📞 Kişi tanıtma"
+     "tag": "Kişi tanıtma"
     },
     {
      "t": "example",
@@ -2851,7 +2851,7 @@
      "jp": "<ruby>北山<rt>きたやま</rt></ruby><mark>という</mark>レストランがいいですよ。",
      "romaji": "Kitayama to iu resutoran ga ii desu yo.",
      "tr": "Kitayama adında bir restoran var, iyidir.",
-     "tag": "🍽️ Tavsiye verirken"
+     "tag": "Tavsiye verirken"
     }
    ]
   },
@@ -2860,18 +2860,18 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🧠",
+     "icon": "sparkle",
      "title": "知っています／知りません — Bilmek",
      "sub": "\"Biliyorum / bilmiyorum\" — düzensiz cevap kalıbı! (13課)"
     },
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>⚠️ EN önemli kural — asimetrik:</strong><br> Olumlu: <code><ruby>知<rt>し</rt></ruby>っています</code> = biliyorum ✓<br> Olumsuz: <code><ruby>知<rt>し</rt></ruby>りません</code> = bilmiyorum ✓ <span>(知っていません DEĞİL!)</span>"
+     "html": "<strong>EN önemli kural — asimetrik:</strong><br> Olumlu: <code><ruby>知<rt>し</rt></ruby>っています</code> = biliyorum <br> Olumsuz: <code><ruby>知<rt>し</rt></ruby>りません</code> = bilmiyorum <span>(知っていません DEĞİL!)</span>"
     },
     {
      "t": "card",
-     "title": "📊 Doğru / yanlış",
+     "title": "Doğru / yanlış",
      "blocks": [
       {
        "t": "table",
@@ -2880,13 +2880,13 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "❌ いいえ、知っていません — YANLIŞ &#160; ✅ いいえ、知りません — DOĞRU"
+       "html": "いいえ、知っていません — YANLIŞ &#160; Doğru: いいえ、知りません — DOĞRU"
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 Örnekler"
+     "html": "Örnekler"
     },
     {
      "t": "example",
@@ -2907,7 +2907,7 @@
      "jp": "A: もみじ<ruby>屋<rt>や</rt></ruby>を<ruby>知<rt>し</rt></ruby>っていますか。 — B: もみじや？ — A: <ruby>新鮮<rt>しんせん</rt></ruby>な<ruby>魚料理<rt>さかなりょうり</rt></ruby>を<ruby>食<rt>た</rt></ruby>べることができる<ruby>居酒屋<rt>いざかや</rt></ruby>ですよ。",
      "romaji": "Momijiya o shitte imasu ka? — Momijiya? — Shinsen na sakana ryōri o taberu koto ga dekiru izakaya desu yo.",
      "tr": "Momijiya'yı biliyor musun? — Momijiya? — Taze balık yiyebildiğin bir izakaya.",
-     "tag": "🧩 İsim niteleme ile birlikte!"
+     "tag": "İsim niteleme ile birlikte!"
     }
    ]
   },
@@ -2916,7 +2916,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "👕",
+     "icon": "person",
      "title": "Kıyafet &amp; Durum 〜ています",
      "sub": "\"...giymiş durumda\" + evli olmak gibi süregelen durumlar. (13課・別冊P48)"
     },
@@ -2927,7 +2927,7 @@
     },
     {
      "t": "card",
-     "title": "📚 Kelimeler — kıyafet &amp; renkler (13課)",
+     "title": "Kelimeler — kıyafet &amp; renkler (13課)",
      "blocks": [
       {
        "t": "table",
@@ -2942,7 +2942,7 @@
     },
     {
      "t": "card",
-     "title": "👔 Giyim fiilleri — vücudun neresine göre DEĞİŞİR (çok önemli)",
+     "title": "Giyim fiilleri — vücudun neresine göre DEĞİŞİR (çok önemli)",
      "blocks": [
       {
        "t": "table",
@@ -2951,13 +2951,13 @@
       {
        "t": "rule",
        "tone": "orange",
-       "html": "⚠️ Hepsi \"giymek\" ama fiil farklı! Gömlek = 着る, pantolon/ayakkabı = はく, şapka = かぶる. Karıştırma!"
+       "html": "Hepsi \"giymek\" ama fiil farklı! Gömlek = 着る, pantolon/ayakkabı = はく, şapka = かぶる. Karıştırma!"
       }
      ]
     },
     {
      "t": "heading",
-     "html": "📖 Örnekler (kişi tarifi + durum)"
+     "html": "Örnekler (kişi tarifi + durum)"
     },
     {
      "t": "example",
@@ -2978,16 +2978,16 @@
      "jp": "A は2020<ruby>年<rt>ねん</rt></ruby>に<ruby>結婚<rt>けっこん</rt></ruby><mark>しました</mark>。<ruby>今<rt>いま</rt></ruby>も<ruby>結婚<rt>けっこん</rt></ruby><mark>しています</mark>。",
      "romaji": "A wa 2020-nen ni kekkon shimashita. Ima mo kekkon shite imasu.",
      "tr": "A 2020'de evlendi (eylem). Şimdi de evli (durum).",
-     "tag": "💍 結婚しています = evli"
+     "tag": "結婚しています = evli"
     },
     {
      "t": "rule",
      "tone": "sky",
-     "html": "<strong>💡 Mantık:</strong> 結婚しました = \"evlendi\" (o an gerçekleşen olay). 結婚しています = \"evli\" (şu an süren durum). Aynı şekilde 知っています = \"biliyor (durum)\"."
+     "html": "<strong>Mantık:</strong> 結婚しました = \"evlendi\" (o an gerçekleşen olay). 結婚しています = \"evli\" (şu an süren durum). Aynı şekilde 知っています = \"biliyor (durum)\"."
     },
     {
      "t": "daily",
-     "label": "🌍 Birini tarif et (TV'de/fotoğrafta)",
+     "label": "Birini tarif et (TV'de/fotoğrafta)",
      "blocks": [
       {
        "t": "example",
@@ -3005,7 +3005,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎯",
+     "icon": "target",
      "title": "〜ことです — Hobiler",
      "sub": "Fiili isim yapar."
     },
@@ -3035,7 +3035,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "📝",
+     "icon": "write",
      "title": "Kelime Hazinesi",
      "sub": "Son derslerden (集合・いろいろな注意・動物園で)"
     },
@@ -3044,7 +3044,7 @@
      "blocks": [
       {
        "t": "card",
-       "title": "🗺️ 集合・道 (yer/yön)",
+       "title": "集合・道 (yer/yön)",
        "blocks": [
         {
          "t": "table",
@@ -3054,7 +3054,7 @@
       },
       {
        "t": "card",
-       "title": "⚠️ いろいろな注意",
+       "title": "いろいろな注意",
        "blocks": [
         {
          "t": "table",
@@ -3066,7 +3066,7 @@
     },
     {
      "t": "card",
-     "title": "🦁 動物園で (hayvanat bahçesi) + durumlar",
+     "title": "動物園で (hayvanat bahçesi) + durumlar",
      "blocks": [
       {
        "t": "table",
@@ -3081,7 +3081,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "➡️",
+     "icon": "arrow",
      "title": "〜てから — \"Önce... yaptıktan sonra\"",
      "sub": "İki eylemin sırasını net belirtir: önce A, sonra B. (病院で / P44)"
     },
@@ -3097,7 +3097,7 @@
     },
     {
      "t": "heading",
-     "html": "📖 5 örnek cümle"
+     "html": "5 örnek cümle"
     },
     {
      "t": "example",
@@ -3111,21 +3111,21 @@
      "jp": "ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べ<mark>てから</mark>、<ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。",
      "romaji": "Gohan o tabete kara, kusuri o nomimasu.",
      "tr": "Yemek yedikten sonra ilaç içerim.",
-     "tag": "💊 Hastane/sağlık"
+     "tag": "Hastane/sağlık"
     },
     {
      "t": "example",
      "jp": "<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>い<mark>でから</mark>、<ruby>中<rt>なか</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってください。",
      "romaji": "Kutsu o nuide kara, naka ni haitte kudasai.",
      "tr": "Ayakkabılarınızı çıkardıktan sonra içeri girin.",
-     "tag": "🏠 Eve/mekana giriş"
+     "tag": "Eve/mekana giriş"
     },
     {
      "t": "example",
      "jp": "<ruby>受付<rt>うけつけ</rt></ruby>で<ruby>保険証<rt>ほけんしょう</rt></ruby>を<ruby>出<rt>だ</rt></ruby>し<mark>てから</mark>、<ruby>待合室<rt>まちあいしつ</rt></ruby>で<ruby>待<rt>ま</rt></ruby>っていてください。",
      "romaji": "Uketsuke de hokenshō o dashite kara, machiaishitsu de matte ite kudasai.",
      "tr": "Resepsiyonda sigorta kartını verdikten sonra bekleme odasında bekleyin.",
-     "tag": "🏥 Hastanede"
+     "tag": "Hastanede"
     },
     {
      "t": "example",
@@ -3136,7 +3136,7 @@
     },
     {
      "t": "daily",
-     "label": "🎙️ Mülakatta işine yarar (günlük rutin anlatımı)",
+     "label": "Mülakatta işine yarar (günlük rutin anlatımı)",
      "blocks": [
       {
        "t": "example",
@@ -3154,7 +3154,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "⬅️",
+     "icon": "book",
      "title": "〜<ruby>前<rt>まえ</rt></ruby>に — \"...madan önce\"",
      "sub": "Bir eylemden/zamandan ÖNCE yapılanı anlatır. てから'nın zıttı. (12課-ST3・教科書P214)"
     },
@@ -3166,11 +3166,11 @@
     {
      "t": "rule",
      "tone": "orange",
-     "html": "<strong>⚠️ ÇOK önemli — zaman değişmez:</strong> Cümle geçmiş olsa bile 前に'den önce <u>HER ZAMAN 辞書形</u> gelir (食べた前に DEĞİL!).<br> <code><ruby>寝<rt>ね</rt></ruby>る前に、<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きました</code> = Uyumadan önce diş fırçaladım. (寝た前に değil → 寝る前に)"
+     "html": "<strong>ÇOK önemli — zaman değişmez:</strong> Cümle geçmiş olsa bile 前に'den önce <u>HER ZAMAN 辞書形</u> gelir (食べた前に DEĞİL!).<br> <code><ruby>寝<rt>ね</rt></ruby>る前に、<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きました</code> = Uyumadan önce diş fırçaladım. (寝た前に değil → 寝る前に)"
     },
     {
      "t": "card",
-     "title": "🔄 てから ↔ 前に (sonra ↔ önce) — kafan karışmasın",
+     "title": "てから ↔ 前に (sonra ↔ önce) — kafan karışmasın",
      "blocks": [
       {
        "t": "cols",
@@ -3191,46 +3191,46 @@
     },
     {
      "t": "heading",
-     "html": "📖 5 örnek cümle (sağlık + günlük)"
+     "html": "5 örnek cümle (sağlık + günlük)"
     },
     {
      "t": "example",
      "jp": "この<ruby>薬<rt>くすり</rt></ruby>はご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べる<mark>前に</mark>、<ruby>飲<rt>の</rt></ruby>んでください。",
      "romaji": "Kono kusuri wa gohan o taberu mae ni, nonde kudasai.",
      "tr": "Bu ilacı yemek yemeden önce için.",
-     "tag": "💊 V辞書形+前に"
+     "tag": "V辞書形+前に"
     },
     {
      "t": "example",
      "jp": "<ruby>寝<rt>ね</rt></ruby>る<mark>前に</mark>、<ruby>歯<rt>は</rt></ruby>を<ruby>磨<rt>みが</rt></ruby>きます。",
      "romaji": "Neru mae ni, ha o migakimasu.",
      "tr": "Uyumadan önce dişlerimi fırçalarım.",
-     "tag": "🌙 V辞書形+前に"
+     "tag": "V辞書形+前に"
     },
     {
      "t": "example",
      "jp": "ご<ruby>飯<rt>はん</rt></ruby>の<mark>前に</mark>、<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>います。",
      "romaji": "Gohan no mae ni, te o araimasu.",
      "tr": "Yemekten önce ellerimi yıkarım.",
-     "tag": "🍚 N+の+前に"
+     "tag": "N+の+前に"
     },
     {
      "t": "example",
      "jp": "<ruby>日本<rt>にほん</rt></ruby>へ<ruby>来<rt>く</rt></ruby>る<mark>前に</mark>、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しました。",
      "romaji": "Nihon e kuru mae ni, nihongo o benkyō shimashita.",
      "tr": "Japonya'ya gelmeden önce Japonca çalıştım. (cümle geçmiş ama 来る!)",
-     "tag": "✈️ Geçmiş cümle, yine 辞書形"
+     "tag": "Geçmiş cümle, yine 辞書形"
     },
     {
      "t": "example",
      "jp": "<ruby>試験<rt>しけん</rt></ruby>の<mark>前に</mark>、トイレへ<ruby>行<rt>い</rt></ruby>きます。",
      "romaji": "Shiken no mae ni, toire e ikimasu.",
      "tr": "Sınavdan önce tuvalete giderim.",
-     "tag": "📝 N+の+前に"
+     "tag": "N+の+前に"
     },
     {
      "t": "daily",
-     "label": "🎙️ Mülakatta rutinini anlat",
+     "label": "Mülakatta rutinini anlat",
      "blocks": [
       {
        "t": "example",
@@ -3248,13 +3248,13 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🏥",
+     "icon": "hospital",
      "title": "<ruby>病気<rt>びょうき</rt></ruby>・けが — Hastanede / Sağlık",
      "sub": "Doktora derdini anlatma, hastane kelimeleri. (第12課)"
     },
     {
      "t": "card",
-     "title": "🩺 Temel kelimeler",
+     "title": "Temel kelimeler",
      "blocks": [
       {
        "t": "table",
@@ -3264,7 +3264,7 @@
     },
     {
      "t": "card",
-     "title": "🗣️ Doktor diyaloğu (P12課)",
+     "title": "Doktor diyaloğu (P12課)",
      "blocks": [
       {
        "t": "example",
@@ -3298,7 +3298,7 @@
     },
     {
      "t": "card",
-     "title": "🤕 Vücudun neresinin ağrıdığını söyle",
+     "title": "Vücudun neresinin ağrıdığını söyle",
      "blocks": [
       {
        "t": "rule",
@@ -3323,7 +3323,7 @@
     },
     {
      "t": "card",
-     "title": "🤒 Belirtiler &amp; durumlar (12課 kelime)",
+     "title": "Belirtiler &amp; durumlar (12課 kelime)",
      "blocks": [
       {
        "t": "table",
@@ -3333,7 +3333,7 @@
     },
     {
      "t": "card",
-     "title": "🗝️ Kalıp ifadeler (mutlaka ezberle)",
+     "title": "Kalıp ifadeler (mutlaka ezberle)",
      "blocks": [
       {
        "t": "example",
@@ -3367,7 +3367,7 @@
     },
     {
      "t": "daily",
-     "label": "🌍 Japonya'da hastaneye gidersen",
+     "label": "Japonya'da hastaneye gidersen",
      "blocks": [
       {
        "t": "example",
@@ -3385,7 +3385,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🖌️",
+     "icon": "art",
      "title": "Son Öğrenilen Kanjiler (6. Bölüm)",
      "sub": "買・物・新・古・広・近・遠・所・外・旅・世・界 — okunuş, anlam, örnek"
     },
@@ -3396,7 +3396,7 @@
     },
     {
      "t": "card",
-     "title": "📖 12 Kanji tablosu",
+     "title": "12 Kanji tablosu",
      "blocks": [
       {
        "t": "table",
@@ -3406,7 +3406,7 @@
     },
     {
      "t": "card",
-     "title": "📝 Örnek cümleler (kitaptan チェック)",
+     "title": "Örnek cümleler (kitaptan チェック)",
      "blocks": [
       {
        "t": "example",
@@ -3452,7 +3452,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🈵",
+     "icon": "book",
      "title": "N5 Kanji — Tam Liste",
      "sub": "Sınavda çıkabilecek tüm N5 kanjileri, anlam + okunuşla gruplanmış."
     },
@@ -3542,7 +3542,7 @@
       {
        "t": "rule",
        "tone": "gold",
-       "html": "💡 <strong>電車</strong>(でんしゃ)=tren, <strong>電気</strong>(でんき)=elektrik/ışık, <strong>日本語</strong>(にほんご)=Japonca — kanjiler birleşince yeni kelime olur!"
+       "html": "<strong>電車</strong>(でんしゃ)=tren, <strong>電気</strong>(でんき)=elektrik/ışık, <strong>日本語</strong>(にほんご)=Japonca — kanjiler birleşince yeni kelime olur!"
       }
      ]
     }
@@ -3553,7 +3553,7 @@
    "blocks": [
     {
      "t": "header",
-     "icon": "🎙️",
+     "icon": "talk",
      "title": "<ruby>面接<rt>めんせつ</rt></ruby> &amp; Konuşma — Pratik Cümleler",
      "sub": "Mülakatta ve insanlarla konuşurken özgüven veren, ezbere hazır kalıplar."
     },
@@ -3564,13 +3564,13 @@
     },
     {
      "t": "card",
-     "title": "🙋 Kendini tanıtma",
+     "title": "Kendini tanıtma",
      "blocks": [
       {
        "t": "example",
-       "jp": "はじめまして。ラマザンと<ruby>申<rt>もう</rt></ruby>します。トルコから<ruby>来<rt>き</rt></ruby>ました。",
-       "romaji": "Hajimemashite. Ramazan to mōshimasu. Toruko kara kimashita.",
-       "tr": "Memnun oldum. Adım Ramazan. Türkiye'den geldim.",
+       "jp": "はじめまして。アリと<ruby>申<rt>もう</rt></ruby>します。トルコから<ruby>来<rt>き</rt></ruby>ました。",
+       "romaji": "Hajimemashite. Ali to mōshimasu. Toruko kara kimashita.",
+       "tr": "Memnun oldum. Adım Ali. Türkiye'den geldim.",
        "tag": ""
       },
       {
@@ -3598,7 +3598,7 @@
     },
     {
      "t": "card",
-     "title": "💼 İş / part-time mülakatı",
+     "title": "İş / part-time mülakatı",
      "blocks": [
       {
        "t": "example",
@@ -3632,7 +3632,7 @@
     },
     {
      "t": "card",
-     "title": "🆘 Kurtarıcı cümleler (anlamadığında — panik yapma!)",
+     "title": "Kurtarıcı cümleler (anlamadığında — panik yapma!)",
      "blocks": [
       {
        "t": "rule",
@@ -3671,7 +3671,7 @@
     },
     {
      "t": "card",
-     "title": "🗨️ Sık sorulan mülakat soruları &amp; cevapları",
+     "title": "Sık sorulan mülakat soruları &amp; cevapları",
      "blocks": [
       {
        "t": "example",
@@ -3705,7 +3705,7 @@
     },
     {
      "t": "daily",
-     "label": "💪 Özgüven hatırlatması",
+     "label": "Özgüven hatırlatması",
      "blocks": [
       {
        "t": "html",
@@ -3720,7 +3720,7 @@
    "blocks": [
     {
      "t": "html",
-     "html": "<div class=\"advice-box\"> <div class=\"advice-title\">🌿 Sana Özel — Ramazan</div> <p>Bu ay N5 sınıf değiştirme sınavın var ve mülakatlarda (面接) konuşurken özgüven kazanmak istiyorsun. İşte sana göre yol haritası:</p> <div class=\"advice-item\"><div class=\"advice-icon\">🎙️</div><div class=\"advice-text\"><strong>Mülakat cümlelerini ezbere değil, refleks haline getir</strong> \"Mülakat &amp; Pratik\" bölümündeki kalıpları yüksek sesle, ayna karşısında tekrarla. Söyleyebildiğin cümle, bildiğin cümleden değerlidir.</div></div> <div class=\"advice-item\"><div class=\"advice-icon\">🔁</div><div class=\"advice-text\"><strong>て形'i otomatikleştir</strong> Diğer her şey (た・ない・ています・てください・てから) て形'den türüyor. Günde 5 fiili sesli çek: 飲みます→飲んで→飲んだ→飲まない. Sınavda zaman kazandırır.</div></div> <div class=\"advice-item\"><div class=\"advice-icon\">🈁</div><div class=\"advice-text\"><strong>N5 kanjilerini görünce panik yapma</strong> \"Kanji (N5)\" bölümünde hepsi okunuş + anlam + örnekle var. Günde 10 tane, okuyup tanıma hedefle — yazabilmek ikincil.</div></div> <div class=\"advice-item\"><div class=\"advice-icon\">⏱️</div><div class=\"advice-text\"><strong>Quizleri süreli çöz</strong> Quiz Merkezi'nde her quiz sayaçlı. Sınav baskısını taklit eder. Yanlışlarını not al, o konuya geri dön.</div></div> <div class=\"advice-item\"><div class=\"advice-icon\">💪</div><div class=\"advice-text\"><strong>Özgüven = hazırlık + tekrar</strong> Mülakatta tökezlemek normal. 「ちょっと待ってください」「もう一度お願いします」 gibi kurtarıcı cümleleri bil — bu cümleler seni rahatlatır, akıcı gösterir.</div></div> </div>"
+     "html": "<div class=\"advice-box\"> <div class=\"advice-title\">Sınava hazırlanırken</div> <p>N5 sınavına ya da bir mülakata (面接) hazırlanıyorsan ve konuşurken özgüven kazanmak istiyorsan, işte bir yol haritası:</p> <div class=\"advice-item\"><div class=\"advice-icon\"></div><div class=\"advice-text\"><strong>Mülakat cümlelerini ezbere değil, refleks haline getir</strong> \"Mülakat &amp; Pratik\" bölümündeki kalıpları yüksek sesle, ayna karşısında tekrarla. Söyleyebildiğin cümle, bildiğin cümleden değerlidir.</div></div> <div class=\"advice-item\"><div class=\"advice-icon\"></div><div class=\"advice-text\"><strong>て形'i otomatikleştir</strong> Diğer her şey (た・ない・ています・てください・てから) て形'den türüyor. Günde 5 fiili sesli çek: 飲みます→飲んで→飲んだ→飲まない. Sınavda zaman kazandırır.</div></div> <div class=\"advice-item\"><div class=\"advice-text\"><strong>N5 kanjilerini görünce panik yapma</strong> \"Kanji (N5)\" bölümünde hepsi okunuş + anlam + örnekle var. Günde 10 tane, okuyup tanıma hedefle — yazabilmek ikincil.</div></div> <div class=\"advice-item\"><div class=\"advice-text\"><strong>Quizleri süreli çöz</strong> Quiz Merkezi'nde her quiz sayaçlı. Sınav baskısını taklit eder. Yanlışlarını not al, o konuya geri dön.</div></div> <div class=\"advice-item\"><div class=\"advice-icon\"></div><div class=\"advice-text\"><strong>Özgüven = hazırlık + tekrar</strong> Mülakatta tökezlemek normal. 「ちょっと待ってください」「もう一度お願いします」 gibi kurtarıcı cümleleri bil — bu cümleler seni rahatlatır, akıcı gösterir.</div></div> </div>"
     }
    ]
   },
@@ -3729,11 +3729,11 @@
    "blocks": [
     {
      "t": "html",
-     "html": "<div class=\"quizhub-wrap\"> <div class=\"quizhub-head\"> <h2>🎓 Sınav Merkezi — Seviye Atlama (4 Sınav)</h2> <p>Bu hafta <strong>Perşembe &amp; Cuma 4 sınav</strong>: 🎧 Dinleme · 📖 Okuma &amp; Yazma · 🔤 Hiragana/Katakana okuma · 🗣️ Konuşma (面接). Aşağıdaki tek bir model metin hem okuma, hem yazma, hem kana okuma için kullanılır. Konuşma için kişisel soru-cevap hazır. (Seviye: N5→N4)</p> </div> <div class=\"quizhub-grid\"> <div data-href=\"#exam-listening\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">🎧 1. Dinleme</div> <div class=\"quizhub-card-sub\">Sen halledeceksin — ipuçları &amp; anahtar kalıplar</div> </div> <div data-href=\"#exam-reading\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">📖 2. Okuma &amp; Yazma</div> <div class=\"quizhub-card-sub\">Model metin (furiganalı) + kompozisyon şablonu</div> </div> <div data-href=\"#exam-kana\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">🔤 3. Kana Okuma</div> <div class=\"quizhub-card-sub\">Aynı metnin kanjisiz (kana) hâli + katakana listesi</div> </div> <div data-href=\"#exam-speaking\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">🗣️ 4. Konuşma (面接)</div> <div class=\"quizhub-card-sub\">Plan / meslek / hedef — senin bilgilerinle soru-cevap</div> </div> </div> </div>"
+     "html": "<div class=\"quizhub-wrap\"> <div class=\"quizhub-head\"> <h2>Sınav Merkezi — Seviye Atlama (4 Sınav)</h2> <p>Bu hafta <strong>Perşembe &amp; Cuma 4 sınav</strong>: Dinleme · Okuma &amp; Yazma · Hiragana/Katakana okuma · Konuşma (面接). Aşağıdaki tek bir model metin hem okuma, hem yazma, hem kana okuma için kullanılır. Konuşma için kişisel soru-cevap hazır. (Seviye: N5→N4)</p> </div> <div class=\"quizhub-grid\"> <div data-href=\"#exam-listening\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">1. Dinleme</div> <div class=\"quizhub-card-sub\">Sen halledeceksin — ipuçları &amp; anahtar kalıplar</div> </div> <div data-href=\"#exam-reading\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">2. Okuma &amp; Yazma</div> <div class=\"quizhub-card-sub\">Model metin (furiganalı) + kompozisyon şablonu</div> </div> <div data-href=\"#exam-kana\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">3. Kana Okuma</div> <div class=\"quizhub-card-sub\">Aynı metnin kanjisiz (kana) hâli + katakana listesi</div> </div> <div data-href=\"#exam-speaking\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">4. Konuşma (面接)</div> <div class=\"quizhub-card-sub\">Plan / meslek / hedef — senin bilgilerinle soru-cevap</div> </div> </div> </div>"
     },
     {
      "t": "card",
-     "title": "🎧 1. Dinleme — Sen yapacaksın (kısa hazırlık)",
+     "title": "1. Dinleme — Sen yapacaksın (kısa hazırlık)",
      "blocks": [
       {
        "t": "html",
@@ -3742,19 +3742,19 @@
       {
        "t": "rule",
        "tone": "sky",
-       "html": "<strong>👂 Dinlemede en sık çıkanlar (13課 + yol tarifi):</strong><br> • Yol tarifi: <ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください · まっすぐ<ruby>行<rt>い</rt></ruby>ってください · <ruby>橋<rt>はし</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>ってください · <ruby>渡<rt>わた</rt></ruby>らないでください<br> • Yasak/rica: <ruby>使<rt>つか</rt></ruby>ってはいけません · <ruby>入<rt>はい</rt></ruby>らないでください<br> • \"...ınca\": ボタンを<ruby>押<rt>お</rt></ruby>すと、〜 · まっすぐ<ruby>行<rt>い</rt></ruby>くと、〜<br> • Soru: 〜を<ruby>知<rt>し</rt></ruby>っていますか → はい、<ruby>知<rt>し</rt></ruby>っています／いいえ、<ruby>知<rt>し</rt></ruby>りません"
+       "html": "<strong>Dinlemede en sık çıkanlar (13課 + yol tarifi):</strong><br> • Yol tarifi: <ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください · まっすぐ<ruby>行<rt>い</rt></ruby>ってください · <ruby>橋<rt>はし</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>ってください · <ruby>渡<rt>わた</rt></ruby>らないでください<br> • Yasak/rica: <ruby>使<rt>つか</rt></ruby>ってはいけません · <ruby>入<rt>はい</rt></ruby>らないでください<br> • \"...ınca\": ボタンを<ruby>押<rt>お</rt></ruby>すと、〜 · まっすぐ<ruby>行<rt>い</rt></ruby>くと、〜<br> • Soru: 〜を<ruby>知<rt>し</rt></ruby>っていますか → はい、<ruby>知<rt>し</rt></ruby>っています／いいえ、<ruby>知<rt>し</rt></ruby>りません"
       },
       {
        "t": "rule",
        "tone": "gold",
-       "html": "<strong>📍 \"今どこにいますか\" tipi (haritalı dinleme):</strong> yön kelimelerini takip et — <ruby>交差点<rt>こうさてん</rt></ruby> (kavşak)・<ruby>橋<rt>はし</rt></ruby> (köprü)・<ruby>前<rt>まえ</rt></ruby> (ön)・<ruby>角<rt>かど</rt></ruby> (köşe)・<ruby>右<rt>みぎ</rt></ruby>／<ruby>左<rt>ひだり</rt></ruby>. \"<ruby>渡<rt>わた</rt></ruby>らないでください\" = köprüyü GEÇME → köprünün önündedir."
+       "html": "<strong>\"今どこにいますか\" tipi (haritalı dinleme):</strong> yön kelimelerini takip et — <ruby>交差点<rt>こうさてん</rt></ruby> (kavşak)・<ruby>橋<rt>はし</rt></ruby> (köprü)・<ruby>前<rt>まえ</rt></ruby> (ön)・<ruby>角<rt>かど</rt></ruby> (köşe)・<ruby>右<rt>みぎ</rt></ruby>／<ruby>左<rt>ひだり</rt></ruby>. \"<ruby>渡<rt>わた</rt></ruby>らないでください\" = köprüyü GEÇME → köprünün önündedir."
       }
      ],
      "id": "exam-listening"
     },
     {
      "t": "card",
-     "title": "📖 2. Okuma &amp; Yazma — Model Metin「わたしのおすすめ」",
+     "title": "2. Okuma &amp; Yazma — Model Metin「わたしのおすすめ」",
      "blocks": [
       {
        "t": "html",
@@ -3762,7 +3762,7 @@
       },
       {
        "t": "example",
-       "jp": "はじめまして。わたしはラマザンです。トルコから<ruby>来<rt>き</rt></ruby>ました。<ruby>今<rt>いま</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。<br><br> わたしの<ruby>仕事<rt>しごと</rt></ruby>はコンピューターエンジニアです。<ruby>日本<rt>にほん</rt></ruby>で<ruby>長<rt>なが</rt></ruby>く<ruby>働<rt>はたら</rt></ruby>きたいです。<ruby>日本<rt>にほん</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>で<mark><ruby>働<rt>はたら</rt></ruby>くと</mark>、エンジニアの<ruby>技術<rt>ぎじゅつ</rt></ruby>がもっと<ruby>上手<rt>じょうず</rt></ruby><mark>になります</mark>。だから、<ruby>毎日<rt>まいにち</rt></ruby>がんばっています。<ruby>学校<rt>がっこう</rt></ruby>での<ruby>目標<rt>もくひょう</rt></ruby>は、<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>になって、いろいろな<ruby>人<rt>ひと</rt></ruby>と<ruby>話<rt>はな</rt></ruby>すことです。<br><br> <ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てから、いろいろなことを<ruby>経験<rt>けいけん</rt></ruby>しました。<ruby>先月<rt>せんげつ</rt></ruby>、<ruby>友<rt>とも</rt></ruby>だちと<ruby>相撲<rt>すもう</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<mark><ruby>行<rt>い</rt></ruby>ったことがあります</mark>。とてもおもしろかったです。<br><br> <ruby>今日<rt>きょう</rt></ruby>は、わたしのおすすめのレストランを<ruby>紹介<rt>しょうかい</rt></ruby>します。「さくら」<mark>という</mark>レストランです。ここは、<ruby>安<rt>やす</rt></ruby>くておいしい<ruby>料理<rt>りょうり</rt></ruby>を<mark><ruby>食<rt>た</rt></ruby>べることができる<ruby>店<rt>みせ</rt></ruby></mark>です。<ruby>駅<rt>えき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて5<ruby>分<rt>ふん</rt></ruby>くらいです。<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、まっすぐ<mark><ruby>行<rt>い</rt></ruby>くと</mark>、<ruby>左<rt>ひだり</rt></ruby>にあります。<br><br> このレストランの<ruby>店員<rt>てんいん</rt></ruby>さんは、いつも<ruby>青<rt>あお</rt></ruby>いシャツを<mark><ruby>着<rt>き</rt></ruby>ています</mark>。とても<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>です。でも、<ruby>店<rt>みせ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<mark><ruby>撮<rt>と</rt></ruby>ってはいけません</mark>。みなさん、ぜひ<ruby>一度<rt>いちど</rt></ruby><ruby>行<rt>い</rt></ruby>ってください。",
+       "jp": "はじめまして。わたしはアリです。トルコから<ruby>来<rt>き</rt></ruby>ました。<ruby>今<rt>いま</rt></ruby>、<ruby>東京<rt>とうきょう</rt></ruby>の<ruby>日本語<rt>にほんご</rt></ruby><ruby>学校<rt>がっこう</rt></ruby>で<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。<br><br> わたしの<ruby>仕事<rt>しごと</rt></ruby>はコンピューターエンジニアです。<ruby>日本<rt>にほん</rt></ruby>で<ruby>長<rt>なが</rt></ruby>く<ruby>働<rt>はたら</rt></ruby>きたいです。<ruby>日本<rt>にほん</rt></ruby>の<ruby>会社<rt>かいしゃ</rt></ruby>で<mark><ruby>働<rt>はたら</rt></ruby>くと</mark>、エンジニアの<ruby>技術<rt>ぎじゅつ</rt></ruby>がもっと<ruby>上手<rt>じょうず</rt></ruby><mark>になります</mark>。だから、<ruby>毎日<rt>まいにち</rt></ruby>がんばっています。<ruby>学校<rt>がっこう</rt></ruby>での<ruby>目標<rt>もくひょう</rt></ruby>は、<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>上手<rt>じょうず</rt></ruby>になって、いろいろな<ruby>人<rt>ひと</rt></ruby>と<ruby>話<rt>はな</rt></ruby>すことです。<br><br> <ruby>日本<rt>にほん</rt></ruby>に<ruby>来<rt>き</rt></ruby>てから、いろいろなことを<ruby>経験<rt>けいけん</rt></ruby>しました。<ruby>先月<rt>せんげつ</rt></ruby>、<ruby>友<rt>とも</rt></ruby>だちと<ruby>相撲<rt>すもう</rt></ruby>を<ruby>見<rt>み</rt></ruby>に<mark><ruby>行<rt>い</rt></ruby>ったことがあります</mark>。とてもおもしろかったです。<br><br> <ruby>今日<rt>きょう</rt></ruby>は、わたしのおすすめのレストランを<ruby>紹介<rt>しょうかい</rt></ruby>します。「さくら」<mark>という</mark>レストランです。ここは、<ruby>安<rt>やす</rt></ruby>くておいしい<ruby>料理<rt>りょうり</rt></ruby>を<mark><ruby>食<rt>た</rt></ruby>べることができる<ruby>店<rt>みせ</rt></ruby></mark>です。<ruby>駅<rt>えき</rt></ruby>から<ruby>歩<rt>ある</rt></ruby>いて5<ruby>分<rt>ふん</rt></ruby>くらいです。<ruby>駅<rt>えき</rt></ruby>を<ruby>出<rt>で</rt></ruby>て、まっすぐ<mark><ruby>行<rt>い</rt></ruby>くと</mark>、<ruby>左<rt>ひだり</rt></ruby>にあります。<br><br> このレストランの<ruby>店員<rt>てんいん</rt></ruby>さんは、いつも<ruby>青<rt>あお</rt></ruby>いシャツを<mark><ruby>着<rt>き</rt></ruby>ています</mark>。とても<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>人<rt>ひと</rt></ruby>です。でも、<ruby>店<rt>みせ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>写真<rt>しゃしん</rt></ruby>を<mark><ruby>撮<rt>と</rt></ruby>ってはいけません</mark>。みなさん、ぜひ<ruby>一度<rt>いちど</rt></ruby><ruby>行<rt>い</rt></ruby>ってください。",
        "romaji": "",
        "tr": "",
        "tag": ""
@@ -3770,11 +3770,11 @@
       {
        "t": "rule",
        "tone": "matcha",
-       "html": "<strong>🇹🇷 Türkçesi (anlamı kontrol et):</strong><br> Merhaba. Ben Ramazan. Türkiye'den geldim. Şu an Tokyo'da bir Japonca okulunda Japonca öğreniyorum.<br><br> Mesleğim bilgisayar mühendisliği. Japonya'da uzun süre çalışmak istiyorum. Japon şirketinde çalışınca mühendislik becerim daha da gelişir. Bu yüzden her gün çalışıyorum. Okuldaki hedefim, Japoncamın gelişmesi ve birçok insanla konuşmak.<br><br> Japonya'ya geldikten sonra birçok şey deneyimledim. Geçen ay arkadaşımla sumo izlemeye gittim (gitmişliğim var). Çok ilginçti.<br><br> Bugün tavsiye ettiğim restoranı tanıtıyorum. \"Sakura\" adında bir restoran. Burası ucuz ve lezzetli yemek yiyebildiğin bir mekân. İstasyondan yürüyerek 5 dakika kadar. İstasyondan çıkıp dümdüz gidince solda.<br><br> Bu restoranın garsonu hep mavi gömlek giyer. Çok kibar biri. Ama restoranın içinde fotoğraf çekmek yasak. Herkes mutlaka bir kez gitsin."
+       "html": "<strong>Türkçesi (anlamı kontrol et):</strong><br> Merhaba. Ben Ali. Türkiye'den geldim. Şu an Tokyo'da bir Japonca okulunda Japonca öğreniyorum.<br><br> Mesleğim bilgisayar mühendisliği. Japonya'da uzun süre çalışmak istiyorum. Japon şirketinde çalışınca mühendislik becerim daha da gelişir. Bu yüzden her gün çalışıyorum. Okuldaki hedefim, Japoncamın gelişmesi ve birçok insanla konuşmak.<br><br> Japonya'ya geldikten sonra birçok şey deneyimledim. Geçen ay arkadaşımla sumo izlemeye gittim (gitmişliğim var). Çok ilginçti.<br><br> Bugün tavsiye ettiğim restoranı tanıtıyorum. \"Sakura\" adında bir restoran. Burası ucuz ve lezzetli yemek yiyebildiğin bir mekân. İstasyondan yürüyerek 5 dakika kadar. İstasyondan çıkıp dümdüz gidince solda.<br><br> Bu restoranın garsonu hep mavi gömlek giyer. Çok kibar biri. Ama restoranın içinde fotoğraf çekmek yasak. Herkes mutlaka bir kez gitsin."
       },
       {
        "t": "daily",
-       "label": "✍️ Şimdi SEN yaz — kompozisyon şablonu (boşlukları doldur)",
+       "label": "Şimdi SEN yaz — kompozisyon şablonu (boşlukları doldur)",
        "blocks": [
         {
          "t": "example",
@@ -3786,7 +3786,7 @@
         {
          "t": "rule",
          "tone": "orange",
-         "html": "⚠️ Yazarken kontrol: <code>と</code>'den önce <u>辞書形</u> (押す, 行く) · <code>という</code>'dan önce isim · isim nitelemede fiil <u>plain</u> (食べる店) · <code>てはいけません</code> ≠ <code>ないでください</code>."
+         "html": "Yazarken kontrol: <code>と</code>'den önce <u>辞書形</u> (押す, 行く) · <code>という</code>'dan önce isim · isim nitelemede fiil <u>plain</u> (食べる店) · <code>てはいけません</code> ≠ <code>ないでください</code>."
         }
        ]
       }
@@ -3795,7 +3795,7 @@
     },
     {
      "t": "card",
-     "title": "🔤 3. Hiragana / Katakana Okuma — Kanjisiz metin",
+     "title": "3. Hiragana / Katakana Okuma — Kanjisiz metin",
      "blocks": [
       {
        "t": "html",
@@ -3803,23 +3803,23 @@
       },
       {
        "t": "example",
-       "jp": "はじめまして。わたしは<span>ラマザン</span>です。<span>トルコ</span>からきました。いま、とうきょうのにほんごがっこうでにほんごをべんきょうしています。<br><br> わたしのしごとは<span>コンピューターエンジニア</span>です。にほんでながくはたらきたいです。にほんのかいしゃではたらくと、<span>エンジニア</span>のぎじゅつがもっとじょうずになります。だから、まいにちがんばっています。がっこうでのもくひょうは、にほんごがじょうずになって、いろいろなひととはなすことです。<br><br> にほんにきてから、いろいろなことをけいけんしました。せんげつ、ともだちとすもうをみにいったことがあります。とてもおもしろかったです。<br><br> きょうは、わたしのおすすめの<span>レストラン</span>をしょうかいします。「さくら」という<span>レストラン</span>です。ここは、やすくておいしいりょうりをたべることができるみせです。えきからあるいてごふんくらいです。えきをでて、まっすぐいくと、ひだりにあります。<br><br> この<span>レストラン</span>のてんいんさんは、いつもあおい<span>シャツ</span>をきています。とてもしんせつなひとです。でも、みせのなかでしゃしんをとってはいけません。みなさん、ぜひいちどいってください。",
+       "jp": "はじめまして。わたしは<span>アリ</span>です。<span>トルコ</span>からきました。いま、とうきょうのにほんごがっこうでにほんごをべんきょうしています。<br><br> わたしのしごとは<span>コンピューターエンジニア</span>です。にほんでながくはたらきたいです。にほんのかいしゃではたらくと、<span>エンジニア</span>のぎじゅつがもっとじょうずになります。だから、まいにちがんばっています。がっこうでのもくひょうは、にほんごがじょうずになって、いろいろなひととはなすことです。<br><br> にほんにきてから、いろいろなことをけいけんしました。せんげつ、ともだちとすもうをみにいったことがあります。とてもおもしろかったです。<br><br> きょうは、わたしのおすすめの<span>レストラン</span>をしょうかいします。「さくら」という<span>レストラン</span>です。ここは、やすくておいしいりょうりをたべることができるみせです。えきからあるいてごふんくらいです。えきをでて、まっすぐいくと、ひだりにあります。<br><br> この<span>レストラン</span>のてんいんさんは、いつもあおい<span>シャツ</span>をきています。とてもしんせつなひとです。でも、みせのなかでしゃしんをとってはいけません。みなさん、ぜひいちどいってください。",
        "romaji": "",
        "tr": "",
        "tag": ""
       },
       {
        "t": "card",
-       "title": "📛 Katakana kelimeler (en çok zorlanılan)",
+       "title": "Katakana kelimeler (en çok zorlanılan)",
        "blocks": [
         {
          "t": "table",
-         "html": "<table class=\"group-table\"> <tr><th>Katakana</th><th>Okunuş</th><th>Anlam</th></tr> <tr><td><span>ラマザン</span></td><td>ra-ma-za-n</td><td>Ramazan</td></tr> <tr><td><span>トルコ</span></td><td>to-ru-ko</td><td>Türkiye</td></tr> <tr><td><span>コンピューター</span></td><td>ko-n-pyū-tā</td><td>bilgisayar</td></tr> <tr><td><span>エンジニア</span></td><td>e-n-ji-ni-a</td><td>mühendis</td></tr> <tr><td><span>レストラン</span></td><td>re-su-to-ra-n</td><td>restoran</td></tr> <tr><td><span>シャツ</span></td><td>sha-tsu</td><td>gömlek</td></tr> <tr><td><span>プログラム</span></td><td>pu-ro-gu-ra-mu</td><td>program</td></tr> </table>"
+         "html": "<table class=\"group-table\"> <tr><th>Katakana</th><th>Okunuş</th><th>Anlam</th></tr> <tr><td><span>アリ</span></td><td>a-ri</td><td>Ali</td></tr> <tr><td><span>トルコ</span></td><td>to-ru-ko</td><td>Türkiye</td></tr> <tr><td><span>コンピューター</span></td><td>ko-n-pyū-tā</td><td>bilgisayar</td></tr> <tr><td><span>エンジニア</span></td><td>e-n-ji-ni-a</td><td>mühendis</td></tr> <tr><td><span>レストラン</span></td><td>re-su-to-ra-n</td><td>restoran</td></tr> <tr><td><span>シャツ</span></td><td>sha-tsu</td><td>gömlek</td></tr> <tr><td><span>プログラム</span></td><td>pu-ro-gu-ra-mu</td><td>program</td></tr> </table>"
         },
         {
          "t": "rule",
          "tone": "orange",
-         "html": "⚠️ Uzun ses çizgisi <code>ー</code> sadece katakanada! コンピュータ<u>ー</u> = \"kompyūtā\" (uzun). Küçük <code>ャ ュ ョ ッ</code>'ye dikkat: シャ=sha, ジュ=ju, ッ=küçük duraklama (çift sessiz)."
+         "html": "Uzun ses çizgisi <code>ー</code> sadece katakanada! コンピュータ<u>ー</u> = \"kompyūtā\" (uzun). Küçük <code>ャ ュ ョ ッ</code>'ye dikkat: シャ=sha, ジュ=ju, ッ=küçük duraklama (çift sessiz)."
         }
        ]
       }
@@ -3828,7 +3828,7 @@
     },
     {
      "t": "card",
-     "title": "🗣️ 4. Konuşma / 面接 — Senin için hazır cevaplar",
+     "title": "4. Konuşma / 面接 — Senin için hazır cevaplar",
      "blocks": [
       {
        "t": "html",
@@ -3837,11 +3837,11 @@
       {
        "t": "rule",
        "tone": "gold",
-       "html": "<strong>🙇 Başlangıç &amp; bitiş (mutlaka):</strong> よろしく<ruby>お願<rt>ねが</rt></ruby>いします (başta) … ありがとうございました (sonda). Anlamazsan: 「すみません、もう<ruby>一度<rt>いちど</rt></ruby><ruby>お願<rt>ねが</rt></ruby>いします」(bir daha söyler misiniz)."
+       "html": "<strong>Başlangıç &amp; bitiş (mutlaka):</strong> よろしく<ruby>お願<rt>ねが</rt></ruby>いします (başta) … ありがとうございました (sonda). Anlamazsan: 「すみません、もう<ruby>一度<rt>いちど</rt></ruby><ruby>お願<rt>ねが</rt></ruby>いします」(bir daha söyler misiniz)."
       },
       {
        "t": "heading",
-       "html": "💬 Soru — Cevap"
+       "html": "Soru — Cevap"
       },
       {
        "t": "example",
@@ -3869,7 +3869,7 @@
        "jp": "Q: どんな<ruby>仕事<rt>しごと</rt></ruby>がしたいですか。",
        "romaji": "Konpyūtā no shigoto ga shitai desu. Nihon de hataraku to, enjinia no gijutsu ga motto jōzu ni narimasu. Dakara, Nihon de hatarakitai desu.",
        "tr": "Ne tür bir iş istiyorsun?",
-       "tag": "⚙️ Yeni gramer: 〜と＋なります"
+       "tag": "Yeni gramer: 〜と＋なります"
       },
       {
        "t": "example",
@@ -3887,13 +3887,13 @@
       },
       {
        "t": "daily",
-       "label": "🧩 Tek nefeste \"kendini anlat\" (ezberle)",
+       "label": "Tek nefeste \"kendini anlat\" (ezberle)",
        "blocks": [
         {
          "t": "example",
-         "jp": "<ruby>初<rt>はじ</rt></ruby>めまして、ラマザンです。<ruby>仕事<rt>しごと</rt></ruby>はコンピューターエンジニアです。<ruby>日本<rt>にほん</rt></ruby>で<ruby>長<rt>なが</rt></ruby>く<ruby>働<rt>はたら</rt></ruby>いて、エンジニアの<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばしたいです。だから、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。よろしく<ruby>お願<rt>ねが</rt></ruby>いします。",
-         "romaji": "Hajimemashite, Ramazan desu. Shigoto wa konpyūtā enjinia desu. Nihon de nagaku hataraite, enjinia no gijutsu o nobashitai desu. Dakara, nihongo o benkyō shite imasu. Yoroshiku onegai shimasu.",
-         "tr": "Merhaba, ben Ramazan. Mesleğim bilgisayar mühendisliği. Japonya'da uzun süre çalışıp mühendislik becerimi geliştirmek istiyorum. Bu yüzden Japonca öğreniyorum. Memnun oldum.",
+         "jp": "<ruby>初<rt>はじ</rt></ruby>めまして、アリです。<ruby>仕事<rt>しごと</rt></ruby>はコンピューターエンジニアです。<ruby>日本<rt>にほん</rt></ruby>で<ruby>長<rt>なが</rt></ruby>く<ruby>働<rt>はたら</rt></ruby>いて、エンジニアの<ruby>技術<rt>ぎじゅつ</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばしたいです。だから、<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>勉強<rt>べんきょう</rt></ruby>しています。よろしく<ruby>お願<rt>ねが</rt></ruby>いします。",
+         "romaji": "Hajimemashite, Ali desu. Shigoto wa konpyūtā enjinia desu. Nihon de nagaku hataraite, enjinia no gijutsu o nobashitai desu. Dakara, nihongo o benkyō shite imasu. Yoroshiku onegai shimasu.",
+         "tr": "Merhaba, ben Ali. Mesleğim bilgisayar mühendisliği. Japonya'da uzun süre çalışıp mühendislik becerimi geliştirmek istiyorum. Bu yüzden Japonca öğreniyorum. Memnun oldum.",
          "tag": ""
         }
        ]
@@ -4151,8 +4151,8 @@
     {
      "q": "「犬がいます」正しい？「犬があります」は？",
      "opts": [
-      "犬がいます✓",
-      "犬があります✓",
+      "犬がいます",
+      "犬があります",
       "同じ",
       "両方×"
      ],
@@ -5950,7 +5950,7 @@
   },
   {
    "n": 10,
-   "title": "Quiz 10 — 普通形 DÖNÜŞÜM 🎯",
+   "title": "Quiz 10 — 普通形 DÖNÜŞÜM ",
    "sub": "です/ます→普通形 · ある · いい · から・けど",
    "items": [
     {
@@ -5998,7 +5998,7 @@
      "exp": "飲みませんでした→飲まなかった（geçmiş−）"
     },
     {
-     "q": "⚠️ ÖZEL: 「あります」の普通形(şimdi+)は？",
+     "q": "ÖZEL: 「あります」の普通形(şimdi+)は？",
      "opts": [
       "ある",
       "あらない",
@@ -6009,7 +6009,7 @@
      "exp": "あります→ある"
     },
     {
-     "q": "⚠️ ÖZEL: 「ありません」の普通形は？(あらない DEĞİL!)",
+     "q": "ÖZEL: 「ありません」の普通形は？(あらない DEĞİL!)",
      "opts": [
       "あらない",
       "ない",
@@ -6020,7 +6020,7 @@
      "exp": "ありません→ない（düzensiz!）"
     },
     {
-     "q": "⚠️ ÖZEL: 「ありませんでした」の普通形は？",
+     "q": "ÖZEL: 「ありませんでした」の普通形は？",
      "opts": [
       "あらなかった",
       "あった",
@@ -6130,7 +6130,7 @@
      "exp": "くなかったです→くなかった"
     },
     {
-     "q": "⚠️ 特別：「いいです」の geçmiş+ 普通形は？",
+     "q": "特別：「いいです」の geçmiş+ 普通形は？",
      "opts": [
       "いかった",
       "よかった",
@@ -6141,7 +6141,7 @@
      "exp": "いい→よかった（hep よ!）"
     },
     {
-     "q": "⚠️ 特別：「よくないです」doğru mu? いい'nin şimdi− hali：",
+     "q": "特別：「よくないです」doğru mu? いい'nin şimdi− hali：",
      "opts": [
       "いくない",
       "よくない",
@@ -6309,7 +6309,7 @@
   },
   {
    "n": 11,
-   "title": "Quiz 11 — 12課 GRAMMAR 🏥",
+   "title": "Quiz 11 — 12課 GRAMMAR ",
    "sub": "〜んです · ほうがいい · 前に · 病気けが",
    "items": [
     {
@@ -6324,7 +6324,7 @@
      "exp": "い形+んです：痛いんです"
     },
     {
-     "q": "⚠️ N şimdi：「<ruby>風邪<rt>かぜ</rt></ruby>」+んです =",
+     "q": "N şimdi：「<ruby>風邪<rt>かぜ</rt></ruby>」+んです =",
      "opts": [
       "風邪だんです",
       "風邪なんです",
@@ -6335,7 +6335,7 @@
      "exp": "N şimdi → な+んです：風邪なんです"
     },
     {
-     "q": "⚠️ な形 şimdi：「<ruby>暇<rt>ひま</rt></ruby>」+んです =",
+     "q": "な形 şimdi：「<ruby>暇<rt>ひま</rt></ruby>」+んです =",
      "opts": [
       "暇だんです",
       "暇なんです",
@@ -6390,7 +6390,7 @@
      "exp": "い形過去+んです：痛かったんです"
     },
     {
-     "q": "⚠️ Hangisi YANLIŞ?",
+     "q": "Hangisi YANLIŞ?",
      "opts": [
       "風邪なんです",
       "暇なんです",
@@ -6412,7 +6412,7 @@
      "exp": "olumlu tavsiye → た形+ほうがいい"
     },
     {
-     "q": "⚠️ TAVSİYE：「よく<ruby>寝<rt>ね</rt></ruby>ます」→ doğru olan：",
+     "q": "TAVSİYE：「よく<ruby>寝<rt>ね</rt></ruby>ます」→ doğru olan：",
      "opts": [
       "寝るほうがいい",
       "寝たほうがいい",
@@ -6456,7 +6456,7 @@
      "exp": "飲んだほうがいい"
     },
     {
-     "q": "⚠️ Olumlu tavsiyede hangi form？",
+     "q": "Olumlu tavsiyede hangi form？",
      "opts": [
       "辞書形",
       "た形",
@@ -6489,7 +6489,7 @@
      "exp": "V辞書形+前に"
     },
     {
-     "q": "⚠️ 前に'den önce fiil hangi formda？(cümle geçmiş olsa bile)",
+     "q": "前に'den önce fiil hangi formda？(cümle geçmiş olsa bile)",
      "opts": [
       "た形",
       "辞書形",
@@ -6580,7 +6580,7 @@
   },
   {
    "n": 12,
-   "title": "Quiz 12 — 13課 GRAMMAR 🧩",
+   "title": "Quiz 12 — 13課 GRAMMAR ",
    "sub": "İsim niteleme · たことがある · という · 知っています",
    "items": [
     {
@@ -6606,7 +6606,7 @@
      "exp": "着ている+人 = giymekte olan kişi"
     },
     {
-     "q": "⚠️ た形+N：「<ruby>子<rt>こ</rt></ruby>どものとき、よく（　）お<ruby>菓子<rt>かし</rt></ruby>」(yediğim)",
+     "q": "た形+N：「<ruby>子<rt>こ</rt></ruby>どものとき、よく（　）お<ruby>菓子<rt>かし</rt></ruby>」(yediğim)",
      "opts": [
       "食べる",
       "食べた",
@@ -6628,7 +6628,7 @@
      "exp": "する+ことができる, plain form ismi niteler"
     },
     {
-     "q": "⚠️ NEGATİF niteleme：「まだ<ruby>見<rt>み</rt></ruby>（　）<ruby>映画<rt>えいが</rt></ruby>」(henüz izlemediğim film)",
+     "q": "NEGATİF niteleme：「まだ<ruby>見<rt>み</rt></ruby>（　）<ruby>映画<rt>えいが</rt></ruby>」(henüz izlemediğim film)",
      "opts": [
       "ない",
       "ません",
@@ -6694,7 +6694,7 @@
      "exp": "〜たことがありますか"
     },
     {
-     "q": "⚠️ DENEYİM olumsuz：「いいえ、<ruby>一回<rt>いっかい</rt></ruby>も（　）」",
+     "q": "DENEYİM olumsuz：「いいえ、<ruby>一回<rt>いっかい</rt></ruby>も（　）」",
      "opts": [
       "ありません",
       "いません",
@@ -6749,7 +6749,7 @@
      "exp": "dinleyenin bilmediği ad için"
     },
     {
-     "q": "⚠️ BİLMEK：「〜を知っていますか」evet cevabı：",
+     "q": "BİLMEK：「〜を知っていますか」evet cevabı：",
      "opts": [
       "はい、知っています",
       "はい、知ります",
@@ -6760,7 +6760,7 @@
      "exp": "olumlu: 知っています"
     },
     {
-     "q": "⚠️ BİLMEK：「〜を知っていますか」hayır cevabı：",
+     "q": "BİLMEK：「〜を知っていますか」hayır cevabı：",
      "opts": [
       "いいえ、知っていません",
       "いいえ、知りません",
@@ -6950,7 +6950,7 @@
   },
   {
    "n": 13,
-   "title": "Quiz 13 — ACHIEVEMENT TEST 📝",
+   "title": "Quiz 13 — ACHIEVEMENT TEST ",
    "sub": "10-12課 sınav tarzı · te/た/ない/くない tekrarı",
    "items": [
     {
@@ -7199,7 +7199,7 @@
   },
   {
    "n": 14,
-   "title": "Quiz 14 — 〜と & 〜てはいけません ⚙️",
+   "title": "Quiz 14 — 〜と & 〜てはいけません ",
    "sub": "YENİ: doğal sonuç · yasak · 13課 tekrar",
    "items": [
     {
@@ -7236,7 +7236,7 @@
      "exp": "と の後は自然な結果。命令・依頼×"
     },
     {
-     "q": "❌ <ruby>間違<rt>まちが</rt></ruby>いはどれ？",
+     "q": "<ruby>間違<rt>まちが</rt></ruby>いはどれ？",
      "opts": [
       "押すと開きます",
       "行くと、右に曲がってください",

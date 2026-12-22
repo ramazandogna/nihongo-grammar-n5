@@ -24,7 +24,7 @@ const W = (w: string, r: string, romaji: string, tr: string, note = ''): WorkWor
 export const EXTRA_CATEGORIES: WordCategory[] = [
   {
     id: 'sekkyaku',
-    title: '🙇 Müşteriye söylenenler',
+    title: 'Müşteriye söylenenler',
     note: 'Kasada ve teslimde en çok kullanılan kibar cümleler. お〜します／ご〜です kalıpları müşteriye hizmet dilidir.',
     words: [
       W('ご飯の量はいかがなさいますか', 'ごはんのりょうはいかがなさいますか', 'gohan no ryō wa ikaga nasaimasu ka', 'Pilav miktarı nasıl olsun?', 'Kısa hâli: ご飯のサイズは？'),
@@ -52,7 +52,7 @@ export const EXTRA_CATEGORIES: WordCategory[] = [
   },
   {
     id: 'fuzoku',
-    title: '🧂 Sos & paket ekstraları',
+    title: 'Sos & paket ekstraları',
     note: 'Paket siparişte fişte yazanlar poşete girer. Sayaçlar: 個 (adet), 膳 (çubuk çifti), 枚 (yassı şey), 袋 (poşet).',
     words: [
       W('付属品', 'ふぞくひん', 'fuzokuhin', 'yanında verilenler (ekstralar)'),
@@ -81,7 +81,7 @@ export const EXTRA_CATEGORIES: WordCategory[] = [
   },
   {
     id: 'shikomi',
-    title: '🥗 Hazırlık & bulaşık',
+    title: 'Hazırlık & bulaşık',
     note: 'Mutfakta salata, sos doldurma, bulaşık. 〜ておいて = önceden yapıver · 〜たら声をかけて = bitince haber ver.',
     words: [
       W('仕込み', 'しこみ', 'shikomi', 'ön hazırlık (servisten önce)'),
@@ -253,7 +253,7 @@ export const SCENES: Scene[] = [
     title: '{店長|てんちょう}の{指示|しじ} · サラダ・ソース・{洗|あら}い{物|もの}',
     setting: 'Müdür (長) mutfakta iş veriyor: salata, sos doldurma, bulaşık.',
     lines: [
-      { who: '長', jp: 'ラマザンさん、[[{手|て}が{空|あ}いたら]]サラダを5つ{作|つく}っておいて。', tr: 'Ramazan, elin boşalınca 5 salata hazırlayıver.' },
+      { who: '長', jp: '田中さん、[[{手|て}が{空|あ}いたら]]サラダを5つ{作|つく}っておいて。', tr: 'Tanaka, elin boşalınca 5 salata hazırlayıver.' },
       { who: '店', jp: 'はい、わかりました。', tr: 'Tamam, anladım.' },
       { who: '長', jp: 'それから、ドレッシングが[[{少|すく}なくなってる]]から[[{補充|ほじゅう}して]]。', tr: 'Bir de salata sosu azalmış, doldur.' },
       { who: '店', jp: 'どのドレッシングですか。', tr: 'Hangi sos?' },

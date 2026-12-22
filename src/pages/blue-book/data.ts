@@ -67,7 +67,7 @@ export const LESSONS: Lesson[] = [
         title: '〜において／〜における N',
         form: 'N ＋ において　·　N ＋ における ＋ N',
         meaning:
-          '<b>“~de (yer ya da durum)”</b> — で’nin resmî, yazı dili karşılığı (改まった表現). Afişte, haberde, konuşmada kullanılır. Ardından isim gelirse <b>における</b> olur. <span class="text-ink-soft">N2 ★★★</span>',
+          '<b>“~de (yer ya da durum)”</b> — で’nin resmî, yazı dili karşılığı (改まった表現). Afişte, haberde, konuşmada kullanılır. Ardından isim gelirse <b>における</b> olur. <span class="text-ink-soft">N2</span>',
         note: 'Gündelik, küçük yerlerde kullanılmaz: 私のうち<b>において</b>パーティー ✗ → 私のうち<b>で</b> ✓',
         examples: [
           ['ウェルカムパーティーはさくら{公園|こうえん}[[において]]{行|おこな}われる{予定|よてい}です。', 'Hoş geldin partisinin Sakura Parkı’nda yapılması planlanıyor.'],
@@ -79,7 +79,7 @@ export const LESSONS: Lesson[] = [
         title: '〜{上|うえ}（で）',
         form: 'V た{形|けい}／N の ＋ {上|うえ}（で）',
         meaning:
-          '<b>“~dıktan sonra (önce onu yapıp)”</b> — 〜てから／〜たあとで anlamında, biraz resmî (少し硬い言い方). Önce bir işi tamamlayıp ona dayanarak sonrakini yap. <span class="text-ink-soft">N2 ★★★</span>',
+          '<b>“~dıktan sonra (önce onu yapıp)”</b> — 〜てから／〜たあとで anlamında, biraz resmî (少し硬い言い方). Önce bir işi tamamlayıp ona dayanarak sonrakini yap. <span class="text-ink-soft">N2</span>',
         note: 'N, “N する” biçiminde kullanılan isim olur: 確認<b>の上</b>, 申し込み<b>の上</b>. Gündelik sıralama için 〜てから daha doğal.',
         examples: [
           ['{金額|きんがく}を{確認|かくにん}した[[上で]]{領収書|りょうしゅうしょ}にサインをしてください。', 'Tutarı kontrol ettikten sonra makbuzu imzalayın.'],
@@ -90,7 +90,7 @@ export const LESSONS: Lesson[] = [
         title: '〜てほしい／〜てもらいたい',
         form: 'V て{形|けい} ＋ ほしい　·　V ナイ{形|けい} ＋ ないでほしい',
         meaning:
-          '<b>“(Başkasının) ~ yapmasını istiyorum”</b> — başka bir kişinin ya da şeyin bir şey yapmasını / yapmamasını istemek. Yapacak kişi <b>に</b> ile gösterilir. <span class="text-ink-soft">N3 ★★</span>',
+          '<b>“(Başkasının) ~ yapmasını istiyorum”</b> — başka bir kişinin ya da şeyin bir şey yapmasını / yapmamasını istemek. Yapacak kişi <b>に</b> ile gösterilir. <span class="text-ink-soft">N3</span>',
         note: 'Kendin yapmak istersen 〜たい: 私が行き<b>たい</b>. Başkası yapsın istersen: 友達に来て<b>ほしい</b>.',
         examples: [
           ['このイベントにはたくさんの{人|ひと}に{来|き}て[[ほしい]]です。', 'Bu etkinliğe çok kişinin gelmesini istiyoruz.'],
@@ -244,7 +244,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜とか〜とか',
         form: '{普通形|ふつうけい}（ナA（だ）／N（だ））＋ とか',
-        meaning: '<b>“~, ~ gibi; ~ falan ~ falan”</b> — örnek sayarken (〜や〜など’nin konuşma hâli). Fiil ve cümlelerle de kullanılır. <span class="text-ink-soft">N3 ★★</span>',
+        meaning: '<b>“~, ~ gibi; ~ falan ~ falan”</b> — örnek sayarken (〜や〜など’nin konuşma hâli). Fiil ve cümlelerle de kullanılır. <span class="text-ink-soft">N3</span>',
         examples: [
           ['うん、{大好|だいす}き。プリン[[とか]]ゼリー[[とか]]{甘|あま}くてやわらかい{物|もの}が{好|す}き。', 'Evet, bayılırım. Puding, jöle gibi tatlı ve yumuşak şeyleri severim.'],
           ['えっ、{海|うみ}へ{行|い}く[[とか]]、{美術館|びじゅつかん}へ{行|い}く[[とか]]してみたら？', 'Ne? Denize gitmek, müzeye gitmek gibi bir şey yapsana?'],
@@ -255,7 +255,7 @@ export const LESSONS: Lesson[] = [
         title: '〜だけ／〜だけの N',
         form: '{普通形|ふつうけい}の{肯定形|こうていけい}（ナAな）＋ だけ',
         meaning:
-          '<b>“~ebildiği / istediği kadar (hepsini)”</b> — yapılabilen ya da istenen miktarın tamamı. <span class="text-ink-soft">N3 ★</span>',
+          '<b>“~ebildiği / istediği kadar (hepsini)”</b> — yapılabilen ya da istenen miktarın tamamı. <span class="text-ink-soft">N3</span>',
         note: 'N ile kullanılmaz. Genelde olasılık fiilleri ve istek ifadeleriyle gelir: 〜られる, ほしい, 〜たい, 好きな, 必要な.',
         examples: [
           ['{遠慮|えんりょ}しないで、{好|す}きな[[だけ]]{食|た}べてください。', 'Çekinmeden istediğin kadar ye.'],
@@ -692,7 +692,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜がきっかけで',
         form: 'N ＋ がきっかけで',
-        meaning: '<b>“~ sayesinde / ~ yüzünden (başladı)”</b> — bir şey oldu ve oradan yeni bir şey başladı. <span class="text-ink-soft">N2 ★</span>',
+        meaning: '<b>“~ sayesinde / ~ yüzünden (başladı)”</b> — bir şey oldu ve oradan yeni bir şey başladı. <span class="text-ink-soft">N2</span>',
         note: 'Fiil cümlesini isim yapmak için こと: 友達ができた<b>こと</b>がきっかけで.',
         examples: [
           ['{日本|にほん}のアニメ[[がきっかけで]]{日本語|にほんご}の{勉強|べんきょう}を{始|はじ}めました。', 'Japon animeleri sayesinde Japonca öğrenmeye başladım.'],
@@ -704,7 +704,7 @@ export const LESSONS: Lesson[] = [
         title: '〜っぽい',
         form: 'a. V マス{形|けい} ＋ っぽい　·　b. N ＋ っぽい',
         meaning:
-          '<b>a. “sık sık ~ yapan (kişilik)”</b>: 忘れっぽい (unutkan), 怒りっぽい (çabuk kızan), 飽きっぽい (çabuk sıkılan). <b>b. “~ gibi hissettiren, ~msı”</b>: 子どもっぽい, 黒っぽい. <span class="text-ink-soft">N3 ★★</span>',
+          '<b>a. “sık sık ~ yapan (kişilik)”</b>: 忘れっぽい (unutkan), 怒りっぽい (çabuk kızan), 飽きっぽい (çabuk sıkılan). <b>b. “~ gibi hissettiren, ~msı”</b>: 子どもっぽい, 黒っぽい. <span class="text-ink-soft">N3</span>',
         note: 'b. çoğu zaman olumsuz tını taşır: 子どもっぽい = çocukça. Olumlu “yetişkin gibi” için 大人っぽい.',
         examples: [
           ['{兄|あに}は{気|き}が{短|みじか}くて{怒|おこ}り[[っぽい]]{性格|せいかく}です。', 'Ağabeyim sabırsız ve çabuk kızan biri.'],
@@ -715,7 +715,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜でも',
         form: 'N（＋{助詞|じょし}）＋ でも',
-        meaning: '<b>“~ bile (o yüzden diğerleri de elbette)”</b> — uç bir örneği verip “bu bile olursa, gerisi zaten olur” demek. <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ bile (o yüzden diğerleri de elbette)”</b> — uç bir örneği verip “bu bile olursa, gerisi zaten olur” demek. <span class="text-ink-soft">N3</span>',
         note: '誰<b>にでも</b>: soru kelimesi + (助詞) + でも = “her ~”.',
         examples: [
           ['この{料理|りょうり}は{火|ひ}を{使|つか}わないので、{小|ちい}さい{子|こ}ども[[でも]]{作|つく}れます。', 'Bu yemekte ateş kullanılmadığı için küçük çocuklar bile yapabilir.'],
@@ -869,7 +869,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜によって',
         form: 'N ＋ によって',
-        meaning: '<b>“~ e göre (değişir / farklıdır / çeşitlidir)”</b> — N değişince sonuç da değişir. <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“~ e göre (değişir / farklıdır / çeşitlidir)”</b> — N değişince sonuç da değişir. <span class="text-ink-soft">N3</span>',
         examples: [
           ['{人|ひと}[[によって]]{好|この}みは{様々|さまざま}だ。', 'Zevkler kişiden kişiye değişir.'],
           ['{食事|しょくじ}のマナーは{国|くに}[[によって]]{異|こと}なります。', 'Sofra adabı ülkeye göre farklıdır.'],
@@ -879,7 +879,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜うちに',
         form: 'V {辞書形|じしょけい}・ない{形|けい}／イAい／ナAな／Nの ＋ うちに',
-        meaning: '<b>“~ iken (durum değişmeden önce) …”</b> — şimdiki durum değişmeden bir şey yap. <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“~ iken (durum değişmeden önce) …”</b> — şimdiki durum değişmeden bir şey yap. <span class="text-ink-soft">N3</span>',
         examples: [
           ['{溶|と}けない[[うちに]]{早|はや}くこのアイスクリームを{食|た}べましょう。', 'Erimeden bu dondurmayı hemen yiyelim.'],
           ['{祖父|そふ}が{元気|げんき}な[[うちに]]、{家族|かぞく}みんなで{旅行|りょこう}をしたいと{思|おも}っている。', 'Dedem sağlıklıyken bütün aile seyahat etmek istiyoruz.'],
@@ -890,7 +890,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜わりに',
         form: '{普通形|ふつうけい}（ナAな・である／Nの・である）＋ わりに',
-        meaning: '<b>“~ e göre (beklenenden farklı olarak)”</b> — tahmin ya da beklentiden farklı bir sonuç. <span class="text-ink-soft">N2 ★★★</span>',
+        meaning: '<b>“~ e göre (beklenenden farklı olarak)”</b> — tahmin ya da beklentiden farklı bir sonuç. <span class="text-ink-soft">N2</span>',
         examples: [
           ['{今日|きょう}のテストは{勉強|べんきょう}しなかった[[わりに]]、よくできた。', 'Bugünkü sınav çalışmadığıma göre iyi geçti.'],
           ['{昨日|きのう}、ディズニーランドへ{行|い}ったら、{日曜日|にちようび}の[[わりに]]{空|す}いていた。', 'Dün Disneyland’e gittim, pazar gününe göre boştu.'],
@@ -1053,7 +1053,7 @@ export const LESSONS: Lesson[] = [
         title: '〜ようになっている',
         form: 'V {辞書形|じしょけい}・ナイ{形|けい} ＋ ようになっている',
         meaning:
-          '<b>“~ yapacak / yapmayacak şekilde ayarlanmış, kurulmuş”</b> — makine ya da sistemin işleyişini anlatırken. <span class="text-ink-soft">N2 ★★</span>',
+          '<b>“~ yapacak / yapmayacak şekilde ayarlanmış, kurulmuş”</b> — makine ya da sistemin işleyişini anlatırken. <span class="text-ink-soft">N2</span>',
         examples: [
           ['このドアは{安全|あんぜん}のため、ボタンを{押|お}さないと{開|あ}かない[[ようになっている]]。', 'Bu kapı güvenlik için düğmeye basmadan açılmayacak şekilde yapılmış.'],
           ['それを{見|み}て、{比較|ひかく}できる[[ようになってる]]よ。', 'Onlara bakıp karşılaştırabileceğin şekilde yapılmış. (metinden)'],
@@ -1123,7 +1123,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜に{限|かぎ}り',
         form: 'N ＋ に{限|かぎ}り',
-        meaning: '<b>“sadece ~ (için geçerli)”</b> — だけ anlamında, yazı dili (書き言葉); ilan ve duyurularda. <span class="text-ink-soft">N2 ★★</span>',
+        meaning: '<b>“sadece ~ (için geçerli)”</b> — だけ anlamında, yazı dili (書き言葉); ilan ve duyurularda. <span class="text-ink-soft">N2</span>',
         examples: [
           ['3000{円|えん}{以上|いじょう}お{買|か}い{上|あ}げのお{客様|きゃくさま}[[に限り]]、{次回|じかい}の{割引券|わりびきけん}をプレゼント！', '3000 yen ve üzeri alışveriş yapan müşterilere özel, bir sonraki alışveriş için indirim kuponu hediye!'],
         ],
@@ -1132,7 +1132,7 @@ export const LESSONS: Lesson[] = [
         title: '〜こそ／〜からこそ',
         form: 'a. N（＋{助詞|じょし}）＋ こそ　·　b. {普通形|ふつうけい} ＋ からこそ',
         meaning:
-          '<b>a. “işte ~ / bu sefer kesinlikle ~”</b> — o şeyi öne çıkarır. <b>b. “tam da ~ olduğu için”</b> — sebebi vurgular (強調). <span class="text-ink-soft">N2 ★★</span>',
+          '<b>a. “işte ~ / bu sefer kesinlikle ~”</b> — o şeyi öne çıkarır. <b>b. “tam da ~ olduğu için”</b> — sebebi vurgular (強調). <span class="text-ink-soft">N2</span>',
         note: 'Teşekküre karşılık: こちら<b>こそ</b> = “asıl ben teşekkür ederim”.',
         examples: [
           ['{今年|ことし}の{夏|なつ}[[こそ]]{海|うみ}に{行|い}こう！', 'Bu yaz kesinlikle denize gidelim!'],
@@ -1142,7 +1142,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜につき',
         form: 'N ＋ につき',
-        meaning: '<b>“~ olduğundan, ~ nedeniyle”</b> — tabela ve duyurularda sık kullanılır; yazı dili. <span class="text-ink-soft">N2 ★★</span>',
+        meaning: '<b>“~ olduğundan, ~ nedeniyle”</b> — tabela ve duyurularda sık kullanılır; yazı dili. <span class="text-ink-soft">N2</span>',
         examples: [['{閉店|へいてん}[[につき]]、{大|だい}セール！', 'Kapanış nedeniyle büyük indirim!']],
       },
     ],
@@ -1267,7 +1267,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜ということだ',
         form: '{普通形|ふつうけい} ＋ ということだ',
-        meaning: '<b>“yani ~ demek (oluyor)”</b> — 〜という意味だ. 「〜ということですか」 biçiminde karşıdakinin söylediğini teyit ederken de kullanılır (確認). <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“yani ~ demek (oluyor)”</b> — 〜という意味だ. 「〜ということですか」 biçiminde karşıdakinin söylediğini teyit ederken de kullanılır (確認). <span class="text-ink-soft">N3</span>',
         note: 'Konuşmada kısaltma: 〜って<b>こと</b>？',
         examples: [
           ['{今|いま}、3{時|じ}だから、5{時|じ}になる[[ということ]]ですね。', 'Şimdi saat üç, yani beş olacak demek. (metinden)'],
@@ -1278,7 +1278,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜でしょうか',
         form: '{普通形|ふつうけい}（ナA／N）＋ でしょうか',
-        meaning: '<b>“~ acaba?”</b> — 〜ますか／〜ですか’nın daha kibar söylenişi (丁寧な言い方). Ricalarda: 〜てもらえない<b>でしょうか</b>. <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ acaba?”</b> — 〜ますか／〜ですか’nın daha kibar söylenişi (丁寧な言い方). Ricalarda: 〜てもらえない<b>でしょうか</b>. <span class="text-ink-soft">N3</span>',
         examples: [
           ['すみません、そちらに{行|い}きたいんですが、{駅|えき}からの{道|みち}を{教|おし}えてもらえない[[でしょうか]]。', 'Affedersiniz, oraya gitmek istiyorum; istasyondan yolu tarif edebilir misiniz acaba?'],
           ['4{時|じ}ごろに{受|う}け{取|と}ることはできない[[でしょうか]]。', 'Saat dört gibi almam mümkün olmaz mı acaba? (metinden)'],
@@ -1481,7 +1481,7 @@ export const LESSONS: Lesson[] = [
         title: '〜はずだ',
         form: 'V・イA {普通形|ふつうけい}／ナAな（・である）／Nの（・である）＋ はずだ',
         meaning:
-          '<b>“~ olmalı, ~ olması gerekir”</b> — elindeki bir bilgiye ya da sebebe dayanarak bir şeyin öyle olduğundan emin olmak (理由があって〜だと強く思っている). <span class="text-ink-soft">N3 ★★</span>',
+          '<b>“~ olmalı, ~ olması gerekir”</b> — elindeki bir bilgiye ya da sebebe dayanarak bir şeyin öyle olduğundan emin olmak (理由があって〜だと強く思っている). <span class="text-ink-soft">N3</span>',
         note: 'Konuşanın kendi niyeti için kullanılmaz: 今日は勉強する<b>はず</b>です ✗ → 勉強する<b>つもり</b>です ✓. Beklenti boşa çıkınca: 〜はずだったのに (olması gerekiyordu ama…).',
         examples: [
           [
@@ -1504,7 +1504,7 @@ export const LESSONS: Lesson[] = [
         title: '〜{向|む}け',
         form: 'N ＋ {向|む}け（N＋{向|む}けだ／N＋{向|む}けに＋V／N＋{向|む}けの＋N）',
         meaning:
-          '<b>“~ için (yapılmış), ~ ye yönelik”</b> — bir ürün, kitap ya da hizmetin belirli bir kişi/grup düşünülerek hazırlandığını söyler (〜のために、〜に合わせて作られている). <span class="text-ink-soft">N3 ★</span>',
+          '<b>“~ için (yapılmış), ~ ye yönelik”</b> — bir ürün, kitap ya da hizmetin belirli bir kişi/grup düşünülerek hazırlandığını söyler (〜のために、〜に合わせて作られている). <span class="text-ink-soft">N3</span>',
         note: '〜<b>向け</b> = o gruba göre tasarlanmış (sıfat gibi). 〜<b>に向けて</b> = o hedefe doğru bir eylem: 留学生<b>に向けて</b>説明会を開く.',
         examples: [
           ['この{辞書|じしょ}は{小学生|しょうがくせい}[[向け]]です。', 'Bu sözlük ilkokul öğrencileri içindir.'],
@@ -1715,7 +1715,7 @@ export const LESSONS: Lesson[] = [
         title: '〜はずがない',
         form: '{普通形|ふつうけい}（ナAな・である／Nの・である）＋ はずがない',
         meaning:
-          '<b>“~ olamaz, ~ olması imkânsız”</b> — 可能性がない. Konuşan “kesinlikle ~ olamaz / mümkün değil” diye düşündüğünde kullanır. <span class="text-ink-soft">N3 ★★</span>',
+          '<b>“~ olamaz, ~ olması imkânsız”</b> — 可能性がない. Konuşan “kesinlikle ~ olamaz / mümkün değil” diye düşündüğünde kullanır. <span class="text-ink-soft">N3</span>',
         note: 'Kibar hâli: 〜はずがありません／〜はずありません.',
         examples: [
           ['{中野|なかの}さんは{何回|なんかい}も{来|き}たことがあるから、この{場所|ばしょ}を{知|し}らない[[はずがない]]。', 'Nakano buraya defalarca geldi, bu yeri bilmemesi imkânsız.'],
@@ -1725,7 +1725,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜なんて',
         form: '{普通形|ふつうけい}（ナA／N（だ））＋ なんて',
-        meaning: '<b>“~ mı?! / ~ olması (ne şaşırtıcı)”</b> — beklemediğin bir şeyi duyup görüp şaşırdığında. Konuşma dili (会話言葉). <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ mı?! / ~ olması (ne şaşırtıcı)”</b> — beklemediğin bir şeyi duyup görüp şaşırdığında. Konuşma dili (会話言葉). <span class="text-ink-soft">N3</span>',
         examples: [
           ['{初心者|しょしんしゃ}が1{人|ひとり}で{登山|とざん}だ[[なんて]]、{危険過|きけんす}ぎる。', 'Acemi birinin tek başına dağa tırmanması mı? Çok tehlikeli.'],
           ['まだ{食|た}べられるのに、{捨|す}てる[[なんて]]もったいない。', 'Daha yenebilecekken atmak mı? Yazık.'],
@@ -1734,7 +1734,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '（〜ば）〜ほど',
         form: 'V {条件形|じょうけんけい}＋{辞書形|じしょけい}／イAければ＋イAい／ナAなら（ば）・であれば＋ナAな・である ＋ ほど',
-        meaning: '<b>“ne kadar ~ o kadar ~”</b> — birinin değişmesiyle öbürü de değişir. Aynı kelime iki kez kullanılır. <span class="text-ink-soft">N3 ★★</span>',
+        meaning: '<b>“ne kadar ~ o kadar ~”</b> — birinin değişmesiyle öbürü de değişir. Aynı kelime iki kez kullanılır. <span class="text-ink-soft">N3</span>',
         examples: [
           ['{朝|あさ}は{早|はや}ければ{早|はや}い[[ほど]]{空気|くうき}がきれいで、ジョギングが{楽|たの}しめます。', 'Sabah ne kadar erken olursa hava o kadar temiz olur, koşu keyifli olur.'],
           ['{練習|れんしゅう}すればする[[ほど]]{上手|じょうず}になります。', 'Ne kadar çok çalışırsan o kadar iyi olursun.'],
@@ -1875,7 +1875,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜ふうに',
         form: 'こんな／そんな／あんな／どんな／こういう／そういう／ああいう／どういう ＋ ふうに',
-        meaning: '<b>“böyle / öyle / nasıl (bir şekilde)”</b> — 〜ように／〜みたいに 〜する. Yöntem ve tarz. <span class="text-ink-soft">N2 ★</span>',
+        meaning: '<b>“böyle / öyle / nasıl (bir şekilde)”</b> — 〜ように／〜みたいに 〜する. Yöntem ve tarz. <span class="text-ink-soft">N2</span>',
         examples: [
           ['A：{先生|せんせい}、トマトの{皮|かわ}が{上手|じょうず}にむけないんです。B：じゃあ、わたしのやり{方|かた}をよく{見|み}てて。こんな[[ふうに]]すればいいんですよ。', 'A: Hocam, domatesin kabuğunu güzelce soyamıyorum. B: O zaman benim yaptığıma iyi bak. Böyle yaparsan olur.'],
           ['どういう[[ふうに]]{説明|せつめい}すれば、{子|こ}どもにもわかりやすいだろう。', 'Nasıl açıklarsam çocuklar bile kolayca anlar acaba?'],
@@ -1985,7 +1985,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜ことがある／〜こともある',
         form: 'V {辞書形|じしょけい}・ナイ{形|けい} ＋ ことがある／こともある',
-        meaning: '<b>“bazen ~ olur”</b> — ~ときがある. Her zaman değil ama ara sıra. <span class="text-ink-soft">N3 ★★★</span>',
+        meaning: '<b>“bazen ~ olur”</b> — ~ときがある. Her zaman değil ama ara sıra. <span class="text-ink-soft">N3</span>',
         note: '〜た<b>ことがある</b> = deneyim (yaptım). 〜る<b>ことがある</b> = bazen yaparım. Karıştırma! <b>こともある</b> (も ile) “~ olduğu da olur” der: genel durumu söyledikten sonra istisnayı eklerken (普段は〜けど、〜<b>こともある</b>).',
         examples: [
           ['{毎朝|まいあさ}7{時|じ}のニュースを{見|み}ていますが、たまに{寝坊|ねぼう}して{見|み}ない[[こともあります]]。', 'Her sabah 7 haberlerini izlerim ama bazen uyuyakalıp izlemediğim de olur.'],
@@ -1996,7 +1996,7 @@ export const LESSONS: Lesson[] = [
         title: '〜にとって',
         form: 'N ＋ にとって',
         meaning:
-          '<b>“~ için, ~ açısından”</b> — ~の立場から言うと. Arkasından 大切, 大変, 便利, 簡単, 難しい, いい, 悪い gibi bir değerlendirme gelir. <span class="text-ink-soft">N3 ★★★</span>',
+          '<b>“~ için, ~ açısından”</b> — ~の立場から言うと. Arkasından 大切, 大変, 便利, 簡単, 難しい, いい, 悪い gibi bir değerlendirme gelir. <span class="text-ink-soft">N3</span>',
         examples: [
           ['{通勤電車|つうきんでんしゃ}に{乗|の}っている{時間|じかん}は、{私|わたし}[[にとって]]{本|ほん}を{読|よ}むための{貴重|きちょう}な{時間|じかん}です。', 'İşe giderken trende geçen süre benim için kitap okumak için değerli bir zaman.'],
           ['この{時計|とけい}は{古|ふる}いですが、{私|わたし}[[にとって]]{大切|たいせつ}なものです。', 'Bu saat eski ama benim için çok değerli.'],
@@ -2073,7 +2073,7 @@ export const LESSONS: Lesson[] = [
         title: '〜ことだし',
         form: '{普通形|ふつうけい}（ナAな／Nの・である）＋ ことだし',
         meaning:
-          '<b>“~ olduğuna göre (hadi ~ yapalım)”</b> — 〜だから〜するのがいいと思っている. Yapmak istediğin ya da karar verdiğin şeyin, herkesin bildiği bir sebebini (事情) söylerken. <span class="text-ink-soft">N3 ★</span>',
+          '<b>“~ olduğuna göre (hadi ~ yapalım)”</b> — 〜だから〜するのがいいと思っている. Yapmak istediğin ya da karar verdiğin şeyin, herkesin bildiği bir sebebini (事情) söylerken. <span class="text-ink-soft">N3</span>',
         examples: [
           ['A：Bさん、{昼|ひる}ご{飯|はん}どうする？B：そうだね。お{天気|てんき}もいい[[ことだし]]、お{弁当|べんとう}を{持|も}って{行|い}って{公園|こうえん}で{食|た}べない？', 'A: B, öğle yemeği ne yapalım? B: Hava da güzel olduğuna göre, bento alıp parkta yemeyelim mi?'],
           ['{日本|にほん}の{生活|せいかつ}にも{慣|な}れた[[ことだし]]、アルバイトを{始|はじ}めようかな。', 'Japonya’daki hayata da alıştığıma göre, yarı zamanlı işe başlasam mı?'],
@@ -2091,7 +2091,7 @@ export const LESSONS: Lesson[] = [
       {
         title: '〜じゃない？／〜んじゃない？',
         form: '{普通形|ふつうけい}（ナA・N（なん））＋ んじゃない？',
-        meaning: '<b>“~ değil mi? / bence ~, sen ne dersin?”</b> — 私は〜と思うけど、どうですか？ Arkadaş dili. <span class="text-ink-soft">N3 ★</span>',
+        meaning: '<b>“~ değil mi? / bence ~, sen ne dersin?”</b> — 私は〜と思うけど、どうですか？ Arkadaş dili. <span class="text-ink-soft">N3</span>',
         note: 'N ve ナA’da: N<b>なん</b>じゃない？ ya da kısa hâli N<b>じゃない</b>？',
         examples: [
           ['A：あそこにいる{人|ひと}、{大川先生|おおかわせんせい}[[じゃない]]？', 'A: Şuradaki kişi Ookawa hoca değil mi?'],
@@ -2163,7 +2163,7 @@ export const LESSONS: Lesson[] = [
         title: 'お・ご〜です／お・ご〜でしょう',
         form: 'お ＋ V マス{形|けい} ＋ です／ご ＋ N（{漢語|かんご}）＋ です・でしょう',
         meaning:
-          '<b>“(siz) ~ yorsunuz / ~ misiniz? · herhâlde ~sınızdır”</b> — 尊敬語: karşıdakinin ya da üst konumdaki birinin <b>şu anki hâlini</b> (〜ている) saygıyla söyler. お待ちです = 待っていらっしゃいます. 〜でしょう ile kibar tahmin: お疲れでしょう. <span class="text-ink-soft">N3 ★</span>',
+          '<b>“(siz) ~ yorsunuz / ~ misiniz? · herhâlde ~sınızdır”</b> — 尊敬語: karşıdakinin ya da üst konumdaki birinin <b>şu anki hâlini</b> (〜ている) saygıyla söyler. お待ちです = 待っていらっしゃいます. 〜でしょう ile kibar tahmin: お疲れでしょう. <span class="text-ink-soft">N3</span>',
         note: 'Kendi hareketin için kullanılmaz (×私はお待ちです). Kalıplaşmış olanlar: ご{存|ぞん}じです (bilmek), お{越|こ}しです (gelmek), お{休|やす}みです (izinli / uyuyor).',
         examples: [
           ['{社長|しゃちょう}は{応接室|おうせつしつ}で[[お{待|ま}ちです]]。', 'Müdür bey misafir odasında sizi bekliyor.'],
@@ -2176,7 +2176,7 @@ export const LESSONS: Lesson[] = [
         title: '〜{場合|ばあい}',
         form: 'V {辞書形|じしょけい}・タ{形|けい}・ナイ{形|けい}／イAい／ナAな／Nの ＋ {場合|ばあい}（は）',
         meaning:
-          '<b>“~ durumunda, ~ olursa”</b> — 〜たら／〜ときの resmî hâli. Her zaman olmayan, “olursa” denen durumlar için; kurallarda, duyurularda, kılavuzlarda çok geçer. <span class="text-ink-soft">N3 ★★</span>',
+          '<b>“~ durumunda, ~ olursa”</b> — 〜たら／〜ときの resmî hâli. Her zaman olmayan, “olursa” denen durumlar için; kurallarda, duyurularda, kılavuzlarda çok geçer. <span class="text-ink-soft">N3</span>',
         note: 'Kesin olacak şeyler için kullanılmaz: ×{明日|あした}になった{場合|ばあい} → ◯明日になったら. Sonrasında genelde talimat ya da kural gelir (〜てください, 〜ません).',
         examples: [
           ['{雨|あめ}の[[{場合|ばあい}は]]、{運動会|うんどうかい}は{来週|らいしゅう}に{延期|えんき}します。', 'Yağmur durumunda spor şenliği haftaya ertelenir.'],
@@ -2188,7 +2188,7 @@ export const LESSONS: Lesson[] = [
         title: '〜ないことには〜ない',
         form: 'V ナイ{形|けい}／イAく／ナAで／Nで ＋ ないことには ＋ {否定|ひてい}',
         meaning:
-          '<b>“~ yapmadıkça ~ olmaz, ~ yapmadan ~ bilinmez”</b> — önce A gerçekleşmeli; A olmadan B mümkün değil. Arkasından <b>olumsuz</b> bir sonuç gelir (分からない, 始められない, 決められない). <span class="text-ink-soft">N2 ★★</span>',
+          '<b>“~ yapmadıkça ~ olmaz, ~ yapmadan ~ bilinmez”</b> — önce A gerçekleşmeli; A olmadan B mümkün değil. Arkasından <b>olumsuz</b> bir sonuç gelir (分からない, 始められない, 決められない). <span class="text-ink-soft">N2</span>',
         note: 'Listede “N4?” diye geçiyor ama JLPT kaynaklarında genelde N2 kalıbı. 〜なければ〜ない ile aynı anlamda, ama “önce şu şart” vurgusu daha güçlü.',
         examples: [
           ['{実際|じっさい}に{着|き}てみ[[ないことには]]、サイズが{合|あ}うかどうか{分|わ}からない。', 'Gerçekten giyip denemeden bedenin uyup uymadığı bilinmez.'],
@@ -2269,7 +2269,7 @@ export const LESSONS: Lesson[] = [
         title: '〜たいことがあるんですが',
         form: 'V マス{形|けい} ＋ たいことがあるんですが（、…）',
         meaning:
-          '<b>“~ (istediğim) bir şey var da…”</b> — asıl konuya geçmeden önce ön söz (前置き). Karşıdakinin vaktini almadan önce “sorabilir miyim?” havası verir. <span class="text-ink-soft">N2 ★★★</span>',
+          '<b>“~ (istediğim) bir şey var da…”</b> — asıl konuya geçmeden önce ön söz (前置き). Karşıdakinin vaktini almadan önce “sorabilir miyim?” havası verir. <span class="text-ink-soft">N2</span>',
         note: 'Çoğu zaman 今よろしいですか／お時間ありますか ile devam eder. Saygı dilinde: お{聞|き}き<b>したいことがあるんですが</b>, ご{相談|そうだん}<b>したいことがあるんですが</b>.',
         examples: [
           ['{先生|せんせい}、ちょっとお{聞|き}きし[[たいことがあるんですが]]、{今|いま}よろしいですか。', 'Hocam, size sormak istediğim bir şey var, şimdi müsait misiniz?'],
@@ -2280,7 +2280,7 @@ export const LESSONS: Lesson[] = [
         title: '〜（よ）うとする',
         form: 'V {意向形|いこうけい} ＋ とする',
         meaning:
-          '<b>① “tam ~ yapacakken”</b> (〜ようとしたとき／ところ) <b>② “~ yapmaya çalışmak”</b> (努力). <b>〜ようとしない</b> = ~ yapmaya hiç yanaşmamak (başkası için). <span class="text-ink-soft">N3 ★★</span>',
+          '<b>① “tam ~ yapacakken”</b> (〜ようとしたとき／ところ) <b>② “~ yapmaya çalışmak”</b> (努力). <b>〜ようとしない</b> = ~ yapmaya hiç yanaşmamak (başkası için). <span class="text-ink-soft">N3</span>',
         note: '①’de arkadan beklenmedik bir olay gelir: 出ようとしたとき、電話が鳴った. ②’de çoğu zaman sonuç olumsuz: 思い出そうとしても思い出せない.',
         examples: [
           ['{家|いえ}を{出|で}[[ようとした]]とき、{雨|あめ}が{降|ふ}り{出|だ}した。', 'Tam evden çıkacakken yağmur başladı.'],
@@ -2292,7 +2292,7 @@ export const LESSONS: Lesson[] = [
         title: '〜みたいなんですが／〜ようなんですが',
         form: '{普通形|ふつうけい}（ナA・N）＋ みたいなんですが／{普通形|ふつうけい}（ナAな・Nの）＋ ようなんですが',
         meaning:
-          '<b>“galiba ~ (de)…”</b> — bir sorunu, şikâyeti kesin konuşmadan, yumuşakça bildirirken. Cümleyi が ile yarım bırakmak “ne yapabiliriz?” anlamı taşır. <span class="text-ink-soft">N3 ★★★</span>',
+          '<b>“galiba ~ (de)…”</b> — bir sorunu, şikâyeti kesin konuşmadan, yumuşakça bildirirken. Cümleyi が ile yarım bırakmak “ne yapabiliriz?” anlamı taşır. <span class="text-ink-soft">N3</span>',
         note: 'ようなんですが biraz daha resmî, みたいなんですが konuşma dili. Ardından どうしたらいいでしょうか／見ていただけませんか gelebilir.',
         examples: [
           ['すみません、{部屋|へや}のエアコンが{壊|こわ}れている[[みたいなんですが]]…。', 'Affedersiniz, odadaki klima galiba bozuk da…'],
@@ -2387,7 +2387,7 @@ export const LESSONS: Lesson[] = [
         title: '〜には',
         form: 'V {辞書形|じしょけい} ＋ には',
         meaning:
-          '<b>“~ yapmak için”</b> — 〜するためには (目的). Arkasından gerekli olan, yapılması iyi olan şey gelir (必要だ, 〜なければならない, 〜がいい, 〜かかる). <span class="text-ink-soft">N3 ★★</span>',
+          '<b>“~ yapmak için”</b> — 〜するためには (目的). Arkasından gerekli olan, yapılması iyi olan şey gelir (必要だ, 〜なければならない, 〜がいい, 〜かかる). <span class="text-ink-soft">N3</span>',
         note: 'N + には ise “~ için (açısından)”: この{本|ほん}は{子|こ}ども<b>には</b>{難|むずか}しい. 〜ために ile fark: 〜には’nin arkası çoğu zaman bir değerlendirme ya da gereklilik, irade cümlesi değil.',
         examples: [
           ['{空港|くうこう}へ{行|い}く[[には]]、どのバスに{乗|の}ればいいですか。', 'Havalimanına gitmek için hangi otobüse binmeliyim?'],
@@ -2399,7 +2399,7 @@ export const LESSONS: Lesson[] = [
         title: '〜にかかわらず／〜にかかわりなく',
         form: 'N ＋ にかかわらず・にかかわりなく／V {辞書形|じしょけい}＋V ナイ{形|けい}／イAい＋イAくない ＋ にかかわらず',
         meaning:
-          '<b>“~ ne olursa olsun, ~ fark etmeksizin”</b> — 〜に関係なく. Önce gelen şeyin farklı olması sonucu değiştirmez. <span class="text-ink-soft">N3 ★</span>',
+          '<b>“~ ne olursa olsun, ~ fark etmeksizin”</b> — 〜に関係なく. Önce gelen şeyin farklı olması sonucu değiştirmez. <span class="text-ink-soft">N3</span>',
         note: 'Önüne zıtlık / aralık içeren kelimeler gelir: {年齢|ねんれい}, {性別|せいべつ}, {国籍|こくせき}, {天気|てんき}, {結果|けっか}, {経験|けいけん}の{有無|うむ}, {好|す}き{嫌|きら}い, 行く行かない. 〜にかかわりなく biraz daha yumuşak ve konuşmaya yakın.',
         examples: [
           ['{年齢|ねんれい}[[にかかわらず]]、どなたでも{参加|さんか}できます。', 'Yaş fark etmeksizin herkes katılabilir.'],
@@ -2411,7 +2411,7 @@ export const LESSONS: Lesson[] = [
         title: '〜{次第|しだい}',
         form: '① V マス{形|けい} ＋ {次第|しだい}　② N ＋ {次第|しだい}だ／{次第|しだい}で',
         meaning:
-          '<b>① “~ olur olmaz (hemen)”</b> — 〜したらすぐに. İş dilinde, duyurularda. <b>② “~ e bağlı”</b> — sonucu belirleyen şey o. <span class="text-ink-soft">N2 ★★</span>',
+          '<b>① “~ olur olmaz (hemen)”</b> — 〜したらすぐに. İş dilinde, duyurularda. <b>② “~ e bağlı”</b> — sonucu belirleyen şey o. <span class="text-ink-soft">N2</span>',
         note: '①’in arkasına geçmiş ya da kendiliğinden olan olay gelmez; konuşanın niyeti ya da ricası gelir: ×{駅|えき}に{着|つ}き{次第|しだい}、{雨|あめ}が{降|ふ}った → ◯着き次第、ご連絡します.',
         examples: [
           ['{結果|けっか}が{分|わ}かり[[{次第|しだい}]]、ご{連絡|れんらく}いたします。', 'Sonuç belli olur olmaz size haber vereceğim.'],
@@ -2487,7 +2487,7 @@ export const LESSONS: Lesson[] = [
         title: '〜{途中|とちゅう}（で）／〜{途中|とちゅう}（に）',
         form: 'V {辞書形|じしょけい}／Nの ＋ {途中|とちゅう}で・{途中|とちゅう}に',
         meaning:
-          '<b>“~ yolunda, ~ yarısında”</b> — bir hareket ya da iş bitmeden, ortasında. <b>途中で</b>: o sırada bir şey <b>olur</b> / yapılır. <b>途中に</b>: yolun üstünde bir şey <b>vardır</b> (yer). <span class="text-ink-soft">N2 ★★★</span>',
+          '<b>“~ yolunda, ~ yarısında”</b> — bir hareket ya da iş bitmeden, ortasında. <b>途中で</b>: o sırada bir şey <b>olur</b> / yapılır. <b>途中に</b>: yolun üstünde bir şey <b>vardır</b> (yer). <span class="text-ink-soft">N2</span>',
         note: '途中で + olay (気づいた, 寝てしまった, やめた); 途中に + ある／いる／できた. 途中で tek başına “yarıda” da olur: {話|はなし}を<b>途中で</b>やめる.',
         examples: [
           ['{会社|かいしゃ}へ{行|い}く[[{途中|とちゅう}で]]、{財布|さいふ}を{忘|わす}れたことに{気|き}づいた。', 'İşe giderken yolda cüzdanımı unuttuğumu fark ettim.'],
@@ -2499,7 +2499,7 @@ export const LESSONS: Lesson[] = [
         title: '〜を〜として',
         form: 'N1 を N2 として／N1 を N2 とする・とした N',
         meaning:
-          '<b>“N1’i N2 olarak (kabul edip)”</b> — bir şeye bir rol, amaç ya da konum vererek. Duyuru, haber, iş dilinde sık. <span class="text-ink-soft">N3 ★</span>',
+          '<b>“N1’i N2 olarak (kabul edip)”</b> — bir şeye bir rol, amaç ya da konum vererek. Duyuru, haber, iş dilinde sık. <span class="text-ink-soft">N3</span>',
         note: 'Sık kalıplar: 〜を{対象|たいしょう}として (hedef kitle), 〜を{目的|もくてき}として, 〜を{中心|ちゅうしん}として, 〜を{趣味|しゅみ}として. Sadece “Nとして” = N olarak (留学生として来日した).',
         examples: [
           ['{留学生|りゅうがくせい}[[を]]{対象|たいしょう}[[として]]、{生活|せいかつ}についてのアンケートを{行|おこな}った。', 'Yabancı öğrencileri hedef alarak yaşamları hakkında bir anket yapıldı.'],
@@ -2565,7 +2565,7 @@ export const LESSONS: Lesson[] = [
         title: '〜を{背|せ}にして',
         form: 'N ＋ を{背|せ}にして（を{背|せ}に）',
         meaning:
-          '<b>“~ yı arkasına alarak, sırtını ~ e vererek”</b> — bir şey konuşanın / kişinin arkasında kalacak şekilde. Fotoğraf, manzara, yazılı anlatımda sık. <span class="text-ink-soft">N2 ★★★</span>',
+          '<b>“~ yı arkasına alarak, sırtını ~ e vererek”</b> — bir şey konuşanın / kişinin arkasında kalacak şekilde. Fotoğraf, manzara, yazılı anlatımda sık. <span class="text-ink-soft">N2</span>',
         note: 'Kısaca 〜を{背|せ}に de denir. Benzer: 〜を{背景|はいけい}に (arka plan olarak). Mecaz: {期待|きたい}を{背|せ}に (beklentiyi sırtlanarak).',
         examples: [
           ['{富士山|ふじさん}[[を{背|せ}にして]]、{家族|かぞく}で{記念写真|きねんしゃしん}を{撮|と}った。', 'Fuji Dağı’nı arkamıza alarak aile olarak hatıra fotoğrafı çektik.'],
@@ -2577,7 +2577,7 @@ export const LESSONS: Lesson[] = [
         title: '〜に{沿|そ}って／〜に{沿|そ}う／〜に{沿|そ}った',
         form: 'N ＋ に{沿|そ}って／に{沿|そ}う N・に{沿|そ}った N',
         meaning:
-          '<b>① “~ boyunca”</b> — nehir, yol gibi uzun bir şeyi takip ederek. <b>② “~ e uygun olarak, ~ doğrultusunda”</b> — plan, kural, istek, beklentiden ayrılmadan. <span class="text-ink-soft">N2 ★★</span>',
+          '<b>① “~ boyunca”</b> — nehir, yol gibi uzun bir şeyi takip ederek. <b>② “~ e uygun olarak, ~ doğrultusunda”</b> — plan, kural, istek, beklentiden ayrılmadan. <span class="text-ink-soft">N2</span>',
         note: 'İsimden önce: 〜に沿った／沿う N. İş dilinde kalıp: ご{希望|きぼう}に<b>沿えず</b>{申|もう}し{訳|わけ}ありません (isteğinizi karşılayamadığımız için özür dileriz).',
         examples: [
           ['{川|かわ}[[に{沿|そ}って]]{桜並木|さくらなみき}が{続|つづ}いている。', 'Nehir boyunca kiraz ağaçları dizili.'],
