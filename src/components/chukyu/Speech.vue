@@ -1,18 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import {
-  Check,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  EyeOff,
-  NotebookPen,
-  Pause,
-  Play,
-  RotateCcw,
-  Timer,
-} from 'lucide-vue-next'
 import { BaseButton, BaseCard, ProgressBar, SegmentedControl } from 'rei-kit'
 
 import JpText from '@/components/JpText.vue'
@@ -20,6 +7,7 @@ import { bumpRehearsal, getProgress, progressTick, setExamField } from '@/pages/
 import { notation, plain } from '@/lib/ruby'
 import { logSession } from '@/lib/study-log'
 import { requestSync } from '@/lib/sync'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The 16 Dec speech prep: the speech as a teleprompter (Japanese large,
@@ -336,7 +324,7 @@ watch(note, () => {
     <!-- Timer + rehearsals -->
     <BaseCard class="min-w-0">
       <div class="flex flex-wrap items-center gap-2">
-        <Timer class="text-ink-soft size-5" aria-hidden="true" />
+        <AppIcon name="timer" class="text-ink-soft size-5" aria-hidden="true" />
         <span
           class="text-3xl font-bold tabular-nums"
           :class="over ? 'text-negative' : est && elapsed > est[1] * 1000 ? 'text-ink-warning' : ''"
@@ -347,10 +335,10 @@ watch(note, () => {
         <span class="text-ink-soft text-sm">/ {{ fmt(LIMIT) }}</span>
         <div class="ms-auto flex gap-1">
           <BaseButton v-if="!running" size="sm" @click="start">
-            <Play class="size-4" aria-hidden="true" /> {{ elapsed ? 'Devam' : 'Başlat' }}
+            <AppIcon name="play" class="size-4" aria-hidden="true" /> {{ elapsed ? 'Devam' : 'Başlat' }}
           </BaseButton>
           <BaseButton v-else size="sm" variant="secondary" @click="pause">
-            <Pause class="size-4" aria-hidden="true" /> Duraklat
+            <AppIcon name="pause" class="size-4" aria-hidden="true" /> Duraklat
           </BaseButton>
           <BaseButton
             icon
@@ -360,7 +348,7 @@ watch(note, () => {
             title="Süreyi sıfırla"
             @click="resetTimer"
           >
-            <RotateCcw class="size-4" aria-hidden="true" />
+            <AppIcon name="rotate-ccw" class="size-4" aria-hidden="true" />
           </BaseButton>
         </div>
       </div>
@@ -377,7 +365,7 @@ watch(note, () => {
           >
         </span>
         <BaseButton class="ms-auto" size="sm" variant="positive" @click="finishRehearsal">
-          <Check class="size-4" aria-hidden="true" /> Provayı bitir (+1)
+          <AppIcon name="check" class="size-4" aria-hidden="true" /> Provayı bitir (+1)
         </BaseButton>
       </div>
       <p v-if="doneMsg" role="status" class="text-ink-positive mt-2 text-sm font-semibold">{{ doneMsg }}</p>
@@ -412,10 +400,10 @@ watch(note, () => {
           </BaseButton>
           <template v-if="mode !== 'full' && blankCount">
             <BaseButton size="sm" variant="ghost" class="ms-auto" @click="revealAll">
-              <Eye class="size-4" aria-hidden="true" /> Tümünü aç
+              <AppIcon name="eye" class="size-4" aria-hidden="true" /> Tümünü aç
             </BaseButton>
             <BaseButton size="sm" variant="ghost" @click="revealed = new Set()">
-              <EyeOff class="size-4" aria-hidden="true" /> Gizle
+              <AppIcon name="eye-off" class="size-4" aria-hidden="true" /> Gizle
             </BaseButton>
           </template>
         </div>
@@ -453,7 +441,7 @@ watch(note, () => {
               :aria-label="isOpen(i) ? 'Romaji ve Türkçeyi kapat' : 'Romaji ve Türkçeyi aç'"
               @click.stop="toggleLine(i)"
             >
-              <ChevronDown
+              <AppIcon name="chevron-down"
                 class="size-5 transition-transform motion-reduce:transition-none"
                 :class="isOpen(i) ? 'rotate-180' : ''"
                 aria-hidden="true"
@@ -484,13 +472,13 @@ watch(note, () => {
       </ol>
       <div class="mt-3 flex items-center gap-2">
         <BaseButton variant="secondary" :disabled="cur === 0" aria-label="Önceki satır" @click="go(cur - 1)">
-          <ChevronLeft class="size-4" aria-hidden="true" /> Önceki
+          <AppIcon name="chevron-left" class="size-4" aria-hidden="true" /> Önceki
         </BaseButton>
         <span class="text-ink-soft min-w-0 flex-1 text-center text-sm tabular-nums"
           >{{ cur + 1 }}/{{ lines.length }}</span
         >
         <BaseButton :disabled="cur >= lines.length - 1" aria-label="Sonraki satır" @click="go(cur + 1)">
-          Sonraki <ChevronRight class="size-4" aria-hidden="true" />
+          Sonraki <AppIcon name="chevron-right" class="size-4" aria-hidden="true" />
         </BaseButton>
       </div>
       <ul v-if="sp.practice_modes_tr?.length" class="text-ink-soft mt-3 grid list-disc gap-0.5 ps-5 text-sm">
@@ -512,7 +500,7 @@ watch(note, () => {
     <!-- Teacher notes -->
     <BaseCard class="min-w-0">
       <h3 class="flex items-center gap-2 text-lg font-bold">
-        <NotebookPen class="text-primary size-5" aria-hidden="true" /> Öğretmenden yeni bilgi
+        <AppIcon name="notebook-pen" class="text-primary size-5" aria-hidden="true" /> Öğretmenden yeni bilgi
       </h3>
       <p v-if="sp.update_note_tr" class="text-ink-soft mt-1 text-sm">{{ sp.update_note_tr }}</p>
       <label for="speech-note" class="sr-only">Öğretmenin söyledikleri</label>

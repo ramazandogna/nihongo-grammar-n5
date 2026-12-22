@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ActivityGrid, BaseCard, formatDate, fromDateKey, lastNDays, toDateKey } from 'rei-kit'
-import { BookOpen, Headphones, Layers, Minus, Plus, Tv } from 'lucide-vue-next'
 
 import { PERFECT_POINTS, type DayStat } from '@/lib/dashboard'
 import DayBadgeIcon from './DayBadgeIcon.vue'
 import { EXTRA_MAX, EXTRAS, type Extra, type Extras } from '@/lib/study-log'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * Study days on a calendar grid, shaded by the day's points (dashboard.ts
@@ -81,7 +81,7 @@ const pickedLabel = computed(() =>
     : formatDate(fromDateKey(picked), { weekday: 'short', month: 'short', day: 'numeric' }),
 )
 const ZERO: Extras = { monoxer: 0, reading: 0, listening: 0, watching: 0 }
-const ICON = { monoxer: Layers, reading: BookOpen, listening: Headphones, watching: Tv }
+const ICON = { monoxer: 'layers', reading: 'book', listening: 'listen', watching: 'tv' }
 function bump(x: Extra, by: number) {
   const n = Math.max(0, Math.min(EXTRA_MAX, pickedExtras.value[x] + by))
   if (n !== pickedExtras.value[x]) emit('count', picked, x, n)
@@ -152,7 +152,7 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
         <div v-for="x in EXTRAS" :key="x" class="extra-tile tap tap-tint rounded-control grid gap-2 p-2.5" :class="{ 'is-on': pickedExtras[x] > 0 }">
           <span class="flex min-w-0 items-center gap-2">
             <span class="icon-plate tap-ico size-8" aria-hidden="true"
-              ><component :is="ICON[x]" class="size-4"
+              ><AppIcon :name="ICON[x]" class="size-4"
             /></span>
             <span class="min-w-0 leading-tight">
               <span class="block truncate text-sm font-bold">{{ pick2(NAMES[x]) }}</span>
@@ -167,7 +167,7 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
               :aria-label="tr ? 'Bir azalt' : 'One less'"
               @click="bump(x, -1)"
             >
-              <Minus class="size-4" aria-hidden="true" />
+              <AppIcon name="minus" class="size-4" aria-hidden="true" />
             </button>
             <output :key="pickedExtras[x]" class="step-val tabular-nums" aria-live="polite">{{ pickedExtras[x] }}</output>
             <button
@@ -177,7 +177,7 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
               :aria-label="tr ? 'Bir artır' : 'One more'"
               @click="bump(x, 1)"
             >
-              <Plus class="size-4" aria-hidden="true" />
+              <AppIcon name="plus" class="size-4" aria-hidden="true" />
             </button>
           </span>
         </div>

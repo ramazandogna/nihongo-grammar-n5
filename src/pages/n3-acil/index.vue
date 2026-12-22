@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { Siren } from 'lucide-vue-next'
 
 import ExamCram from '@/components/ExamCram.vue'
 import JpText from '@/components/JpText.vue'
@@ -10,6 +9,7 @@ import SiteLayout from '@/components/SiteLayout.vue'
 import StudyTabs from '@/components/StudyTabs.vue'
 import { usePage } from '@/lib/page'
 import { toTop } from '@/lib/scroll'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The last-hours N3 grammar pills, as their own section: “Çalış” keeps the
@@ -49,7 +49,7 @@ watch(tab, toTop)
   <SiteLayout>
     <section class="flex items-center gap-3 py-4">
       <span class="bg-negative/10 rounded-card grid size-14 shrink-0 place-items-center" aria-hidden="true"
-        ><Siren class="text-negative size-8"
+        ><AppIcon name="siren" class="text-negative size-8"
       /></span>
       <div class="min-w-0">
         <h1 class="text-xl leading-tight font-bold">Acil Durum · N3 Gramer Hapları</h1>

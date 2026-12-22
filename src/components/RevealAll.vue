@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Eye, EyeOff } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
 import { hideAnswers } from '@/lib/prefs'
 import { provideRevealAll } from '@/lib/reveal'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * Wraps a passage: one button opens (or closes again) every hidden
@@ -26,7 +26,7 @@ const L = () =>
         :aria-pressed="all"
         @click="all = !all"
       >
-        <component :is="all ? EyeOff : Eye" class="size-4" aria-hidden="true" />{{ all ? L().hide : L().show }}
+        <AppIcon :name="all ? 'eye-off' : 'eye'" class="size-4" aria-hidden="true" />{{ all ? L().hide : L().show }}
       </button>
     </div>
     <slot />

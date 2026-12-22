@@ -2,7 +2,6 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, SegmentedControl } from 'rei-kit'
-import { ChevronRight, Eye, EyeOff, Lightbulb } from 'lucide-vue-next'
 
 import JpText from '@/components/JpText.vue'
 import LearnedStamp from '@/components/LearnedStamp.vue'
@@ -20,6 +19,7 @@ import { notation } from '@/lib/ruby'
 import { ITEMS as BP, SECTIONS as BP_SECTIONS } from './bunpo'
 import { MODEL, OUTLINE, SECTION_TR, SPEECH, TEMPLATE, THEMES, TIPS } from './sakubun'
 import { POOLS, VOCAB, build, labelOf } from './quiz'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The three business-Japanese exams as three small apps: role-play, the
@@ -160,7 +160,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
               <span class="text-ink-soft block text-sm">{{ POOLS[id]!.sub }}</span>
             </span>
             <span v-if="score(id) !== null" class="text-primary shrink-0 text-sm font-bold tabular-nums">%{{ score(id) }}</span>
-            <ChevronRight class="text-ink-soft size-5 shrink-0" aria-hidden="true" />
+            <AppIcon name="chevron-right" class="text-ink-soft size-5 shrink-0" aria-hidden="true" />
           </button>
         </div>
 
@@ -206,7 +206,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             class="text-primary focus-ring rounded-control mb-2 flex items-center gap-2 px-1 text-sm font-semibold"
             @click="hideMine = !hideMine"
           >
-            <component :is="hideMine ? Eye : EyeOff" class="size-4" aria-hidden="true" />
+            <AppIcon :name="hideMine ? 'eye' : 'eye-off'" class="size-4" aria-hidden="true" />
             {{ hideMine ? 'Kendi cümlelerimi göster' : 'Kendi cümlelerimi gizle (ezber kontrolü)' }}
           </button>
 
@@ -230,7 +230,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
                 </button>
                 <JpText v-else :text="st.say" as="p" class="jp text-lg leading-[2.1]" />
                 <p v-if="st.tip" class="text-ink-soft flex items-start gap-2 text-sm">
-                  <span class="icon-plate size-6" aria-hidden="true"><Lightbulb class="size-3.5" /></span><span class="min-w-0 self-center">{{ st.tip }}</span>
+                  <span class="icon-plate size-6" aria-hidden="true"><AppIcon name="tip" class="size-3.5" /></span><span class="min-w-0 self-center">{{ st.tip }}</span>
                 </p>
               </div>
             </li>
@@ -259,7 +259,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
                 <li v-for="b in BLANKS.filter((x) => x.sheet === sh.id)" :key="b.id">
                   <JpText :text="`${b.id.slice(1)}. ${filled(b.q, b.show)}`" as="p" class="leading-[2.1]" />
                   <p class="text-ink-soft text-sm">{{ b.tr }}</p>
-                  <p v-if="b.note" class="flex items-start gap-2 text-sm"><span class="icon-plate size-7" aria-hidden="true"><Lightbulb class="size-4" /></span><span class="min-w-0 self-center">{{ b.note }}</span></p>
+                  <p v-if="b.note" class="flex items-start gap-2 text-sm"><span class="icon-plate size-7" aria-hidden="true"><AppIcon name="tip" class="size-4" /></span><span class="min-w-0 self-center">{{ b.note }}</span></p>
                 </li>
               </ol>
               <div v-if="sh.id === 'B'" class="border-line mt-3 border-t pt-2">
@@ -400,7 +400,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             class="text-primary focus-ring rounded-control mb-2 flex items-center gap-2 px-1 text-sm font-semibold"
             @click="hideSpeech = !hideSpeech"
           >
-            <component :is="hideSpeech ? Eye : EyeOff" class="size-4" aria-hidden="true" />
+            <AppIcon :name="hideSpeech ? 'eye' : 'eye-off'" class="size-4" aria-hidden="true" />
             {{ hideSpeech ? 'Japoncayı göster' : 'Japoncayı gizle (ezber kontrolü)' }}
           </button>
           <ol class="grid gap-2">
@@ -506,7 +506,7 @@ const filled = (q: string, show: string) => q.replace('（　）', `[[${show}]]`
             <span class="text-ink-soft block text-sm">{{ a.sub }}</span>
             <span class="text-primary block text-xs font-bold">{{ a.when }}</span>
           </span>
-          <ChevronRight class="text-ink-soft size-5 shrink-0" aria-hidden="true" />
+          <AppIcon name="chevron-right" class="text-ink-soft size-5 shrink-0" aria-hidden="true" />
         </button>
       </div>
       <p class="mt-4 text-center text-sm">

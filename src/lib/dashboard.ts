@@ -176,7 +176,7 @@ export function groupProgress(finishedKeys: Iterable<string>, startedKeys: Itera
  * but an item drops out once the test's most recent attempt had no miss for
  * it (it was solved again). Most missed first.
  */
-export function weakItems(histories: Iterable<[key: string, attempts: Attempt[]]>, top = 6) {
+export function weakItems(histories: Iterable<[key: string, attempts: Attempt[]]>, top = 4) {
   const misses = new Map<string, { label: string; n: number; key: string }>()
   for (const [key, attempts] of histories) {
     if (!attempts.length) continue

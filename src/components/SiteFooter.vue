@@ -2,11 +2,11 @@
 import { PageContainer } from 'rei-kit'
 import { TextShimmer } from 'rei-kit/motion'
 import { computed, onMounted, ref } from 'vue'
-import { ArrowUp, ArrowUpRight, Component, Github, Globe, Heart, Mail, Scale } from 'lucide-vue-next'
 
 import BrandLogo from './BrandLogo.vue'
 import ThemePicker from './ThemePicker.vue'
 import { usePageContext } from '@/lib/page'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The site footer: who made it, the rights, the license and how to get in
@@ -56,9 +56,9 @@ const ABOUT = {
   portfolio: ['Yapımcının sitesi', 'The maker’s site'],
 }
 const LINKS = [
-  { label: 'GitHub', note: ABOUT.github, href: 'https://github.com/ramazandogna', icon: Github },
-  { label: 'rei-kit', note: ABOUT.kitNote, href: 'https://ramazandogna.github.io/rei-kit/', icon: Component },
-  { label: 'ramazandogna.com', note: ABOUT.portfolio, href: 'https://ramazandogna.com', icon: Globe },
+  { label: 'GitHub', note: ABOUT.github, href: 'https://github.com/ramazandogna', icon: 'github' },
+  { label: 'rei-kit', note: ABOUT.kitNote, href: 'https://ramazandogna.github.io/rei-kit/', icon: 'component' },
+  { label: 'ramazandogna.com', note: ABOUT.portfolio, href: 'https://ramazandogna.com', icon: 'world' },
 ]
 
 const mounted = ref(false)
@@ -81,7 +81,7 @@ function toTop() {
     <section class="sf-legal" :aria-label="pick(ABOUT.legal)">
       <PageContainer width="reading" class="text-ink-soft grid gap-1.5 py-5 text-xs">
         <p class="text-ink flex items-center gap-2 text-[13px] font-bold">
-          <Scale class="size-4 shrink-0" aria-hidden="true" />
+          <AppIcon name="compare" class="size-4 shrink-0" aria-hidden="true" />
           <span>© 2026 Ramazan Doğan · {{ pick(ABOUT.rights) }}</span>
         </p>
         <p class="leading-relaxed">{{ pick(ABOUT.short) }}</p>
@@ -116,10 +116,10 @@ function toTop() {
                 :title="l.label === 'rei-kit' ? pick(ABOUT.kit) : undefined"
                 class="sf-link focus-ring rounded-control"
               >
-                <span class="sf-icon" aria-hidden="true"><component :is="l.icon" /></span>
+                <span class="sf-icon" aria-hidden="true"><AppIcon :name="l.icon" /></span>
                 <span class="grid min-w-0 leading-tight">
                   <span class="sf-label flex items-center gap-1 truncate text-[13px]"
-                    >{{ l.label }}<ArrowUpRight class="sf-out" aria-hidden="true"
+                    >{{ l.label }}<AppIcon name="arrow-up-right" class="sf-out" aria-hidden="true"
                   /></span>
                   <small class="truncate text-[11px]">{{ pick(l.note) }}</small>
                 </span>
@@ -139,8 +139,8 @@ function toTop() {
               :aria-label="pick(ABOUT.linkedin)"
             >
               <span class="sf-label text-[13px] font-bold">Ramazan Doğan</span>
-              <Heart class="sf-heart size-3.5 shrink-0" aria-hidden="true" />
-              <ArrowUpRight class="sf-out" aria-hidden="true" />
+              <AppIcon name="heart" class="sf-heart size-3.5 shrink-0" aria-hidden="true" />
+              <AppIcon name="arrow-up-right" class="sf-out" aria-hidden="true" />
             </a>
             <a
               href="https://ramazandogna.github.io/rei-kit/"
@@ -151,7 +151,7 @@ function toTop() {
             >
               <TextShimmer :duration="9" class="sf-kit font-extrabold">rei-kit</TextShimmer>
               <span>{{ pick(ABOUT.builtWith) }}</span>
-              <ArrowUpRight class="sf-out" aria-hidden="true" />
+              <AppIcon name="arrow-up-right" class="sf-out" aria-hidden="true" />
             </a>
             <!-- rei-kit's palettes, two by two: a tap recolours the whole app. -->
             <ThemePicker palettes-only :lang="lang" class="mt-2" />
@@ -162,7 +162,7 @@ function toTop() {
       <!-- Bottom: the address on the left, the way back up on the right. -->
       <div class="sf-bottom flex items-end justify-between gap-4 pt-4">
         <div class="flex min-w-0 items-center gap-2.5">
-          <span class="sf-icon" aria-hidden="true"><Mail /></span>
+          <span class="sf-icon" aria-hidden="true"><AppIcon name="mail" /></span>
           <span class="grid min-w-0 leading-tight">
             <small class="text-[11px]">{{ pick(ABOUT.contact) }}</small>
             <a :href="mailto" class="sf-label sf-mail focus-ring rounded-control font-mono text-xs"
@@ -171,7 +171,7 @@ function toTop() {
           </span>
         </div>
         <button type="button" class="sf-top focus-ring rounded-control shrink-0" :aria-label="pick(ABOUT.top)" @click="toTop">
-          <span class="sf-icon" aria-hidden="true"><ArrowUp /></span>
+          <span class="sf-icon" aria-hidden="true"><AppIcon name="arrow-up" /></span>
         </button>
       </div>
     </PageContainer>

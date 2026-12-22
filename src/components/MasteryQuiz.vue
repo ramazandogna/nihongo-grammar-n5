@@ -1,7 +1,6 @@
 <script setup lang="ts" generic="K extends string | number">
 import { computed, onMounted, reactive, ref, toRefs, watch } from 'vue'
 import { BaseButton, BaseCard, BaseSheet } from 'rei-kit'
-import { Check, CircleX, Flame, History, Lightbulb, PartyPopper, X } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
 import { accuracy, addAttempt, groupMisses, loadHistory, loadRun, saveRun, type Attempt, type Miss } from '@/lib/quiz-store'
@@ -12,6 +11,7 @@ import LeaveTestSheet from './LeaveTestSheet.vue'
 import { useQuizLeaveGuard } from '@/lib/test-route'
 import QuizHistory from './QuizHistory.vue'
 import QuizResults from './QuizResults.vue'
+import AppIcon, { type IconName } from '@/components/AppIcon.vue'
 
 export type { Question } from '@/engine/mastery'
 type Question = engine.Question
@@ -62,9 +62,9 @@ const burst = ref<'right' | 'mastered' | 'wrong' | null>(null)
 const resumed = ref(false)
 /** A short note at the top that fades on its own (resumed, streak milestones). */
 const toast = ref('')
-const toastIcon = ref<typeof History>(History)
+const toastIcon = ref<IconName>('history')
 let toastTimer: ReturnType<typeof setTimeout> | undefined
-function showToast(text: string, icon: typeof History) {
+function showToast(text: string, icon: IconName) {
   toast.value = text
   toastIcon.value = icon
   clearTimeout(toastTimer)
@@ -143,7 +143,7 @@ function resume(): boolean {
   best.value = saved.best ?? 0
   finished.value = false
   resumed.value = true
-  showToast(t.value.resumed.replace(/^↩\s*/, ''), History)
+  showToast(t.value.resumed.replace(/^↩\s*/, ''), 'history')
   return true
 }
 function finish() {
@@ -191,7 +191,7 @@ function pick(i: number) {
     } else buzz(out.mastered ? [10, 30, 10, 30, 40] : 15)
     burst.value = out.mastered ? 'mastered' : 'right'
   } else {
-    if (lostStreak.value >= 5) showToast(t.value.streakLost(lostStreak.value), Flame)
+    if (lostStreak.value >= 5) showToast(t.value.streakLost(lostStreak.value), 'fire')
     burst.value = 'wrong'
     buzz([30, 40, 30])
   }
@@ -301,7 +301,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
       role="status"
       class="quiz-toast bg-ink text-canvas fixed start-1/2 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 flex -translate-x-1/2 items-center gap-1.5 max-w-[calc(100vw-32px)] rounded-full px-3.5 py-1.5 text-center text-[13px] font-semibold shadow-lg"
     >
-      <component :is="toastIcon" class="size-4" aria-hidden="true" /> {{ toast }}
+      <AppIcon :name="toastIcon" class="size-4" aria-hidden="true" /> {{ toast }}
     </p>
     <!-- Streak milestone (5, 10, 15 …): a warm flash over the whole screen. -->
     <div
@@ -322,7 +322,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
     >
       <span class="quiz-seal-ring" aria-hidden="true" />
       <span class="relative block leading-none">
-        <span class="quiz-hype-fire flex justify-center" aria-hidden="true"><Flame class="size-[1em]" /></span>
+        <span class="quiz-hype-fire flex justify-center" aria-hidden="true"><AppIcon name="fire" class="size-[1em]" /></span>
         <span class="quiz-hype-n block font-black">{{ streak }}</span>
         <span class="quiz-seal-text mt-1 block font-extrabold tracking-wide">{{ hypeText }}</span>
       </span>
@@ -362,14 +362,14 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
             :class="streakTier.chip"
             :aria-label="t.streak(streak)"
           >
-            <Flame :class="streakTier.icon" aria-hidden="true" />
+            <AppIcon name="fire" :class="streakTier.icon" aria-hidden="true" />
             <span :class="streakTier.text">{{ streak }}</span>
           </span>
         </div>
         <p class="text-ink-soft mt-1.5 text-sm">
           {{ t.mastered }} <b class="text-ink">{{ done }}/{{ total }}</b> · {{ percent }}% ·
           <span class="inline-flex items-center gap-0.5" :class="wrong ? 'text-negative' : ''"
-            ><X class="size-3.5" aria-hidden="true" />{{ wrong }}</span
+            ><AppIcon name="x" class="size-3.5" aria-hidden="true" />{{ wrong }}</span
           >
         </p>
       </div>
@@ -428,7 +428,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
               :class="optState(i) === 'miss' ? 'bg-negative text-on-negative' : 'bg-positive text-on-positive'"
               role="img"
               :aria-label="optState(i) === 'miss' ? 'yanlış' : 'doğru'"
-              ><X v-if="optState(i) === 'miss'" class="size-4" aria-hidden="true" /><Check v-else class="size-4" aria-hidden="true" /></span
+              ><AppIcon name="x" v-if="optState(i) === 'miss'" class="size-4" aria-hidden="true" /><AppIcon name="check" v-else class="size-4" aria-hidden="true" /></span
             >
             <span v-if="optState(i) === 'hit'" :key="`p${tries}`" class="opt-burst" aria-hidden="true">
               <i v-for="n in 8" :key="n" :style="{ '--a': `${45 * n}deg`, background: n % 2 ? 'var(--color-positive)' : 'var(--color-warning)' }" />
@@ -469,8 +469,8 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
             :class="correct ? 'text-ink-positive' : 'text-negative'"
             role="status"
           >
-            <component
-              :is="correct ? (count >= 2 ? PartyPopper : Check) : X"
+            <AppIcon
+              :name="correct ? (count >= 2 ? 'party' : 'check') : 'x'"
               class="size-5 shrink-0"
               aria-hidden="true"
             />
@@ -479,7 +479,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
           </p>
           <div class="flex gap-3">
             <BaseButton variant="secondary" class="flex-1 whitespace-nowrap" @click="explaining = true"
-              ><Lightbulb class="size-4" aria-hidden="true" /> {{ t.explain }}</BaseButton
+              ><AppIcon name="tip" class="size-4" aria-hidden="true" /> {{ t.explain }}</BaseButton
             >
             <BaseButton class="flex-1 whitespace-nowrap" @click="proceed">{{ t.nextQuestion }} →</BaseButton>
           </div>
@@ -510,7 +510,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
         </div>
         <div class="surface rounded-card px-2 py-3">
           <dd class="text-ink-warning flex items-center justify-center gap-1 text-2xl font-bold">
-            <Flame class="size-6" aria-hidden="true" />{{ best }}
+            <AppIcon name="fire" class="size-6" aria-hidden="true" />{{ best }}
           </dd>
           <dt class="text-ink-soft text-xs">{{ t.bestStreak }}</dt>
         </div>
@@ -522,7 +522,7 @@ const wide = computed(() => (question.value?.options ?? []).some((o) => plain(o)
       <p class="text-ink-soft mt-2 text-sm">{{ t.doneStats(tries, wrong) }}</p>
       <div v-if="lastMisses.length" class="mx-auto mt-4 max-w-md text-start">
         <BaseButton variant="ghost" block :aria-expanded="showDetail" @click="showDetail = !showDetail"
-          ><CircleX class="text-negative size-4" aria-hidden="true" />
+          ><AppIcon name="circle-x" class="text-negative size-4" aria-hidden="true" />
           {{ lang === 'tr' ? 'Ayrıntı' : 'Details' }} {{ showDetail ? '▴' : '▾' }}</BaseButton
         >
         <BaseCard v-if="showDetail" class="mt-2">

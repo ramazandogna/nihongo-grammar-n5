@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { X } from 'lucide-vue-next'
 
 import type { Summary } from '@/lib/dashboard'
 import { dayKey } from '@/lib/study-log'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * A word from the teacher at the top of the home page: a greeting for the
@@ -165,7 +165,7 @@ const notes = computed(() => {
         :aria-label="L('Kapat', 'Close')"
         @click="close"
       >
-        <X class="size-4" aria-hidden="true" />
+        <AppIcon name="x" class="size-4" aria-hidden="true" />
       </button>
       <!-- How long is left before it goes. -->
       <span class="mentor-time" aria-hidden="true" />

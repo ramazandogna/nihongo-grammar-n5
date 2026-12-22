@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Check } from 'lucide-vue-next'
 import { BaseCard } from 'rei-kit'
 
 import { usePageContext } from '@/lib/page'
@@ -12,6 +11,7 @@ import { toTop } from '@/lib/scroll'
 import StudyHeader from '../StudyHeader.vue'
 import TextbookLesson from './TextbookLesson.vue'
 import type { Lesson } from './types'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * A course's list of lessons; picking one opens it with the shared template.
@@ -164,7 +164,7 @@ const doneIn = (ls: Lesson[]) => ls.filter((l) => done.value.has(l.id)).length
             class="bg-primary text-on-primary mt-1 inline-flex size-6 shrink-0 items-center justify-center rounded-full"
             aria-label="Bitti"
             title="Bitti"
-            ><Check class="size-4" aria-hidden="true"
+            ><AppIcon name="check" class="size-4" aria-hidden="true"
           /></span>
         </div>
         <p class="text-ink-soft text-sm">{{ l.sub }}</p>

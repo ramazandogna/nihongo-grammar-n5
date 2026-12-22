@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { ImagePlus, NotebookPen, Trash2, TriangleAlert } from 'lucide-vue-next'
 import { BaseBadge, BaseButton, BaseCard, BaseTextarea } from 'rei-kit'
 
 import JpText from '@/components/JpText.vue'
 import { requestSync } from '@/lib/sync'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * A prep card for an exam whose content the learner has not given yet: the
@@ -171,7 +171,7 @@ const when = (iso: string) => {
               :aria-label="n.kind === 'photo' ? 'Fotoğrafı sil' : 'Notu sil'"
               @click="remove(n.id)"
             >
-              <Trash2 class="size-4" aria-hidden="true" /> Sil
+              <AppIcon name="trash-2" class="size-4" aria-hidden="true" /> Sil
             </BaseButton>
           </div>
         </li>
@@ -179,18 +179,18 @@ const when = (iso: string) => {
     </template>
 
     <p v-if="warn" role="alert" class="text-negative mt-3 flex items-start gap-2 text-sm">
-      <TriangleAlert class="mt-0.5 size-4 shrink-0" aria-hidden="true" />{{ warn }}
+      <AppIcon name="triangle-alert" class="mt-0.5 size-4 shrink-0" aria-hidden="true" />{{ warn }}
     </p>
 
     <BaseButton v-if="!adding" class="mt-4" block variant="secondary" @click="adding = true">
-      <NotebookPen class="size-4" aria-hidden="true" /> Veri eksik, içerik ekle
+      <AppIcon name="notebook-pen" class="size-4" aria-hidden="true" /> Veri eksik, içerik ekle
     </BaseButton>
     <div v-else class="mt-4 grid gap-2">
       <BaseTextarea v-model="draft" label="Not (metin, kalıp listesi, öğretmenin söyledikleri…)" :rows="4" lang="ja" />
       <div class="flex flex-wrap gap-2">
         <BaseButton class="min-w-0 flex-1" :disabled="!draft.trim()" @click="addText">Notu kaydet</BaseButton>
         <BaseButton class="min-w-0 flex-1" variant="secondary" :loading="busy" @click="fileInput?.click()">
-          <ImagePlus class="size-4" aria-hidden="true" /> Fotoğraf ekle
+          <AppIcon name="image-plus" class="size-4" aria-hidden="true" /> Fotoğraf ekle
         </BaseButton>
       </div>
       <input

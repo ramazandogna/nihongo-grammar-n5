@@ -1,18 +1,8 @@
 <script setup lang="ts" generic="V extends string">
-import { computed, nextTick, onMounted, ref, watch, type Component } from 'vue'
-import {
-  BookOpen,
-  BookText,
-  ClipboardCheck,
-  GraduationCap,
-  Headphones,
-  Languages,
-  PencilLine,
-  Puzzle,
-  Target,
-} from 'lucide-vue-next'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 import { usePageContext } from '@/lib/page'
+import AppIcon, { type IconName } from '@/components/AppIcon.vue'
 
 /**
  * The stages of one topic as a pill floating over the bottom of the screen,
@@ -37,19 +27,19 @@ const model = defineModel<V>({ required: true })
 const { page } = usePageContext()
 
 /** An icon per known stage; anything else gets a neutral one. */
-const ICONS: Record<string, Component> = {
-  read: BookOpen,
-  reading: BookOpen,
-  grammar: Languages,
-  words: BookText,
-  learn: GraduationCap,
-  practice: PencilLine,
-  test: Target,
-  exam: ClipboardCheck,
-  listen: Headphones,
-  game: Puzzle,
+const ICONS: Record<string, IconName> = {
+  read: 'book',
+  reading: 'book',
+  grammar: 'language',
+  words: 'book-text',
+  learn: 'school',
+  practice: 'pencil-line',
+  test: 'target',
+  exam: 'clipboard-check',
+  listen: 'listen',
+  game: 'puzzle',
 }
-const icon = (v: string) => ICONS[v] ?? BookText
+const icon = (v: string) => ICONS[v] ?? 'book-text'
 
 const index = computed(() =>
   Math.max(
@@ -117,7 +107,7 @@ watch(index, () => settle.value++)
         :class="i === index ? 'text-on-primary' : 'text-ink-soft hover:text-ink'"
         @click="select(i)"
       >
-        <component :is="icon(t.value)" class="size-5 shrink-0" aria-hidden="true" />
+        <AppIcon :name="icon(t.value)" class="size-5 shrink-0" aria-hidden="true" />
         <span class="max-w-full truncate text-[11px] leading-tight font-semibold">{{ t.label }}</span>
       </button>
     </div>

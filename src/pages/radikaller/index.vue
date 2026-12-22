@@ -3,7 +3,6 @@ import ResumePrompt from '@/components/ResumePrompt.vue'
 import { learnedKey, logLearnedOnce } from '@/lib/learned'
 import { requestSync } from '@/lib/sync'
 import { computed, onMounted, ref, watch } from 'vue'
-import { RotateCcw, Eye, Image, Lightbulb, MapPin, Puzzle, TriangleAlert, Volume2 } from 'lucide-vue-next'
 import { BaseButton, BaseCard, BaseInput, CircularProgress, SegmentedControl } from 'rei-kit'
 
 import MasteryQuiz, { type Question } from '@/components/MasteryQuiz.vue'
@@ -28,6 +27,7 @@ import type { Miss } from '@/lib/quiz-store'
 import data from './data.json'
 import { GUIDE, POSITION_TR } from './guide'
 import { GUIDE_EN, POSITION_EN } from './guide-en'
+import AppIcon from '@/components/AppIcon.vue'
 
 interface Word {
   word: string
@@ -783,7 +783,7 @@ const itemLabel = (i: number) => {
             <dl v-if="guide(r.radical)" class="mt-4 grid gap-2 text-[15px]">
               <div>
                 <dt class="font-bold">
-                  <MapPin class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
+                  <AppIcon name="place" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
                     u('where')
                   }}
                 </dt>
@@ -791,7 +791,7 @@ const itemLabel = (i: number) => {
               </div>
               <div>
                 <dt class="font-bold">
-                  <Image class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
+                  <AppIcon name="image" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
                     u('origin')
                   }}
                 </dt>
@@ -799,7 +799,7 @@ const itemLabel = (i: number) => {
               </div>
               <div>
                 <dt class="font-bold">
-                  <Puzzle class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
+                  <AppIcon name="puzzle" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
                     u('lends')
                   }}
                 </dt>
@@ -807,14 +807,14 @@ const itemLabel = (i: number) => {
               </div>
               <div class="border-primary border-s-4 ps-3">
                 <dt class="flex items-center gap-2 font-bold">
-                  <span class="icon-plate size-7" aria-hidden="true"><Lightbulb class="size-4" /></span>{{ u('hook') }}
+                  <span class="icon-plate size-7" aria-hidden="true"><AppIcon name="tip" class="size-4" /></span>{{ u('hook') }}
                 </dt>
                 <dd>{{ guide(r.radical)!.hook }}</dd>
               </div>
               <div v-if="guide(r.radical)!.confuse" class="border-negative border-s-4 ps-3">
                 <dt class="flex items-center gap-2 font-bold">
                   <span class="icon-plate size-7" style="--tone: var(--color-negative)" aria-hidden="true"
-                    ><TriangleAlert class="size-4"
+                    ><AppIcon name="triangle-alert" class="size-4"
                   /></span>{{ u('confuse') }}
                 </dt>
                 <dd>{{ guide(r.radical)!.confuse }}</dd>
@@ -924,7 +924,7 @@ const itemLabel = (i: number) => {
             <div v-if="sameSound(k).length || sameRadical({ ...k, ri }).length" class="mt-3 grid gap-1 pe-12 text-sm">
               <p v-if="sameSound(k).length">
                 <b
-                  ><Volume2
+                  ><AppIcon name="volume-2"
                     class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
                     aria-hidden="true"
                   />{{ u('same') }}</b
@@ -934,7 +934,7 @@ const itemLabel = (i: number) => {
               </p>
               <p>
                 <b
-                  ><Eye class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
+                  ><AppIcon name="eye" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
                     u('sameRad')
                   }}</b
                 >
@@ -1155,7 +1155,7 @@ const itemLabel = (i: number) => {
                   :aria-label="t.restartTest"
                   :title="t.restartTest"
                   @click="startOver(x)"
-                  ><RotateCcw class="size-5" aria-hidden="true" /></BaseButton
+                  ><AppIcon name="rotate-ccw" class="size-5" aria-hidden="true" /></BaseButton
                 >
               </template>
               <BaseButton v-else size="sm" class="flex-1" @click="openTest(x.id)">{{ t.start }} →</BaseButton>

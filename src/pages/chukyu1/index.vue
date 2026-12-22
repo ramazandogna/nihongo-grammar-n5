@@ -2,7 +2,6 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, onBeforeRouteUpdate, RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseBadge, BaseButton, BaseCard, CircularProgress, SegmentedControl } from 'rei-kit'
-import { CalendarDays, Check, ChevronRight, CircleAlert, Hourglass, Info, ListChecks, RotateCcw } from 'lucide-vue-next'
 
 import JpText from '@/components/JpText.vue'
 import StampSeal from '@/components/StampSeal.vue'
@@ -51,6 +50,7 @@ import {
   togglePlan,
   type Progress,
 } from './lib'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * 中級I 期末試験: the school's term-end exams (14–18 Dec) as one module —
@@ -412,7 +412,7 @@ const statusBadge = (s: string | undefined) =>
       <!-- The exam at a glance -->
       <details class="surface rounded-card mb-4 px-4 py-3" :open="!tabs.length">
         <summary class="flex cursor-pointer list-none flex-wrap items-center gap-x-2 font-semibold">
-          <Info class="text-primary size-4 shrink-0" aria-hidden="true" />
+          <AppIcon name="info" class="text-primary size-4 shrink-0" aria-hidden="true" />
           <span class="min-w-0 flex-1">{{ exam.title_tr }}</span>
           <span class="text-ink-soft basis-full ps-6 text-sm font-normal">{{ dateTr(exam.date) }} · {{ whenTr(exam.date) }}</span>
         </summary>
@@ -599,10 +599,10 @@ const statusBadge = (s: string | undefined) =>
             @click="openSet(s.id)"
           >
             <div class="flex items-center gap-2">
-              <RotateCcw v-if="s.id.startsWith('wrong')" class="text-negative size-4 shrink-0" aria-hidden="true" />
+              <AppIcon name="rotate-ccw" v-if="s.id.startsWith('wrong')" class="text-negative size-4 shrink-0" aria-hidden="true" />
               <p class="min-w-0 flex-1 font-bold">{{ s.title }}</p>
               <span class="text-ink-soft shrink-0 text-sm tabular-nums">{{ s.ids.length }} soru</span>
-              <ChevronRight class="text-ink-soft size-4 shrink-0" aria-hidden="true" />
+              <AppIcon name="chevron-right" class="text-ink-soft size-4 shrink-0" aria-hidden="true" />
             </div>
             <p class="text-ink-soft text-sm">{{ s.sub }}</p>
             <p v-if="hasRun(storageKey(exam.id, s.id)) || lastScore(storageKey(exam.id, s.id))" class="mt-1 text-sm">
@@ -631,13 +631,13 @@ const statusBadge = (s: string | undefined) =>
           <span class="block font-bold">İş Japoncası · 3 sınav</span>
           <span class="block text-sm opacity-90">Rol yapma · Yazılı · Keigo · Kompozisyon · Konuşma</span>
         </span>
-        <ChevronRight class="size-5 shrink-0 opacity-80" aria-hidden="true" />
+        <AppIcon name="chevron-right" class="size-5 shrink-0 opacity-80" aria-hidden="true" />
       </RouterLink>
 
       <!-- Countdown -->
       <BaseCard class="border-primary mb-3 border-s-4">
         <div class="flex items-start gap-3">
-          <Hourglass class="text-primary mt-1 size-5 shrink-0" aria-hidden="true" />
+          <AppIcon name="time" class="text-primary mt-1 size-5 shrink-0" aria-hidden="true" />
           <div class="min-w-0 flex-1">
             <template v-if="!mounted">
               <p class="font-bold">Sınav haftası: {{ dateTr(DATA.meta.exam_week.start) }} – {{ dateTr(DATA.meta.exam_week.end) }}</p>
@@ -664,7 +664,7 @@ const statusBadge = (s: string | undefined) =>
       <!-- Did I study today? -->
       <BaseCard class="mb-3">
         <p class="flex items-center gap-2 font-bold">
-          <component :is="todayLog?.studied ? Check : CircleAlert" class="size-5 shrink-0" :class="todayLog?.studied ? 'text-ink-positive' : 'text-ink-warning'" aria-hidden="true" />
+          <AppIcon :name="todayLog?.studied ? 'check' : 'circle-alert'" class="size-5 shrink-0" :class="todayLog?.studied ? 'text-ink-positive' : 'text-ink-warning'" aria-hidden="true" />
           {{ todayLog?.studied ? 'Bugün çalıştın' : 'Bugün henüz bu sınavlara çalışmadın' }}
         </p>
         <p v-if="todayLog?.studied" class="text-ink-soft mt-1 text-sm">
@@ -676,7 +676,7 @@ const statusBadge = (s: string | undefined) =>
 
       <details class="surface rounded-card mb-6 px-4 py-3">
         <summary class="flex cursor-pointer list-none items-center gap-2 font-semibold">
-          <CircleAlert class="text-ink-warning size-4 shrink-0" aria-hidden="true" /> Önemli notlar
+          <AppIcon name="circle-alert" class="text-ink-warning size-4 shrink-0" aria-hidden="true" /> Önemli notlar
         </summary>
         <ul class="mt-2 grid gap-1.5 text-[15px]">
           <li v-for="n in DATA.meta.important_notes" :key="n"><JpText :text="`・${n}`" /></li>
@@ -684,7 +684,7 @@ const statusBadge = (s: string | undefined) =>
       </details>
 
       <!-- Timeline -->
-      <h2 class="mb-3 flex items-center gap-2 text-lg font-bold"><CalendarDays class="size-5" aria-hidden="true" /> Sınav takvimi</h2>
+      <h2 class="mb-3 flex items-center gap-2 text-lg font-bold"><AppIcon name="calendar-days" class="size-5" aria-hidden="true" /> Sınav takvimi</h2>
       <ol class="grid gap-4">
         <li
           v-for="d in DATA.calendar"
@@ -741,7 +741,7 @@ const statusBadge = (s: string | undefined) =>
       </ol>
 
       <!-- Study plan -->
-      <h2 class="mt-8 mb-3 flex items-center gap-2 text-lg font-bold"><ListChecks class="size-5" aria-hidden="true" /> Çalışma planı</h2>
+      <h2 class="mt-8 mb-3 flex items-center gap-2 text-lg font-bold"><AppIcon name="list" class="size-5" aria-hidden="true" /> Çalışma planı</h2>
       <div class="grid gap-3">
         <BaseCard
           v-for="pd in DATA.study_plan"

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { BookOpen, Check, ChevronDown, Pause, Play, Plus, RotateCcw, Timer } from 'lucide-vue-next'
 import { BaseBadge, BaseButton, BaseCard, ProgressBar } from 'rei-kit'
 
 import JpText from '@/components/JpText.vue'
@@ -8,6 +7,7 @@ import { bumpRehearsal, getProgress, progressTick } from '@/pages/chukyu1/lib'
 import { plain } from '@/lib/ruby'
 import { logSession } from '@/lib/study-log'
 import { requestSync } from '@/lib/sync'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The 15 Dec essay (意見文) prep: the six-step structure as a template, a
@@ -267,7 +267,7 @@ const when = (iso: string) => {
             :title="'Kalıbı ekle'"
             @click="insert(firstForm(st.pattern))"
           >
-            <Plus class="size-4" aria-hidden="true" />
+            <AppIcon name="plus" class="size-4" aria-hidden="true" />
           </BaseButton>
         </li>
       </ol>
@@ -276,7 +276,7 @@ const when = (iso: string) => {
     <!-- Writing -->
     <BaseCard class="min-w-0">
       <div class="flex flex-wrap items-center gap-2">
-        <Timer class="text-ink-soft size-5" aria-hidden="true" />
+        <AppIcon name="timer" class="text-ink-soft size-5" aria-hidden="true" />
         <span
           class="text-2xl font-bold tabular-nums"
           :class="over ? 'text-negative' : left < 5 * 60 * 1000 ? 'text-ink-warning' : ''"
@@ -287,10 +287,10 @@ const when = (iso: string) => {
         <span class="text-ink-soft text-sm">/ 45:00</span>
         <div class="ms-auto flex gap-1">
           <BaseButton v-if="!running" size="sm" @click="start">
-            <Play class="size-4" aria-hidden="true" /> {{ elapsed ? 'Devam' : 'Başlat' }}
+            <AppIcon name="play" class="size-4" aria-hidden="true" /> {{ elapsed ? 'Devam' : 'Başlat' }}
           </BaseButton>
           <BaseButton v-else size="sm" variant="secondary" @click="pause">
-            <Pause class="size-4" aria-hidden="true" /> Duraklat
+            <AppIcon name="pause" class="size-4" aria-hidden="true" /> Duraklat
           </BaseButton>
           <BaseButton
             icon
@@ -300,7 +300,7 @@ const when = (iso: string) => {
             title="Süreyi sıfırla"
             @click="resetTimer"
           >
-            <RotateCcw class="size-4" aria-hidden="true" />
+            <AppIcon name="rotate-ccw" class="size-4" aria-hidden="true" />
           </BaseButton>
         </div>
       </div>
@@ -345,7 +345,7 @@ const when = (iso: string) => {
 
       <div class="mt-3 flex flex-wrap gap-2">
         <BaseButton class="min-w-0 flex-1" variant="positive" :disabled="!text.trim()" @click="finish">
-          <Check class="size-4" aria-hidden="true" /> Denemeyi bitir
+          <AppIcon name="check" class="size-4" aria-hidden="true" /> Denemeyi bitir
         </BaseButton>
         <BaseButton variant="ghost" :disabled="!text && !elapsed" @click="discard">Temizle</BaseButton>
       </div>
@@ -369,7 +369,7 @@ const when = (iso: string) => {
             @click="theme = t"
           >
             <JpText :text="themeText(t)" class="min-w-0 flex-1 text-[17px] leading-[2]" />
-            <Check v-if="theme === t" class="text-primary size-4 shrink-0" aria-hidden="true" />
+            <AppIcon name="check" v-if="theme === t" class="text-primary size-4 shrink-0" aria-hidden="true" />
           </button>
         </li>
       </ul>
@@ -402,11 +402,11 @@ const when = (iso: string) => {
         aria-controls="sakubun-model"
         @click="showModel = !showModel"
       >
-        <BookOpen class="text-primary size-5 shrink-0" aria-hidden="true" />
+        <AppIcon name="book" class="text-primary size-5 shrink-0" aria-hidden="true" />
         <span class="min-w-0 flex-1 text-lg font-bold">{{
           showModel ? 'Model metni gizle' : 'Model metni göster'
         }}</span>
-        <ChevronDown
+        <AppIcon name="chevron-down"
           class="size-5 shrink-0 transition-transform motion-reduce:transition-none"
           :class="showModel ? 'rotate-180' : ''"
           aria-hidden="true"

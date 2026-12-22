@@ -2,7 +2,6 @@
 import { requestSync } from '@/lib/sync'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { BaseButton, BaseCard, SegmentedControl } from 'rei-kit'
-import { Check, ChevronLeft, ChevronRight, Clock, Flag, Headphones, RotateCcw, X } from 'lucide-vue-next'
 
 import * as exam from '@/engine/exam'
 import { usePageContext } from '@/lib/page'
@@ -13,6 +12,7 @@ import type { ExamGroup, ExamQuestion, ExamSection } from '@/lib/exam-types'
 import AudioSegment from './AudioSegment.vue'
 import JpText from './JpText.vue'
 import RevealText from './RevealText.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * A section of a past paper sat like the real thing: instructions, an
@@ -379,7 +379,7 @@ watch(stage, (st) => {
           :class="left !== null && left < 60 ? 'text-negative opacity-90' : ''"
           :aria-label="left !== null ? L.left : undefined"
           role="timer"
-          ><Clock class="size-3.5" aria-hidden="true" />{{ clock(left ?? elapsed) }}</span
+          ><AppIcon name="clock" class="size-3.5" aria-hidden="true" />{{ clock(left ?? elapsed) }}</span
         >
       </div>
 
@@ -392,7 +392,7 @@ watch(stage, (st) => {
       </BaseCard>
       <BaseCard v-if="listening" class="grid gap-2">
         <p class="text-ink-soft flex items-center gap-1.5 text-sm">
-          <Headphones class="size-4" aria-hidden="true" />{{ cur.g.title ?? section.title }}
+          <AppIcon name="listen" class="size-4" aria-hidden="true" />{{ cur.g.title ?? section.title }}
         </p>
         <AudioSegment
           v-if="audio && cur.item.start !== undefined"
@@ -431,13 +431,13 @@ watch(stage, (st) => {
 
       <div class="flex gap-2">
         <BaseButton variant="secondary" :disabled="sitting.current === 0" @click="go(sitting.current - 1)">
-          <ChevronLeft class="size-4" aria-hidden="true" />{{ L.prev }}
+          <AppIcon name="chevron-left" class="size-4" aria-hidden="true" />{{ L.prev }}
         </BaseButton>
         <BaseButton v-if="sitting.current < sitting.ids.length - 1" class="flex-1" @click="go(sitting.current + 1)"
-          >{{ L.next }}<ChevronRight class="size-4" aria-hidden="true"
+          >{{ L.next }}<AppIcon name="chevron-right" class="size-4" aria-hidden="true"
         /></BaseButton>
         <BaseButton v-else class="flex-1" variant="positive" @click="trySubmit"
-          ><Flag class="size-4" aria-hidden="true" />{{ L.submit }}</BaseButton
+          ><AppIcon name="flag" class="size-4" aria-hidden="true" />{{ L.submit }}</BaseButton
         >
       </div>
       <div
@@ -505,7 +505,7 @@ watch(stage, (st) => {
       </BaseCard>
       <div class="grid gap-2">
         <BaseButton v-if="exam.retryIds(result).length" block @click="begin(exam.retryIds(result), 'practice')">
-          <RotateCcw class="size-4" aria-hidden="true" />{{ L.retryWrong(exam.retryIds(result).length) }}
+          <AppIcon name="rotate-ccw" class="size-4" aria-hidden="true" />{{ L.retryWrong(exam.retryIds(result).length) }}
         </BaseButton>
         <p v-else class="text-ink-positive text-center font-bold">{{ L.perfect }}</p>
         <BaseButton
@@ -537,8 +537,8 @@ watch(stage, (st) => {
         />
         <JpText :text="r.q.q" as="p" class="text-[1.2rem] leading-[2.2]" />
         <p class="flex items-start gap-1.5 text-[15px]">
-          <component
-            :is="sitting.answers[r.item.id] === r.q.a ? Check : X"
+          <AppIcon
+            :name="sitting.answers[r.item.id] === r.q.a ? 'check' : 'x'"
             class="mt-1 size-4 shrink-0"
             :class="sitting.answers[r.item.id] === r.q.a ? 'text-ink-positive' : 'text-negative'"
             aria-hidden="true"

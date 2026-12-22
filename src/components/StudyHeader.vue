@@ -1,12 +1,12 @@
 <script setup lang="ts" generic="V extends string">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { Info } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
 import { askBeforeLeaving } from '@/lib/test-route'
 import { registerSectionBack } from './BackButton.vue'
 import FloatingTabs from './FloatingTabs.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The bar above one section of a study page, in one compact row: back, the
@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
           aria-controls="study-info"
           @click="infoOpen = !infoOpen"
         >
-          <Info class="size-4" aria-hidden="true" />
+          <AppIcon name="info" class="size-4" aria-hidden="true" />
         </button>
         <p
           v-if="infoOpen"

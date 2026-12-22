@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Flag, List } from 'lucide-vue-next'
 import { BaseButton, BaseCard } from 'rei-kit'
 
 import { usePageContext } from '@/lib/page'
@@ -74,7 +73,7 @@ function open(n: number | null) {
     v-show="page > 0"
     href="#contents"
     class="text-primary focus-ring rounded-cell mb-2 inline-block text-sm font-semibold"
-    ><List class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
+    ><AppIcon name="list-i" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
       t.contents
     }}</a
   >
@@ -85,7 +84,7 @@ function open(n: number | null) {
 
   <section v-show="page === ids.length - 1" class="learn-card py-2">
     <h2 class="mb-1 text-2xl font-bold">
-      <Flag class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{ t.quizzes }}
+      <AppIcon name="flag" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{ t.quizzes }}
     </h2>
     <p class="text-ink-soft mb-4 text-[15px]">{{ t.rule }}</p>
     <template v-if="quiz">

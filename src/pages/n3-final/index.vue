@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { BaseButton, BaseCard } from 'rei-kit'
-import { CalendarDays, Moon, ScrollText } from 'lucide-vue-next'
 
 import JlptExam from '@/components/JlptExam.vue'
 import JpText from '@/components/JpText.vue'
@@ -26,6 +25,7 @@ import {
   type Sheet,
   type Strategy,
 } from './final'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * JLPT N3 final grammar revision: a five-day plan, compact grammar entries,
@@ -107,7 +107,7 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
     <div v-if="tab === 'learn'" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-4">
       <BaseCard v-for="d in plan.days" :key="d.day">
         <p class="font-bold">
-          <CalendarDays class="text-primary me-1 inline size-[1.1em] -translate-y-px" aria-hidden="true" />{{ d.day }}. gün ·
+          <AppIcon name="calendar-days" class="text-primary me-1 inline size-[1.1em] -translate-y-px" aria-hidden="true" />{{ d.day }}. gün ·
           <span v-html="notation(d.title)" />
         </p>
         <ul class="mt-2 grid list-disc gap-1 ps-5 text-[15px]">
@@ -135,13 +135,13 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
         </div>
         <p class="mt-2 text-sm"><b>Soru:</b> {{ d.questions }} · <b>Ezberle:</b> <JpText :text="d.memorize.join(' · ')" /></p>
         <p class="text-ink-soft mt-1 text-sm">
-          <Moon class="me-1 inline size-[1em] -translate-y-px" aria-hidden="true" /><JpText :text="d.beforeSleep.join(' · ')" />
+          <AppIcon name="night" class="me-1 inline size-[1em] -translate-y-px" aria-hidden="true" /><JpText :text="d.beforeSleep.join(' · ')" />
         </p>
       </BaseCard>
       <p v-if="plan.note" class="text-ink-soft text-sm"><span v-html="notation(plan.note)" /></p>
       <BaseCard v-if="cheat.rows.length">
         <p class="mb-2 font-bold">
-          <ScrollText class="text-primary me-1 inline size-[1.1em] -translate-y-px" aria-hidden="true" />Tek sayfa kopya kağıdı
+          <AppIcon name="scroll-text" class="text-primary me-1 inline size-[1.1em] -translate-y-px" aria-hidden="true" />Tek sayfa kopya kağıdı
         </p>
         <div class="overflow-x-auto">
           <table class="w-full text-sm">

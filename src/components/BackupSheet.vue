@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { BaseButton, BaseSheet } from 'rei-kit'
-import { Download, Eye, EyeOff, Upload } from 'lucide-vue-next'
 
 import { applyBackup, collect, markExported, parseBackup, undoImport, type ParseResult } from '@/lib/backup'
 import { usePageContext } from '@/lib/page'
 import { connect, disconnect, hasLocalProgress, MIN_CODE, probe, syncCode, syncStatus } from '@/lib/sync'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * Export every saved test and history as one JSON file, and bring one back:
@@ -155,7 +155,7 @@ function reload() {
               :aria-pressed="reveal"
               @click="reveal = !reveal"
             >
-              <EyeOff v-if="reveal" class="size-4" aria-hidden="true" /><Eye v-else class="size-4" aria-hidden="true" />
+              <AppIcon name="eye-off" v-if="reveal" class="size-4" aria-hidden="true" /><AppIcon name="eye" v-else class="size-4" aria-hidden="true" />
             </button>
           </div>
           <template v-if="creating">
@@ -187,7 +187,7 @@ function reload() {
 
       <section class="border-hair grid gap-2 border-t pt-4">
         <BaseButton block @click="exportFile"
-          ><Download class="size-4" aria-hidden="true" />{{ t.exportProgress }}</BaseButton
+          ><AppIcon name="download" class="size-4" aria-hidden="true" />{{ t.exportProgress }}</BaseButton
         >
         <BaseButton variant="ghost" size="sm" @click="copy">{{ t.copyInstead }}</BaseButton>
         <p v-if="note" role="status" class="text-ink-positive text-sm">{{ note }}</p>
@@ -197,7 +197,7 @@ function reload() {
         <label
           class="control focus-ring rounded-control flex min-h-11 cursor-pointer items-center justify-center gap-2 px-3"
         >
-          <Upload class="size-4" aria-hidden="true" />{{ t.importProgress }}
+          <AppIcon name="upload" class="size-4" aria-hidden="true" />{{ t.importProgress }}
           <input type="file" accept="application/json,.json" class="sr-only" @change="onFile" />
         </label>
         <textarea

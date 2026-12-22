@@ -27,7 +27,17 @@ export const createApp = ViteSSG(
     routes,
     base: import.meta.env.BASE_URL,
     scrollBehavior(to, _from, saved) {
-      if (saved) return saved
+      // Back where we were: the page coming in may still be loading or
+      // sliding in, so wait (up to ~1.5 s) until it is tall enough to scroll there.
+      if (saved)
+        return new Promise((resolve) => {
+          let frames = 90
+          const ready = () =>
+            document.documentElement.scrollHeight >= saved.top + innerHeight || !frames--
+              ? resolve(saved)
+              : requestAnimationFrame(ready)
+          ready()
+        })
       if (to.hash) return { el: to.hash, behavior: 'smooth', top: 130 }
       return { top: 0 }
     },

@@ -1242,13 +1242,6 @@ tr:has(> .rk-activity-corner) th {
 .tint-chip { background: color-mix(in oklab, currentColor 14%, transparent); }
 .tint-soft { opacity: 0.8; }
 
-/* Home: a block's tests finished at least once, as a ring in the tile's corner. */
-.group-ring { width: 3.4rem; height: 3.4rem; }
-.group-ring-track { stroke: var(--color-hair); }
-.group-ring-bar { stroke: var(--color-positive); transition: stroke-dasharray 0.6s ease-out; }
-@media (prefers-reduced-motion: reduce) {
-  .group-ring-bar { transition: none; }
-}
 
 
 /* ── Header & navigation (Dev B) ───────────────────────────────────────────
@@ -1488,10 +1481,11 @@ tr:has(> .rk-activity-corner) th {
 .lc-host {
   position: relative;
   isolation: isolate;
-  /* Clear colour at rest (never washed out); a touch, a press or a pointer deepens it. */
-  --lc-fill: color-mix(in oklab, var(--tone) 16%, var(--color-surface));
-  --lc-wave: color-mix(in oklab, var(--tone) 40%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 24%, transparent);
+  /* The water is solid, not see-through: two clear steps of the tone over the
+     cell's own wash, so the waves read crisp, never misty. */
+  --lc-fill: color-mix(in oklab, var(--tone) 11%, var(--color-surface));
+  --lc-wave: color-mix(in oklab, var(--tone) 40%, var(--color-surface));
+  --lc-wave2: color-mix(in oklab, var(--tone) 24%, var(--color-surface));
   --lc-text: var(--color-ink);
   --lc-soft: color-mix(in oklab, var(--color-ink-soft) 45%, var(--color-ink));
   color: var(--lc-text);
@@ -1503,44 +1497,20 @@ tr:has(> .rk-activity-corner) th {
     --lc-soft 0.7s var(--ease-out-soft, ease),
     scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-/* Pointed at or tapped, the cell does not turn dark: its liquid rises to the
-   brim (LiquidCell) and deepens a little, the text stays as it is. */
-.lc-host.is-active,
-.lc-host.is-pressed,
-.lc-host:focus-visible {
-  --lc-wave: color-mix(in oklab, var(--tone) 44%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 28%, transparent);
-}
-@media (hover: hover) {
-  .lc-host:hover {
-    --lc-wave: color-mix(in oklab, var(--tone) 44%, transparent);
-    --lc-wave2: color-mix(in oklab, var(--tone) 28%, transparent);
-  }
-}
+/* Pointed at or tapped, the cell keeps its colours: only its water rises to
+   the brim (LiquidCell). Nothing deepens, nothing turns dark. */
 .lc-host.is-active {
   scale: 1.03;
 }
 .lc-host.is-pressed:not(.is-active) {
   scale: 0.985;
 }
-/* Dark: the water stays deep enough that ink-coloured labels keep 4.5:1 on it. */
+/* Dark: the same two steps on the dark surface, ink labels at 4.5:1 or better. */
 .dark .lc-host {
-  --lc-fill: color-mix(in oklab, var(--tone) 18%, var(--color-surface));
-  --lc-wave: color-mix(in oklab, var(--tone) 32%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 19%, transparent);
+  --lc-fill: color-mix(in oklab, var(--tone) 13%, var(--color-surface));
+  --lc-wave: color-mix(in oklab, var(--tone) 46%, var(--color-surface));
+  --lc-wave2: color-mix(in oklab, var(--tone) 28%, var(--color-surface));
   --lc-soft: var(--color-ink);
-}
-.dark .lc-host.is-active,
-.dark .lc-host.is-pressed,
-.dark .lc-host:focus-visible {
-  --lc-wave: color-mix(in oklab, var(--tone) 40%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 25%, transparent);
-}
-@media (hover: hover) {
-  .dark .lc-host:hover {
-    --lc-wave: color-mix(in oklab, var(--tone) 40%, transparent);
-    --lc-wave2: color-mix(in oklab, var(--tone) 25%, transparent);
-  }
 }
 .lc-soft {
   color: var(--lc-soft);

@@ -8,19 +8,12 @@ import MentorNote from '@/components/MentorNote.vue'
 import LiquidCell from '@/components/LiquidCell.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import {
-  BookOpen,
-  BookOpenText,
-  Brush,
-  ChevronLeft,
-  ChevronRight,
-  ClipboardCheck,
-  MessagesSquare,
-} from 'lucide-vue-next'
+import { navDir } from '@/lib/nav-direction'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { type GroupProgress, type Summary } from '@/lib/dashboard'
 import { GROUPS, PAGES, type Group, type MenuGroup, type SitePage } from '@/site'
+import AppIcon from '@/components/AppIcon.vue'
 
 const { pick, lang } = usePage('/')
 
@@ -46,7 +39,7 @@ onBeforeUnmount(() => {
 })
 /** Each block's icon; the grammar book opens when expanded. */
 const groupIcon = (name: MenuGroup['icon'], isOpen: boolean) =>
-  ({ grammar: isOpen ? BookOpenText : BookOpen, jlpt: ClipboardCheck, kanji: Brush, phrases: MessagesSquare })[name]
+  ({ grammar: isOpen ? 'book-open-text' : 'book', jlpt: 'clipboard-check', kanji: 'brush', phrases: 'dialogue' })[name]
 /**
  * A block's pages, in this order; hidden ones are reached from inside another page.
  * JLPT: grammar review → vocabulary → past papers → reading/listening. Grammar:
@@ -80,6 +73,28 @@ const tileOrder = [...GROUPS.slice(1), GROUPS[0]!].map((g) => [g, GROUPS.indexOf
 const BASE_LEVEL = ['/n4/', '/n5/']
 const level = ref<'n3' | null>(null)
 watch(open, () => (level.value = null))
+
+/*
+ * Coming back from a page opened in a sheet (back button, swipe, the
+ * browser's back) reopens the same sheet on the same step, so the reader is
+ * where they left. A fresh visit, or the sheet closed by hand, starts clean.
+ */
+const SHEET_KEY = 'nihongo-home:sheet'
+function rememberSheet() {
+  try {
+    sessionStorage.setItem(SHEET_KEY, JSON.stringify({ open: open.value, level: level.value }))
+  } catch {}
+}
+onMounted(() => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(SHEET_KEY) ?? 'null') as { open: Group; level: 'n3' | null } | null
+    sessionStorage.removeItem(SHEET_KEY)
+    if (!saved || navDir.value !== 'back' || !GROUPS.some((g) => g.id === saved.open)) return
+    open.value = saved.open
+    // After the watch above has reset the step for the newly opened sheet.
+    nextTick(() => (level.value = saved.level))
+  } catch {}
+})
 const n3Pages = computed(() => inGroup('grammar').filter((p) => !BASE_LEVEL.includes(p.path)))
 const sheetPages = computed(() => {
   if (!open.value) return []
@@ -102,13 +117,6 @@ const sheetTitle = computed(() => {
 /** Each block's tests finished at least once (dashboard.ts groupProgress), once the dashboard has read storage. */
 const progress = ref<Record<Group, GroupProgress> | null>(null)
 const summary = ref<Summary | null>(null)
-const RING = 2 * Math.PI * 15
-const ringLabel = (g: Group) => {
-  const p = progress.value?.[g]
-  return p
-    ? pick([`Testlerin %${p.percent}’i bitti (${p.done}/${p.total})`, `${p.percent}% of tests finished (${p.done}/${p.total})`])
-    : ''
-}
 const dropLabel = (g: Group) => {
   const n = inGroup(g).length
   return pick([`${n} bölüm`, `${n} ${n === 1 ? 'section' : 'sections'}`])
@@ -194,10 +202,14 @@ const going = ref('')
 const itemCells: Record<string, InstanceType<typeof LiquidCell> | null> = {}
 function go(p: SitePage, e: MouseEvent) {
   if (going.value) return
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void router.push(p.path)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    rememberSheet()
+    return void router.push(p.path)
+  }
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
   itemCells[p.path]?.splash(e.detail ? { x: e.clientX - r.left, y: e.clientY - r.top } : undefined)
   going.value = p.path
+  rememberSheet()
   window.setTimeout(() => router.push(p.path), 520)
 }
 
@@ -236,34 +248,9 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               :energy="gi === 0 ? 1.15 : 0.9"
               :active="opening === g.id"
             />
-            <span class="flex w-full items-start justify-between gap-1">
-              <span class="icon-plate tap-ico ico-float size-10" :style="{ '--float-at': `${-gi * 1.7}s` }" aria-hidden="true"
-                ><component :is="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
-              /></span>
-              <!-- Share of the block's tests finished at least once. -->
-              <span
-                v-if="progress"
-                class="group-ring cell-ring relative -me-1 -mt-1 grid shrink-0 place-items-center"
-                role="img"
-                :aria-label="ringLabel(g.id)"
-              >
-                <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90 overflow-visible" aria-hidden="true">
-                  <circle class="ring-track" cx="18" cy="18" r="15" fill="none" stroke-width="3.5" />
-                  <circle
-                    v-if="progress[g.id].percent > 0"
-                    class="ring-bar"
-                    cx="18"
-                    cy="18"
-                    r="15"
-                    fill="none"
-                    stroke-width="3.5"
-                    stroke-linecap="round"
-                    :stroke-dasharray="`${(progress[g.id].percent / 100) * RING} ${RING}`"
-                  />
-                </svg>
-                <span class="text-[11px] font-bold tabular-nums">{{ progress[g.id].percent }}%</span>
-              </span>
-            </span>
+            <span class="icon-plate tap-ico ico-float size-10" :style="{ '--float-at': `${-gi * 1.7}s` }" aria-hidden="true"
+              ><AppIcon :name="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
+            /></span>
             <!-- The title right under the icon, on the dry part of the tile; the water and the drop keep the bottom. -->
             <span class="block w-full pe-2 leading-tight font-extrabold" :class="gi === 0 ? 'text-xl' : 'text-lg'">{{
               gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
@@ -300,7 +287,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
         class="sheet-back focus-ring rounded-control mb-2 inline-flex min-h-11 items-center gap-1 px-2 text-sm font-bold"
         @click="level = null"
       >
-        <ChevronLeft class="size-5" aria-hidden="true" />{{ text(GROUPS.find((x) => x.id === open)!).title }}
+        <AppIcon name="chevron-left" class="size-5" aria-hidden="true" />{{ text(GROUPS.find((x) => x.id === open)!).title }}
       </button>
       <ul v-if="open" :key="level ?? 'top'" class="sheet-grid grid grid-cols-2 gap-3 pt-1 pb-2">
         <!-- N3: a step further in, not a page. -->
@@ -317,7 +304,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               <span class="text-xl leading-tight font-extrabold">{{ pick(N3_TEXT.title) }}</span>
               <span class="sheet-tag text-xs font-semibold">{{ n3Pages.length }} {{ pick(N3_TEXT.tag) }}</span>
             </span>
-            <ChevronRight class="sheet-go size-6 shrink-0" aria-hidden="true" />
+            <AppIcon name="chevron-right" class="sheet-go size-6 shrink-0" aria-hidden="true" />
           </button>
         </li>
         <li
@@ -346,7 +333,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               <span class="sheet-kanji font-jp rounded-control grid size-12 place-items-center text-2xl" aria-hidden="true">{{
                 p.icon
               }}</span>
-              <ChevronRight class="sheet-go size-5 shrink-0" aria-hidden="true" />
+              <AppIcon name="chevron-right" class="sheet-go size-5 shrink-0" aria-hidden="true" />
             </span>
             <span class="grid gap-0.5">
               <span class="text-[15px] leading-tight font-extrabold">{{ text(p).title }}</span>
@@ -362,7 +349,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 <style scoped>
 .sheet-kanji {
   color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
-  background: color-mix(in oklab, var(--tone) 16%, var(--color-surface));
+  background: color-mix(in oklab, var(--tone) 16%, transparent);
 }
 .sheet-back {
   color: var(--color-primary);
@@ -384,7 +371,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   }
 }
 /* After the sheet has risen (main.css: ~0.85 s), the tiles well up one by one
-   like drops: small and blurred, then swelling past full size and settling. */
+   like drops: small, then swelling past full size and settling. */
 @media (prefers-reduced-motion: no-preference) {
   .sheet-item {
     animation: sheet-item-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -396,14 +383,13 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     opacity: 0;
     scale: 0.85;
     translate: 0 14px;
-    filter: blur(4px);
   }
 }
 /* The count drop: a small square of the tile's own water, broken off its
    bottom-right corner. The tile keeps the bite it left (a rounded-square
    hole in its mask) and the drop sits in that hole with a thin gap all round.
    It bobs gently and waves like its tile; when the tile is pointed at or
-   pressed it fills right up, dark, its number white. */
+   pressed it fills right up: one flat colour, the tile's water colour. */
 .cell-bitten {
   --bite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect width='46' height='46' rx='15'/%3E%3C/svg%3E");
   -webkit-mask:
@@ -435,25 +421,25 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   border-radius: 11px;
   overflow: hidden;
   pointer-events: none;
+  --lc-full: color-mix(in oklab, var(--tone) 46%, var(--color-surface));
   transition:
     --lc-fill 0.6s var(--ease-out-soft, ease),
-    color 0.4s var(--ease-out-soft, ease),
+    --lc-wave 0.6s var(--ease-out-soft, ease),
+    --lc-wave2 0.6s var(--ease-out-soft, ease),
     scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .cell-wrap.is-active .cell-drop,
 .cell-wrap:has(> .cell-bitten:active) .cell-drop {
-  --lc-fill: color-mix(in oklab, var(--tone) 32%, #0b1620);
-  --lc-wave: color-mix(in oklab, var(--tone) 48%, #0b1620);
-  --lc-wave2: color-mix(in oklab, var(--tone) 40%, #0b1620);
-  color: #fff;
+  --lc-fill: var(--lc-full);
+  --lc-wave: var(--lc-full);
+  --lc-wave2: var(--lc-full);
   scale: 1.08;
 }
 @media (hover: hover) {
   .cell-wrap:hover .cell-drop {
-    --lc-fill: color-mix(in oklab, var(--tone) 32%, #0b1620);
-    --lc-wave: color-mix(in oklab, var(--tone) 48%, #0b1620);
-    --lc-wave2: color-mix(in oklab, var(--tone) 40%, #0b1620);
-    color: #fff;
+    --lc-fill: var(--lc-full);
+    --lc-wave: var(--lc-full);
+    --lc-wave2: var(--lc-full);
     scale: 1.08;
   }
 }
@@ -513,28 +499,6 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 @media (forced-colors: active) {
   .cell-drop {
     border: 1px solid CanvasText;
-  }
-}
-.cell-ring {
-  width: 2.6rem;
-  height: 2.6rem;
-}
-.ring-track {
-  stroke: color-mix(in oklab, var(--tone) 22%, transparent);
-}
-.ring-bar {
-  stroke: var(--tone);
-  filter: drop-shadow(0 0 3px var(--tone));
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* The ring draws itself in. */
-  .ring-bar {
-    animation: ring-draw 2.8s var(--ease-out-soft) both;
-  }
-}
-@keyframes ring-draw {
-  from {
-    stroke-dasharray: 0 95;
   }
 }
 </style>

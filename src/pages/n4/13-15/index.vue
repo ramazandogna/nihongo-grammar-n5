@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { List } from 'lucide-vue-next'
 import { BaseButton, BaseCard } from 'rei-kit'
 
 import ExampleSentence from '@/components/ExampleSentence.vue'
@@ -14,6 +13,7 @@ import { usePage } from '@/lib/page'
 import { usePaged } from '@/lib/paged'
 import { notation } from '@/lib/ruby'
 import data from './data.json'
+import AppIcon from '@/components/AppIcon.vue'
 
 type Tri = [string, string, string]
 interface Grammar {
@@ -96,7 +96,7 @@ function open(n: 1 | 2 | null) {
       v-show="page > 0"
       href="#contents"
       class="text-primary focus-ring rounded-cell mb-2 inline-block text-sm font-semibold"
-      ><List class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
+      ><AppIcon name="list-i" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />{{
         t.contents
       }}</a
     >

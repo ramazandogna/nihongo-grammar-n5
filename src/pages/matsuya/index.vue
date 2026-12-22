@@ -2,7 +2,6 @@
 import { requestSync } from '@/lib/sync'
 import { computed, onMounted, ref, watch } from 'vue'
 import { learnedKey, logLearnedOnce } from '@/lib/learned'
-import { CircleHelp, Lightbulb, MessageCircle, MessagesSquare, ReceiptText } from 'lucide-vue-next'
 import { BaseButton, BaseCard, CircularProgress } from 'rei-kit'
 
 import LearnedStamp from '@/components/LearnedStamp.vue'
@@ -25,6 +24,7 @@ import { shuffle } from '@/lib/shuffle'
 import data from './data.json'
 import { MENU_CATEGORIES, ONLINE_SLIPS } from './menu'
 import { EXTRA_CATEGORIES, SCENES, SLIPS as BASE_SLIPS } from './work'
+import AppIcon from '@/components/AppIcon.vue'
 
 const SLIPS = [...ONLINE_SLIPS, ...BASE_SLIPS]
 
@@ -160,7 +160,7 @@ function build(i: number): Question {
       <div class="mb-6 grid gap-3 sm:grid-cols-2">
         <BaseCard interactive as="button" class="text-start" @click="open(TALK)">
           <p class="font-bold">
-            <MessageCircle
+            <AppIcon name="talk"
               class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
               aria-hidden="true"
             />Müşteriyle konuşma
@@ -171,7 +171,7 @@ function build(i: number): Question {
         </BaseCard>
         <BaseCard interactive as="button" class="text-start" @click="open(SLIP)">
           <p class="font-bold">
-            <ReceiptText class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Fiş
+            <AppIcon name="receipt-text" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Fiş
             okuma
           </p>
           <p class="text-ink-soft text-sm">
@@ -237,7 +237,7 @@ function build(i: number): Question {
         </BaseCard>
         <BaseCard>
           <p class="mb-2 flex items-center gap-2 font-bold">
-            <span class="icon-plate size-8" aria-hidden="true"><Lightbulb class="size-[18px]" /></span>İpuçları
+            <span class="icon-plate size-8" aria-hidden="true"><AppIcon name="tip" class="size-[18px]" /></span>İpuçları
           </p>
           <ul class="grid gap-1.5 text-[15px]">
             <li v-for="(tip, j) in sc.tips" :key="j" class="border-primary border-s-4 ps-3" v-html="tip" />
@@ -245,7 +245,7 @@ function build(i: number): Question {
         </BaseCard>
         <BaseCard>
           <p class="mb-2 font-bold">
-            <MessagesSquare
+            <AppIcon name="dialogue"
               class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
               aria-hidden="true"
             />Sen söyle
@@ -280,7 +280,7 @@ function build(i: number): Question {
         </BaseCard>
         <BaseCard>
           <p class="mb-2 font-bold">
-            <CircleHelp
+            <AppIcon name="question"
               class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
               aria-hidden="true"
             />Sorular

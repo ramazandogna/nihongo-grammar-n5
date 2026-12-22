@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { BaseButton } from 'rei-kit'
-import { ClipboardCheck, Flame, Play, TriangleAlert } from 'lucide-vue-next'
 
 import MasteryQuiz from './MasteryQuiz.vue'
 import StudyHeader from './StudyHeader.vue'
 import type { Question } from '@/engine/mastery'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * Last-hours N3 grammar pills: each block teaches 3 points, then its check
@@ -247,10 +247,10 @@ function start(bi: number | null) {
       doğru bil, yanlış geri gelir, kaldığın yerden devam eder.
     </p>
     <BaseButton block class="mt-3" @click="start(null)">
-      <ClipboardCheck class="size-4" aria-hidden="true" />Tüm mini testleri çöz ({{ ALL.length }} soru)
+      <AppIcon name="clipboard-check" class="size-4" aria-hidden="true" />Tüm mini testleri çöz ({{ ALL.length }} soru)
     </BaseButton>
     <section class="mt-3">
-      <h3 class="text-primary mb-1 flex items-center gap-1.5 font-bold"><Flame class="size-4 shrink-0" aria-hidden="true" />Kesin çıkar · 30 saniyelik hap listesi</h3>
+      <h3 class="text-primary mb-1 flex items-center gap-1.5 font-bold"><AppIcon name="fire" class="size-4 shrink-0" aria-hidden="true" />Kesin çıkar · 30 saniyelik hap listesi</h3>
       <ul class="grid gap-1 text-[15px] leading-snug">
         <li v-for="[g, m] in HOT" :key="g"><b class="font-jp">{{ g }}</b> → <span class="font-jp">{{ m }}</span></li>
       </ul>
@@ -262,11 +262,11 @@ function start(bi: number | null) {
           <p class="font-jp font-bold">{{ p.g }}</p>
           <p>→ {{ p.m }}</p>
           <p class="font-jp">例: {{ p.ex }}</p>
-          <p class="text-ink-soft flex items-start gap-2 text-sm"><span class="icon-plate size-6" style="--tone: var(--color-warning)" aria-hidden="true"><TriangleAlert class="size-3.5" /></span><span class="min-w-0 self-center">{{ p.tip }}</span></p>
+          <p class="text-ink-soft flex items-start gap-2 text-sm"><span class="icon-plate size-6" style="--tone: var(--color-warning)" aria-hidden="true"><AppIcon name="triangle-alert" class="size-3.5" /></span><span class="min-w-0 self-center">{{ p.tip }}</span></p>
         </li>
       </ul>
       <BaseButton variant="secondary" block class="mt-2" @click="start(bi)">
-        <Play class="size-4" aria-hidden="true" />Mini test · {{ b.quiz.length }} soru
+        <AppIcon name="play" class="size-4" aria-hidden="true" />Mini test · {{ b.quiz.length }} soru
       </BaseButton>
     </section>
   </div>

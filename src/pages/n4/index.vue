@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { ChevronRight } from 'lucide-vue-next'
 
 import SiteLayout from '@/components/SiteLayout.vue'
 import GuidePage from '@/components/guide/GuidePage.vue'
 import type { GuideData } from '@/components/guide/types'
 import { usePage } from '@/lib/page'
 import data from './data.json'
+import AppIcon from '@/components/AppIcon.vue'
 
 usePage('/n4/')
 </script>
@@ -34,7 +34,7 @@ usePage('/n4/')
           <span class="block font-bold">N4 Gramer · 13・14・15課</span>
           <span class="text-ink-soft block text-sm">Ünite gramer konuları, diyaloglar ve iki test</span>
         </span>
-        <ChevronRight class="text-ink-soft group-hover:text-primary size-5 shrink-0" aria-hidden="true" />
+        <AppIcon name="chevron-right" class="text-ink-soft group-hover:text-primary size-5 shrink-0" aria-hidden="true" />
       </RouterLink>
     </section>
   </SiteLayout>

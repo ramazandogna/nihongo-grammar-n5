@@ -2,9 +2,9 @@
 import { computed } from 'vue'
 import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { BaseButton, BaseSheet } from 'rei-kit'
-import { Play } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * “Go into the test?” — asked before the home page drops the reader straight
@@ -42,7 +42,7 @@ function go() {
       <div class="ask-card rounded-card flex items-center gap-3 p-3">
         <span class="ask-ico rounded-control grid size-12 shrink-0 place-items-center" aria-hidden="true">
           <span v-if="badge" class="text-sm font-extrabold tabular-nums">{{ badge }}</span>
-          <Play v-else class="size-5" />
+          <AppIcon name="play" v-else class="size-5" />
         </span>
         <span class="min-w-0 flex-1">
           <span class="jp block truncate font-bold" v-html="title" />
@@ -51,7 +51,7 @@ function go() {
       </div>
       <div class="grid grid-cols-2 gap-3">
         <BaseButton variant="secondary" @click="emit('close')">{{ pick(['Vazgeç', 'Not now']) }}</BaseButton>
-        <BaseButton @click="go"><Play class="size-4" aria-hidden="true" />{{ pick(['Başla', 'Start']) }}</BaseButton>
+        <BaseButton @click="go"><AppIcon name="play" class="size-4" aria-hidden="true" />{{ pick(['Başla', 'Start']) }}</BaseButton>
       </div>
     </div>
   </BaseSheet>

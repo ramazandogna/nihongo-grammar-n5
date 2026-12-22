@@ -41,7 +41,7 @@ Flags:
 ### src/main.ts
 Purpose: app bootstrap: ViteSSG setup, theme key, transfer import from old GitHub Pages, error bar, boot-screen exit, chunk-reload guard.
 Used by: entry point (Vite).
-Key parts: `createApp` ViteSSG export (L21); boot-screen timing (L87–99: 2200 ms, then `.is-going` 1100 ms, then `.is-done`, remove after 700 ms); `touchstart` listener for iOS `:active` (L46); storage keys `nihongo-theme`, `nihongo-palette`, `nihongo-material` and the app-lifetime `useTheme/usePalette/useMaterial` calls; `vite:preloadError` reload guard (L65).
+Key parts: `createApp` ViteSSG export (L21); boot-screen timing (L87–99: 2200 ms, then `.is-going` 1100 ms, then `.is-done`, remove after 700 ms); `touchstart` listener for iOS `:active` (L46); `scrollBehavior` waits for the page to be tall enough before restoring a saved position; storage keys `nihongo-theme`, `nihongo-palette`, `nihongo-material` and the app-lifetime `useTheme/usePalette/useMaterial` calls; `vite:preloadError` reload guard (L65).
 Data: sessionStorage `nihongo-left:reloaded`.
 Notes: no flags. Boot screen logic here is what makes the logo pieces leave one by one.
 
@@ -57,6 +57,7 @@ Notes:
 - Learned toggle: not applicable (home).
 - Tiles: `tap cell-bitten` button (title under the `icon-plate tap-ico ico-float` icon; 5:4, Gramer 5:2). The count drop `.cell-drop` sits in a rounded hole cut into the tile's corner (`.cell-bitten` mask), bobs (`drop-bob`), and on hover/press fills dark with a white number. The ring has no spark; at 0% no bar is drawn.
 - Heading: `<HomeHeading kanji="勉強">`.
+- No progress ring on tiles. The sheet (block + N3 step) is saved on `go()` (`nihongo-home:sheet`, sessionStorage) and reopened when the reader comes back (`navDir === 'back'`).
 - Hover: LiquidCell tiles keep their colour; `.sheet-tile` hover only moves the arrow.
 
 ### src/pages/n5/index.vue
@@ -436,9 +437,9 @@ Notes: `DayBadgeIcon` import. Own font sizes (6 hits). Card ground: positive 5%.
 
 ### src/components/AppIcon.vue
 Purpose: the one icon component: maps a name to a lucide-vue-next icon (`ICONS`, L112; `IconName` type L215).
-Used by: guide/GuidePage.vue L11, L66 (toc `icon`); guide/GuideBlocks.vue L2, L24 (header/block `icon`); other places that take an icon name.
-Key parts: `ICONS` map (L112); `IconName` (L215); props `name` (L219).
-Notes: use it instead of emoji. Add a new icon to `ICONS`, not inline.
+Used by: every component and page that draws an icon (no file imports lucide-vue-next directly any more).
+Key parts: `ICONS` map (name → lucide component; kebab names like `chevron-right`); `IconName`; prop `name`. Dynamic icons pass a name: `<AppIcon :name="ok ? 'check' : 'x'">`.
+Notes: the only place lucide is imported. A new icon: add it to `ICONS`, then use its name. Always aria-hidden.
 
 ### src/components/AudioSegment.vue
 Purpose: plays one clip segment with play/pause, seek bar, and a played event.
@@ -554,9 +555,9 @@ Data: none.
 Notes: shadow `rgb(0 0 0 / 0.35)` (L141) is shadow, not a fill. Hover is text colour only.
 
 ### src/components/GlowNumber.vue
-Purpose: big animated number with glow.
+Purpose: headline number that counts up (rei-kit CountUp), one colour, no shimmer.
 Used by: HomeDashboard.vue.
-Key parts: props (L22); `--real-ink` (L47); font-size 0.6em (L67).
+Key parts: props `value, suffix, tone, decimals, locale`; `--num-base` colour.
 Data: none.
 Notes: none.
 
@@ -595,7 +596,7 @@ Key parts: props `lead`, `title`, `kanji`, `level` (1 → h1, 2 → h2).
 ### src/components/HomeDashboard.vue
 Purpose: home screen: today card, four stat tiles (2×2) with a tall "continue" tile on the right, the review panel ("Tekrar etmen gerekenler") in two columns, closed by default, and the activity grid.
 Used by: index.vue (home, `#tiles` slot).
-Key parts: `emit('summary')` (L26); `S` strings (L28–41); `EXTRA_NAME` (L59); `refresh` (L67); `count` (L82); `chips` (L90); `weakOpen` (L113, closed by default); `weakCols` (L115, two columns with a stagger); `askResume` (L131); `askWeak` (L141); `tint` (L146); template: stats 2×2 with `stat-cell` (L163–193), continue tile `resume-tile` (L205–236, `is-empty` state L238), today card (L252), weak section (header `tap`, negative `icon-plate tap-ico`). Today card compact: one header line, two equal label/number cells, chips. Stat icons are 0.78em (number height). `<HomeHeading kanji="進歩">` above the stats.
+Key parts: `emit('summary')` (L26); `S` strings (L28–41); `EXTRA_NAME` (L59); `refresh` (L67); `count` (L82); `chips` (L90); `weakOpen` (L113, closed by default); `weakCols` (L115, two columns with a stagger); `askResume` (L131); `askWeak` (L141); `tint` (L146); template: stats 2×2 with `stat-cell` (L163–193), continue tile `resume-tile` (L205–236, `is-empty` state L238), today card (L252), weak section (header `tap`, negative `icon-plate tap-ico`). Continue tile: Play plate, "Devam et", `resumeLine` ("N5 Gramer testinde %70"; the title alone at 0%). Today card compact: one header line, two equal label/number cells, chips. Stat icons are 0.78em (number height). `<HomeHeading kanji="進歩">` above the stats.
 Data: reads the summary from lib/dashboard.ts.
 Notes:
 - EMOJI: none.
@@ -646,7 +647,7 @@ Data: none.
 Notes: own font sizes (1 hit).
 
 ### src/components/LiquidCell.vue
-Purpose: liquid tile: water rises on pointer hover and press; colour stays.
+Purpose: liquid tile: water rises on pointer hover and press; colours stay (solid layers, main.css `.lc-host`). Stops while its page is `inert` behind an open sheet (`napped`).
 Used by: HomeDashboard.vue, pages/index.vue.
 Key parts: props (L36); `layout` (L112); `makeDrops` (L147); `step` (L231); `splash` (L333); `onEnter` (L385); `onLeave` (L390); `onDown` (L401); `onUp` (L410).
 Data: none.
@@ -747,7 +748,7 @@ Notes: OWN-TYPE: `text-[13px]` / `text-[11px]` (L66, L86, L104, L107, L119, L140
 ### src/components/SiteLayout.vue
 Purpose: app shell: header, menu (language, theme, furigana, answers, backup, ThemePicker; tiles use `tap tap-tint` + `icon-plate`), floating tabs, back logic, back-to-top.
 Used by: index.vue, chukyu1, business-nihongo, matsuya, blue-book, kanji-n3-book, n3-kelime, kanji-book-2, radikaller, n3-acil, n3-final, is-sinavi, n4/index, n4/13-15, n5/index.
-Key parts: props (L27); `goUp` (L41); `back` (L59); `onDocPointer` (L75); `setTheme` (L108); `nextLang` (L135); `openBackup` (L149); reminder and sync tip (L154–185); `BackToTop` import (L15) and render (L362, `v-if="!playing"`); the page wrapper `PageContainer` with `:class="{ 'study-type': page.path !== '/' }"` (L330).
+Key parts: props (L27); `goUp` (L41, uses `router.back()` when the step up is where we came from, so scroll and the home sheet come back); `back` (L59); `onDocPointer` (L75); `setTheme` (L108); `nextLang` (L135); `openBackup` (L149); reminder and sync tip (L154–185); `BackToTop` import (L15) and render (L362, `v-if="!playing"`); the page wrapper `PageContainer` with `:class="{ 'study-type': page.path !== '/' }"` (L330).
 Data: settings in storage (theme, lang, furigana, hideAnswers).
 Notes: `.study-type` is the class that puts every study page on the shared reading scale (main.css L1337). Own font sizes `text-[11px]` in the menu (about 16 hits).
 
@@ -896,7 +897,7 @@ Data: none. Notes: no test file.
 ### src/lib/dashboard.ts
 Purpose: home dashboard math: points, badges, place lookup, group progress, weak items, streak, today summary.
 Used by: HomeDashboard, ActivityStreak, pages/index.vue, `src/site.ts` (type use).
-Key parts: `POINTS` (L24; `watching: 3` L32); `extrasPoints` (L36); `dayPoints` (L48); `pointsLevel` (L52); `PERFECT_POINTS` = 15 (L64); `badgeOf` (L71, two of four extras → star); `placeOf` (L86); `TEST_TOTALS` (L119); `groupProgress` (L144); `weakItems` (L179); `streakOf` (L218); `Summary` (L252) with `learnedTotal` (L265); `summarize` (L280; `learnedTotal` counted L377–384, returned L437); `EXAM_SHORT` (L446); `examShort` (L456).
+Key parts: `POINTS` (L24; `watching: 3` L32); `extrasPoints` (L36); `dayPoints` (L48); `pointsLevel` (L52); `PERFECT_POINTS` = 15 (L64); `badgeOf` (L71, two of four extras → star); `placeOf` (L86); `TEST_TOTALS` (L119); `groupProgress` (L144); `weakItems` (L179, top 4); `streakOf` (L218); `Summary` (L252) with `learnedTotal` (L265); `summarize` (L280; `learnedTotal` counted L377–384, returned L437); `EXAM_SHORT` (L446); `examShort` (L456).
 Data: reads quiz-store and study-log keys.
 Notes: `learnedTotal` is the count of learned sections, shown on home. Test: dashboard.test.ts.
 

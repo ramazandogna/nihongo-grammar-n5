@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { BaseCard } from 'rei-kit'
-import { Check } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
 import { accuracy, diffRuns, type Attempt } from '@/lib/quiz-store'
 import { notation } from '@/lib/ruby'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The top of the end screen: grade, score counted up, the change since the
@@ -178,7 +178,7 @@ const barFill = (v: number) => (v >= 75 ? 'var(--color-positive)' : 'var(--color
             v-if="sec.mark"
             class="absolute -top-1.5 -end-1.5 inline-flex items-center rounded-full bg-[var(--color-surface)] px-1 font-sans text-[10px] leading-4 font-bold"
             aria-hidden="true"
-            ><Check v-if="sec.mark === 'ok'" class="size-3" /><template v-else>{{ sec.mark }}</template></span
+            ><AppIcon name="check" v-if="sec.mark === 'ok'" class="size-3" /><template v-else>{{ sec.mark }}</template></span
           >
         </li>
       </ul>

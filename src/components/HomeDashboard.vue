@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
-import { CalendarCheck, ChevronDown, Flame, GraduationCap, Play, RotateCcw, Trophy } from 'lucide-vue-next'
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
 import GlowNumber from '@/components/GlowNumber.vue'
@@ -13,6 +12,7 @@ import StartTestSheet from '@/components/StartTestSheet.vue'
 import { EXTRAS, setCount, type Extra } from '@/lib/study-log'
 import { usePageContext } from '@/lib/page'
 import { notation } from '@/lib/ruby'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The home page, top to bottom: the block tiles (the page's `tiles` slot)
@@ -127,6 +127,14 @@ const weakCols = computed(() => {
     ),
   }
 })
+/** "N5 Gramer testinde %70": the test and how far it got; just the title before the first answer. */
+const resumeLine = computed(() => {
+  const r = sum.value?.resume
+  if (!r) return ''
+  const title = pageTitle(r.place.page)
+  if (!r.percent) return title
+  return lang.value === 'en' ? `${r.percent}% into the ${title} test` : `${title} testinde %${r.percent}`
+})
 const asking = ref<{ to: RouteLocationRaw; title: string; note?: string; badge?: string } | null>(null)
 function askResume() {
   const r = sum.value?.resume
@@ -160,7 +168,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <div class="lc-host stat-flame stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <Flame class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
+              <AppIcon name="fire" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.streakDays ?? 0"
                 tone="host"
                 :locale="locale"
@@ -179,7 +187,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <Trophy class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
+              <AppIcon name="trophy" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.finished ?? 0"
                 tone="host"
                 :locale="locale"
@@ -190,7 +198,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <GraduationCap class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
+              <AppIcon name="school" class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.learnedTotal ?? 0"
                 tone="host"
                 :locale="locale"
@@ -205,37 +213,21 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           type="button"
           class="lc-host resume-tile tap rounded-card focus-ring rise-in"
           aria-haspopup="dialog"
-          :aria-label="`${pick(S.resume)}: ${pageTitle(sum.resume.place.page)}, ${sum.resume.percent}%`"
+          :aria-label="`${pick(S.resume)}: ${resumeLine}`"
           @click.prevent="askResume"
         >
           <LiquidCell :level="Math.max(0.2, sum.resume.percent / 100)" :seed="11.4" :drops="1" :energy="0.6" />
-          <span class="relative grid size-14 place-items-center" aria-hidden="true">
-            <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90">
-              <circle cx="18" cy="18" r="15" fill="none" class="resume-track" stroke-width="3" />
-              <circle
-                cx="18"
-                cy="18"
-                r="15"
-                fill="none"
-                stroke="var(--color-primary)"
-                stroke-width="3"
-                stroke-linecap="round"
-                :stroke-dasharray="`${(sum.resume.percent / 100) * 94.2} 94.2`"
-              />
-            </svg>
-            <Play class="resume-play text-primary size-5" />
-          </span>
-          <span class="grid min-w-0 gap-0.5 text-center leading-tight" aria-hidden="true">
+          <span class="icon-plate tap-ico size-12" aria-hidden="true"><AppIcon name="play" class="resume-play size-5" /></span>
+          <span class="grid min-w-0 gap-1 text-center leading-tight" aria-hidden="true">
             <span class="font-extrabold">{{ pick(S.go) }}</span>
-            <span class="text-ink-soft line-clamp-2 text-xs font-semibold">{{ pageTitle(sum.resume.place.page) }}</span>
-            <span class="text-xs font-bold tabular-nums">{{ sum.resume.percent }}%</span>
+            <span class="text-ink-soft line-clamp-3 text-xs font-semibold">{{ resumeLine }}</span>
           </span>
         </button>
         <!-- Nothing left half-way: the same plate, quiet, saying where "continue" will appear. -->
         <div v-else class="lc-host resume-tile rounded-card is-empty">
           <LiquidCell :level="0.15" :seed="11.4" :drops="0" :energy="0.4" />
           <span class="resume-ghost relative grid size-14 place-items-center rounded-full" aria-hidden="true">
-            <Play class="size-5" />
+            <AppIcon name="play" class="size-5" />
           </span>
           <span class="text-ink-soft grid gap-0.5 text-center text-xs leading-tight font-semibold">
             <span class="text-ink text-sm font-extrabold">{{ pick(S.go) }}</span>
@@ -250,7 +242,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     <section v-if="sum" class="today-card rounded-card grid gap-2.5 p-3.5" :style="tint" aria-labelledby="today-title">
       <h2 id="today-title" class="flex items-center gap-2.5">
         <span class="icon-plate size-9" style="--tone: var(--color-positive)" aria-hidden="true"
-          ><CalendarCheck class="size-5"
+          ><AppIcon name="calendar-check" class="size-5"
         /></span>
         <span class="flex-1 font-bold">{{ pick(S.today) }}</span>
         <span v-if="sum.today.badge" class="today-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold">
@@ -300,14 +292,14 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         @click="weakOpen = !weakOpen"
       >
         <span class="icon-plate tap-ico size-9" style="--tone: var(--color-negative)" aria-hidden="true"
-          ><RotateCcw class="size-[18px]"
+          ><AppIcon name="rotate-ccw" class="size-[18px]"
         /></span>
         <span class="min-w-0 flex-1 leading-tight">
           <span class="block">{{ pick(S.weak) }}</span>
           <span class="text-ink-soft block text-xs font-normal">{{ pick(S.weakSub) }}</span>
         </span>
         <span class="weak-count rounded-full px-2.5 py-0.5 text-sm tabular-nums">{{ sum.weak.length }}</span>
-        <ChevronDown class="weak-chev text-ink-soft size-5 shrink-0" aria-hidden="true" />
+        <AppIcon name="chevron-down" class="weak-chev text-ink-soft size-5 shrink-0" aria-hidden="true" />
       </button>
       <!-- Two columns: left flows down first, then right; closing, right first, then left. -->
       <div id="weak-list" class="weak-body" :inert="!weakOpen" :style="{ '--fold': weakCols.fold }">
@@ -390,21 +382,9 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
   color: var(--color-ink-soft);
   border: 2px dashed color-mix(in oklab, var(--color-ink-soft) 45%, transparent);
 }
-.resume-track {
-  stroke: color-mix(in oklab, var(--color-primary) 18%, transparent);
-}
 .resume-play {
   fill: currentColor;
   translate: 1px 0;
-  transition: scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.resume-tile:active .resume-play {
-  scale: 1.2;
-}
-@media (hover: hover) {
-  .resume-tile:hover .resume-play {
-    scale: 1.2;
-  }
 }
 /* Icons need 3:1: their tone darkened toward ink. */
 .stat-ico {

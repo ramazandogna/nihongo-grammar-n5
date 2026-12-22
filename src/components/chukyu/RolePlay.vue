@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { Check, Dices, Eye, EyeOff, RotateCcw, Shuffle } from 'lucide-vue-next'
 import { BaseBadge, BaseButton, BaseCard, SegmentedControl } from 'rei-kit'
 
 import JpText from '@/components/JpText.vue'
@@ -10,6 +9,7 @@ import { bumpRehearsal, getProgress, progressTick } from '@/pages/chukyu1/lib'
 import { plain } from '@/lib/ruby'
 import { logSession } from '@/lib/study-log'
 import { requestSync } from '@/lib/sync'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The 14 Dec role-play prep: one card per set (A/B/C). A set's dialogue can be
@@ -276,7 +276,7 @@ const elapsed = computed(() => {
         </button>
       </div>
       <BaseButton class="mt-3" block @click="simulate">
-        <Dices class="size-4" aria-hidden="true" /> Sınav simülasyonu (rastgele set)
+        <AppIcon name="dices" class="size-4" aria-hidden="true" /> Sınav simülasyonu (rastgele set)
       </BaseButton>
     </BaseCard>
 
@@ -285,7 +285,7 @@ const elapsed = computed(() => {
       role="status"
       class="rounded-control border-primary bg-muted flex items-start gap-2 border-s-4 px-3 py-2 text-[15px]"
     >
-      <Shuffle class="text-primary mt-1 size-4 shrink-0" aria-hidden="true" />
+      <AppIcon name="shuffle" class="text-primary mt-1 size-4 shrink-0" aria-hidden="true" />
       <span class="min-w-0 flex-1">
         <b>Set {{ active }}</b> çıktı. Kitaba bakmadan, kendi satırlarını önce sesli söyle, sonra aç.
         <span class="tabular-nums">· {{ elapsed }}</span>
@@ -400,24 +400,24 @@ const elapsed = computed(() => {
         <div v-if="mode !== 'read'" class="mt-4 grid gap-2">
           <template v-if="!atEnd">
             <BaseButton block @click="next">
-              <Eye v-if="veiled(lastIx)" class="size-4" aria-hidden="true" />{{ nextLabel }}
+              <AppIcon name="eye" v-if="veiled(lastIx)" class="size-4" aria-hidden="true" />{{ nextLabel }}
             </BaseButton>
             <p class="text-ink-soft text-center text-xs tabular-nums">
               {{ Math.min(shown, lines.length) }}/{{ lines.length }} satır
               <template v-if="mode === 'self'">
-                · <EyeOff class="inline size-3.5" aria-hidden="true" /> kendi satırların gizli</template
+                · <AppIcon name="eye-off" class="inline size-3.5" aria-hidden="true" /> kendi satırların gizli</template
               >
             </p>
           </template>
           <template v-else>
             <BaseButton v-if="!counted" block variant="positive" @click="finish">
-              <Check class="size-4" aria-hidden="true" /> Provayı bitir (+1)
+              <AppIcon name="check" class="size-4" aria-hidden="true" /> Provayı bitir (+1)
             </BaseButton>
             <p v-else role="status" class="text-ink-positive text-center text-sm font-semibold">
               Prova kaydedildi · Set {{ active }}: {{ counts[active] ?? 0 }} prova
             </p>
             <BaseButton block variant="secondary" @click="again">
-              <RotateCcw class="size-4" aria-hidden="true" /> Baştan
+              <AppIcon name="rotate-ccw" class="size-4" aria-hidden="true" /> Baştan
             </BaseButton>
           </template>
         </div>
@@ -451,7 +451,7 @@ const elapsed = computed(() => {
         </template>
       </template>
       <BaseButton v-if="doneCount" variant="ghost" size="sm" class="mt-2" @click="clearChecks">
-        <RotateCcw class="size-4" aria-hidden="true" /> İşaretleri temizle
+        <AppIcon name="rotate-ccw" class="size-4" aria-hidden="true" /> İşaretleri temizle
       </BaseButton>
     </BaseCard>
   </section>

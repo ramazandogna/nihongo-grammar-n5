@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { CircleHelp, Gamepad2, Target } from 'lucide-vue-next'
 import { BaseButton, BaseCard } from 'rei-kit'
 
 import { usePageContext } from '@/lib/page'
@@ -17,6 +16,7 @@ import RevealText from '../RevealText.vue'
 import RevealAll from '../RevealAll.vue'
 import StudyHeader from '../StudyHeader.vue'
 import type { Lesson } from './types'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * One textbook unit, the same way for every course: read the text, learn the
@@ -87,7 +87,7 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
   <div v-if="tab === 'read'" :key="tab" class="learn-open">
     <BaseCard v-if="lesson.goals && page === 0" class="learn-card mb-4">
       <p class="mb-1 text-sm font-semibold">
-        <Target class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Bu dersin
+        <AppIcon name="target" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Bu dersin
         hedefi
       </p>
       <ul class="grid list-disc gap-1 ps-5 text-[15px]">
@@ -116,7 +116,7 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
       </RevealAll>
       <div v-if="r.questions?.length" class="border-hair mt-5 border-t pt-4">
         <p class="mb-2 font-bold">
-          <CircleHelp
+          <AppIcon name="question"
             class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
             aria-hidden="true"
           />Sorular
@@ -186,7 +186,7 @@ const longWords = computed(() => lesson.words.some(([w]) => plain(w).length > 7)
   <div v-else-if="tab === 'words'" :key="tab" class="learn-open">
     <template v-if="!wordGame">
       <BaseButton block class="mb-4" @click="wordGame = true"
-        ><Gamepad2 class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Kelime
+        ><AppIcon name="gamepad-2" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Kelime
         oyunu ({{ lesson.words.length }} kelime)</BaseButton
       >
       <ul class="grid gap-1.5">

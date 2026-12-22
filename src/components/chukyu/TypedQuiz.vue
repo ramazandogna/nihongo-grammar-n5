@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, reactive, ref, toRefs, watch } from 'vue'
 import { BaseButton, BaseCard } from 'rei-kit'
-import { Check, CircleX, Eye, PartyPopper, RotateCcw, Undo2, X } from 'lucide-vue-next'
 
 import * as engine from '@/engine/mastery'
 import { accuracy, addAttempt, groupMisses, loadHistory, loadRun, saveRun, type Attempt, type Miss } from '@/lib/quiz-store'
@@ -11,6 +10,7 @@ import MissList from '@/components/MissList.vue'
 import LeaveTestSheet from '@/components/LeaveTestSheet.vue'
 import { useQuizLeaveGuard } from '@/lib/test-route'
 import QuizResults from '@/components/QuizResults.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The questions MasteryQuiz cannot ask — a typed answer, pieces put in order,
@@ -252,7 +252,7 @@ const answers = computed(() => {
         <p class="text-ink-soft mt-1.5 text-sm">
           Öğrenilen <b class="text-ink">{{ prog.done }}/{{ total }}</b> · {{ prog.percent }}% ·
           <span class="inline-flex items-center gap-0.5" :class="wrong ? 'text-negative' : ''"
-            ><X class="size-3.5" aria-hidden="true" />{{ wrong }}</span
+            ><AppIcon name="x" class="size-3.5" aria-hidden="true" />{{ wrong }}</span
           >
         </p>
       </div>
@@ -335,7 +335,7 @@ const answers = computed(() => {
           </div>
           <div v-if="verdict === null" class="flex gap-3">
             <BaseButton variant="secondary" class="flex-1" :disabled="!placed.length" @click="placed = []"
-              ><RotateCcw class="size-4" aria-hidden="true" /> Sıfırla</BaseButton
+              ><AppIcon name="rotate-ccw" class="size-4" aria-hidden="true" /> Sıfırla</BaseButton
             >
             <BaseButton class="flex-1" :disabled="!canCheck" @click="check">Kontrol et</BaseButton>
           </div>
@@ -345,13 +345,13 @@ const answers = computed(() => {
         <div v-else class="grid gap-3">
           <p class="text-ink-soft text-sm">Önce cevabı kendin söyle ya da yaz, sonra aç ve kendini değerlendir.</p>
           <BaseButton v-if="!revealed" block variant="secondary" @click="revealed = true"
-            ><Eye class="size-4" aria-hidden="true" /> Cevabı göster</BaseButton
+            ><AppIcon name="eye" class="size-4" aria-hidden="true" /> Cevabı göster</BaseButton
           >
           <template v-else>
             <p class="bg-muted rounded-control jp px-3 py-2 text-lg leading-[2.1]" lang="ja" v-html="notation(item.answer)" />
             <div v-if="verdict === null" class="grid grid-cols-2 gap-3">
-              <BaseButton variant="secondary" @click="selfMark(false)"><X class="size-4" aria-hidden="true" /> Bilemedim</BaseButton>
-              <BaseButton @click="selfMark(true)"><Check class="size-4" aria-hidden="true" /> Bildim</BaseButton>
+              <BaseButton variant="secondary" @click="selfMark(false)"><AppIcon name="x" class="size-4" aria-hidden="true" /> Bilemedim</BaseButton>
+              <BaseButton @click="selfMark(true)"><AppIcon name="check" class="size-4" aria-hidden="true" /> Bildim</BaseButton>
             </div>
           </template>
         </div>
@@ -366,7 +366,7 @@ const answers = computed(() => {
         :class="verdict ? 'border-s-positive' : 'border-s-negative'"
       >
         <p class="mb-2 flex items-center gap-1.5 font-bold" :class="verdict ? 'text-ink-positive' : 'text-negative'" role="status">
-          <component :is="verdict ? (count >= 1 ? PartyPopper : Check) : X" class="size-5 shrink-0" aria-hidden="true" />
+          <AppIcon :name="verdict ? (count >= 1 ? 'party' : 'check') : 'x'" class="size-5 shrink-0" aria-hidden="true" />
           <span v-if="verdict">{{ overruled ? 'Doğru sayıldı' : 'Doğru!' }}</span>
           <span v-else>Yanlış — bu soru birazdan tekrar gelecek.</span>
         </p>
@@ -383,7 +383,7 @@ const answers = computed(() => {
             variant="ghost"
             class="flex-1 whitespace-nowrap"
             @click="overrule"
-            ><Undo2 class="size-4" aria-hidden="true" /> Benimki de doğru</BaseButton
+            ><AppIcon name="undo-2" class="size-4" aria-hidden="true" /> Benimki de doğru</BaseButton
           >
           <BaseButton class="flex-1 whitespace-nowrap" @click="proceed">Sonraki soru →</BaseButton>
         </div>
@@ -405,7 +405,7 @@ const answers = computed(() => {
       </dl>
       <div v-if="lastMisses.length" class="mx-auto mt-4 max-w-md text-start">
         <BaseButton variant="ghost" block :aria-expanded="showDetail" @click="showDetail = !showDetail"
-          ><CircleX class="text-negative size-4" aria-hidden="true" /> Ayrıntı {{ showDetail ? '▴' : '▾' }}</BaseButton
+          ><AppIcon name="circle-x" class="text-negative size-4" aria-hidden="true" /> Ayrıntı {{ showDetail ? '▴' : '▾' }}</BaseButton
         >
         <BaseCard v-if="showDetail" class="mt-2">
           <MissList :groups="groupMisses(lastMisses, Infinity)" />

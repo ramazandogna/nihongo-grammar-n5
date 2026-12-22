@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { LoaderCircle, Pause, Play, RotateCcw, TriangleAlert } from 'lucide-vue-next'
 
 import { usePageContext } from '@/lib/page'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * Plays one stretch of a long recording — a listening question from its
@@ -167,7 +167,7 @@ defineExpose({ pause: () => audio.value?.pause() })
         :aria-label="L.pause"
         @click="pause"
       >
-        <Pause class="size-5" aria-hidden="true" />
+        <AppIcon name="pause" class="size-5" aria-hidden="true" />
       </button>
       <button
         v-else
@@ -177,8 +177,8 @@ defineExpose({ pause: () => audio.value?.pause() })
         :disabled="usedUp || state === 'error' || (once && state === 'playing')"
         @click="play()"
       >
-        <LoaderCircle v-if="state === 'loading'" class="size-5 animate-spin" aria-hidden="true" />
-        <Play v-else class="size-5" aria-hidden="true" />
+        <AppIcon name="loader-circle" v-if="state === 'loading'" class="size-5 animate-spin" aria-hidden="true" />
+        <AppIcon name="play" v-else class="size-5" aria-hidden="true" />
       </button>
       <div class="min-w-0 flex-1">
         <div
@@ -204,12 +204,12 @@ defineExpose({ pause: () => audio.value?.pause() })
         :aria-label="L.replay"
         @click="play(true)"
       >
-        <RotateCcw class="size-5" aria-hidden="true" />
+        <AppIcon name="rotate-ccw" class="size-5" aria-hidden="true" />
       </button>
     </div>
     <p v-if="state === 'loading'" role="status" class="text-ink-soft text-xs">{{ L.loading }}</p>
     <p v-if="state === 'error'" role="alert" class="text-negative flex items-center gap-1 text-xs">
-      <TriangleAlert class="size-3.5" aria-hidden="true" />{{ L.error }}
+      <AppIcon name="triangle-alert" class="size-3.5" aria-hidden="true" />{{ L.error }}
     </p>
     <p v-else-if="usedUp" class="text-ink-soft text-xs">{{ L.usedUp }}</p>
     <p v-else-if="once" class="text-ink-soft text-xs">{{ L.onceHint }}</p>

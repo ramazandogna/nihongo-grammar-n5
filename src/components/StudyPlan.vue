@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Target } from 'lucide-vue-next'
+import AppIcon from '@/components/AppIcon.vue'
 
 /** The study method for the radicals page, opened before each session. */
 const { open = false } = defineProps<{ open?: boolean }>()
@@ -8,7 +8,7 @@ const { open = false } = defineProps<{ open?: boolean }>()
 <template>
   <details class="surface rounded-card mb-4 p-3" :open="open">
     <summary class="cursor-pointer font-bold">
-      <Target class="me-1 inline size-[1.1em] -translate-y-px align-middle" aria-hidden="true" />Nasıl çalışmalıyım? ·
+      <AppIcon name="target" class="me-1 inline size-[1.1em] -translate-y-px align-middle" aria-hidden="true" />Nasıl çalışmalıyım? ·
       JLPT N3 planı
     </summary>
     <div class="mt-3 grid gap-3 text-[15px] leading-relaxed">

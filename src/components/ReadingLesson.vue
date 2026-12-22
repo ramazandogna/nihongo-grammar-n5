@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { reactive, ref, watch } from 'vue'
-import { Check, Lightbulb, X } from 'lucide-vue-next'
 import { BaseCard } from 'rei-kit'
 
 import type { ExamGroup } from '@/lib/exam-types'
@@ -10,6 +9,7 @@ import LearnedStamp from './LearnedStamp.vue'
 import PagerNav from './PagerNav.vue'
 import RevealAll from './RevealAll.vue'
 import RevealText from './RevealText.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * Reading passages, one per page: the text line by line with its meaning
@@ -35,7 +35,7 @@ const unmark = (s: string) => s.replace(/\[\[([^\]]+)\]\]/g, '$1')
       <BaseCard v-if="how?.(g)" class="border-warning border-s-4">
         <p class="flex items-start gap-2.5 text-[15px]">
           <span class="icon-plate size-8" style="--tone: var(--color-warning)" aria-hidden="true"
-            ><Lightbulb class="size-[18px]"
+            ><AppIcon name="tip" class="size-[18px]"
           /></span>
           <span class="min-w-0 self-center">{{ how(g) }}</span>
         </p>
@@ -76,8 +76,8 @@ const unmark = (s: string) => s.replace(/\[\[([^\]]+)\]\]/g, '$1')
           </button>
         </div>
         <p v-if="chosen[q.no] !== undefined" class="bg-muted rounded-control mt-3 px-3 py-2 text-[15px]">
-          <component
-            :is="chosen[q.no] === q.a ? Check : X"
+          <AppIcon
+            :name="chosen[q.no] === q.a ? 'check' : 'x'"
             :class="chosen[q.no] === q.a ? 'text-ink-positive' : 'text-negative'"
             class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
             aria-hidden="true"

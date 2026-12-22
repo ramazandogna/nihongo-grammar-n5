@@ -20,7 +20,7 @@ export function registerSectionBack(back: () => void) {
 </script>
 
 <script setup lang="ts">
-import { ChevronLeft } from 'lucide-vue-next'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The one back control on the site — in the site header and in a study
@@ -41,6 +41,6 @@ const emit = defineEmits<{ click: [] }>()
     :title="label"
     @click="emit('click')"
   >
-    <ChevronLeft :stroke-width="2.25" class="back-chev size-5 rtl:-scale-x-100" aria-hidden="true" />
+    <AppIcon name="chevron-left" :stroke-width="2.25" class="back-chev size-5 rtl:-scale-x-100" aria-hidden="true" />
   </button>
 </template>

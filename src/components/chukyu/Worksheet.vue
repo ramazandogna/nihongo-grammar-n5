@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { BaseButton, BaseCard } from 'rei-kit'
-import { Check, RotateCcw, X } from 'lucide-vue-next'
 
 import JpText from '@/components/JpText.vue'
 import { notation, plain } from '@/lib/ruby'
 import { boxSource, isAccepted } from '@/pages/chukyu1/lib'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * "Kâğıt modu": one of the teacher's worksheets as it is on paper — the
@@ -204,8 +204,8 @@ const shownAnswer = (it: SheetItem) => {
               />
             </template>
             <div v-if="checked" class="mt-1 flex items-start gap-1.5 text-[15px]">
-              <component
-                :is="right(it) ? Check : X"
+              <AppIcon
+                :name="right(it) ? 'check' : 'x'"
                 class="mt-1 size-4 shrink-0"
                 :class="right(it) ? 'text-ink-positive' : 'text-negative'"
                 aria-hidden="true"
@@ -228,7 +228,7 @@ const shownAnswer = (it: SheetItem) => {
     </p>
     <div class="flex gap-3">
       <BaseButton variant="secondary" class="flex-1" @click="reset"
-        ><RotateCcw class="size-4" aria-hidden="true" /> Temizle</BaseButton
+        ><AppIcon name="rotate-ccw" class="size-4" aria-hidden="true" /> Temizle</BaseButton
       >
       <BaseButton v-if="!checked" class="flex-1" :disabled="!allFilled" @click="check">Kontrol et</BaseButton>
     </div>

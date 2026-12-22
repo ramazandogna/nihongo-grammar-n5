@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { BaseButton, BaseCard, BaseSheet } from 'rei-kit'
-import { Lightbulb, Target } from 'lucide-vue-next'
 
 import AppIcon from '@/components/AppIcon.vue'
 import JpText from '@/components/JpText.vue'
@@ -235,7 +234,7 @@ const label = (key: string) => {
 
           <BaseCard>
             <h3 class="mb-2 flex items-center gap-2 text-lg font-bold">
-              <span class="icon-plate size-8" aria-hidden="true"><Lightbulb class="size-5" /></span> Sınavda nasıl çözülür
+              <span class="icon-plate size-8" aria-hidden="true"><AppIcon name="tip" class="size-5" /></span> Sınavda nasıl çözülür
             </h3>
             <div class="grid gap-3">
               <div v-for="b in g.exam" :key="b.title">
@@ -248,7 +247,7 @@ const label = (key: string) => {
           </BaseCard>
 
           <LearnedStamp :section-id="g.id" />
-          <BaseButton @click="start(g)"><Target class="size-4" /> {{ g.title }} testi</BaseButton>
+          <BaseButton @click="start(g)"><AppIcon name="target" class="size-4" /> {{ g.title }} testi</BaseButton>
         </div>
       </template>
 
@@ -262,7 +261,7 @@ const label = (key: string) => {
         <BaseButton v-for="g in GROUPS" :key="g.id" variant="secondary" @click="start(g)">
           {{ g.title }} ({{ g.words.length }} kelime)
         </BaseButton>
-        <BaseButton @click="start(null)"><Target class="size-4" /> Genel test (karışık 40)</BaseButton>
+        <BaseButton @click="start(null)"><AppIcon name="target" class="size-4" /> Genel test (karışık 40)</BaseButton>
       </div>
     </template>
 

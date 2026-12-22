@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { BookOpen, Check, Headphones, MessagesSquare, Target, X } from 'lucide-vue-next'
 import { BaseBadge, BaseButton, BaseCard } from 'rei-kit'
 
 import type { ListeningPart } from '@/pages/kanji-n3-book/listening'
@@ -10,6 +9,7 @@ import JpText from './JpText.vue'
 import LearnedStamp from './LearnedStamp.vue'
 import PagerNav from './PagerNav.vue'
 import RevealText from './RevealText.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * A listening part taught as reading: how this question type works first,
@@ -56,7 +56,7 @@ const SPEAKER = { M: '男', F: '女' } as const
     </BaseCard>
     <BaseCard>
       <h3 class="mb-2 text-lg font-bold">
-        <Target class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Nasıl
+        <AppIcon name="target" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Nasıl
         çözülür?
       </h3>
       <ol class="grid list-decimal gap-2 ps-5 text-[17px]">
@@ -65,7 +65,7 @@ const SPEAKER = { M: '男', F: '女' } as const
     </BaseCard>
     <BaseCard>
       <h3 class="mb-2 text-lg font-bold">
-        <MessagesSquare
+        <AppIcon name="dialogue"
           class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle"
           aria-hidden="true"
         />Sınavda hep duyacağın cümleler
@@ -96,7 +96,7 @@ const SPEAKER = { M: '男', F: '女' } as const
       <JpText :text="item.question" as="p" class="border-primary border-s-4 ps-3 text-[1.4rem] leading-[2.3]" />
       <p class="text-[15px]"><RevealText :text="item.questionTr" /></p>
       <p class="bg-muted rounded-control mt-3 px-3 py-2 text-[15px]">
-        <Headphones class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" /><b
+        <AppIcon name="listen" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" /><b
           >Neye dikkat et:</b
         >
         {{ item.focus }}
@@ -174,10 +174,10 @@ const SPEAKER = { M: '男', F: '女' } as const
     <BaseCard v-if="solved" :class="picked === item.answer ? 'border-positive' : ''">
       <p class="text-lg font-bold">
         <template v-if="picked === item.answer"
-          ><Check class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Doğru!
+          ><AppIcon name="check" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Doğru!
         </template>
         <template v-else-if="picked !== undefined"
-          ><X class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Doğrusu
+          ><AppIcon name="x" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Doğrusu
           {{ item.answer + 1 }}:
         </template>
         <template v-else>Cevap {{ item.answer + 1 }}: </template>
@@ -188,7 +188,7 @@ const SPEAKER = { M: '男', F: '女' } as const
         <li v-for="(s, i) in item.solution" :key="i" class="border-primary border-s-4 ps-3" v-html="notation(s)" />
       </ul>
       <h3 class="mt-4 mb-2 font-bold">
-        <BookOpen class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Kelimeler
+        <AppIcon name="book" class="me-1 inline size-[1.1em] shrink-0 -translate-y-px align-middle" aria-hidden="true" />Kelimeler
       </h3>
       <ul class="grid gap-1.5">
         <li

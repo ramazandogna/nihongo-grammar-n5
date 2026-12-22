@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import ResumePrompt from '@/components/ResumePrompt.vue'
-import { RotateCcw } from 'lucide-vue-next'
 import { learnedKey, logLearnedOnce } from '@/lib/learned'
 import { requestSync } from '@/lib/sync'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
@@ -25,6 +24,7 @@ import { toTop } from '@/lib/scroll'
 import { shuffle } from '@/lib/shuffle'
 import { useTestRoute } from '@/lib/test-route'
 import data from './data.json'
+import AppIcon from '@/components/AppIcon.vue'
 
 interface Word {
   w: string
@@ -774,7 +774,7 @@ const nextUnit = (u: number) => (u + 1 < units.length ? u + 1 : null)
                   :aria-label="t.restartTest"
                   :title="t.restartTest"
                   @click="startOver(x)"
-                  ><RotateCcw class="size-5" aria-hidden="true" /></BaseButton
+                  ><AppIcon name="rotate-ccw" class="size-5" aria-hidden="true" /></BaseButton
                 >
               </template>
               <BaseButton v-else size="sm" class="flex-1" @click="openTest(x.id)">{{ t.start }} →</BaseButton>

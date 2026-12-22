@@ -2,7 +2,6 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { BaseButton, PageContainer, useTheme } from 'rei-kit'
-import { ChevronRight, DatabaseBackup, Eye, EyeOff, Languages, Menu, Moon, Sun, TriangleAlert, X } from 'lucide-vue-next'
 
 import { LANG_LABEL } from '@/lib/i18n'
 import { usePageContext } from '@/lib/page'
@@ -17,6 +16,7 @@ import BackupSheet from './BackupSheet.vue'
 import BrandLogo from './BrandLogo.vue'
 import SiteFooter from './SiteFooter.vue'
 import ThemePicker from './ThemePicker.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 /**
  * The frame every page shares: one column width, one header, one set of
@@ -41,7 +41,10 @@ const router = useRouter()
 const inner = computed(() => Object.keys(route.query).length > 0)
 function goUp() {
   const back = typeof window !== 'undefined' ? (window.history.state?.back as string | null) : null
-  if (inner.value && back && back.split('?')[0] === route.path) return void router.back()
+  const up = inner.value ? route.path : '/'
+  // The step up is where we came from: go back in history, so the browser
+  // brings back the scroll position (and home its open sheet).
+  if (back && back.split('?')[0] === up && (inner.value || back === '/')) return void router.back()
   // An up-step made with push: tell the route transition it goes back.
   markBack()
   router.push(inner.value ? route.path : '/')
@@ -128,7 +131,7 @@ onMounted(() => {
 const themeTile = computed(() => {
   const v: 'light' | 'dark' =
     theme.value === 'dark' || theme.value === 'light' ? theme.value : sysDark.value ? 'dark' : 'light'
-  return { value: v, label: t.value[v], icon: v === 'dark' ? Moon : Sun }
+  return { value: v, label: t.value[v], icon: v === 'dark' ? 'night' : 'sun' }
 })
 function nextTheme() {
   setTheme(themeTile.value.value === 'dark' ? 'light' : 'dark')
@@ -229,7 +232,7 @@ function dismissReminder() {
           aria-controls="site-settings"
           @click="menuOpen = !menuOpen"
         >
-          <component :is="menuOpen ? X : Menu" class="size-5" aria-hidden="true" />
+          <AppIcon :name="menuOpen ? 'x' : 'menu'" class="size-5" aria-hidden="true" />
           <!-- A dot while answers are hidden, so the state is visible without opening the menu. -->
           <span
             v-if="hideAnswers && hideSwitch && !menuOpen"
@@ -254,7 +257,7 @@ function dismissReminder() {
               @click="nextLang"
             >
               <span class="icon-plate tap-ico size-9" aria-hidden="true"
-                ><Languages :key="shownLang" class="menu-tile-spin size-5"
+                ><AppIcon name="language" :key="shownLang" class="menu-tile-spin size-5"
               /></span>
               <span class="grid min-w-0 text-start leading-tight">
                 <span class="text-ink-soft text-[11px] font-semibold">{{ t.language }}</span>
@@ -269,7 +272,7 @@ function dismissReminder() {
               @click="nextTheme"
             >
               <span class="icon-plate tap-ico size-9" aria-hidden="true"
-                ><component :is="themeTile.icon" :key="themeTile.value" class="menu-tile-spin size-5"
+                ><AppIcon :name="themeTile.icon" :key="themeTile.value" class="menu-tile-spin size-5"
               /></span>
               <span class="grid min-w-0 text-start leading-tight">
                 <span class="text-ink-soft text-[11px] font-semibold">{{ t.theme }}</span>
@@ -307,7 +310,7 @@ function dismissReminder() {
               @click="hideAnswers = !hideAnswers"
             >
               <span class="icon-plate tap-ico size-9" aria-hidden="true"
-                ><component :is="hideAnswers ? EyeOff : Eye" :key="String(hideAnswers)" class="menu-tile-spin size-5"
+                ><AppIcon :name="hideAnswers ? 'eye-off' : 'eye'" :key="String(hideAnswers)" class="menu-tile-spin size-5"
               /></span>
               <span class="grid min-w-0 text-start leading-tight">
                 <span class="text-ink-soft truncate text-[11px] font-semibold">{{ ANSWERS[0] }}</span>
@@ -316,12 +319,12 @@ function dismissReminder() {
             </button>
           </div>
           <button type="button" class="menu-tile is-wide tap tap-tint focus-ring rounded-control" @click="openBackup">
-            <span class="icon-plate tap-ico size-9" aria-hidden="true"><DatabaseBackup class="size-5" /></span>
+            <span class="icon-plate tap-ico size-9" aria-hidden="true"><AppIcon name="database-backup" class="size-5" /></span>
             <span class="grid min-w-0 flex-1 text-start leading-tight">
               <span class="truncate text-sm font-bold">{{ t.backup }}</span>
               <span class="text-ink-soft truncate text-[11px] font-semibold">{{ BACKUP_SUB[syncCode ? 1 : 0][shownLang === 'en' ? 1 : 0] }}</span>
             </span>
-            <ChevronRight class="menu-tile-go size-4 shrink-0" aria-hidden="true" />
+            <AppIcon name="chevron-right" class="menu-tile-go size-4 shrink-0" aria-hidden="true" />
           </button>
           <!-- The look of the whole app: rei-kit material and palette, remembered. -->
           <ThemePicker class="border-hair mt-1 border-t pt-3" :lang="shownLang" />
@@ -336,7 +339,7 @@ function dismissReminder() {
           role="alert"
           class="border-warning bg-muted rounded-control mb-4 flex items-start gap-2 border-s-4 px-3 py-2 text-sm"
         >
-          <TriangleAlert class="text-ink-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />{{ t.storageError }}
+          <AppIcon name="triangle-alert" class="text-ink-warning mt-0.5 size-4 shrink-0" aria-hidden="true" />{{ t.storageError }}
         </p>
         <div
           v-if="syncTip && !syncCode && !playing"

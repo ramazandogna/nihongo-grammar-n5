@@ -308,7 +308,21 @@ function draw() {
   })
 }
 
+/**
+ * Behind an open sheet the page is `inert` (rei-kit inertOutside): its cells
+ * stop, so the sheet's own tiles and the blurred scrim get the frames, and
+ * look again now and then until the sheet has gone.
+ */
+let nap = 0
+function napped() {
+  if (!host?.closest('[inert]')) return false
+  raf = 0
+  clearTimeout(nap)
+  nap = window.setTimeout(() => (napped() ? undefined : run()), 400)
+  return true
+}
 function frame(now: number) {
+  if (napped()) return
   const dt = Math.min(0.033, (now - last) / 1000 || 0.016)
   last = now
   // Two half steps keep the stiff skin springs stable.
@@ -442,6 +456,7 @@ onMounted(() => {
   run()
 })
 onBeforeUnmount(() => {
+  clearTimeout(nap)
   cancelAnimationFrame(raf)
   raf = 0
   ro?.disconnect()
