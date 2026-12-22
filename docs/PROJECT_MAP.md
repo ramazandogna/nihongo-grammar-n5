@@ -585,7 +585,7 @@ Key parts: `Block` (L2; `header` block has `icon`, L3); `GuideData` (L13); toc e
 Data: type-only.
 
 ### src/components/ThemePicker.vue
-Purpose: the app's one look: rei-kit material (soft / quiet / glass, `SegmentedControl`) and palette (`PALETTES`, four-colour rounded squares, 2 columns). Stored by rei-kit; index.html applies them before first paint.
+Purpose: the app's one look: rei-kit material (soft / quiet / glass, `SegmentedControl`) and palette (`PALETTES`, four-colour rounded squares; menu 2 columns with names, footer 3 columns of squares). Stored by rei-kit; index.html applies them before first paint.
 Used by: SiteLayout.vue menu (full), SiteFooter.vue credit (`palettes-only`, 44px squares).
 Key parts: props `palettesOnly`, `lang`; `shownMaterial` (brutal not offered).
 

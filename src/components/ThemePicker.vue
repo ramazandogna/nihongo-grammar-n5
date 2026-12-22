@@ -37,8 +37,8 @@ const shownMaterial = computed<Material>({
       <p class="text-ink-soft mt-1 text-[11px] font-semibold">{{ en ? 'Colours' : 'Renkler' }}</p>
     </div>
     <div
-      class="grid grid-cols-2 gap-1.5"
-      :class="{ 'w-max': palettesOnly }"
+      class="grid gap-1.5"
+      :class="palettesOnly ? 'w-max grid-cols-3' : 'grid-cols-2'"
       role="radiogroup"
       :aria-label="en ? 'Colour palette' : 'Renk paleti'"
     >
