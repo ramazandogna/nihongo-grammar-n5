@@ -180,7 +180,9 @@ export function mergeHistory(a: Attempt[], b: Attempt[], cap = 50): Attempt[] {
 
 /**
  * Write a checked backup. `replace` makes the stored keys exactly the file's;
- * `merge` keeps what is here, unions histories and keeps the newer run.
+ * `merge` keeps what is here, unions histories, keeps the newer run, and
+ * joins everything else that is progress (mergeProgress): nothing studied
+ * on either device is lost. This device's settings stay as they are.
  * The current state is saved under `nihongo-backup:last` first.
  */
 export function applyBackup(file: BackupFile, mode: 'merge' | 'replace', s: Store | null = ls()): boolean {
@@ -204,7 +206,10 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'replace', s: Stor
           const mine = safeJson(cur) as { at?: string } | null
           const theirs = safeJson(v) as { at?: string } | null
           if ((mine?.at ?? '') >= (theirs?.at ?? '')) continue
-        } else continue // preferences: keep this device's
+        } else {
+          if (!isSetting(k)) s.setItem(k, mergeProgress(cur, v))
+          continue
+        }
       }
       s.setItem(k, v)
     }
@@ -223,6 +228,48 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'replace', s: Stor
     }
     return false
   }
+}
+
+/** This device's own settings and notes: never taken from another device once set here. */
+const SETTINGS = new Set(['nihongo-lang', 'nihongo-furigana', 'nihongo-hide', 'nihongo-theme', 'nihongo-palette', 'nihongo-material'])
+const isSetting = (k: string) =>
+  SETTINGS.has(k) || k.startsWith('nihongo-left:') || k.startsWith('nihongo-mentor:') || k.startsWith('nihongo-home:') || k.endsWith(':day')
+
+/**
+ * Two copies of one progress value joined, the same whichever side comes
+ * first and safe to repeat (a sync runs it again and again): lists become
+ * their union, numbers the larger, flags true if either is, objects key by
+ * key (a day of the study log: its sessions joined, each count the larger).
+ * Text that differs, or a value that is not JSON, stays as it is here.
+ */
+export function mergeProgress(mine: string, theirs: string): string {
+  const parse = (v: string) => {
+    try {
+      return { v: JSON.parse(v) as unknown }
+    } catch {
+      return null
+    }
+  }
+  const a = parse(mine)
+  const b = parse(theirs)
+  return a && b ? JSON.stringify(join(a.v, b.v)) : mine
+}
+function join(a: unknown, b: unknown): unknown {
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const seen = new Set(a.map((x) => JSON.stringify(x)))
+    return [...a, ...b.filter((x) => !seen.has(JSON.stringify(x)))]
+  }
+  if (typeof a === 'number' && typeof b === 'number') return Math.max(a, b)
+  if (typeof a === 'boolean' && typeof b === 'boolean') return a || b
+  if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a) && !Array.isArray(b)) {
+    const out: Record<string, unknown> = { ...(a as Record<string, unknown>) }
+    for (const [k, v] of Object.entries(b as Record<string, unknown>)) {
+      if (FORBIDDEN.has(k)) continue
+      out[k] = k in out ? join(out[k], v) : v
+    }
+    return out
+  }
+  return a
 }
 
 /** Put back the state saved just before the last import. */

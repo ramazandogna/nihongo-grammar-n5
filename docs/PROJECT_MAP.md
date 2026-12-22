@@ -861,6 +861,7 @@ Used by: 9 files (home dashboard, activity streak, chukyu1 and others that log s
 Key parts: `STUDY_LOG` key (L12); `Session` (L14); `Extra` type (L26, `'monoxer' | 'reading' | 'listening' | 'watching'`); `EXTRAS` (L28, four kinds); `EXTRA_MAX` = 20 (L30); `clampCount` (L78); `readLog()` (L49); `logSession()` (L67); `extrasOf()` (L85); `setCount()` (L96); `setMonoxer()` (L108); `MONOXER_WEIGHT` = 3 (L114); `diaryCount()` (L116).
 Data: localStorage `nihongo-studylog` (DayLog per date key; `extras` has `watching`).
 Notes: no test file.
+- Every write calls `requestSync()` (extras, learned sessions reach the cloud copy).
 
 ### src/lib/test-route.ts
 Purpose: test-page route guard: leave-confirmation while a quiz runs.
@@ -932,6 +933,7 @@ Used by: 2 files (BackupSheet, transfer).
 Key parts: `BACKUP_FORMAT` L13, `BACKUP_VERSION`=1 L14, `collect()` L59, `markExported()` L65, `needsBackup()` L84, `parseBackup()` L111, `mergeHistory()` L175, `applyBackup()` L186, `undoImport()` L229.
 Data: all progress localStorage keys; file size cap in parse.
 Notes: tests: backup.test.ts.
+- Merge (sync and import): histories unioned, newer run kept, every other progress key joined by `mergeProgress` (lists union, numbers max, flags or, objects key by key; idempotent). Settings (`SETTINGS`, `nihongo-left:*`, `nihongo-mentor:*`, `nihongo-home:*`, `*:day`) stay this device's.
 
 ### src/lib/transfer.ts
 Purpose: move progress to the new site via URL fragment (encode/decode, one-time import).

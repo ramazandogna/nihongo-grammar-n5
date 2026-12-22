@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import { usePageContext } from '@/lib/page'
 import { learnedKey, logLearnedOnce } from '@/lib/learned'
+import { requestSync } from '@/lib/sync'
 import StampToggle from './StampToggle.vue'
 
 /**
@@ -42,6 +43,7 @@ function toggle() {
   try {
     if (on) localStorage.setItem(key.value, '1')
     else localStorage.removeItem(key.value)
+    requestSync()
   } catch {
     // No storage: the tick lasts for this visit.
   }

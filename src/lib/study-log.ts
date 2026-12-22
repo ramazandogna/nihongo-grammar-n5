@@ -1,5 +1,7 @@
 import { toDateKey } from 'rei-kit'
 
+import { requestSync } from './sync'
+
 /**
  * The study diary: what was studied on which local day, beyond the tests the
  * quiz engine already records. Monoxer, reading, listening and watching (done outside
@@ -57,6 +59,7 @@ export function readLog(s: Pick<Storage, 'getItem'> | null = store()): StudyLog 
 function write(log: StudyLog, s: Store | null = store()) {
   try {
     s?.setItem(STUDY_LOG, JSON.stringify(log))
+    requestSync()
   } catch {
     // Not kept: storage full or blocked.
   }
