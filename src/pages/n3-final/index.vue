@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { BaseButton, BaseCard } from 'rei-kit'
-import { CalendarDays, Moon, ScrollText, Target, TriangleAlert } from 'lucide-vue-next'
+import { CalendarDays, Moon, ScrollText } from 'lucide-vue-next'
 
 import JlptExam from '@/components/JlptExam.vue'
 import JpText from '@/components/JpText.vue'
@@ -18,9 +18,6 @@ import { toTop } from '@/lib/scroll'
 import type { ExamSection } from '@/lib/exam-types'
 import {
   EXAM_ID,
-  examTopicScores,
-  mastery,
-  type Analysis,
   type Cheat,
   type Grammar,
   type MiniQ,
@@ -34,7 +31,7 @@ import {
  * JLPT N3 final grammar revision: a five-day plan, compact grammar entries,
  * side-by-side comparison sheets, solving strategies, a one-page cheat sheet,
  * a 30-question diagnostic sat like the exam (answers only after submitting)
- * and targeted practice for the topics it shows are weak.
+ * and targeted practice by topic.
  *
  * Data files are loaded only if present, so a missing one hides its part.
  */
@@ -46,7 +43,6 @@ const sheets = get<Sheet[]>('sheets', [])
 const plan = get<Plan>('plan', { days: [] })
 const cheat = get<Cheat>('cheat', { rows: [] })
 const strategy = get<Strategy[]>('strategy', [])
-const analysis = get<Analysis | null>('analysis', null)
 const diagnostic = get<ExamSection | null>('diagnostic', null)
 const practice = get<PracticeQ[]>('practice', [])
 
@@ -64,20 +60,18 @@ const tabs = [
 watch(tab, toTop)
 
 /* ── Grammar list ── */
-const prio = ref<0 | 1 | 2 | 3 | 'weak'>(0)
+const prio = ref<0 | 1 | 2 | 3>(0)
 const shownGrammar = computed(() =>
-  grammar.filter((g) => (prio.value === 0 ? true : prio.value === 'weak' ? g.weak : g.priority === prio.value)),
+  grammar.filter((g) => (prio.value === 0 ? true : g.priority === prio.value)),
 )
 const byId = new Map(grammar.map((g) => [g.id, g]))
 const openSheet = ref<string | null>(null)
 
-/* ── Test: diagnostic, profile, targeted practice ── */
-const testView = ref<'diag' | 'profile' | 'drill'>('diag')
+/* ── Test: diagnostic and targeted practice ── */
+const testView = ref<'diag' | 'drill'>('diag')
 const topics = computed(() => [...new Set(practice.map((p) => p.topic))])
-const scores = ref(new Map<string, { right: number; total: number }>())
 const drillAcc = ref(new Map<string, number | null>())
 function refresh() {
-  scores.value = diagnostic ? examTopicScores(diagnostic) : new Map()
   const m = new Map<string, number | null>()
   for (const t of topics.value) {
     const h = loadHistory(`n3final:p:${t}`)
@@ -87,29 +81,10 @@ function refresh() {
 }
 onMounted(refresh)
 watch([tab, testView], refresh)
-/** Weakest first: diagnostic score, then practice score. */
-const profile = computed(() =>
-  topics.value
-    .map((t) => {
-      const s = scores.value.get(t)
-      const diag = s ? Math.round((s.right / s.total) * 100) : null
-      const drill = drillAcc.value.get(t) ?? null
-      return { t, diag, drill, level: mastery(diag, drill) }
-    })
-    .sort((a, b) => (a.diag ?? 101) - (b.diag ?? 101) || (a.drill ?? 101) - (b.drill ?? 101)),
-)
-const LEVEL = {
-  none: { label: 'Henüz ölçülmedi', cls: 'bg-muted text-ink-soft' },
-  weak: { label: 'Zayıf — önce bu', cls: 'bg-negative/15 text-negative' },
-  building: { label: 'Gelişiyor', cls: 'bg-warning/15 text-ink-warning' },
-  mastered: { label: 'Oturdu', cls: 'bg-positive/15 text-ink-positive' },
-} as const
 const drillTopic = ref<string | null>(null)
 const drillPool = computed(() =>
   drillTopic.value === null ? [] : practice.map((p, i) => (p.topic === drillTopic.value ? i : -1)).filter((i) => i >= 0),
 )
-const weakTopics = computed(() => profile.value.filter((p) => p.level === 'weak' || p.level === 'building').map((p) => p.t))
-const mixPool = computed(() => practice.map((p, i) => (weakTopics.value.includes(p.topic) ? i : -1)).filter((i) => i >= 0))
 function build(i: number): Question {
   const p = practice[i]!
   return { kind: p.topic, prompt: p.q, options: p.opts, answer: p.a, explain: p.why, stat: { label: p.q, path: [p.topic] } }
@@ -130,19 +105,6 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
 
     <!-- Plan + cheat sheet -->
     <div v-if="tab === 'learn'" class="learn-open learn-kids grid grid-cols-[minmax(0,1fr)] gap-4">
-      <BaseCard v-if="analysis?.weaknesses?.length">
-        <p class="mb-2 font-bold">
-          <TriangleAlert class="text-negative me-1 inline size-[1.1em] -translate-y-px" aria-hidden="true" />Kişisel zayıflık
-          analizi
-        </p>
-        <ul class="grid gap-2 text-[15px]">
-          <li v-for="w in analysis.weaknesses" :key="w.topic" class="border-negative border-s-4 ps-3">
-            <JpText :text="w.topic" class="font-bold" />
-            <p class="text-ink-soft text-sm"><span v-html="notation(w.evidence)" /></p>
-            <p><span v-html="notation(w.advice)" /></p>
-          </li>
-        </ul>
-      </BaseCard>
       <BaseCard v-for="d in plan.days" :key="d.day">
         <p class="font-bold">
           <CalendarDays class="text-primary me-1 inline size-[1.1em] -translate-y-px" aria-hidden="true" />{{ d.day }}. gün ·
@@ -207,7 +169,6 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
         <button
           v-for="o in [
             { v: 0, l: 'Hepsi' },
-            { v: 'weak', l: 'Zayıf noktalarım' },
             { v: 1, l: 'Öncelik 1' },
             { v: 2, l: 'Öncelik 2' },
             { v: 3, l: 'Öncelik 3' },
@@ -224,7 +185,6 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
       <details v-for="g in shownGrammar" :key="g.id" class="surface rounded-card group p-3">
         <summary class="flex cursor-pointer items-center gap-2">
           <JpText :text="g.title" class="text-xl font-bold" />
-          <span v-if="g.weak" class="bg-negative/15 text-negative rounded-full px-2 text-xs font-bold">zayıf</span>
           <span class="text-ink-soft ms-auto text-xs">Ö{{ g.priority }} · {{ g.importance }}</span>
         </summary>
         <div class="mt-3 grid gap-2.5 text-[15px]">
@@ -326,13 +286,12 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
       <LearnedStamp section-id="strategy" />
     </div>
 
-    <!-- Test: diagnostic, profile, targeted practice -->
+    <!-- Test: diagnostic, targeted practice -->
     <div v-else class="grid grid-cols-[minmax(0,1fr)] gap-3">
       <div class="flex flex-wrap gap-1.5">
         <button
           v-for="o in [
             { v: 'diag', l: 'Tanı testi (30)' },
-            { v: 'profile', l: 'Zayıflık profili' },
             { v: 'drill', l: 'Hedefli alıştırma' },
           ] as const"
           :key="o.v"
@@ -350,31 +309,8 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
         />
         <p v-else class="text-ink-soft">Tanı testi henüz hazır değil.</p>
       </template>
-      <template v-else-if="testView === 'profile'">
-        <p class="text-ink-soft text-sm">
-          Bir konu ancak tanı testinde tam ve hedefli alıştırmada %85 üstü olunca “oturdu” sayılır — tek doğru cevap
-          yetmez.
-        </p>
-        <BaseCard v-for="p in profile" :key="p.t" padding="sm">
-          <div class="flex flex-wrap items-center gap-2">
-            <JpText :text="p.t" class="font-bold" />
-            <span class="ms-auto rounded-full px-2 py-0.5 text-xs font-bold" :class="LEVEL[p.level].cls">{{
-              LEVEL[p.level].label
-            }}</span>
-          </div>
-          <p class="text-ink-soft mt-1 text-sm">
-            Tanı: {{ p.diag === null ? '—' : `%${p.diag}` }} · Alıştırma: {{ p.drill === null ? '—' : `%${p.drill}` }}
-          </p>
-          <BaseButton size="sm" variant="secondary" class="mt-2" @click="(testView = 'drill'), (drillTopic = p.t)"
-            ><Target class="size-4" aria-hidden="true" /> Bu konuyu çalış</BaseButton
-          >
-        </BaseCard>
-      </template>
       <template v-else>
         <template v-if="drillTopic === null">
-          <BaseButton v-if="mixPool.length" block @click="drillTopic = '__weak'"
-            >Zayıf konularımdan karışık ({{ mixPool.length }} soru)</BaseButton
-          >
           <BaseCard v-for="t in topics" :key="t" padding="sm" interactive as="button" class="text-start" @click="drillTopic = t">
             <div class="flex items-center gap-2">
               <JpText :text="t" class="font-bold" />
@@ -390,12 +326,12 @@ const miniQ = (m: MiniQ): Question => ({ prompt: m.q, options: m.opts, answer: m
           <BaseButton variant="ghost" size="sm" @click="drillTopic = null">← Konular</BaseButton>
           <MasteryQuiz
             :key="drillTopic"
-            :pool="drillTopic === '__weak' ? mixPool : drillPool"
+            :pool="drillPool"
             :build="build"
-            :storage-key="`n3final:p:${drillTopic === '__weak' ? 'zayif' : drillTopic}`"
+            :storage-key="`n3final:p:${drillTopic}`"
             :label="(i: number) => practice[i]!.q"
           />
-          <QuizHistory v-if="drillTopic !== '__weak'" :storage-key="`n3final:p:${drillTopic}`" />
+          <QuizHistory :storage-key="`n3final:p:${drillTopic}`" />
         </template>
       </template>
     </div>

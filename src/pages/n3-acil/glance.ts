@@ -4,7 +4,7 @@ export interface GlanceGroup { title: string; items: GlanceItem[] }
 /** One entry per distinct N3 grammar structure from ExamCram.vue, in block order. */
 export const GLANCE: GlanceGroup[] = [
   {
-    title: '★ Senin zayıfların 1 · のは / ように / ような',
+    title: 'Sık karışanlar 1 · のは / ように / ような',
     items: [
       { g: '～のは', meaning: 'Cümleyi isim yapar: “…dığı kişi/yer/şey/neden”.', use: 'Fiil/sıfat düz hâli + のは; kişi, yer, zaman, neden vurgulanıyorsa こと değil の kullanılır.', ex: '{昨日|きのう}{駅|えき}で{会|あ}った[[のは]]{田中|たなか}さんです。', tr: 'Dün istasyonda karşılaştığım kişi Tanaka’dır.' },
       { g: '～ように', meaning: '“…sın / …ebilsin diye” amaç; 言う/頼む ile “…mesini (söyledi)”.', use: 'Fiilin sözlük/ない hâli + ように; arkasından fiil gelir, iradesiz fiillerle ために yerine kullanılır.', ex: '{聞|き}こえる[[ように]]{大|おお}きな{声|こえ}で{話|はな}す。', tr: 'Duyulsun diye yüksek sesle konuşuyorum.' },
@@ -12,7 +12,7 @@ export const GLANCE: GlanceGroup[] = [
     ],
   },
   {
-    title: '★ Senin zayıfların 2 · な-sıfat: な / で / なのに',
+    title: 'Sık karışanlar 2 · な-sıfat: な / で / なのに',
     items: [
       { g: 'なA + な (名詞・ので・のに・はず)', meaning: 'な-sıfat bir şeye bağlanırken な alır.', use: 'な-sıfat + な + isim/ので/のに/はず/ようだ; だ + ので olmaz.', ex: '{静|しず}か[[なので]]、{勉強|べんきょう}しやすい。', tr: 'Sessiz olduğu için ders çalışması kolay.' },
       { g: 'なA + で', meaning: '“… ve …” sıralama veya “…olduğu için”.', use: 'な-sıfatın な’sız kökü + で ile iki cümle bağlanır.', ex: 'この{町|まち}は{静|しず}か[[で]]、{便利|べんり}です。', tr: 'Bu kasaba sakin ve rahat.' },
@@ -20,7 +20,7 @@ export const GLANCE: GlanceGroup[] = [
     ],
   },
   {
-    title: '★ Senin zayıfların 3 · だが / が / によって',
+    title: 'Sık karışanlar 3 · だが / が / によって',
     items: [
       { g: 'N / なA + だが', meaning: 'Yazı dilinde “ama, fakat”.', use: 'İsim/な-sıfat + だが; arada な konmaz (なが ✗).', ex: 'この{町|まち}は{静|しず}か[[だが]]、{少|すこ}し{不便|ふべん}だ。', tr: 'Bu kasaba sakin ama biraz elverişsiz.' },
       { g: '～が (zıtlık)', meaning: '“…, ama …”; iki tarafı karşılaştırır.', use: 'Düz/nazik hâl + が; iki cümle birbirine zıt olmalı.', ex: '{兄|あに}は{背|せ}が{高|たか}い[[が]]、{弟|おとうと}は{低|ひく}い。', tr: 'Ağabeyim uzun ama kardeşim kısa.' },
@@ -28,7 +28,7 @@ export const GLANCE: GlanceGroup[] = [
     ],
   },
   {
-    title: '★ Kesin çıkar · てしまう / ておく / ないで・なくて',
+    title: 'Kesin çıkar · てしまう / ておく / ないで・なくて',
     items: [
       { g: 'V-て しまう (ちゃう)', meaning: '“Tamamen …dı” ya da “istemeden …dı, eyvah”.', use: 'Fiil て-hâli + しまう; konuşmada ちゃう/じゃう olur.', ex: '{財布|さいふ}を{忘|わす}れて[[しまった]]。', tr: 'Cüzdanımı unutmuşum, eyvah.' },
       { g: 'V-て おく (とく)', meaning: '“Önceden yapıp hazır et / öyle bırak”.', use: 'Fiil て-hâli + おく; 前に/〜まで gibi hazırlık sinyalleriyle gelir.', ex: '{旅行|りょこう}の{前|まえ}にホテルを{予約|よやく}して[[おく]]。', tr: 'Seyahatten önce oteli önceden ayırtırım.' },
@@ -37,7 +37,7 @@ export const GLANCE: GlanceGroup[] = [
     ],
   },
   {
-    title: '★ Kesin çıkar · そうだ / ば〜ほど / ことにする',
+    title: 'Kesin çıkar · そうだ / ば〜ほど / ことにする',
     items: [
       { g: 'V-ます kökü + そうだ (görünüş)', meaning: '“…acak gibi (görüyorum)”, gözleme dayalı tahmin.', use: 'Fiil ます kökü / sıfat kökü + そうだ; いい→よさそう, ない→なさそう.', ex: '{雨|あめ}が{降|ふ}り[[そうだ]]。', tr: 'Yağmur yağacak gibi.' },
       { g: '普通形 + そうだ (duyum)', meaning: '“…mış (duydum)”, aktarılan haber.', use: 'Cümlenin düz hâli + そうだ; haber kaynağı dışarıdadır.', ex: '{明日|あした}は{雨|あめ}が{降|ふ}る[[そうだ]]。', tr: 'Yarın yağmur yağacakmış.' },

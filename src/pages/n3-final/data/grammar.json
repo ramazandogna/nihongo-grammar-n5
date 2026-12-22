@@ -4,7 +4,6 @@
   "title": "～のは",
   "priority": 1,
   "importance": "Çok yüksek",
-  "weak": true,
   "meaning": "Cümleyi isimleştirip konu yapar (…mak/…ması) ya da vurgulanan öğeyi öne çıkarır (… olan kişi/şey/zaman/neden).",
   "formation": [
    "{普通形|ふつうけい} ＋ のは ＋ {評価|ひょうか}（{大変|たいへん}だ・{楽|たの}しい・{難|むずか}しい）",
@@ -560,7 +559,6 @@
   "title": "～ように",
   "priority": 1,
   "importance": "Çok yüksek",
-  "weak": true,
   "meaning": "(1) amaç: …sin/…ebilsin diye (2) benzerlik/tarz: …gibi, …şekilde (3) dolaylı emir/istek: …mesini söylemek/istemek.",
   "formation": [
    "V{辞書形|じしょけい}・ない{形|けい}・{可能形|かのうけい} ＋ ように ＋ {動作|どうさ}（{目的|もくてき}）",
@@ -633,7 +631,6 @@
   "title": "～ような",
   "priority": 1,
   "importance": "Çok yüksek",
-  "weak": true,
   "meaning": "「…のような＋{名詞|めいし}」：…gibi olan（benzetme）、{例示|れいじ}（…gibi, …türü）、～ような{気|き}がする（…gibi hissediyorum）。",
   "formation": [
    "{名詞|めいし} ＋ の ＋ ような ＋ {名詞|めいし}",
@@ -1134,7 +1131,6 @@
   "title": "な{形容詞|けいようし} ＋ な（{名詞|めいし}・ので・のに）",
   "priority": 1,
   "importance": "Çok yüksek",
-  "weak": true,
   "meaning": "な{形容詞|けいようし}が{名詞|めいし}・ので・のに・ようだ・はず に{続|つづ}くときは「な」を{付|つ}ける。",
   "formation": [
    "{静|しず}かな ＋ {名詞|めいし}（{静|しず}かな{部屋|へや}）",
@@ -1207,7 +1203,6 @@
   "title": "な{形容詞|けいようし} ＋ で（{並列|へいれつ}・{理由|りゆう}）",
   "priority": 1,
   "importance": "Çok yüksek",
-  "weak": true,
   "meaning": "な{形容詞|けいようし}の{中止形|ちゅうしけい}：…ve ({並列|へいれつ})、…olduğu için ({理由|りゆう})。",
   "formation": [
    "な{形容詞|けいようし}（{語幹|ごかん}） ＋ で ＋ {文|ぶん}・{形容詞|けいようし}（{静|しず}かで{便利|べんり}だ）",
@@ -1352,7 +1347,6 @@
   "title": "～なのに（な{形容詞|けいようし}・{名詞|めいし}）",
   "priority": 1,
   "importance": "Çok yüksek",
-  "weak": true,
   "meaning": "Beklenenin tersi: …olduğu halde/…olmasına rağmen.",
   "formation": [
    "な{形容詞|けいようし}（{語幹|ごかん}） ＋ なのに",
@@ -1424,7 +1418,6 @@
   "title": "～だが",
   "priority": 1,
   "importance": "Yüksek",
-  "weak": true,
   "meaning": "Yazı dilinde sertçe ‘ama/…, fakat’: {名詞|めいし}・な{形容詞|けいようし} ＋ だが。",
   "formation": [
    "{名詞|めいし}・な{形容詞|けいようし}（{語幹|ごかん}） ＋ だが",
@@ -1496,7 +1489,6 @@
   "title": "～が（{逆接|ぎゃくせつ}・{対比|たいひ}）",
   "priority": 1,
   "importance": "Yüksek",
-  "weak": true,
   "meaning": "Zıtlık/karşıtlık: …, ama/…; öncelik: A は～が、B は～ (karşılaştırma).",
   "formation": [
    "{普通形|ふつうけい} ＋ が ＋ {反対|はんたい}の{内容|ないよう}（{逆接|ぎゃくせつ}）",
@@ -1855,7 +1847,6 @@
   "title": "～によって",
   "priority": 1,
   "importance": "Çok yüksek",
-  "weak": true,
   "meaning": "(1) araç/yöntem (2) neden (3) {受身|うけみ}の{行為者|こういしゃ} (4) …e göre değişir: {人|ひと}によって{違|ちが}う.",
   "formation": [
    "{名詞|めいし} ＋ によって（{手段|しゅだん}・{方法|ほうほう}）",

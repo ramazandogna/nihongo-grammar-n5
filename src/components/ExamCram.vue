@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { BaseButton } from 'rei-kit'
-import { ClipboardCheck, Play } from 'lucide-vue-next'
+import { ClipboardCheck, Flame, Play, TriangleAlert } from 'lucide-vue-next'
 
 import MasteryQuiz from './MasteryQuiz.vue'
 import StudyHeader from './StudyHeader.vue'
@@ -37,7 +37,7 @@ const HOT: [string, string][] = [
 
 const BLOCKS: Block[] = [
   {
-    title: '★ Senin zayıfların 1 · のは / ように / ような',
+    title: 'Sık karışanlar 1 · のは / ように / ような',
     pills: [
       { g: '～のは', m: 'Cümleyi isim yapar: “…mak / …dığı şey/kişi/neden”', ex: '昨日駅で会ったのは田中さんです。', tip: 'Kişi/yer/zaman/neden öne çıkarılıyorsa SADECE の (こと olmaz). 大変だ gibi yorumda のは/ことは ikisi de olur.' },
       { g: '～ように', m: '“…sın/…ebilsin diye” · 言う/頼む ile “…mesini (söyledi)”', ex: '子どもにも読めるように、ふりがなをつけた。', tip: 'Arkası FİİL → ように. 読める/わかる/ない gibi iradesiz fiille ために değil ように. 「早く来るように言った」.' },
@@ -50,7 +50,7 @@ const BLOCKS: Block[] = [
     ],
   },
   {
-    title: '★ Senin zayıfların 2 · な-sıfat: な / で / なのに',
+    title: 'Sık karışanlar 2 · な-sıfat: な / で / なのに',
     pills: [
       { g: 'なA + な (isim・ので・のに・はず)', m: 'Bağlanınca “な” gelir', ex: '静かなので、勉強しやすい。', tip: 'Tuzak: 静かだので ✗. İsim/ので/のに/はず/ようだ önünde → な.' },
       { g: 'なA + で', m: '“… ve …” (sıralama) / “…olduğu için”', ex: 'この町は静かで、交通も便利です。', tip: 'İki cümleyi bağlıyorsan → で. 静かな、交通も ✗.' },
@@ -63,7 +63,7 @@ const BLOCKS: Block[] = [
     ],
   },
   {
-    title: '★ Senin zayıfların 3 · だが / が / によって',
+    title: 'Sık karışanlar 3 · だが / が / によって',
     pills: [
       { g: 'N / なA + だが', m: 'Yazı dili “ama, fakat”', ex: 'この町は静かだが、少し不便だ。', tip: 'Tuzak: 静かなが ✗. な fazla koyma: isim/なA + だが.' },
       { g: '～が (zıtlık)', m: '“…, ama …” / A は…が、B は…', ex: '兄は背が高いが、弟は低い。', tip: 'Tuzak: ので seçmek. İki taraf ZIT ise → が.' },
@@ -76,7 +76,7 @@ const BLOCKS: Block[] = [
     ],
   },
   {
-    title: '★ Kesin çıkar · てしまう / ておく / ないで・なくて',
+    title: 'Kesin çıkar · てしまう / ておく / ないで・なくて',
     pills: [
       { g: 'V-て しまう (ちゃう)', m: '“tamamen …dı” / “istemeden …dı, eyvah”', ex: '財布を忘れてしまった。', tip: 'Pişmanlık/bitirme. 食べちゃった = 食べてしまった.' },
       { g: 'V-て おく (とく)', m: '“önceden …ıp hazır et / öyle bırak”', ex: '旅行の前にホテルを予約しておく。', tip: 'Hazırlık sinyali: 前に, 〜まで. 窓を開けておく = açık bırak.' },
@@ -89,7 +89,7 @@ const BLOCKS: Block[] = [
     ],
   },
   {
-    title: '★ Kesin çıkar · そうだ / ば〜ほど / ことにする',
+    title: 'Kesin çıkar · そうだ / ば〜ほど / ことにする',
     pills: [
       { g: 'V-ます kökü + そうだ vs 普通形 + そうだ', m: '降りそう = “yağacak gibi (görüyorum)” · 降るそうだ = “yağacakmış (duydum)”', ex: '雨が降りそうだ。/ 明日は雨が降るそうだ。', tip: 'Kök + そう = gözlem. Tam fiil + そうだ = duyum (らしい gibi). いい→よさそう, ない→なさそう.' },
       { g: '〜ば 〜ほど', m: '“ne kadar …se o kadar …”', ex: '練習すればするほど上手になる。', tip: 'Aynı kelime iki kez: 高ければ高いほど. Sıralama sorusunda çift olarak ara.' },
@@ -252,7 +252,7 @@ function start(bi: number | null) {
       <ClipboardCheck class="size-4" aria-hidden="true" />Tüm mini testleri çöz ({{ ALL.length }} soru)
     </BaseButton>
     <section class="mt-3">
-      <h3 class="text-primary mb-1 font-bold">🔥 Kesin çıkar · 30 saniyelik hap listesi</h3>
+      <h3 class="text-primary mb-1 flex items-center gap-1.5 font-bold"><Flame class="size-4 shrink-0" aria-hidden="true" />Kesin çıkar · 30 saniyelik hap listesi</h3>
       <ul class="grid gap-1 text-[15px] leading-snug">
         <li v-for="[g, m] in HOT" :key="g"><b class="font-jp">{{ g }}</b> → <span class="font-jp">{{ m }}</span></li>
       </ul>
@@ -264,7 +264,7 @@ function start(bi: number | null) {
           <p class="font-jp font-bold">{{ p.g }}</p>
           <p>→ {{ p.m }}</p>
           <p class="font-jp">例: {{ p.ex }}</p>
-          <p class="text-ink-soft text-sm">⚠ {{ p.tip }}</p>
+          <p class="text-ink-soft flex items-start gap-1 text-sm"><TriangleAlert class="mt-0.5 size-3.5 shrink-0" aria-hidden="true" /><span>{{ p.tip }}</span></p>
         </li>
       </ul>
       <BaseButton variant="secondary" block class="mt-2" @click="start(bi)">
