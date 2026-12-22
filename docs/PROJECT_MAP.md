@@ -985,7 +985,7 @@ Sections (comment headers, line numbers):
 - L1321 Toasts
 - L1333 Grammar app: larger text (`.bunpo-big`)
 - L1337 One interaction language: `.icon-plate` (tone 16% plate, control radius), `.tap` / `.tap-ico` (hover-press tint and icon tilt), `.tap-tint`, `.ico-float`
-- Dot tiles (DotField.vue): `.df-host` plate per material, `.df-canvas`, `.df-soft`
+- Dot tiles (DotField.vue): `.df-host` plate per material, `.df-canvas`, `.df-soft`; on hover/press/active each direct child (words, icon plates) gets a frosted blurred patch
 - L1474 One standard for every control
 - L1490 Touch: hover vs press
 - L1524 rei-kit NumberInput steppers
