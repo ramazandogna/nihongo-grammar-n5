@@ -7,6 +7,89 @@ import type { Lesson } from '@/components/textbook/types'
  */
 export const LESSONS: Lesson[] = [
   {
+    id: 'keigo',
+    title: '{敬語|けいご}の{基本|きほん} · Keigo temelleri',
+    sub: 'Üç saygı katmanı · özel fiiller · お〜になる / お〜する',
+    goals: [
+      '尊敬語 (karşıyı yücelt), 謙譲語 (kendini alçalt) ve 丁寧語 (です/ます) farkını ayırt edebilmek.',
+      'Özel fiil çiftlerini (いらっしゃる/参る, 召し上がる/いただく…) doğru kişiye bağlayabilmek.',
+      'お〜になる ve お〜する kalıplarını kurabilmek.',
+    ],
+    readings: [
+      {
+        title: '{敬語|けいご}の{三|みっ}つの{形|かたち}',
+        intro: 'Keigo’da önce şunu sor: eylemi yapan kim? Karşı taraf mı, ben mi?',
+        lines: [
+          { who: '', jp: '[[{尊敬語|そんけいご}]]：{先生|せんせい}がお{帰|かえ}りになる。', tr: 'Saygı dili: karşıdakinin eylemini yüceltir.' },
+          { who: '', jp: '[[{謙譲語|けんじょうご}]]：{私|わたし}がお{持|も}ちする。', tr: 'Alçakgönüllü dil: kendi eylemini alçaltır.' },
+          { who: '', jp: '[[{丁寧語|ていねいご}]]：{行|い}きます。', tr: 'Kibar dil: です／ます biçimi.' },
+        ],
+      },
+    ],
+    grammar: [
+      {
+        title: '{尊敬語|そんけいご} · お〜になる',
+        form: 'お ＋ ます{kökü} ＋ になる · ya da 〜(ら)れる',
+        meaning: 'Karşıdakinin eylemini yüceltir. Özne üstün kişidir: お{帰|かえ}りになる.',
+        examples: [
+          ['{先生|せんせい}はもうお{帰|かえ}りに[[なりました]]。', 'Öğretmen çoktan gitti.'],
+          ['{先生|せんせい}が[[お{帰|かえ}りになる]]。', 'Öğretmen eve dönüyor (saygılı).'],
+        ],
+      },
+      {
+        title: '{謙譲語|けんじょうご} · お〜する',
+        form: 'お ＋ ます{kökü} ＋ する／します',
+        meaning: 'Kendi eylemini alçakgönüllü söyler. Özne konuşanın kendisidir.',
+        examples: [
+          ['{私|わたし}が{荷物|にもつ}を[[お{持|も}ちします]]。', 'Bagajınızı ben taşıyayım.'],
+        ],
+      },
+      {
+        title: '{特別|とくべつ}な{動詞|どうし} · Özel fiil çiftleri',
+        form: '{行|い}く／{来|く}る→いらっしゃる／{参|まい}る · {食|た}べる／{飲|の}む→{召|め}し{上|あ}がる／いただく · {見|み}る→ご{覧|らん}になる／{拝見|はいけん}する · {言|い}う→おっしゃる／{申|もう}す · する→なさる／いたす',
+        meaning: 'Önce 尊敬語 (karşının eylemi), sonra 謙譲語 (kendi eylemin). Ezberlenmesi gereken çiftler.',
+        examples: [
+          ['{何|なに}を[[{召|め}し{上|あ}がりますか]]。', 'Ne yersiniz/içersiniz?'],
+          ['{社長|しゃちょう}がそう[[おっしゃいました]]。', 'Müdür öyle dedi.'],
+          ['{先生|せんせい}は{部屋|へや}に[[いらっしゃる]]。', 'Öğretmen odada.'],
+          ['{先生|せんせい}は{新聞|しんぶん}を[[ご{覧|らん}になる]]。', 'Öğretmen gazeteye bakıyor.'],
+          ['{明日|あした}、そちらへ[[{参|まい}ります]]。', 'Yarın oraya geleceğim.'],
+          ['{資料|しりょう}を[[{拝見|はいけん}しました]]。', 'Belgeyi inceledim.'],
+          ['{私|わたし}は{田中|たなか}と[[{申|もう}します]]。', 'Adım Tanaka.'],
+          ['ありがたく[[いただきます]]。', 'Minnetle yiyeceğim.'],
+        ],
+      },
+    ],
+    words: [
+      ['いらっしゃる', 'gelmek/gitmek/olmak (尊敬語)'],
+      ['{参|まい}る', 'gelmek/gitmek (謙譲語)'],
+      ['{召|め}し{上|あ}がる', 'yemek/içmek (尊敬語)'],
+      ['いただく', 'yemek/almak (謙譲語)'],
+      ['ご{覧|らん}になる', 'görmek (尊敬語)'],
+      ['{拝見|はいけん}する', 'görmek (謙譲語)'],
+      ['おっしゃる', 'demek (尊敬語)'],
+      ['{申|もう}す', 'demek (謙譲語)'],
+      ['なさる', 'yapmak (尊敬語)'],
+      ['いたす', 'yapmak (謙譲語)'],
+    ],
+    exercises: [
+      {
+        title: '{敬語|けいご}に{直|なお}しましょう',
+        items: [
+          { q: '{先生|せんせい}はもう{帰|かえ}りました。', a: '{先生|せんせい}はもうお{帰|かえ}りになりました。' },
+          { q: '{私|わたし}が{荷物|にもつ}を{持|も}ちます。', a: '{私|わたし}が{荷物|にもつ}をお{持|も}ちします。' },
+          { q: '{何|なに}を{食|た}べますか。（{相手|あいて}）', a: '{何|なに}を{召|め}し{上|あ}がりますか。' },
+        ],
+      },
+    ],
+    quiz: [
+      { q: '「{社長|しゃちょう}が{言|い}いました」の{敬語|けいご}は？', opts: ['おっしゃいました', '{申|もう}しました', '{言|い}われました', 'お{言|い}いしました'], a: 0, why: '言う → おっしゃる (karşının eylemi). 申す kendin için.' },
+      { q: '{自分|じぶん}が{資料|しりょう}を{見|み}る。{謙譲語|けんじょうご}は？', opts: ['{拝見|はいけん}する', 'ご{覧|らん}になる', 'いらっしゃる', 'なさる'], a: 0, why: '見る → 拝見する (kendi eylemin).' },
+      { q: '「お{客様|きゃくさま}が{来|き}る」の{敬語|けいご}は？', opts: ['いらっしゃる', '{参|まい}る', 'いたす', '{申|もう}す'], a: 0, why: '来る → いらっしゃる (karşının eylemi). 参る kendin için.' },
+      { q: '「お{持|も}ちします」は{誰|だれ}の{動作|どうさ}？', opts: ['{自分|じぶん}', '{相手|あいて}', '{第三者|だいさんしゃ}の{上司|じょうし}', '{誰|だれ}でもよい'], a: 0, why: 'お〜する = 謙譲語, kendi eylemin.' },
+    ],
+  },
+  {
     id: '1',
     title: '{中級|ちゅうきゅう}Ⅰ 1{課|か} · {社内|しゃない}のお{知|し}らせ',
     sub: 'Şirket duyurusu okumak · üst kıdemliyi 敬語 ile davet etmek',

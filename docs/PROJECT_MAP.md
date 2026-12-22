@@ -97,7 +97,7 @@ Size: 5238 lines, 203 KB.
 Emoji (about 250 occurrences, content only): `hero.title` (1), `hero.badge` (1), `toc[].label` (11), `toc[].links[].emoji` (49), `sections[].blocks[].icon` (48), `sections[].blocks[].html` (67), `sections[].blocks[].title` (15), `sections[].blocks[].tag` (46), `quizzes[].title` (3). Sample: 🌻 in hero, 📖 💡 ⚖️ 🈹 📝 are common.
 Notes: flags:
 - EMOJI: yes, heavy.
-- KEIGO: section id `keigo` (L277, label "敬語 — Saygı dili (giriş)"; also L3196 and L940 "Kibar (keigo)"). Move to `/business-nihongo/` or remove from the N4 page (about 24 lines match 敬語/keigo/謙譲/尊敬).
+- KEIGO: section `keigo` and its toc link moved to `/business-nihongo/`. One line stays in the verme/alma note ("Kibar (keigo)" あげる→差し上げる), part of that topic.
 - PERSONAL: none found (matches are example sentences).
 - No inline px.
 
@@ -124,7 +124,7 @@ Notes: no flags. Clean.
 ### Flags summary (this map)
 - EMOJI: `n5/data.json` (~250 occurrences in content), `n4/data.json` (~250 occurrences). None in the Vue/TS files of this scope.
 - PERSONAL: `n5/data.json` hero "Kişisel Rehberim" (L1 region) and toc labels.
-- KEIGO: `n4/data.json` section `keigo` (L277 and its block at L3196) and L940; move to `/business-nihongo/`.
+- KEIGO: `n4/data.json` section `keigo` moved; only the verme/alma note remains.
 - OWN-TYPE: `src/pages/index.vue` (L276, L357 plus other sizes); `src/pages/n4/13-15/index.vue` (L117, L126, L149, L165, L174); `src/pages/n4/index.vue` (L29, L21, L35).
 - DEAD: `src/pages/index.vue` CSS `.cell-tile-ring` (L501) and the `--dash` variable (L271).
 - NO-LEARNED: none (N5 and N4 learn toggles come from GuidePage; 13-15 has its own).
@@ -196,7 +196,7 @@ Notes:
 - PERSONAL: group titles from glance.ts L7, L15, L23 ("★ Senin zayıfların 1/2/3") are displayed at L64. Remove the "Senin zayıfların" wording and the ★.
 - OWN-TYPE: text-[15px] L68, text-xl L55/L67, text-lg L71, text-sm L56/L69/L72/L73.
 - Stamp: "Göz at" tab has a learned stamp (L79); "Çalış" is `ExamCram` (outside, not opened).
-- KEIGO: group 7 (glance.ts L103–117) is keigo/honorific forms, shown here at L64.
+- KEIGO: moved out (group 7 is now edilgen/ettirgen only).
 
 ### src/pages/n3-acil/glance.ts
 Purpose: The data for "Göz at": 14 groups, 60 items (pattern, meaning, use, example, reading, translation).
@@ -205,7 +205,7 @@ Key parts: `interface GlanceItem` L1, `GlanceGroup` L2, `export const GLANCE` L5
 Data: 130 lines, 14 groups, 60 items. Item = `{ g, meaning, use, ex, tr }`. Example strings use the site's ruby notation `{漢字|かんじ}` and `[[ ]]` for the key part.
 Notes:
 - PERSONAL: group titles L7, L15, L23 ("★ Senin zayıfların …"). Remove.
-- KEIGO: group "7 · Edilgen / ettirgen / keigo" L103–117 (お〜になる L108, お〜する L109, 召し上がる L112, 拝見する L115).
+- KEIGO: removed; group is "7 · Edilgen / ettirgen".
 - EMOJI: ★ in titles L7, L15, L23, L31, L40 (decorative, 5 titles). ✗ and ✓ inside text are allowed as prose.
 
 ### src/pages/n3-final/index.vue
@@ -413,7 +413,7 @@ Notes: target page for keigo moved from other pages. No EMOJI, no own font sizes
 ### src/pages/business-nihongo/data.ts
 Purpose: lesson content for the business course.
 Used by: business-nihongo/index.vue L5.
-Current content: LESSONS (L8) has exactly 1 lesson, id '1', title '中級Ⅰ 1課 · 社内のお知らせ'. Lesson fields: id, title, sub, goals[] (4), readings[], grammar, boxes, words, exercises, quiz. Readings (L21, L61, L91, L123) cover: company notice, a conversation inviting a senior, the ISI summer party notice, and 尊敬語 / special verbs. Further sections at L135 (〜ていただく), L145 (よろしければ), L155 (〜っていうのは), L166 (ビジネス文書の表現), L226 (4. 敬語の練習 exercise), L239 (1. 予習 vocab and examples). Reading items: title, intro, lines[{who, jp, tr}], and questions/form/meaning/note/examples/items in the other sections.
+Current content: LESSONS (L8) has 2 lessons: first id 'keigo' '敬語の基本 · Keigo temelleri' (moved from n4, n3-acil glance and ExamCram; 3 grammar points, 10 words, 4 quiz items), then id '1', title '中級Ⅰ 1課 · 社内のお知らせ'. Lesson fields: id, title, sub, goals[] (4), readings[], grammar, boxes, words, exercises, quiz. Readings (L21, L61, L91, L123) cover: company notice, a conversation inviting a senior, the ISI summer party notice, and 尊敬語 / special verbs. Further sections at L135 (〜ていただく), L145 (よろしければ), L155 (〜っていうのは), L166 (ビジネス文書の表現), L226 (4. 敬語の練習 exercise), L239 (1. 予習 vocab and examples). Reading items: title, intro, lines[{who, jp, tr}], and questions/form/meaning/note/examples/items in the other sections.
 Data: inline TypeScript, 268 lines. Type Lesson from components/textbook/types.
 Notes: it already has keigo content (L123, L226). Add the moved keigo here. Nothing emoji. Source note at L5-7 names photos in assets/ss_data (check that no scanned material is committed, per the copyright rule).
 
@@ -604,9 +604,9 @@ Notes: none.
 ### src/components/ExamCram.vue
 Purpose: N3 quick-cram cards: pill lists, mini quiz per block, keigo table.
 Used by: n3-acil/index.vue (also n3-acil/glance.ts via word match only).
-Key parts: types `Pill, Q, Block` (L16-18); keyword data `★` titles (L40, L53, L66, L79, L92); `build` (L217); `start` (L232); keigo rows (L33, L183-187).
+Key parts: types `Pill, Q, Block` (L16-18); keyword data `★` titles (L40, L53, L66, L79, L92); `build` (L217); `start` (L232); .
 Data: inline cram data (no separate file).
-Notes: EMOJI: `🔥` (L255), `⚠` (L267), `★` in titles (L40-92). PERSONAL: "Senin zayıfların" (your weaknesses) at L40, L53, L66. KEIGO: L33, L183-187 (move to business-nihongo). NO-LEARNED: learning section with no learned toggle. Own font sizes (2 hits).
+Notes: EMOJI: `🔥` (L255), `⚠` (L267), `★` in titles (L40-92). PERSONAL: "Senin zayıfların" (your weaknesses) at L40, L53, L66. KEIGO: moved out. NO-LEARNED: learning section with no learned toggle. Own font sizes (2 hits).
 
 ### src/components/ExampleSentence.vue
 Purpose: one example line: Japanese, meaning, romaji, tag.

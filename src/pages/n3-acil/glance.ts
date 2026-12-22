@@ -100,21 +100,11 @@ export const GLANCE: GlanceGroup[] = [
     ],
   },
   {
-    title: '7 · Edilgen / ettirgen / keigo',
+    title: '7 · Edilgen / ettirgen',
     items: [
       { g: 'Edilgen 〜られる (迷惑の受身)', meaning: '“Başıma … geldi”, zarar görme.', use: 'Fiil edilgen hâli (られる); zarar gören özne は, yapan に ile.', ex: '{雨|あめ}に{降|ふ}[[られた]]。', tr: 'Yağmura yakalandım.' },
       { g: 'Ettirgen 〜させてください', meaning: '“İzin verin de yapayım”.', use: 'Fiil ettirgen て-hâli + ください.', ex: '{私|わたし}に{説明|せつめい}[[させてください]]。', tr: 'Bırakın ben açıklayayım.' },
       { g: '〜させられる', meaning: '“Zorla yaptırıldım”.', use: 'Fiil ettirgen-edilgen hâli (される/わされる).', ex: '{無理|むり}に{歌|うた}[[わされた]]。', tr: 'Zorla şarkı söyletildim.' },
-      { g: 'お〜になる', meaning: 'Karşıdakinin eylemini yüceltir.', use: 'お + fiil ます kökü + になる; üstün kişi özne olur.', ex: '{先生|せんせい}が[[お{帰|かえ}りになる]]。', tr: 'Öğretmen eve dönüyor (saygılı).' },
-      { g: 'お〜する', meaning: 'Kendi eylemini alçakgönüllü söyler.', use: 'お + fiil ます kökü + する/します; özne konuşanın kendisidir.', ex: '{私|わたし}が{荷物|にもつ}を[[お{持|も}ちします]]。', tr: 'Eşyanızı ben taşıyayım.' },
-      { g: 'いらっしゃる', meaning: 'いる/行く/来る fiillerinin yüceltme hâli.', use: 'Üstün kişinin eylemi için kullanılır.', ex: '{先生|せんせい}は{部屋|へや}に[[いらっしゃる]]。', tr: 'Öğretmen odada.' },
-      { g: '参る', meaning: '行く/来る fiillerinin alçakgönüllü hâli.', use: 'Kendi eylemin için kullanılır.', ex: '{明日|あした}、{私|わたし}が[[{参|まい}ります]]。', tr: 'Yarın ben gelirim.' },
-      { g: '召し上がる', meaning: '食べる/飲む fiillerinin yüceltme hâli.', use: 'Üstün kişinin yeme/içmesi için kullanılır.', ex: 'どうぞ[[{召|め}し{上|あ}がって]]ください。', tr: 'Buyurun, yiyin.' },
-      { g: 'いただく', meaning: 'もらう/食べる fiillerinin alçakgönüllü hâli.', use: 'Kendi alma/yemen için kullanılır.', ex: 'ありがたく[[いただきます]]。', tr: 'Minnetle yiyeceğim.' },
-      { g: 'ご覧になる', meaning: '見る fiilinin yüceltme hâli.', use: 'Üstün kişinin bakması için kullanılır.', ex: '{先生|せんせい}は{新聞|しんぶん}を[[ご{覧|らん}になる]]。', tr: 'Öğretmen gazeteye bakıyor.' },
-      { g: '拝見する', meaning: '見る fiilinin alçakgönüllü hâli.', use: 'Kendi bakmanı söylerken kullanılır.', ex: '{資料|しりょう}を[[{拝見|はいけん}します]]。', tr: 'Belgeye bakıyorum.' },
-      { g: 'おっしゃる', meaning: '言う fiilinin yüceltme hâli.', use: 'Üstün kişinin sözü için kullanılır.', ex: '{先生|せんせい}が[[おっしゃる]]とおりです。', tr: 'Öğretmenin dediği gibi.' },
-      { g: '申す', meaning: '言う fiilinin alçakgönüllü hâli.', use: 'Kendi sözün/adın için kullanılır.', ex: '{私|わたし}は{田中|たなか}と[[{申|もう}します]]。', tr: 'Adım Tanaka.' },
     ],
   },
   {

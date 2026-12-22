@@ -30,7 +30,6 @@ const HOT: [string, string][] = [
   ['〜ないで / 〜なくて', 'ないで = yapmadan (eylem) · なくて = yapmadığı için (sebep/duygu)'],
   ['〜そうだ (görünüş vs duyum)', '降りそう = yağacak gibi · 降るそうだ = yağacakmış (duydum)'],
   ['なA + な / で / だが', 'isim önü な · bağla で · ama だが (なが ✗)'],
-  ['Keigo eşleri', 'いらっしゃる/参る · 召し上がる/いただく · ご覧になる/拝見する · おっしゃる/申す'],
   ['〜させてください', 'izin ver de yapayım · させられる = zorla yaptırıldım'],
   ['Cümle sıralama (★)', 'önce ★ kutusunu değil, kalıp çiftini bul: 〜ば＋〜ほど, 名詞＋のような gibi; sonra ★ işaretle'],
 ]
@@ -180,11 +179,10 @@ const BLOCKS: Block[] = [
     ],
   },
   {
-    title: '7 · Edilgen / ettirgen / keigo',
+    title: '7 · Edilgen / ettirgen',
     pills: [
       { g: 'Edilgen 〜られる (迷惑の受身)', m: '“başıma … geldi” (zarar gördüm)', ex: '雨に降られた。/ 弟にケーキを食べられた。', tip: 'Zarar gören özne は, yapan に ile.' },
       { g: 'Ettirgen 〜させる / させてください', m: '“yaptırmak/izin vermek” · させてください = “izin verin de yapayım”', ex: '私に説明させてください。', tip: 'させられる = zorla yaptırıldım: 歌わされた.' },
-      { g: 'Keigo: お〜になる / お〜する', m: 'お〜になる = onların eylemi (yüceltme) · お〜する = benim eylemim (alçakgönüllü)', ex: '先生がお帰りになる。/ 私がお持ちします。', tip: 'いらっしゃる/参る, おっしゃる/申す, ご覧になる/拝見する, 召し上がる/いただく.' },
     ],
     quiz: [
       { q: '電車の中で足を（　）、痛かった。', opts: ['踏んだ', '踏まれて', '踏ませて', '踏ませられ'], a: 1, why: 'Zarar gören ben → edilgen 踏まれる.' },

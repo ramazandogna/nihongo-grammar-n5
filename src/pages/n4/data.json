@@ -272,11 +272,6 @@
      "id": "jita",
      "icon": "repeat",
      "label": "自動詞・他動詞 — Geçişli/geçişsiz"
-    },
-    {
-     "id": "keigo",
-     "icon": "people",
-     "label": "敬語 — Saygı dili (giriş)"
     }
    ]
   },
@@ -3189,78 +3184,6 @@
      "romaji": "Eakon o keshite kudasai.",
      "tr": "Klimayı kapatın. (他動詞)",
      "tag": "Geçişli/geçişsiz"
-    }
-   ]
-  },
-  {
-   "id": "keigo",
-   "blocks": [
-    {
-     "t": "header",
-     "icon": "people",
-     "title": "<ruby>敬語<rt>けいご</rt></ruby> — Saygı Dili (Giriş)",
-     "sub": "尊敬語 (karşıyı yükselt) · 謙譲語 (kendini alçalt) · 丁寧語 (です/ます)."
-    },
-    {
-     "t": "rule",
-     "tone": "gold",
-     "html": "<strong>Genel kalıplar:</strong><br> <ruby>尊敬語<rt>そんけいご</rt></ruby>: <code>お + ますkök + になる</code> → お<ruby>帰<rt>かえ</rt></ruby>りになる. Ya da <code>〜(ら)れる</code>.<br> <ruby>謙譲語<rt>けんじょうご</rt></ruby>: <code>お + ますkök + する</code> → お<ruby>持<rt>も</rt></ruby>ちする."
-    },
-    {
-     "t": "card",
-     "title": "Özel fiiller (ezberle)",
-     "blocks": [
-      {
-       "t": "table",
-       "html": "<table class=\"group-table\"> <tr><th>Normal</th><th>尊敬語 (saygı)</th><th>謙譲語 (alçak)</th></tr> <tr><td><ruby>行<rt>い</rt></ruby>く/<ruby>来<rt>く</rt></ruby>る</td><td>いらっしゃる</td><td><ruby>参<rt>まい</rt></ruby>る</td></tr> <tr><td><ruby>食<rt>た</rt></ruby>べる/<ruby>飲<rt>の</rt></ruby>む</td><td><ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がる</td><td>いただく</td></tr> <tr><td><ruby>見<rt>み</rt></ruby>る</td><td>ご<ruby>覧<rt>らん</rt></ruby>になる</td><td><ruby>拝見<rt>はいけん</rt></ruby>する</td></tr> <tr><td><ruby>言<rt>い</rt></ruby>う</td><td>おっしゃる</td><td><ruby>申<rt>もう</rt></ruby>す</td></tr> <tr><td>する</td><td>なさる</td><td>いたす</td></tr> </table>"
-      }
-     ]
-    },
-    {
-     "t": "heading",
-     "html": "Örnek cümleler"
-    },
-    {
-     "t": "example",
-     "jp": "<ruby>先生<rt>せんせい</rt></ruby>はもう お<ruby>帰<rt>かえ</rt></ruby>りに<mark>なりました</mark>。",
-     "romaji": "Sensei wa mō okaeri ni narimashita.",
-     "tr": "Öğretmen çoktan gitti. (尊敬語)",
-     "tag": ""
-    },
-    {
-     "t": "example",
-     "jp": "<ruby>何<rt>なに</rt></ruby>を<mark><ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がりますか</mark>。",
-     "romaji": "Nani o meshiagarimasu ka?",
-     "tr": "Ne yersiniz/içersiniz? (尊敬語)",
-     "tag": ""
-    },
-    {
-     "t": "example",
-     "jp": "<ruby>社長<rt>しゃちょう</rt></ruby>がそう<mark>おっしゃいました</mark>。",
-     "romaji": "Shachō ga sō osshaimashita.",
-     "tr": "Müdür öyle dedi. (尊敬語)",
-     "tag": ""
-    },
-    {
-     "t": "example",
-     "jp": "<ruby>私<rt>わたし</rt></ruby>が<ruby>荷物<rt>にもつ</rt></ruby>を<mark>お<ruby>持<rt>も</rt></ruby>ちします</mark>。",
-     "romaji": "Watashi ga nimotsu o omochi shimasu.",
-     "tr": "Bagajınızı ben taşıyayım. (謙譲語)",
-     "tag": ""
-    },
-    {
-     "t": "example",
-     "jp": "<ruby>明日<rt>あした</rt></ruby>、そちらへ<mark><ruby>参<rt>まい</rt></ruby>ります</mark>。",
-     "romaji": "Ashita, sochira e mairimasu.",
-     "tr": "Yarın oraya geleceğim. (謙譲語)",
-     "tag": ""
-    },
-    {
-     "t": "example",
-     "jp": "<ruby>資料<rt>しりょう</rt></ruby>を<mark><ruby>拝見<rt>はいけん</rt></ruby>しました</mark>。",
-     "romaji": "Shiryō o haiken shimashita.",
-     "tr": "Belgeyi inceledim/gördüm. (謙譲語)",
-     "tag": "Saygı dili"
     }
    ]
   },
