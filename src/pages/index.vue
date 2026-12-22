@@ -3,6 +3,7 @@ import { RouterLink, useRouter } from 'vue-router'
 import { BaseSheet } from 'rei-kit'
 
 import HomeDashboard from '@/components/HomeDashboard.vue'
+import HomeHeading from '@/components/HomeHeading.vue'
 import MentorNote from '@/components/MentorNote.vue'
 import LiquidCell from '@/components/LiquidCell.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
@@ -132,16 +133,10 @@ const SHEET_TONE: Record<Group, string> = {
   kanji: 'var(--tone-kanji)',
   phrases: 'var(--color-positive)',
 }
-/**
- * Each ring's spark keeps its own time: slow (18 s a turn), a little faster
- * the more of the block is finished (8 s at 100%), and started at its own
- * point of the turn, so the rings never move together.
- */
+/** Each tile's place in the rise-in order and its colour. */
 const tileStyle = (gi: number, g: Group) => ({
   '--stagger': gi,
   '--tone': TONE[g],
-  '--orbit': `${18 - (progress.value?.[g].percent ?? 0) / 10}s`,
-  '--orbit-at': `${-(gi * 4.3 + 1.1)}s`,
 })
 const cells = ref<(InstanceType<typeof LiquidCell> | null)[]>([])
 const opening = ref<Group | null>(null)
@@ -214,13 +209,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   <SiteLayout :furigana-switch="false" :hide-switch="false">
     <MentorNote :sum="summary" :tr="lang !== 'en'" />
     <!-- What the tiles below are: the places to study, like a contents page. -->
-    <header class="home-head mb-3 flex items-end justify-between gap-3">
-      <div class="min-w-0">
-        <p class="text-ink-soft text-xs font-bold tracking-[0.14em] uppercase">{{ pick(LEAD) }}</p>
-        <h1 class="text-2xl leading-tight font-extrabold">{{ pick(HEAD) }}</h1>
-      </div>
-      <span class="home-head-jp text-ink-soft shrink-0 font-bold" lang="ja" aria-hidden="true">勉強</span>
-    </header>
+    <HomeHeading :lead="pick(LEAD)" :title="pick(HEAD)" kanji="勉強" />
     <HomeDashboard class="mb-4" @summary="(x: Summary) => ((progress = x.progress), (summary = x))">
       <template #tiles>
         <!-- One tile per block: the smaller ones side by side on top, the first (Gramer) under them across the row. Each opens its pages in the sheet. -->
@@ -234,8 +223,8 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
           >
           <button
             type="button"
-            class="lc-host focus-ring rounded-card flex w-full min-h-0 flex-col items-start justify-between p-3 text-start"
-            :class="[gi === 0 ? 'aspect-[2/1]' : 'aspect-square', { 'is-active': opening === g.id }]"
+            class="lc-host tap cell-bitten rounded-card flex w-full min-h-0 flex-col items-start justify-start gap-2.5 p-3 text-start"
+            :class="[gi === 0 ? 'aspect-[5/2]' : 'aspect-[5/4]', { 'is-active': opening === g.id }]"
             :aria-haspopup="'dialog'"
             @click="(e: MouseEvent) => tap(g.id, gi, e)"
           >
@@ -248,7 +237,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               :active="opening === g.id"
             />
             <span class="flex w-full items-start justify-between gap-1">
-              <span class="cell-icon rounded-control grid size-10 place-items-center" aria-hidden="true"
+              <span class="icon-plate tap-ico ico-float size-10" :style="{ '--float-at': `${-gi * 1.7}s` }" aria-hidden="true"
                 ><component :is="groupIcon(g.icon, opening === g.id)" class="size-6" aria-hidden="true"
               /></span>
               <!-- Share of the block's tests finished at least once. -->
@@ -261,6 +250,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
                 <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90 overflow-visible" aria-hidden="true">
                   <circle class="ring-track" cx="18" cy="18" r="15" fill="none" stroke-width="3.5" />
                   <circle
+                    v-if="progress[g.id].percent > 0"
                     class="ring-bar"
                     cx="18"
                     cy="18"
@@ -268,15 +258,14 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
                     fill="none"
                     stroke-width="3.5"
                     stroke-linecap="round"
-                    :style="{ '--dash': `${(progress[g.id].percent / 100) * RING}px` }"
                     :stroke-dasharray="`${(progress[g.id].percent / 100) * RING} ${RING}`"
                   />
-                  <g class="ring-orbit"><circle class="ring-spark" cx="33" cy="18" r="2.2" /></g>
                 </svg>
                 <span class="text-[11px] font-bold tabular-nums">{{ progress[g.id].percent }}%</span>
               </span>
             </span>
-            <span class="block w-full leading-tight font-extrabold" :class="gi === 0 ? 'pe-5 text-xl' : 'pe-5 text-base'">{{
+            <!-- The title right under the icon, on the dry part of the tile; the water and the drop keep the bottom. -->
+            <span class="block w-full pe-2 leading-tight font-extrabold" :class="gi === 0 ? 'text-xl' : 'text-lg'">{{
               gi === 0 ? text(g).title.replace(' · ', '\u00a0·\u00a0') : text(g).title
             }}</span>
           </button>
@@ -371,15 +360,6 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 </template>
 
 <style scoped>
-.home-head h1 {
-  letter-spacing: -0.01em;
-}
-.home-head-jp {
-  font-size: 1.5rem;
-  line-height: 1;
-  opacity: 0.35;
-  writing-mode: vertical-rl;
-}
 .sheet-kanji {
   color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
   background: color-mix(in oklab, var(--tone) 16%, var(--color-surface));
@@ -419,42 +399,63 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     filter: blur(4px);
   }
 }
-.cell-icon {
-  color: color-mix(in oklab, var(--tone) 82%, var(--color-ink));
-  background: color-mix(in oklab, var(--tone) 24%, transparent);
-  transition:
-    color 0.7s var(--ease-out-soft),
-    background-color 0.7s var(--ease-out-soft),
-    rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.lc-host.is-active .cell-icon {
-  rotate: -8deg;
-  background: color-mix(in oklab, var(--tone) 40%, transparent);
-}
-@media (hover: hover) {
-  .lc-host:hover .cell-icon {
-    rotate: -8deg;
-    background: color-mix(in oklab, var(--tone) 40%, transparent);
-  }
-}
 /* The count drop: a small square of the tile's own water, broken off its
-   bottom-right corner. A ring of the page's ground round it is the gap (and
-   reads as the bite it left). It waves like its tile, pulls away from the
-   corner on arrival, and hops when its tile is pressed. */
+   bottom-right corner. The tile keeps the bite it left (a rounded-square
+   hole in its mask) and the drop sits in that hole with a thin gap all round.
+   It bobs gently and waves like its tile; when the tile is pointed at or
+   pressed it fills right up, dark, its number white. */
+.cell-bitten {
+  --bite: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46'%3E%3Crect width='46' height='46' rx='15'/%3E%3C/svg%3E");
+  -webkit-mask:
+    linear-gradient(#000 0 0),
+    var(--bite) no-repeat right -9px bottom -9px / 46px 46px;
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0),
+    var(--bite) no-repeat right -9px bottom -9px / 46px 46px;
+  mask-composite: exclude;
+}
+/* The mask would cut the focus outline away: the ring goes on the wrapper. */
+.cell-bitten:focus-visible {
+  outline: none;
+}
+.cell-wrap:has(> .cell-bitten:focus-visible) {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-card);
+}
 .cell-drop {
   position: absolute;
-  inset-inline-end: -0.3rem;
-  bottom: -0.3rem;
+  inset-inline-end: -3px;
+  bottom: -3px;
   display: grid;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 0.7rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   overflow: hidden;
-  box-shadow:
-    0 0 0 3px var(--color-canvas, var(--color-bg)),
-    0 6px 12px -6px color-mix(in oklab, var(--tone) 50%, transparent);
   pointer-events: none;
+  transition:
+    --lc-fill 0.6s var(--ease-out-soft, ease),
+    color 0.4s var(--ease-out-soft, ease),
+    scale 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cell-wrap.is-active .cell-drop,
+.cell-wrap:has(> .cell-bitten:active) .cell-drop {
+  --lc-fill: color-mix(in oklab, var(--tone) 32%, #0b1620);
+  --lc-wave: color-mix(in oklab, var(--tone) 48%, #0b1620);
+  --lc-wave2: color-mix(in oklab, var(--tone) 40%, #0b1620);
+  color: #fff;
+  scale: 1.08;
+}
+@media (hover: hover) {
+  .cell-wrap:hover .cell-drop {
+    --lc-fill: color-mix(in oklab, var(--tone) 32%, #0b1620);
+    --lc-wave: color-mix(in oklab, var(--tone) 48%, #0b1620);
+    --lc-wave2: color-mix(in oklab, var(--tone) 40%, #0b1620);
+    color: #fff;
+    scale: 1.08;
+  }
 }
 .cell-drop-num {
   position: relative;
@@ -466,7 +467,8 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 @media (prefers-reduced-motion: no-preference) {
   .cell-drop {
     animation:
-      drop-off 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards;
+      drop-off 1s cubic-bezier(0.22, 1, 0.36, 1) var(--d) backwards,
+      drop-bob 4.5s ease-in-out calc(var(--d) + 1s) infinite;
   }
   .cell-wrap.is-active .cell-drop {
     animation: drop-hop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -493,6 +495,15 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     scale: 1.03 0.97;
   }
 }
+@keyframes drop-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -2px;
+  }
+}
 @keyframes drop-hop {
   40% {
     translate: 2px 3px;
@@ -515,38 +526,15 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
   stroke: var(--tone);
   filter: drop-shadow(0 0 3px var(--tone));
 }
-.ring-spark {
-  fill: var(--tone);
-  filter: drop-shadow(0 0 3px var(--tone));
-}
-.ring-orbit {
-  transform-origin: 18px 18px;
-}
 @media (prefers-reduced-motion: no-preference) {
-  /* The ring draws itself in, and a spark runs round the track. */
+  /* The ring draws itself in. */
   .ring-bar {
     animation: ring-draw 2.8s var(--ease-out-soft) both;
-  }
-  .ring-orbit {
-    animation: ring-orbit var(--orbit, 16s) linear var(--orbit-at, 0s) infinite;
-  }
-  .lc-host.is-active .ring-orbit {
-    animation-duration: calc(var(--orbit, 16s) / 3);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ring-orbit {
-    display: none;
   }
 }
 @keyframes ring-draw {
   from {
     stroke-dasharray: 0 95;
-  }
-}
-@keyframes ring-orbit {
-  to {
-    rotate: 360deg;
   }
 }
 </style>

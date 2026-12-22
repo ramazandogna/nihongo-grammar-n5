@@ -46,16 +46,18 @@ Data: sessionStorage `nihongo-left:reloaded`.
 Notes: no flags. Boot screen logic here is what makes the logo pieces leave one by one.
 
 ### src/pages/index.vue
-Purpose: home menu: mentor note, dashboard, four-tile grid (Kanji, İş, Gramer under them), sheet that opens a block's pages (N3 step, then N4 and N5).
+Purpose: home menu: mentor note, dashboard, tiles in one column (the three block tiles stacked; Gramer last), and a sheet per block. Gramer's sheet steps by level: the N3 step first, then N4 and N5.
 Used by: route `/` (folder `src/pages/`).
-Key parts: `ORDER` (L54), `rank` (L67), `inGroup` (L68), `tileOrder` (L78), `BASE_LEVEL` (L79), `n3Pages`/`sheetPages` (L82–88), `level` (L80), `TAG` (L182), `go` (L200), `tap` (L149), `TONE`/`SHEET_TONE` (L123–134), `tileStyle` (L140), template tiles (L226–296), `BaseSheet` (L300–363), scoped styles (L367–549).
+Key parts: `ORDER` (L54), `tileOrder` (L78, small blocks first, Gramer last), `BASE_LEVEL` (L79, `/n4/`, `/n5/`), `level` (L80, `'n3' | null`), `n3Pages` (L82), `sheetPages` (L83, N3 step when level is n3, else N4/N5), `N3_TEXT` step label (L329), `TONE`/`SHEET_TONE` (L123–134), `tileStyle` (L140), `tap` (L149), sheet tone on `#sheet-root` (L169–179), `TAG` (L182), `go` (L200), template: MentorNote (L215), HomeDashboard with `#tiles` slot (L224–298), `BaseSheet` (L300), sheet tiles (L316+).
 Data: imports `@/lib/dashboard` (`GroupProgress`, `Summary`) and `@/site`.
 Notes:
 - EMOJI: none.
-- OWN-TYPE: inline sizes `text-[11px]` (L276), `text-[15px]` (L357), plus `text-3xl` (L326), `text-2xl` (L351), `text-xl`/`text-base` (L279). Scoped CSS: `.home-head-jp` 1.5rem (L372).
-- DEAD: CSS `.cell-tile-ring` (L501) has no user; `--dash` set on the ring (L271) and read by no CSS.
-- Learned toggle: not applicable (home is not a learning section).
-- Hover: `.lc-host:hover .cell-icon` (L428) changes icon background only (OK). `.sheet-tile` hover only translates arrow (L395).
+- PERSONAL: none.
+- OWN-TYPE: inline sizes `text-[11px]`, `text-[15px]`, `text-3xl`, `text-2xl`, `text-xl`/`text-base` in the tile and sheet markup (12 hits). Not on the shared study scale, but home is not a study page.
+- Learned toggle: not applicable (home).
+- Tiles: `tap cell-bitten` button (title under the `icon-plate tap-ico ico-float` icon; 5:4, Gramer 5:2). The count drop `.cell-drop` sits in a rounded hole cut into the tile's corner (`.cell-bitten` mask), bobs (`drop-bob`), and on hover/press fills dark with a white number. The ring has no spark; at 0% no bar is drawn.
+- Heading: `<HomeHeading kanji="勉強">`.
+- Hover: LiquidCell tiles keep their colour; `.sheet-tile` hover only moves the arrow.
 
 ### src/pages/n5/index.vue
 Purpose: N5 page; renders the shared guide from data.json.
@@ -65,17 +67,10 @@ Data: `./data.json` (imported, cast to `GuideData`).
 Notes: no flags in the file itself. All content and learned toggles come from GuidePage (`src/components/guide/GuidePage.vue`, renders `LearnedStamp` per section).
 
 ### src/pages/n5/data.json
-Shape: top-level keys `hero`, `toc`, `sections`, `quizzes`.
-- `hero`: `title`, `lead`, `badge`.
-- `toc`: 6 items `{label, links[]}`.
-- `sections`: 50 items `{id, blocks[]}`, 351 blocks in total (block keys include `icon`, `html`, `blocks`, `tag`, `label`, `title`, `tr`).
-- `quizzes`: 14 items `{n, title, sub, items[]}`; quiz items use `q`.
-Size: 7406 lines, 279 KB.
-Emoji (about 250 occurrences, all in content): `hero.title` (1), `hero.badge` (1), `toc[].label` (6), `toc[].links[].emoji` (51), `sections[].blocks[].icon` (48), `sections[].blocks[].html` (53 + 19 nested + 2 deeper), `sections[].blocks[].tag` (44 + 1), `sections[].blocks[].label` (24), `sections[].blocks[].title` (40 + 3), `quizzes[].title` (5), `quizzes[].items[].q` (17). Sample: 🌸 in hero, 📖 💡 🌍 ⚠️ 🎙️ often.
-Notes: flags:
-- EMOJI: yes, heavy (see counts above).
-- PERSONAL: hero says "Kişisel Rehberim" (= "my personal guide", L1 area) and toc labels; a general-audience rename is needed.
-- Font sizes: no inline px in data.
+Purpose: N5 guide content (the whole N5 page).
+Used by: `src/pages/n5/index.vue` via GuidePage.
+Data: 7406 lines, JSON object with keys `hero`, `toc`, `sections`, `quizzes`. Shape per GuideData (`guide/types.ts`).
+Notes: no emoji and no personal text now (flags cleared). Typographic marks only inside Japanese/Turkish prose.
 
 ### src/pages/n4/index.vue
 Purpose: N4 page: shared guide plus a link card to lessons 13–15.
@@ -122,11 +117,11 @@ Emoji: none.
 Notes: no flags. Clean.
 
 ### Flags summary (this map)
-- EMOJI: `n5/data.json` (~250 occurrences in content), `n4/data.json` (~250 occurrences). None in the Vue/TS files of this scope.
-- PERSONAL: `n5/data.json` hero "Kişisel Rehberim" (L1 region) and toc labels.
-- KEIGO: `n4/data.json` section `keigo` moved; only the verme/alma note remains.
-- OWN-TYPE: `src/pages/index.vue` (L276, L357 plus other sizes); `src/pages/n4/13-15/index.vue` (L117, L126, L149, L165, L174); `src/pages/n4/index.vue` (L29, L21, L35).
-- DEAD: `src/pages/index.vue` CSS `.cell-tile-ring` (L501) and the `--dash` variable (L271).
+- EMOJI: none in the N5 and N4 files (cleared).
+- PERSONAL: none (cleared).
+- KEIGO: `n4/data.json` keigo section moved out; only the verme/alma note remains.
+- OWN-TYPE: `src/pages/index.vue` (tile and sheet sizes); `src/pages/n4/13-15/index.vue`; `src/pages/n4/index.vue`.
+- DEAD: check `index.vue` `.cell-tile-ring` and `--dash` before removing.
 - NO-LEARNED: none (N5 and N4 learn toggles come from GuidePage; 13-15 has its own).
 
 ## N3 pages
@@ -136,15 +131,11 @@ Routes come from `src/site.ts` (blue-book L175, n3-kelime L189, n3-acil L202, n3
 Mapped by reading the files listed below and grepping importers. No source file was edited.
 
 ### Flag summary
-
-- PERSONAL: `n3-final/data/analysis.json` (whole file), `n3-final/data/grammar.json` `weak: true` (9 entries), `n3-acil/glance.ts` L7, L15, L23 ("Senin zayıfların 1/2/3"), plus the "Zayıf" wording in `n3-final/index.vue`.
-- KEIGO: `blue-book/data.ts` L2153–2257 (4課-1 お・ご〜です, 尊敬語) and the rest of 4課 (L2258–2556); `n3-acil/glance.ts` L103–117 (section 7 keigo); `n3-final/data/diagnostic.json` L312–341 (敬語 group); `n3-final/data/strategy.json` L111; `n3-final/data/plan.json` day 4 title.
-- EMOJI: `n3-kelime/data.ts` (91 `emoji` fields) and the UI that renders them; `n3-kelime/index.vue` L25, L97, L161, L201, L211, L223, L258, L267, L277 (💡); `n3-acil/glance.ts` ★ in group titles; `blue-book/data.ts` ★ level stars (about 40 lines, e.g. `N2 ★★★`).
-- NO-LEARNED: `kanji-n3-book/index.vue` L97 (listening has no `learn-id`); `n3-kelime/index.vue` per-word öğrendim (L281) does not call `logLearnedOnce`.
-- OWN-TYPE: every page (font sizes listed per file below).
-- DEAD: `kanji-n3-book/data.json` (no importer); unused fields in `n3-final/final.ts` (`Grammar.sheet` L27, `Sheet.items` L31) and `analysis.json` (`materials`, `missing`, `keyIssues`).
-
----
+- PERSONAL: none (`n3-final/data/analysis.json` deleted, `n3-acil/glance.ts` still uses "Senin zayıfların" wording, to be checked).
+- KEIGO: `blue-book/data.ts` 4課 keigo block (お・ご〜です, 尊敬語) and `n3-acil/glance.ts` section 7; `n3-final/data/diagnostic.json` (敬語 group), `strategy.json`, `plan.json`.
+- EMOJI: `n3-kelime/data.ts` and `n3-kelime/index.vue`: `✗` as text marks in the quiz feedback (L120, L141) and in data (about 15 lines); `blue-book/data.ts` `✓ ✗` in option text (about 8 lines, L71, L385, L416); `n3-acil/glance.ts` ★ in group titles. Typographic, not icons: replace or confirm.
+- NO-LEARNED: `kanji-n3-book/index.vue` L97 (listening has no `learn-id`); `n3-kelime/index.vue` per-word `öğrendim` (L286) calls `logLearnedOnce` via `toggleLearned` (L45), so it is fine now.
+- DEAD: `kanji-n3-book/data.json` (deleted); unused fields in `n3-final/final.ts` (check `Sheet.items`) and the removed `analysis.json`.
 
 ### src/pages/blue-book/index.vue
 Purpose: Route page for the school's blue book (できる日本語 中級), 18 lessons in units.
@@ -154,38 +145,21 @@ Data: `./data` (LESSONS, see next entry).
 Notes: No own styles. Learning toggle is inside `CoursePage` (not opened here); verify it calls the learned stamp. Lead text L16 is one long line.
 
 ### src/pages/blue-book/data.ts
-Purpose: The 18 lessons (units 1課–4課) with readings, grammar points and exercises.
+Purpose: N3 Blue Book lessons (课 1–4 grammar and examples).
 Used by: `blue-book/index.vue` L5.
-Key parts: `export const LESSONS: Lesson[]` L7. Lesson starts: 1課 L10, L185, L333, L587; 2課 L799, L987, L1113, L1224, L1338; 3課 L1704, L1821, L1966, L2063; 4課 L2153, L2258, L2377, L2478, L2556.
-Data: 2633 lines, 18 lessons. One lesson = `{ id, title, sub, goals[], readings[], grammar[], exercises[] }`. A reading is `{ title, intro, lines[{ who, jp, tr }] }`. Grammar item is `{ title, form, meaning, examples[], note? }`. Exercises use `{ q, opts, a, why, hint? }` (about 323 `title:` keys in total).
-Notes:
-- KEIGO: lesson 4課-1 (L2153–2257) teaches お・ご〜です and 尊敬語 (L2166, L2201); 4課-2 teaches 〜ていただきたい (L2258+, example L2310–2311). Also 召し上がって (L981). Move to `/business-nihongo/`.
-- EMOJI: no emoji; ★ level stars inline as `N2 ★★★` / `N3 ★★` (about 40 lines).
-- Text is in HTML-ish notation (`<b>`, `<span>`) inside strings: fine for the renderer.
+Notes: keigo content in 4課 (see Flag summary) belongs in `/business-nihongo/`. Typographic `✓ ✗` in option text (about 8 lines).
 
 ### src/pages/n3-kelime/index.vue
-Purpose: N3 vocabulary groups (body, feelings, adjectives) with flip-style cards, sheet details, tests.
+Purpose: basic word groups: group list, word detail, per-word learned toggle, reading/meaning tests.
 Used by: router (`src/site.ts` L189, `/n3-kelime/`).
-Key parts:
-- `Tab` L23, tabs built from `GROUPS` with `g.icon` L25 (emoji in tab label).
-- Learned set: `LEARNED_KEY = 'nihongo-kelime:learned'` L28; `toggleLearned` L38–49 (own localStorage, calls `requestSync`).
-- `doneIn` L50; `sectionsOf` L61; `kana` L60.
-- Test: `start()` L69–81 (group test or 40-question general test), `build()` L94–169 (four question types: reading L104, spelling L122, context L143, meaning L158), `label` L170.
-- Template: header L191–194 (h1 `text-2xl`), group card L199–208 (`g.icon` L201 emoji, h2 `text-xl`), word cards L213–227 (`w.emoji` L223, `text-2xl` ruby L224), exam tips L231–243 (`Lightbulb` icon), `LearnedStamp` L245, group test button L246; test tab L250–261; `BaseSheet` detail L264–283 (`open.emoji` L267, `text-6xl` L267, `text-3xl` L269, 💡 L277, ↔ L279, `StampToggle` L281).
-- Quiz explain L97 uses `w.emoji` and `💡 ${w.tip}`; prompt L161 `${w.emoji} ${w.tr}`; gloss text L115 and L136 uses ✗ marks in option text.
-Data: `./data` (GROUPS, readingTraps, Word, Group).
-Notes:
-- EMOJI: `w.emoji` (91 `emoji:` fields in data.ts), `g.icon`, 💡 at L97 and L277, decorative ↔ at L279.
-- NO-LEARNED (partial): group stamp `LearnedStamp` L245 exists and counts; the per-word "öğrendim" toggle L281 writes its own key and does not call `logLearnedOnce(learnedKey(...))`, so home does not count words.
-- OWN-TYPE: text-6xl L267, text-5xl L201/L223, text-3xl L269, text-2xl L192/L224, text-xl L203/L232, text-lg L233/L211, text-sm.
-- Title style differs from n3-acil (h1 here `text-2xl`, there `text-xl`).
+Key parts: `usePage` (L23), `learnedKey`/`logLearnedOnce` (L15, L45, `toggleLearned`), `learned` set (L286 `StampToggle` "öğrendim"), `LearnedStamp :section-id="g.id"` per group (L250), reading/spelling option builders with `✗` feedback (L120, L141), `h1` (L197).
+Notes: uses LearnedStamp, StampToggle. Own font sizes (17 hits, to check against the study scale). Typographic `✗` in feedback text (not an icon).
 
 ### src/pages/n3-kelime/data.ts
-Purpose: Word and group data for the three vocabulary groups.
-Used by: `n3-kelime/index.vue` L19.
-Key parts: `interface Word` L6 (`sub, w, r, tr, emoji, ex, exTr, tip?, look?, pair?`), `interface Group` L23, `export const GROUPS` L137 (ids body L139, feel L169, adj L208), sub-sections L145–146, L175–177 (labels with 😊 😞 😲), `export function readingTraps` L252.
-Data: 270 lines, 3 groups, 91 words (one object per word, many lines).
-Notes: EMOJI on every word (`emoji:` field: 🧠 👁️ 👂 👃 👄 🦷 🦒 💪 ✋ …) and sub labels L175–177. No personal content. Own font sizes none.
+Purpose: word groups (`Word`, `Group`, `GROUPS` at L137) and reading-trap helper (`readingTraps` L252).
+Used by: `n3-kelime/index.vue` L19; `src/site.ts` (`GROUPS` for n3-kelime).
+Data: array of groups; each word has `w`, `r`, `tr` (no emoji field).
+Notes: typographic `✗` in some trap texts (about 15 lines).
 
 ### src/pages/n3-acil/index.vue
 Purpose: "Acil Durum" last-hours N3 grammar cards: "Göz at" lists all structures, "Çalış" hands over to `ExamCram`.
@@ -209,45 +183,16 @@ Notes:
 - EMOJI: ★ in titles L7, L15, L23, L31, L40 (decorative, 5 titles). ✗ and ✓ inside text are allowed as prose.
 
 ### src/pages/n3-final/index.vue
-Purpose: Five-day JLPT N3 grammar revision: Plan (with the cheat sheet), Gramer (per-entry list with priority filter), Karşılaştır (comparison sheets with mini quizzes), Strateji (solving strategies), Test (30-question diagnostic, profile, targeted practice).
+Purpose: N3 Final Gramer: plan, grammar, compare, strategy, practice, test tabs.
 Used by: router (`src/site.ts` L216, `/n3-final/`).
-Key parts:
-- Data loading: `import.meta.glob('./data/*.json')` L41, `get()` L42, consts L44–51 (grammar, sheets, plan, cheat, strategy, analysis, diagnostic, practice).
-- Tabs L55–63: Plan, Gramer, Karşılaştır, Strateji, Test. Labels L58–62.
-- Grammar filter: `prio` L67, `shownGrammar` L68–70 (`'weak'` filter = `g.weak`), filter buttons L208–213 ("Zayıf noktalarım" L210).
-- Test view: `testView` L75, `profile` L91–100, `LEVEL` labels L101–106 ("Zayıf — önce bu" L103), buttons L332–337 ("Zayıflık profili" L336), profile list L353–372 (copy L355 "tek doğru cevap", weak/building), mixed drill button "Zayıf konularımdan karışık" L375–376, `JlptExam` diagnostic L348–349.
-- Plan tab: analysis card L133–145 (`TriangleAlert`, "Kişisel zayıflık analizi" L135, `analysis.weaknesses` L138–144), plan day cards L146–178, cheat sheet table L180–200, `LearnedStamp section-id="plan"` L201.
-- Grammar tab: entries L224–262 (weak badge L227 "zayıf"), `LearnedStamp section-id="grammar"` L263.
-- Compare tab: sheet details L268–302, `MasteryQuiz` L300, `LearnedStamp section-id="compare"` L303.
-- Strategy tab: L308–326, `LearnedStamp section-id="strategy"` L326.
-Data: `data/*.json` (see the data entries below).
-Notes:
-- PERSONAL: the analysis card (L133–145), "Zayıf noktalarım" filter (L210), `weak` badge (L227), "Zayıflık profili" tab (L336, L353–372), "Zayıf konularımdan karışık" (L375–376). Remove all of them for the general audience; the profile tab can stay only if reworded to generic.
-- OWN-TYPE: `text-5xl` L123 (文法 hero), `text-[15px]` L135, L138, L230, L252, L279, L310, L320; `text-lg` L237, L251, L277, L309, L319; `text-xl` L226; `text-xs` L227, L250, L361; `text-sm` many; `min-h-9`/`min-h-10` L217/L340 (button heights differ).
-- NO-LEARNED: none; Plan, Gramer, Karşılaştır, Strateji all stamp. Test tab is not a learning section.
-- Hard-coded Turkish copy throughout (uses `JpText`, `RevealText`, `notation`).
+Key parts: `usePage('/n3-final/')` (L49), `tabs` (L53), `StudyTabs` (L104), `LearnedStamp` sections `plan` (L163), `grammar` (L223), `compare` (L263), `strategy` (L286); `MasteryQuiz` (L260 mini quiz, L327 test); `QuizHistory`; `JlptExam` for the diagnostic.
+Data: imports `./data/*.json` (grammar, sheets, plan, practice, diagnostic, cheat, strategy); `final.ts` types.
+Notes: no emoji; 31 own font-size hits (check against the study scale). analysis.json no longer imported (deleted).
 
 ### src/pages/n3-final/final.ts
-Purpose: Shared types for the N3 data, diagnostic scoring, and the mastery rule.
-Used by: `n3-final/index.vue` L20–31; `n3-final/final.test.ts` L2.
-Key parts: interfaces `MiniQ` L5, `Grammar` L11 (`weak?` L16, `sheet?` L27), `Sheet` L29 (`items` L31 unused), `Plan` L40, `Cheat` L53, `Strategy` L56, `Analysis` L67 (`materials`, `missing`, `keyIssues` unused in UI), `PracticeQ` L73; `EXAM_ID = 'n3final'` L78; `examTopicScores` L81–98; `safeStorage` L99–105; `mastery` L111–116 (diag 100 + drill ≥85 = mastered; diag <60 or drill <75 = weak).
-Notes: `final.ts` header comment L4 says "Turkish text"; `weak` type L16 is the personal flag. Unused fields: `Grammar.sheet` L27 (not rendered), `Sheet.items` L31, `Grammar.compare.with` L21.
-
-### src/pages/n3-final/final.test.ts
-Purpose: Unit test for `mastery()`.
-Used by: vitest (test runner), not by the app.
-Key parts: one `describe('mastery')` test, L4–12.
-Notes: no flags.
-
-### src/pages/n3-final/data/analysis.json
-Purpose: Personal analysis of the author's study materials and a previous 15-question test.
-Shape: `{ materials[8], missing[6], weaknesses[7], keyIssues[4] }`, 7325 bytes. `materials[]` items `{ file, what, readable, notes }`; `weaknesses[]` items `{ topic, evidence, advice }`.
-Used by: `n3-final/index.vue` L49 only (the Plan card L133–145 reads `weaknesses` only).
-Shown in UI: only `weaknesses` at `n3-final/index.vue` L133–145.
-Flags:
-- PERSONAL (whole file): written for one person. Line 58 records one person's previous test results; lines 2–52 list the owner's own scan file names (e.g. `ab7f477a-image.jpg`, `60109164-1000116014.pdf`) and page notes; `weaknesses` L60+; keyIssues L97+.
-- COPYRIGHT-RISK: `materials` entries name scanned exam and textbook PDFs/images; the project rule says these must not go in the repo.
-- DEAD: `materials`, `missing`, `keyIssues` are never rendered. Delete the file, or keep none of it.
+Purpose: types (`MiniQ`, `Grammar`, `Sheet`, `Plan`, `Cheat`, `Strategy`, `PracticeQ`) and `EXAM_ID = 'n3final'` (L68).
+Used by: `n3-final/index.vue` L20–31.
+Notes: `EXAM_ID` keys the JlptExam diagnostic storage (`nihongo-exam:n3final:…`). Unused fields to check: `Sheet.items`.
 
 ### src/pages/n3-final/data/grammar.json
 Purpose: 92 grammar entries for the Gramer tab.
@@ -306,12 +251,6 @@ Notes:
 - OWN-TYPE: text-6xl L43, text-2xl L44, text-sm L48/L59/L67/L78/L79.
 - Emoji: none in this file. Reading/listening texts use ✓ ✗ as prose marks (allowed).
 
-### src/pages/kanji-n3-book/data.json
-Purpose: Old kanji-book question set (types, 35 questions, 5 readings).
-Shape: `{ types{1–5}, questions[35], readings[5] }`, 51 KB. Question = `{ m, s, o[], a, w, r, mean[], p[], tip[], tr }`.
-Used by: nothing. grep finds no import of `kanji-n3-book/data.json`.
-Flags: DEAD (delete). Emoji: `↔` x3 only.
-
 ### src/pages/kanji-n3-book/reading.ts
 Purpose: 問題4・5 texts with questions, plus the how-to text for each part.
 Used by: `kanji-n3-book/index.vue` L13.
@@ -329,14 +268,13 @@ Notes: no emoji. ✓/✗ in solution text (prose).
 
 Scope: src/pages/radikaller, kanji-book-2, matsuya, business-nihongo, is-sinavi, chukyu1. Routes from src/site.ts (L106 is-sinavi, L120 chukyu1, L244 kanji-book-2, L257 radikaller, L270 matsuya, L283 business-nihongo). Line numbers are from the files as they are now.
 
-Flag summary: EMOJI in matsuya, is-sinavi, chukyu1 (data). NO-LEARNED in chukyu1 learn tab and matsuya word toggle. OWN-TYPE in all six pages. PERSONAL in chukyu1 and matsuya. KEIGO in matsuya, is-sinavi, chukyu1. DEAD candidates in lib/content/prep exports.
+Flag summary (updated 2026-12-22): EMOJI cleared in matsuya and is-sinavi; typographic `✓ ✗` remain in is-sinavi/quiz.ts. NO-LEARNED: chukyu1 learn tab still open; matsuya words now have a StampToggle. OWN-TYPE in all six pages. PERSONAL cleared in matsuya. KEIGO in matsuya, is-sinavi, chukyu1 (business content, correct place). DEAD candidates in lib/content/prep exports.
 
 ### src/pages/radikaller/index.vue
 Purpose: Radical (部首) study page: learn cards per radical, tests, progress and top-miss lists. Route /radikaller/.
-Used by: site.ts L257.
-Key parts: setup L59 usePage, L62-68 meaning/position helpers, L69 U (UI strings TR/EN), L170 radicals = data, L173 vocab build, L202 tab ref (learn/tests), L203 tabs, L231 prepSet, L248 prepTests, template: learn tab L1005, tests tab L1122, h2 progress L1191, review L1219, top kanji L1244, top radicals L1264. Learned: L492 logLearnedOnce(learnedKey('/radikaller/', id)). StampToggle at L889, L951, L1066. MasteryQuiz via prepTests.
-Data: imports ./data.json (radicals), ./guide, ./guide-en. Storage via lib/quiz-store (runs, history).
-Notes: uses MasteryQuiz, LearnedStamp-style StampToggle, ScorePills (components/radikaller). OWN-TYPE: text-[15px] (6 places) plus own 400px/0.5em. No EMOJI, no PERSONAL, no KEIGO.
+Used by: router (`src/site.ts` L257).
+Key parts: `usePage` (L3 import), `learnedKey`/`logLearnedOnce` (L3), `StampToggle` (L15 import), MasteryQuiz via prepTests, ScorePills, QuizHistory.
+Notes: uses MasteryQuiz, StampToggle, ScorePills (components/radikaller). OWN-TYPE: 63 font-size hits (check against the study scale). No emoji, no PERSONAL, no KEIGO.
 
 ### src/pages/radikaller/guide.ts
 Purpose: Turkish radical guide: position names and per-radical explanations.
@@ -359,49 +297,33 @@ Data: array[55] of { id, radical, variants[1], name_jp, name_romaji, meaning_tr,
 Notes: no emoji.
 
 ### src/pages/kanji-book-2/index.vue
-Purpose: Kanji Book 2 study page: 18 units, grouped into blocks, learn cards, unit/block/mix tests, progress and top-miss lists. Route /kanji-book-2/.
-Used by: site.ts L244.
-Key parts: L42 usePage, L50 units, L52 all (flatten), L61-66 blocks/closesBlock, L75 readingUsed, L85 similar, L92 tab ref, L93 tabs, L99 reading ref, L111-127 unitTest/blockTest/mixTests/allTests, template learn tab L637, tests tab L735, MasteryQuiz L439, h2 progress L806, review L834, top kanji L859 (Turkish text hard-coded, not i18n). logLearnedOnce L303 (learnedKey '/kanji-book-2/'). StampToggle L575, L687. KanjiLearnCard and Kb2Plan components imported (L15-16).
-Data: ./data.json.
-Notes: OWN-TYPE: text-[15px] (4 places). No EMOJI, KEIGO, PERSONAL. Storage keys kb2:<test id>.
+Purpose: Kanji Book 2 study page: units, blocks, learn cards, unit/block/mix tests, progress and top-miss lists. Route /kanji-book-2/.
+Used by: router (`src/site.ts` L244).
+Key parts: `learnedKey`/`logLearnedOnce` (L4), `usePage('/kanji-book-2/')` (L43), `logLearnedOnce` call (L304), `StampToggle` (L576, L687), `MasteryQuiz`, `KanjiLearnCard` and `Kb2Plan` components.
+Notes: 43 font-size hits (check against the study scale). Top-miss labels hard-coded in Turkish (not i18n). No emoji.
 
 ### src/pages/kanji-book-2/data.json
-Purpose: 18 kanji units.
-Used by: kanji-book-2/index.vue L26.
-Data: array[18] of { title, tr, kanji[12] }. Each kanji has the character (k), on/kun readings and words w[]. 61,054 bytes, 4,520 lines.
-Notes: no emoji.
+Purpose: Kanji Book 2 units and kanji data.
+Used by: `kanji-book-2/index.vue` L26.
 
 ### src/pages/matsuya/index.vue
-Purpose: Restaurant work-Japanese study (Matsuya style counter): word categories, scenes, slips, learn toggles, tests. Route /matsuya/.
-Used by: site.ts L270.
-Key parts: L28 SLIPS (ONLINE_SLIPS + BASE_SLIPS), L39 usePage, L42-45 source/all/cats/idsOf, L48-49 TALK=-2 and SLIP=-3, L50 cat ref, L53 view ref ('learn'|'test'), L54 tabs, L64 open(), L70 LEARNED key 'nihongo-matsuya:learned', L94 toggleLearned, L107 learnedIn, L117 pool, L128 build(). Template: LearnedStamp L258 (scenes), L292 (slips), L329 (categories); StampToggle L319 (words); section h1/cards L152, L178, L192.
-Data: ./data.json, ./menu.ts, ./work.ts.
-Notes:
-- NO-LEARNED (partial): word toggle L94 writes its own localStorage key and does not call logLearnedOnce, so home does not count these word stamps. Section stamps use LearnedStamp, which does log.
-- OWN-TYPE: text-[15px] (7), text-[17px] (1).
-- KEIGO: the whole page is restaurant keigo (menu, customer phrases, slips). Move to /business-nihongo/ or reword as general.
-- PERSONAL: work.ts L256 has a real first name in a sample line.
-- EMOJI: category titles in menu.ts, work.ts and data.json (see below).
+Purpose: restaurant work-Japanese study: word categories, scenes, order slips, learn toggles, tests. Route /matsuya/.
+Used by: router (`src/site.ts` L270).
+Key parts: `usePage` (L40), `source`/`all`/`cats` (L42–45), tabs (L55), `LEARNED` key `nihongo-matsuya:learned` (L71), `toggleLearned`/`learnedIn` (L94–111), `logLearnedOnce(learnedKey('/matsuya/', k))` (L101), `LearnedStamp` scene/slip/category sections (L262, L296, L333), `StampToggle` per word (L323), `MasteryQuiz` pool build (L145–146).
+Notes: 25 font-size hits. No emoji. Words have a learned toggle (StampToggle) and sections have LearnedStamp.
 
 ### src/pages/matsuya/menu.ts
-Purpose: menu categories (kanji on the menu, food, toppings, order options) and online slips.
-Used by: matsuya/index.vue L25 (MENU_CATEGORIES, ONLINE_SLIPS); imports types from work.ts L1.
-Key parts: MENU_CATEGORIES L14 (WordCategory[]), ONLINE_SLIPS L146 (Slip[]).
-Data: inline, 213 lines.
-Notes: EMOJI in category titles: L17 (🈷️), L58 (🍛), L89 (🥚), L118 (✍️). Remove emoji and use an icon in the UI.
+Purpose: menu categories and online order slips (`MENU_CATEGORIES`, `ONLINE_SLIPS`).
+Used by: `matsuya/index.vue` L25; imports types from work.ts L1.
 
 ### src/pages/matsuya/work.ts
-Purpose: staff-side vocabulary categories, scenes (dialogues), and slips.
-Used by: matsuya/index.vue L26 (EXTRA_CATEGORIES, SCENES, SLIPS); menu.ts L1 (types).
-Key parts: WorkWord L8, WordCategory L15, EXTRA_CATEGORIES L24, Scene L115, SCENES L126, Slip L281, SLIPS L289.
-Data: inline, 373 lines. Scenes hold who/jp/tr lines.
-Notes: EMOJI titles at L27 (🙇), L55 (🧂), L84 (🥗). PERSONAL at L256 (a first name in a sample line). KEIGO content throughout.
+Purpose: extra categories, scenes and slips (`EXTRA_CATEGORIES`, `SCENES`, `SLIPS`).
+Used by: `matsuya/index.vue` L26; `menu.ts` L1 (types).
 
 ### src/pages/matsuya/data.json
-Purpose: base word categories (8).
-Used by: matsuya/index.vue L24.
-Data: array[8] of { id, title, note, words[29] }. 20,274 bytes, 1,220 lines.
-Notes: EMOJI in category titles at lines 4, 214, 312, 480, 613, 753, 977, 1145 (8 lines, one per category). Remove.
+Purpose: matsuya word categories (`words` arrays of `w`, `r`, `tr`).
+Used by: `matsuya/index.vue` L24.
+Notes: no emoji.
 
 ### src/pages/business-nihongo/index.vue
 Purpose: Business Japanese course page (ISI 中級Ⅰ). Renders the shared CoursePage with LESSONS. Route /business-nihongo/.
@@ -418,11 +340,10 @@ Data: inline TypeScript, 268 lines. Type Lesson from components/textbook/types.
 Notes: it already has keigo content (L123, L226). Add the moved keigo here. Nothing emoji. Source note at L5-7 names photos in assets/ss_data (check that no scanned material is committed, per the copyright rule).
 
 ### src/pages/is-sinavi/index.vue
-Purpose: business-Japanese exam prep hub: four apps (bunpo, rp, yazili, keigo, sakubun, speech) with learn and test tabs. Route /is-sinavi/.
-Used by: site.ts L106.
-Key parts: L17 imports from ./prep, L18 KEY, L20-21 bunpo and sakubun data, L22 quiz pools; L31 type App; L32 APPS; L40 TESTS; L57 tabs; L61 tab (computed); L65 setId; L82 onChoiceFinish; L91 onTypedFinish; L100 rpSet; L110 kgPart. Template: MasteryQuiz L123; TypedQuiz L136; LearnedStamp L241, L271, L280, L335, L362, L372, L421, L480; keigo tab L427-480 (verbs, words, rules, convert); emoji 💡 L262, L317, L330, L360; ⚠️ L436; typographic ✓ L188.
-Data: ./prep.ts, ./bunpo.ts, ./bunpo-key.ts, ./sakubun.ts, ./quiz.ts.
-Notes: OWN-TYPE: text-[15px] (9), text-[16px] (1). EMOJI at L262, L317, L330, L360, L436 (💡 is a bullet-like marker, ⚠️ a decoration). KEIGO: keigo tab L427-480 and prep.ts tables. Learned toggles present on every learn section listed.
+Purpose: business-Japanese exam prep hub: bunpo, rp, yazili, keigo, sakubun, speech apps with learn and test tabs. Route /is-sinavi/.
+Used by: router (`src/site.ts` L106).
+Key parts: `usePage` (L29), `App` type (L31), `APPS` (L32, with keigo icon glyph `敬`), `TESTS` (L40), `MasteryQuiz` (L123), `LearnedStamp` (L241, L271, L280, L335, L362, L372, L421, L480), keigo tab (L424–480), `h1` (L489).
+Notes: keigo here is the business-exam content (correct place). Own font sizes (70 hits). No emoji now.
 
 ### src/pages/is-sinavi/prep.ts
 Purpose: data for RP (role-play sets), blanks, definitions, verbs, polite pairs, rules, converting, easy steps.
@@ -455,10 +376,9 @@ Notes: sakubun/speech content duplicates the chukyu1 pages. Check for duplicate 
 
 ### src/pages/is-sinavi/quiz.ts
 Purpose: builds MasteryQuiz questions for every is-sinavi test pool.
-Used by: is-sinavi/index.vue L22 (POOLS, VOCAB, build, labelOf).
-Key parts: VocabItem L27, VOCAB L34 (from chukyu1/data.json vocab), rpKeys L43, POOLS L47, build L136, labelOf L339.
-Data: imports chukyu1/data.json vocab (RAW_VOCAB) at L4.
-Notes: EMOJI 💡 inside explain HTML at L147, L184, L307 (in strings, shown in UI). Replace with an icon. Imports from chukyu1/lib (cross page).
+Used by: `is-sinavi/index.vue` L22 (POOLS, VOCAB, build, labelOf).
+Key parts: `VOCAB` (L34), `POOLS` (L47), `build` (L136), option feedback (L195, L327, L335; `✓`/`✗` as text marks in quiz explanations), `labelOf` (L339).
+Notes: typographic `✓ ✗` in explanation text, not icons (about 3 lines). Confirm if it should become icons.
 
 ### src/pages/chukyu1/index.vue
 Purpose: intermediate-1 exam page: exam calendar, study plan, exam tabs (vocab, keigo, patterns, practice), writing, speech, role-play, worksheets. Route /chukyu1/.
@@ -504,11 +424,17 @@ Scope: every file under `src/components/` (incl. chukyu, guide, kanji, radikalle
 HOVER-DARK check: no hover/active rule in any component sets an ink/black background. Dark backgrounds that are not hover (for the record): `MasteryQuiz.vue:302` (toast `bg-ink`), `StudyHeader.vue:65` (info popover `bg-ink`, opens on click).
 
 ### src/components/ActivityStreak.vue
-Purpose: 13-week activity grid with day detail and extras counters on home.
+Purpose: 16-week activity grid with day detail and four extra counters (Monoxer, reading, listening, watching) on home.
 Used by: HomeDashboard.vue.
-Key parts: props `days, tr, picked` (L16); emits `count`, `pick` (L22); `levelFor` (L30); `bump` (L85); `.step-btn:hover` (L252).
+Key parts: props `days, tr, picked` (L16); emit `count`, `pick` (L22); `levelFor` (L30); `NAMES`/`HINTS` with `watching` ("İzleme", hint "Netflix, YouTube…") (L38–48); `BADGE_TEXT` (L51); `ICON` map (L84, Layers/BookOpen/Headphones/Tv); `bump` (L85); `pickedExtras` (L89).
 Data: receives summary `days` map; no storage.
-Notes: DayBadgeIcon import. Own font sizes (`text-xs`, `text-sm`). Hover is primary border only.
+Notes: `DayBadgeIcon` import. Own font sizes (6 hits). Card ground: positive 5%. Extra tiles use `tap tap-tint` with `icon-plate tap-ico` icons.
+
+### src/components/AppIcon.vue
+Purpose: the one icon component: maps a name to a lucide-vue-next icon (`ICONS`, L112; `IconName` type L215).
+Used by: guide/GuidePage.vue L11, L66 (toc `icon`); guide/GuideBlocks.vue L2, L24 (header/block `icon`); other places that take an icon name.
+Key parts: `ICONS` map (L112); `IconName` (L215); props `name` (L219).
+Notes: use it instead of emoji. Add a new icon to `ICONS`, not inline.
 
 ### src/components/AudioSegment.vue
 Purpose: plays one clip segment with play/pause, seek bar, and a played event.
@@ -525,11 +451,11 @@ Data: none.
 Notes: none.
 
 ### src/components/BackToTop.vue
-Purpose: floating "back to top" button, shown after scroll.
-Used by: SiteLayout.vue.
-Key parts: props `label` (L12); `onScroll` (L15); `up` (L30); box-shadow uses ink tint (L55, not a fill).
+Purpose: places rei-kit/web's `BackToTop` (scroll-percentage ring) fixed at the frame's bottom-right; the button itself is rei-kit's.
+Used by: SiteLayout.vue (`v-if="!playing"`); targets `<main id="main">`.
+Key parts: prop `label`; `for="main"`, `threshold` 320; `.to-top` positioning (scoped).
 Data: none.
-Notes: Mounted only in SiteLayout; user reports it not visible on learning pages (check placement in layout, not here).
+Notes: its bottom offset is set in main.css `.to-top` (L1322–1328): above the floating tabs and above PagerNav's sticky bar. No emoji.
 
 ### src/components/BackupSheet.vue
 Purpose: export/import backup file and cloud sync code sheet.
@@ -630,32 +556,40 @@ Data: none.
 Notes: none.
 
 ### src/components/guide/GuideBlocks.vue
-Purpose: renders guide content blocks (text, example, box).
+Purpose: renders guide content blocks (text, example, box, header with an icon).
 Used by: guide/GuidePage.vue.
-Key parts: props `blocks: Block[]` (L6).
+Key parts: props `blocks: Block[]` (L6); `AppIcon` for block icons (L24).
 Data: block types from guide/types.ts.
-Notes: uses ExampleSentence. Own font sizes (2 hits).
+Notes: uses ExampleSentence and AppIcon. Own font sizes (6 hits).
 
 ### src/components/guide/GuidePage.vue
-Purpose: full grammar guide page: sections, jump links, learned stamp, quiz per section.
+Purpose: full grammar guide page: sections, jump links with icons, learned stamp, quiz per section.
 Used by: n4/index.vue, n5/index.vue.
-Key parts: props `data: GuideData` (L15); `build` (L42); `open` (L46); jump-link `hover:bg-muted` (L64, light).
+Key parts: props `data: GuideData` (L15); `build` (L42); `open` (L46); toc links with `AppIcon :name="l.icon"` (L66); `LearnedStamp` per section.
 Data: GuideData from guide/types.ts.
-Notes: uses LearnedStamp, MasteryQuiz, PagerNav. Own font sizes (2 hits).
+Notes: uses LearnedStamp, MasteryQuiz, PagerNav, AppIcon. Own font sizes (9 hits).
 
 ### src/components/guide/types.ts
 Purpose: types for guide blocks and page data.
-Used by: GuideBlocks.vue, GuidePage.vue.
-Key parts: `Block` (L2), `GuideData` (L13).
+Used by: GuideBlocks.vue, GuidePage.vue, n4/index.vue, n5/index.vue.
+Key parts: `Block` (L2; `header` block has `icon`, L3); `GuideData` (L13); toc entries `{ id, icon, label }` (L15).
 Data: type-only.
-Notes: none.
+
+### src/components/HomeHeading.vue
+Purpose: the one home section heading: spaced lead + title on the left, two vertical kanji on the right at the same height, fixed margins.
+Used by: pages/index.vue (勉強), HomeDashboard.vue (進歩).
+Key parts: props `lead`, `title`, `kanji`, `level` (1 → h1, 2 → h2).
 
 ### src/components/HomeDashboard.vue
-Purpose: home screen: today card, sheets, numbers, weak-items panel, resume tiles.
-Used by: index.vue (home).
-Key parts: emit `summary` (L26); `refresh` (L67); `chips` (L90); `weakCols` (L115); `askResume` (L131); `askWeak` (L141); `tint` (L146); hover blocks `.resume-tile:hover` (L417-419), `button.weak-chip:hover/active` (L467-478, translate + border, no dark fill).
-Data: reads progress summary via lib/dashboard.ts.
-Notes: PERSONAL-leaning labels: "Tekrar etmen gerekenler" / "En çok yanlış yaptıkların" (L39-40); decide if this stays generic. Own font sizes (2 hits).
+Purpose: home screen: today card, four stat tiles (2×2) with a tall "continue" tile on the right, the review panel ("Tekrar etmen gerekenler") in two columns, closed by default, and the activity grid.
+Used by: index.vue (home, `#tiles` slot).
+Key parts: `emit('summary')` (L26); `S` strings (L28–41); `EXTRA_NAME` (L59); `refresh` (L67); `count` (L82); `chips` (L90); `weakOpen` (L113, closed by default); `weakCols` (L115, two columns with a stagger); `askResume` (L131); `askWeak` (L141); `tint` (L146); template: stats 2×2 with `stat-cell` (L163–193), continue tile `resume-tile` (L205–236, `is-empty` state L238), today card (L252), weak section (header `tap`, negative `icon-plate tap-ico`). Today card compact: one header line, two equal label/number cells, chips. Stat icons are 0.78em (number height). `<HomeHeading kanji="進歩">` above the stats.
+Data: reads the summary from lib/dashboard.ts.
+Notes:
+- EMOJI: none.
+- PERSONAL: none. Review panel wording is generic.
+- Hover: `.resume-tile:hover` (L418) and `button.weak-chip:hover/active` (L468–475) change translate and border only.
+- Own font sizes (18 hits).
 
 ### src/components/JlptExam.vue
 Purpose: timed or practice JLPT section exam: intro, sitting, result, review.
@@ -704,7 +638,7 @@ Purpose: liquid tile: water rises on pointer hover and press; colour stays.
 Used by: HomeDashboard.vue, pages/index.vue.
 Key parts: props (L36); `layout` (L112); `makeDrops` (L147); `step` (L231); `splash` (L333); `onEnter` (L385); `onLeave` (L390); `onDown` (L401); `onUp` (L410).
 Data: none.
-Notes: follows the CLAUDE rule (no dark on hover). Touch has no hover (L396 comment).
+Notes: follows the CLAUDE rule (no dark on hover). Touch has no hover (L396 comment). No gloss highlight (removed: it made the tiles look dim).
 
 ### src/components/ListeningLesson.vue
 Purpose: listening (chōkai) lesson: intro, pictures, options, text, quiz per item.
@@ -715,17 +649,17 @@ Notes: own font sizes `text-[17px]` (L55, L62, L187) and `text-[15px]`; many tex
 
 ### src/components/MasteryQuiz.vue
 Purpose: the one quiz engine (mastery algorithm, streaks, history, results).
-Used by: textbook/TextbookLesson.vue, guide/GuidePage.vue, ExamCram.vue, chukyu1/index.vue, matsuya, n3-kelime, kanji-book-2, radikaller, n3-final, is-sinavi, n4/13-15 pages, and lib/test-route.ts (via word match), chukyu1/content.ts.
-Key parts: export `Question` (L16); props `pool, build, storageKey, label` (L36); emit `finish` (L43); `start` (L96); `persist` (L105); `resume` (L125); `finish` (L149); `restart` (L169); `heat`/`fire` (L80-82).
+Used by: textbook/TextbookLesson.vue, guide/GuidePage.vue, ExamCram.vue, chukyu1/index.vue, matsuya, n3-kelime, kanji-book-2, radikaller, n3-final, is-sinavi, n4/13-15 pages, chukyu1/content.ts.
+Key parts: `Question` re-export (L16); props `pool, build, storageKey, label` (L36); emit `finish` (L43); `start` (L96); `persist` (L105); `resume` (L125); `finish` (L149); `restart` (L169); `pick` (L179); `quake`/`buzz` (L207–218); `heat`/`fire` (L80–82); streak tier chips with lucide `Flame` (L279–283, L365).
 Data: storage via `storageKey`; attempts list; engine in `@/engine/mastery`.
-Notes: EMOJI: `🔥` (L325), `✓`/`✕` as decorative stamp (L431). Dark toast `bg-ink` (L302, not hover). Own font sizes `text-[15px]` (L493). Uses LeaveTestSheet, MissList, QuizHistory, QuizResults.
+Notes: no emoji now; icons are lucide (`Check`, `CircleX`, `Flame`, `History`, `Lightbulb`, `PartyPopper`, `X`). Dark toast `bg-ink` (L302, click-free, not hover). 23 font-size hits. Uses LeaveTestSheet, MissList, QuizHistory, QuizResults.
 
 ### src/components/MentorNote.vue
-Purpose: home "mentor" note: greeting and next-step suggestion.
-Used by: pages/index.vue.
-Key parts: props `sum, tr` (L22); `run` (L33); `hold` (L38); `close` (L62); `greeting` (L68); `notes` (L77).
-Data: from home summary.
-Notes: text is generic (no personal analysis). Own font sizes (1 hit).
+Purpose: home "mentor" note: a short greeting and a next-step suggestion, generic for any learner, dismissable.
+Used by: pages/index.vue L6, L215.
+Key parts: props `sum, tr` (L22); `SEEN` storage key `nihongo-mentor:seen` (L23); `STAY` 9000 ms (L25); `run` (L33); `hold` (L38, pauses while pressed); `close` (L62); `greeting` (L68); `notes` (L77).
+Data: from the home summary; `nihongo-mentor:seen` in localStorage.
+Notes: no emoji; no personal text. Own font sizes (4 hits).
 
 ### src/components/MissList.vue
 Purpose: nested list of missed questions with bar widths.
@@ -735,11 +669,11 @@ Data: none.
 Notes: own font sizes (text-xl / text-lg, L21).
 
 ### src/components/PagerNav.vue
-Purpose: prev/next pager with counter.
+Purpose: prev/next pager with counter, sticky at the bottom of paged topics.
 Used by: textbook/TextbookLesson.vue, guide/GuidePage.vue, ReadingLesson.vue, ListeningLesson.vue, matsuya, kanji-book-2, radikaller, n4/13-15.
-Key parts: props `count, label` (L12); `go` (L16); `onKey` (L19).
+Key parts: root `nav.pager-nav` (L30, sticky bottom-7, z-10); props `count, label` (L12); `index` model (L13); `go` (L16); `onKey` (L19).
 Data: none.
-Notes: own font size `text-sm` counter (L32).
+Notes: `.pager-nav` offsets `.to-top` in main.css (L1326). Own font size `text-sm` counter (L32).
 
 ### src/components/QuizHistory.vue
 Purpose: quiz history panel: last score, averages, trend, worst items, all runs.
@@ -749,11 +683,11 @@ Data: storage via `storageKey` (loadHistory).
 Notes: own font sizes `text-[11px]` (L81), `text-[15px]` (L60).
 
 ### src/components/QuizResults.vue
-Purpose: results view after a test: score, delta vs previous, bars, diff sections.
+Purpose: results view after a test: score, delta vs previous run, bars, diff sections.
 Used by: MasteryQuiz.vue, chukyu/TypedQuiz.vue.
-Key parts: props `history, current` (L15); `grade` (L45); `shown` (L53); `confetti` (L77); `sections` (L70).
-Data: Attempt type from engine.
-Notes: EMOJI-type glyph `✓` as chip mark (L74). Own font sizes (1 hit).
+Key parts: props `history, current` (L15); `grade` (L45); `shown` (L53); `sections` (L70); `confetti` (L77); lucide `Check` for the chip mark (L4).
+Data: Attempt type from quiz-store.
+Notes: no emoji (chip mark is the lucide icon now). Own font sizes (6 hits).
 
 ### src/components/radikaller/ScorePills.vue
 Purpose: small score pills row.
@@ -798,11 +732,11 @@ Data: none.
 Notes: OWN-TYPE: `text-[13px]` / `text-[11px]` (L66, L86, L104, L107, L119, L140) and font-size in style (L169, L202, L276). Author name and email in footer (L119, L141): confirm intended. Hover rule (L296) uses primary tint, not dark.
 
 ### src/components/SiteLayout.vue
-Purpose: app shell: header, menu (language, theme, furigana, answers, backup), floating tabs, back logic.
+Purpose: app shell: header, menu (language, theme, furigana, answers, backup), floating tabs, back logic, back-to-top.
 Used by: index.vue, chukyu1, business-nihongo, matsuya, blue-book, kanji-n3-book, n3-kelime, kanji-book-2, radikaller, n3-acil, n3-final, is-sinavi, n4/index, n4/13-15, n5/index.
-Key parts: props (L27); `goUp` (L41); `back` (L59); `onDocPointer` (L75); `setTheme` (L108); `nextLang` (L135); `openBackup` (L149); reminder and sync tip (L154-185).
+Key parts: props (L27); `goUp` (L41); `back` (L59); `onDocPointer` (L75); `setTheme` (L108); `nextLang` (L135); `openBackup` (L149); reminder and sync tip (L154–185); `BackToTop` import (L15) and render (L362, `v-if="!playing"`); the page wrapper `PageContainer` with `:class="{ 'study-type': page.path !== '/' }"` (L330).
 Data: settings in storage (theme, lang, furigana, hideAnswers).
-Notes: OWN-TYPE `text-[11px]` (L259, L274, L294, L312, L321). No hover rule in this file. Uses BackButton, BackToTop, BackupSheet, BrandLogo, FloatingTabs (via StudyHeader), SiteFooter.
+Notes: `.study-type` is the class that puts every study page on the shared reading scale (main.css L1337). Own font sizes `text-[11px]` in the menu (about 16 hits).
 
 ### src/components/StampSeal.vue
 Purpose: seal (hanko) stamp shown when a section is checked.
@@ -908,10 +842,10 @@ Data: network sync endpoint; local progress keys.
 Notes: no test file.
 
 ### src/lib/study-log.ts
-Purpose: daily study log (sessions, extras counts: monoxer, reading, listening, watching; monoxer weight 3).
-Used by: 9 files (home dashboard, activity streak).
-Key parts: `STUDY_LOG` key L12, `Session` L14, `EXTRAS` L28, `EXTRA_MAX`=20 L30, `readLog()` L49, `logSession()` L67, `extrasOf()` L85, `setCount()` L96, `setMonoxer()` L108, `MONOXER_WEIGHT`=3 L114, `diaryCount()` L116.
-Data: localStorage `nihongo-studylog` (DayLog per date key).
+Purpose: daily study log: sessions and four outside-study counters per day (Monoxer, reading, listening, watching).
+Used by: 9 files (home dashboard, activity streak, chukyu1 and others that log sessions).
+Key parts: `STUDY_LOG` key (L12); `Session` (L14); `Extra` type (L26, `'monoxer' | 'reading' | 'listening' | 'watching'`); `EXTRAS` (L28, four kinds); `EXTRA_MAX` = 20 (L30); `clampCount` (L78); `readLog()` (L49); `logSession()` (L67); `extrasOf()` (L85); `setCount()` (L96); `setMonoxer()` (L108); `MONOXER_WEIGHT` = 3 (L114); `diaryCount()` (L116).
+Data: localStorage `nihongo-studylog` (DayLog per date key; `extras` has `watching`).
 Notes: no test file.
 
 ### src/lib/test-route.ts
@@ -948,10 +882,10 @@ Data: none. Notes: no test file.
 
 ### src/lib/dashboard.ts
 Purpose: home dashboard math: points, badges, place lookup, group progress, weak items, streak, today summary.
-Used by: 4 files (HomeDashboard, ActivityStreak, home page).
-Key parts: `POINTS` L24, `dayPoints()` L48, `pointsLevel()` L52, `PERFECT_POINTS`=15 L64, `badgeOf()` L71, `placeOf()` L86, `TEST_TOTALS` L119, `groupProgress()` L144, `weakItems()` L179, `streakOf()` L218, `summarize()` L280, `EXAM_SHORT` L446, `examShort()` L456.
+Used by: HomeDashboard, ActivityStreak, pages/index.vue, `src/site.ts` (type use).
+Key parts: `POINTS` (L24; `watching: 3` L32); `extrasPoints` (L36); `dayPoints` (L48); `pointsLevel` (L52); `PERFECT_POINTS` = 15 (L64); `badgeOf` (L71, two of four extras → star); `placeOf` (L86); `TEST_TOTALS` (L119); `groupProgress` (L144); `weakItems` (L179); `streakOf` (L218); `Summary` (L252) with `learnedTotal` (L265); `summarize` (L280; `learnedTotal` counted L377–384, returned L437); `EXAM_SHORT` (L446); `examShort` (L456).
 Data: reads quiz-store and study-log keys.
-Notes: tests: dashboard.test.ts. Contains "Today"/points copy; check for PERSONAL-style wording if it is shown to users.
+Notes: `learnedTotal` is the count of learned sections, shown on home. Test: dashboard.test.ts.
 
 ### src/lib/radikal-sets.ts
 Purpose: deterministic mixed sets for radical/kanji practice; band thresholds.
@@ -1002,11 +936,13 @@ Used by: 1 file (main.ts). Key parts: `showError()` L9, `installErrorBar()` L26.
 ### src/lib/ (test files only, listed)
 Tests present: backup, dashboard, learned, quiz-store, radikal-sets, transfer, and sitemap.test.ts (no matching lib module; tests the sitemap). Not mapped further.
 
-### src/assets/main.css (1824 lines)
+### src/assets/main.css (1870 lines)
 
 Imports and frame: fonts L3–5 (Plus Jakarta Sans variable, Klee One 400/600); `@import 'tailwindcss'` L7; `@theme` breakpoints forced to 9999px L12–17 (phone frame always); `rei-kit/web.css` L19, `rei-kit/motion.css` L21, `rei-kit/shell/mobile.css` L23.
 
 Sections (comment headers, line numbers):
+- L1322–1328 `.to-top` offsets: above the floating tabs (80px) and above the PagerNav bar (104px).
+- L1337 Study pages: one reading scale (`.study-type`, body 17–18px, small print 14px+; every page but home). Use these classes instead of own sizes.
 - L36 Motion: one vocabulary (tokens L36–46)
 - L50 Type scale: UI text and Japanese text
 - L87 Furigana
@@ -1028,6 +964,7 @@ Sections (comment headers, line numbers):
 - L1254 Header and navigation
 - L1321 Toasts
 - L1333 Grammar app: larger text (`.bunpo-big`)
+- L1337 One interaction language: `.icon-plate` (tone 16% plate, control radius), `.tap` / `.tap-ico` (hover-press tint and icon tilt), `.tap-tint`, `.ico-float`
 - L1341 Liquid cells (LiquidCell.vue)
 - L1474 One standard for every control
 - L1490 Touch: hover vs press

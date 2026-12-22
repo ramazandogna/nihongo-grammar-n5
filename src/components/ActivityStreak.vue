@@ -149,9 +149,9 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
       </p>
       <!-- Two by two: each a small plate, name on top, its counter below. -->
       <div class="grid grid-cols-2 gap-2">
-        <div v-for="x in EXTRAS" :key="x" class="extra-tile rounded-control grid gap-2 p-2.5" :class="{ 'is-on': pickedExtras[x] > 0 }">
+        <div v-for="x in EXTRAS" :key="x" class="extra-tile tap tap-tint rounded-control grid gap-2 p-2.5" :class="{ 'is-on': pickedExtras[x] > 0 }">
           <span class="flex min-w-0 items-center gap-2">
-            <span class="extra-ico rounded-control grid size-8 shrink-0 place-items-center" aria-hidden="true"
+            <span class="icon-plate tap-ico size-8" aria-hidden="true"
               ><component :is="ICON[x]" class="size-4"
             /></span>
             <span class="min-w-0 leading-tight">
@@ -191,9 +191,8 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
    primary colour, the extras panel a touch deeper. */
 .act-card {
   background:
-    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--color-accent) 9%, transparent), transparent 60%),
-    color-mix(in oklab, var(--color-primary) 5%, var(--color-surface));
-  border-color: color-mix(in oklab, var(--color-primary) 18%, var(--color-hair));
+    color-mix(in oklab, var(--color-positive) 5%, var(--color-surface));
+  border-color: color-mix(in oklab, var(--color-positive) 18%, var(--color-hair));
 }
 .act-sum,
 .act-rule,
@@ -225,10 +224,6 @@ const pickedExtras = computed(() => days[picked]?.extras ?? ZERO)
 .extra-tile.is-on {
   background: color-mix(in oklab, var(--color-positive) 9%, var(--color-surface));
   border-color: color-mix(in oklab, var(--color-positive) 34%, var(--color-hair));
-}
-.extra-ico {
-  color: var(--color-primary);
-  background: color-mix(in oklab, var(--color-primary) 14%, var(--color-surface));
 }
 /* The steppers: rounded plates like every other control. */
 .step-btn {

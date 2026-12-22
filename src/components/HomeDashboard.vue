@@ -5,6 +5,7 @@ import { CalendarCheck, ChevronDown, Flame, GraduationCap, Play, RotateCcw, Trop
 
 import ActivityStreak from '@/components/ActivityStreak.vue'
 import GlowNumber from '@/components/GlowNumber.vue'
+import HomeHeading from '@/components/HomeHeading.vue'
 import LiquidCell from '@/components/LiquidCell.vue'
 import { examShort, summarize, type Summary } from '@/lib/dashboard'
 import DayBadgeIcon from '@/components/DayBadgeIcon.vue'
@@ -30,7 +31,7 @@ const S = {
   exact: ['Aynı sorudan', 'Same question'],
   page: ['Sayfasından', 'From its page'],
   streak: ['gün üst üste', 'days in a row'],
-  accuracy: ['Bugünkü doğruluk', 'Accuracy today'],
+  accuracy: ['Doğruluk', 'Accuracy'],
   accuracyAll: ['genel doğruluk', 'overall accuracy'],
   finished: ['bitirilen test', 'tests finished'],
   learnedAll: ['öğrenilen konu', 'topics learned'],
@@ -43,7 +44,6 @@ const S = {
   progressHead: ['İlerlemen', 'Your progress'],
   points: ['Puan', 'Points'],
   did: ['Neler yaptım', 'What I did'],
-  nothing: ['Henüz yok', 'Nothing yet'],
   todayNone: ['Bir test bitir ya da ekstra ekle.', 'Finish a test or add an extra.'],
   tests: ['test', 'tests'],
   runs: ['yarım test', 'unfinished'],
@@ -153,17 +153,14 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
          plate exactly as high as the two rows. -->
     <div class="grid gap-3">
       <slot name="tiles" />
-      <header class="mt-3">
-        <p class="text-ink-soft text-xs font-bold tracking-[0.14em] uppercase">{{ pick(S.progressLead) }}</p>
-        <h2 class="text-2xl leading-tight font-extrabold">{{ pick(S.progressHead) }}</h2>
-      </header>
+      <HomeHeading :lead="pick(S.progressLead)" :title="pick(S.progressHead)" kanji="進歩" :level="2" />
       <div class="grid grid-cols-3 gap-3">
         <dl class="contents text-center">
           <!-- The streak: flame red, still a soft wash like the others. -->
           <div class="lc-host stat-flame stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.streakDays ?? 0) / 7))" :seed="5.0" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <Flame class="stat-ico size-5 shrink-0" aria-hidden="true" /><GlowNumber
+              <Flame class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.streakDays ?? 0"
                 tone="host"
                 :locale="locale"
@@ -182,7 +179,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.finished ?? 0) / 100))" :seed="9.6" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <Trophy class="stat-ico size-5 shrink-0" aria-hidden="true" /><GlowNumber
+              <Trophy class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.finished ?? 0"
                 tone="host"
                 :locale="locale"
@@ -193,7 +190,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           <div class="lc-host stat-cell rounded-card">
             <LiquidCell :level="Math.max(0.15, Math.min(1, (sum?.learnedTotal ?? 0) / 40))" :seed="3.2" :drops="1" :energy="0.6" />
             <dd class="stat-num">
-              <GraduationCap class="stat-ico size-5 shrink-0" aria-hidden="true" /><GlowNumber
+              <GraduationCap class="stat-ico shrink-0" aria-hidden="true" /><GlowNumber
                 :value="sum?.learnedTotal ?? 0"
                 tone="host"
                 :locale="locale"
@@ -206,7 +203,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
         <button
           v-if="sum?.resume"
           type="button"
-          class="lc-host resume-tile rounded-card focus-ring press rise-in"
+          class="lc-host resume-tile tap rounded-card focus-ring rise-in"
           aria-haspopup="dialog"
           :aria-label="`${pick(S.resume)}: ${pageTitle(sum.resume.place.page)}, ${sum.resume.percent}%`"
           @click.prevent="askResume"
@@ -248,50 +245,40 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
       </div>
     </div>
 
-    <!-- Today at a glance, tinted with today's calendar green. -->
-    <section v-if="sum" class="today-card rounded-card grid gap-3 p-4" :style="tint" aria-labelledby="today-title">
-      <h2 id="today-title" class="flex items-center gap-2 font-bold">
-        <CalendarCheck class="text-ink-positive size-5" aria-hidden="true" />
-        <span class="flex-1">{{ pick(S.today) }}</span>
-        <span
-          v-if="sum.today.badge"
-          class="today-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold"
-        >
+    <!-- Today at a glance: a compact card. One header line, two equal numbers
+         (label left, number right, same size), then what was done as chips. -->
+    <section v-if="sum" class="today-card rounded-card grid gap-2.5 p-3.5" :style="tint" aria-labelledby="today-title">
+      <h2 id="today-title" class="flex items-center gap-2.5">
+        <span class="icon-plate size-9" style="--tone: var(--color-positive)" aria-hidden="true"
+          ><CalendarCheck class="size-5"
+        /></span>
+        <span class="flex-1 font-bold">{{ pick(S.today) }}</span>
+        <span v-if="sum.today.badge" class="today-chip flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold">
           <DayBadgeIcon :kind="sum.today.badge" :size="16" />
           {{ pick(S.badge[sum.today.badge]) }}
         </span>
       </h2>
-      <!-- Two numbers side by side on one baseline, then what was done, all on the same left edge. -->
-      <div class="grid grid-cols-2 gap-3">
-        <div class="today-stat rounded-control px-3 py-2">
-          <p class="text-ink-soft text-xs font-semibold">{{ pick(S.points) }}</p>
-          <p class="text-3xl leading-tight font-bold">
+      <dl class="grid grid-cols-2 gap-2">
+        <div class="today-stat rounded-control flex items-center justify-between gap-2 px-3 py-2">
+          <dt class="text-ink-soft text-xs font-semibold">{{ pick(S.points) }}</dt>
+          <dd class="text-xl leading-none font-bold">
             <GlowNumber :value="sum.today.points" :decimals="1" :locale="locale" />
-          </p>
+          </dd>
         </div>
-        <div class="today-stat rounded-control px-3 py-2">
-          <p class="text-ink-soft text-xs font-semibold">{{ pick(S.accuracy) }}</p>
-          <p class="text-3xl leading-tight font-bold">
+        <div class="today-stat rounded-control flex items-center justify-between gap-2 px-3 py-2">
+          <dt class="text-ink-soft text-xs font-semibold">{{ pick(S.accuracy) }}</dt>
+          <dd class="text-xl leading-none font-bold">
             <GlowNumber v-if="sum.today.accuracy !== null" :value="sum.today.accuracy" suffix="%" :locale="locale" />
             <span v-else class="text-ink-soft">—</span>
-          </p>
+          </dd>
         </div>
-      </div>
-      <div>
-        <p class="text-ink-soft text-xs font-semibold">{{ pick(S.did) }}</p>
-        <ul v-if="chips.length" class="mt-1.5 flex flex-wrap gap-1.5 text-sm">
-          <li
-            v-for="c in chips"
-            :key="c.key"
-            class="rounded-full px-2.5 py-0.5 font-semibold"
-            :class="['today-chip', { 'font-jp': c.jp }]"
-          >
-            {{ c.text }}
-          </li>
-        </ul>
-        <p v-else class="text-ink-soft mt-1 text-sm">{{ pick(S.nothing) }}</p>
-      </div>
-      <p v-if="!sum.today.points" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
+      </dl>
+      <ul v-if="chips.length" class="flex flex-wrap gap-1.5 text-xs" :aria-label="pick(S.did)">
+        <li v-for="c in chips" :key="c.key" class="today-chip rounded-full px-2.5 py-1 font-semibold" :class="{ 'font-jp': c.jp }">
+          {{ c.text }}
+        </li>
+      </ul>
+      <p v-else class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
     </section>
 
     <ActivityStreak
@@ -307,12 +294,12 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     <section v-if="sum?.weak.length" class="weak rounded-card" :class="{ 'is-open': weakOpen }">
       <button
         type="button"
-        class="focus-ring rounded-card flex min-h-12 w-full cursor-pointer items-center gap-3 p-4 text-start font-bold"
+        class="weak-head tap focus-ring rounded-card flex min-h-12 w-full cursor-pointer items-center gap-3 p-4 text-start font-bold"
         :aria-expanded="weakOpen"
         aria-controls="weak-list"
         @click="weakOpen = !weakOpen"
       >
-        <span class="weak-ico rounded-control grid size-9 shrink-0 place-items-center" aria-hidden="true"
+        <span class="icon-plate tap-ico size-9" style="--tone: var(--color-negative)" aria-hidden="true"
           ><RotateCcw class="size-[18px]"
         /></span>
         <span class="min-w-0 flex-1 leading-tight">
@@ -421,6 +408,10 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 }
 /* Icons need 3:1: their tone darkened toward ink. */
 .stat-ico {
+  /* As tall as the digits beside it (their cap height is about 0.75em). */
+  width: 0.78em;
+  height: 0.78em;
+  stroke-width: 2.4;
   color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
 }
 /* Tinted cards in the palette's own colours instead of flat grey. */
@@ -444,9 +435,16 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     color-mix(in oklab, var(--color-negative) 4%, var(--color-surface));
   border: 1px solid color-mix(in oklab, var(--color-negative) 20%, var(--color-hair));
 }
-.weak-ico {
-  color: var(--color-negative);
-  background: color-mix(in oklab, var(--color-negative) 14%, var(--color-surface));
+.weak-head {
+  --tone: var(--color-negative);
+}
+@media (hover: hover) {
+  .weak-head:hover {
+    background: color-mix(in oklab, var(--color-negative) 6%, transparent);
+  }
+}
+.weak-head:active {
+  background: color-mix(in oklab, var(--color-negative) 6%, transparent);
 }
 .weak-count {
   background: color-mix(in oklab, var(--color-negative) 16%, transparent);
