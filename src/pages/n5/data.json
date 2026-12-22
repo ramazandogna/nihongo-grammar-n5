@@ -266,7 +266,7 @@
     {
      "id": "advice",
      "icon": "heart",
-     "label": "Sana özel tavsiye"
+     "label": "Çalışma tavsiyeleri"
     }
    ]
   },
@@ -963,7 +963,7 @@
     },
     {
      "t": "daily",
-     "label": "Senin için çok pratik (Tokyo'da!)",
+     "label": "Günlük hayatta çok pratik",
      "blocks": [
       {
        "t": "example",
@@ -1021,7 +1021,7 @@
      "jp": "<ruby>初<rt>はじ</rt></ruby>めは<ruby>少<rt>すこ</rt></ruby>し<ruby>寂<rt>さび</rt></ruby>しかったですが、<ruby>今<rt>いま</rt></ruby>は<ruby>楽<rt>たの</rt></ruby>しく<mark>なりました</mark>。",
      "romaji": "Hajime wa sukoshi sabishikatta desu ga, ima wa tanoshiku narimashita.",
      "tr": "Başta biraz yalnızdım ama şimdi keyifli hale geldi.",
-     "tag": "Senin durumun!"
+     "tag": "Sık durum"
     },
     {
      "t": "example",
@@ -1039,7 +1039,7 @@
     },
     {
      "t": "daily",
-     "label": "Sen mutlaka kullan",
+     "label": "Mutlaka kullan",
      "blocks": [
       {
        "t": "example",
@@ -1146,7 +1146,7 @@
     },
     {
      "t": "daily",
-     "label": "Sen kullan (mühendis için bire bir!)",
+     "label": "Örnek: meslek anlatırken",
      "blocks": [
       {
        "t": "example",
@@ -1366,7 +1366,7 @@
     },
     {
      "t": "daily",
-     "label": "Senin hikâyen — birebir kullanabilirsin",
+     "label": "Örnek hikâye — kendine uyarla",
      "blocks": [
       {
        "t": "example",
@@ -1602,7 +1602,7 @@
     },
     {
      "t": "daily",
-     "label": "Sen mutlaka kullan (geçmişini anlat)",
+     "label": "Mutlaka kullan (geçmişi anlatırken)",
      "blocks": [
       {
        "t": "example",
@@ -2006,7 +2006,7 @@
     },
     {
      "t": "daily",
-     "label": "Sen kullan — kendi cümlelerin",
+     "label": "Kendi cümlelerini kur",
      "blocks": [
       {
        "t": "example",
@@ -3709,7 +3709,7 @@
      "blocks": [
       {
        "t": "html",
-       "html": "<div>Mülakatta mükemmel Japonca beklenmiyor — <strong>çabalaman ve iletişim kurman</strong> önemli. Tökezlersen 「すみません」 deyip devam et. Gülümse, yavaş konuş, kısa cümleler kur. Bildiğin kalıpları kullan, riske girme. Sen iki yıldır buradasın — bunu başaracaksın.</div>"
+       "html": "<div>Mülakatta mükemmel Japonca beklenmiyor — <strong>çabalaman ve iletişim kurman</strong> önemli. Tökezlersen 「すみません」 deyip devam et. Gülümse, yavaş konuş, kısa cümleler kur. Bildiğin kalıpları kullan, riske girme.</div>"
       }
      ]
     }
@@ -3729,15 +3729,15 @@
    "blocks": [
     {
      "t": "html",
-     "html": "<div class=\"quizhub-wrap\"> <div class=\"quizhub-head\"> <h2>Sınav Merkezi — Seviye Atlama (4 Sınav)</h2> <p>Bu hafta <strong>Perşembe &amp; Cuma 4 sınav</strong>: Dinleme · Okuma &amp; Yazma · Hiragana/Katakana okuma · Konuşma (面接). Aşağıdaki tek bir model metin hem okuma, hem yazma, hem kana okuma için kullanılır. Konuşma için kişisel soru-cevap hazır. (Seviye: N5→N4)</p> </div> <div class=\"quizhub-grid\"> <div data-href=\"#exam-listening\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">1. Dinleme</div> <div class=\"quizhub-card-sub\">Sen halledeceksin — ipuçları &amp; anahtar kalıplar</div> </div> <div data-href=\"#exam-reading\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">2. Okuma &amp; Yazma</div> <div class=\"quizhub-card-sub\">Model metin (furiganalı) + kompozisyon şablonu</div> </div> <div data-href=\"#exam-kana\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">3. Kana Okuma</div> <div class=\"quizhub-card-sub\">Aynı metnin kanjisiz (kana) hâli + katakana listesi</div> </div> <div data-href=\"#exam-speaking\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">4. Konuşma (面接)</div> <div class=\"quizhub-card-sub\">Plan / meslek / hedef — senin bilgilerinle soru-cevap</div> </div> </div> </div>"
+     "html": "<div class=\"quizhub-wrap\"> <div class=\"quizhub-head\"> <h2>Sınav Merkezi — Seviye Atlama (4 Sınav)</h2> <p>Seviye atlama sınavı genelde <strong>4 bölümdür</strong>: Dinleme · Okuma &amp; Yazma · Hiragana/Katakana okuma · Konuşma (面接). Aşağıdaki tek bir model metin hem okuma, hem yazma, hem kana okuma için kullanılır. Konuşma için örnek soru-cevaplar var. (Seviye: N5→N4)</p> </div> <div class=\"quizhub-grid\"> <div data-href=\"#exam-listening\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">1. Dinleme</div> <div class=\"quizhub-card-sub\">Sen halledeceksin — ipuçları &amp; anahtar kalıplar</div> </div> <div data-href=\"#exam-reading\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">2. Okuma &amp; Yazma</div> <div class=\"quizhub-card-sub\">Model metin (furiganalı) + kompozisyon şablonu</div> </div> <div data-href=\"#exam-kana\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">3. Kana Okuma</div> <div class=\"quizhub-card-sub\">Aynı metnin kanjisiz (kana) hâli + katakana listesi</div> </div> <div data-href=\"#exam-speaking\" class=\"quizhub-card\"> <div class=\"quizhub-card-title\">4. Konuşma (面接)</div> <div class=\"quizhub-card-sub\">Plan / meslek / hedef — senin bilgilerinle soru-cevap</div> </div> </div> </div>"
     },
     {
      "t": "card",
-     "title": "1. Dinleme — Sen yapacaksın (kısa hazırlık)",
+     "title": "1. Dinleme — kısa hazırlık",
      "blocks": [
       {
        "t": "html",
-       "html": "<p class=\"subtitle\">Dinlemede sık çıkan kalıpları kulağın tanısın diye buraya koydum. Bunları sesli oku, dinlerken yakala.</p>"
+       "html": "<p class=\"subtitle\">Dinlemede sık çıkan kalıpları kulağın tanısın diye burada toplandı. Bunları sesli oku, dinlerken yakala.</p>"
       },
       {
        "t": "rule",
@@ -3828,11 +3828,11 @@
     },
     {
      "t": "card",
-     "title": "4. Konuşma / 面接 — Senin için hazır cevaplar",
+     "title": "4. Konuşma / 面接 — örnek cevaplar",
      "blocks": [
       {
        "t": "html",
-       "html": "<p class=\"subtitle\">Hoca soracak: <em>Japonya'daki planın · mezuniyet sonrası · mesleğin · ne tür iş istiyorsun · neden Japonca öğreniyorsun.</em> Aşağıdaki cevaplar senin bilgilerinle (bilgisayar mühendisi · Japonya'da uzun süre çalışmak · beceriyi geliştirmek · insanlarla iletişim) yazıldı. Ezberle, sesli tekrar et.</p>"
+       "html": "<p class=\"subtitle\">Sık sorulanlar: <em>Japonya'daki planın · mezuniyet sonrası · mesleğin · ne tür iş istiyorsun · neden Japonca öğreniyorsun.</em> Aşağıdaki örnek cevaplar bir bilgisayar mühendisi (Ali) için yazıldı; meslek ve planları kendi bilgilerinle değiştir, sesli tekrar et.</p>"
       },
       {
        "t": "rule",

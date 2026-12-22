@@ -1645,14 +1645,14 @@
       135,
       150
     ],
-    "speaker": "ドガン・ラマザン",
+    "speaker": "ユルマズ・アリ",
     "lines": [
       {
         "n": 1,
         "section": "intro",
-        "jp": "みなさん、こんにちは！ドガン・ラマザンです。今日{きょう}は最近{さいきん}の私{わたし}の時間{じかん}の使{つか}い方{かた}について話{はな}します。",
-        "romaji": "Minasan, konnichiwa! Dogan Ramazan desu. Kyō wa saikin no watashi no jikan no tsukaikata ni tsuite hanashimasu.",
-        "tr": "Herkese merhaba! Ben Dogan Ramazan. Bugün son zamanlarda zamanımı nasıl kullandığımdan bahsedeceğim."
+        "jp": "みなさん、こんにちは！ユルマズ・アリです。今日{きょう}は最近{さいきん}の私{わたし}の時間{じかん}の使{つか}い方{かた}について話{はな}します。",
+        "romaji": "Minasan, konnichiwa! Yılmaz Ali desu. Kyō wa saikin no watashi no jikan no tsukaikata ni tsuite hanashimasu.",
+        "tr": "Herkese merhaba! Ben Yılmaz Ali. Bugün son zamanlarda zamanımı nasıl kullandığımdan bahsedeceğim."
       },
       {
         "n": 2,
@@ -1784,9 +1784,9 @@
       {
         "n": 1,
         "section": "intro",
-        "jp": "みなさん、こんにちは。ドガン・ラマザンです。今日{きょう}は、最近{さいきん}の私{わたし}の時間{じかん}の使{つか}い方{かた}と、続{つづ}けたいこと・変{か}えたいことについて話{はな}します。",
-        "romaji": "Minasan, konnichiwa. Dogan Ramazan desu. Kyō wa, saikin no watashi no jikan no tsukaikata to, tsuzuketai koto・kaetai koto ni tsuite hanashimasu.",
-        "tr": "Herkese merhaba. Ben Dogan Ramazan. Bugün son zamanlardaki zaman kullanımımdan ve sürdürmek istediğim şeylerle değiştirmek istediğim şeylerden bahsedeceğim."
+        "jp": "みなさん、こんにちは。ユルマズ・アリです。今日{きょう}は、最近{さいきん}の私{わたし}の時間{じかん}の使{つか}い方{かた}と、続{つづ}けたいこと・変{か}えたいことについて話{はな}します。",
+        "romaji": "Minasan, konnichiwa. Yılmaz Ali desu. Kyō wa, saikin no watashi no jikan no tsukaikata to, tsuzuketai koto・kaetai koto ni tsuite hanashimasu.",
+        "tr": "Herkese merhaba. Ben Yılmaz Ali. Bugün son zamanlardaki zaman kullanımımdan ve sürdürmek istediğim şeylerle değiştirmek istediğim şeylerden bahsedeceğim."
       },
       {
         "n": 2,

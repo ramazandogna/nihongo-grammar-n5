@@ -18,25 +18,11 @@ export const BRAND = 'reinihongo'
  */
 export const SITE_ORIGIN = 'https://reinihongo.vercel.app'
 
-/** rei-kit's palettes. Each page picks one; the shared layout does the rest. */
-export type Palette =
-  | 'rei'
-  | 'nord'
-  | 'dracula'
-  | 'catppuccin'
-  | 'solarized'
-  | 'gruvbox'
-  | 'tokyo-night'
-  | 'rose-pine'
-  | 'sakura'
-  | 'matcha'
-
 export interface SitePage {
   path: string
   icon: string
   title: string
   description: string
-  palette: Palette
   /** Languages the page's content exists in. One means no language switch. */
   langs: readonly Lang[]
   /** Which home-menu block it sits in. */
@@ -67,8 +53,8 @@ export const GROUPS: readonly MenuGroup[] = [
     id: 'grammar',
     icon: 'grammar',
     title: 'Gramer',
-    description: 'N3 (Blue Book, final tekrar, çıkmış sorular), N4 ve N5',
-    en: { title: 'Grammar', description: 'N3 (Blue Book, final review, past papers), N4 and N5' },
+    description: 'N3 (Blue Book, final tekrar, kelime, okuma), N4 ve N5',
+    en: { title: 'Grammar', description: 'N3 (Blue Book, final review, words, reading), N4 and N5' },
   },
   {
     id: 'kanji',
@@ -92,7 +78,6 @@ export const HOME: SitePage = {
   title: BRAND,
   description:
     'reinihongo, ücretsiz Japonca öğrenme uygulaması: gramer, okuma, kanji, iş yeri ifadeleri ve JLPT N5–N3 hazırlığı; furigana ve tekrar eden testlerle.',
-  palette: 'nord',
   langs: ['tr', 'en'],
   en: {
     title: BRAND,
@@ -107,7 +92,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '話',
     title: 'Sınav Uygulamaları',
     description: 'Rol yapma (A·B·C), yazılı sınav, keigo, kompozisyon ve konuşma için ayrı ayrı çalışma ve testler; her cümlenin altında Türkçesi.',
-    palette: 'rei',
     langs: ['tr'],
     group: 'phrases',
     hidden: true,
@@ -122,7 +106,6 @@ export const PAGES: readonly SitePage[] = [
     title: '中級I 期末試験',
     description:
       'Okulun dönem sonu sınavları (14–18 Aralık): takvim, her sınavın hazırlık sayfası, kelime ve keigo testleri, rol yapma, kompozisyon ve konuşma provası.',
-    palette: 'rei',
     langs: ['tr'],
     group: 'phrases',
     hidden: true,
@@ -137,7 +120,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '五',
     title: 'N5 Gramer',
     description: 'N5 dilbilgisi: fiil çekimleri, partikeller, N5 kanjileri, örnek cümleler ve quizler.',
-    palette: 'rose-pine',
     langs: ['tr'],
     group: 'grammar',
     en: {
@@ -151,7 +133,6 @@ export const PAGES: readonly SitePage[] = [
     title: 'N4 Gramer',
     description:
       'JLPT N4 dilbilgisinin tamamı: 46 konu, N4 kanji ve kelime, quizler; ayrıca 13・14・15課 dersleri ve testleri.',
-    palette: 'gruvbox',
     langs: ['tr'],
     group: 'grammar',
     en: {
@@ -165,7 +146,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '課',
     title: 'N4 – Gramer 13-15',
     description: '13・14・15課 gramer konuları, diyaloglar ve iki test.',
-    palette: 'catppuccin',
     langs: ['tr', 'en', 'zh'],
     group: 'grammar',
     hidden: true,
@@ -176,7 +156,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '青',
     title: 'N3 Blue Book',
     description: 'Okuldaki mavi kitap: okuma metinleri, gramer, kelime oyunu, alıştırma ve test — ders ders.',
-    palette: 'tokyo-night',
     langs: ['tr'],
     group: 'grammar',
     en: {
@@ -190,7 +169,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '体',
     title: 'Temel Kelime Grupları',
     description: 'JLPT N3 için vücut uzuvları, duygular ve sık sıfatlar: görselli kartlar, sınav ipuçları ve testler.',
-    palette: 'rei',
     langs: ['tr'],
     group: 'grammar',
     en: {
@@ -204,7 +182,6 @@ export const PAGES: readonly SitePage[] = [
     title: 'Acil Durum · N3 Gramer Hapları',
     description:
       'Sınavdan önceki son saatler: kesin çıkan gramerler, blok blok mini testler ve tek sayfada hepsine göz atma.',
-    palette: 'rei',
     langs: ['tr'],
     group: 'grammar',
     en: {
@@ -217,8 +194,7 @@ export const PAGES: readonly SitePage[] = [
     icon: '終',
     title: 'N3 Final Gramer',
     description:
-      'Sınavdan önceki son 5 gün: öncelikli gramer, benzer kalıpların karşılaştırması, strateji, 30 soruluk tanı testi ve zayıflık profili.',
-    palette: 'solarized',
+      'Sınavdan önceki son 5 gün: öncelikli gramer, benzer kalıpların karşılaştırması, strateji ve 30 soruluk tanı testi.',
     langs: ['tr'],
     group: 'grammar',
     en: {
@@ -232,7 +208,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '読',
     title: 'N3 Okuma · Dinleme',
     description: 'N3 okuma (問題4・5) metinleri ve soruları, dinleme (聴解) dersleri: adım adım, nedenleriyle.',
-    palette: 'sakura',
     langs: ['tr'],
     group: 'grammar',
     en: {
@@ -245,7 +220,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '字',
     title: 'Kanji Book 2',
     description: '18 ünitede 210 kanji: en bilinen kelimeler, furigana, ünite ve dört ünitelik testler.',
-    palette: 'nord',
     langs: ['tr'],
     group: 'kanji',
     en: {
@@ -258,7 +232,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '部',
     title: 'Radikaller',
     description: '55 radikal (部首), 378 N3 kanji ve kelimeleri: liste, arama ve radikal/kanji testleri.',
-    palette: 'rei',
     langs: ['tr'],
     group: 'kanji',
     en: {
@@ -271,7 +244,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '丼',
     title: 'Matsuya Kelimeleri',
     description: 'Matsuya iş yeri kelimeleri: menü, sipariş, fiş, mutfak ve talimatlar.',
-    palette: 'matcha',
     langs: ['tr'],
     group: 'phrases',
     en: {
@@ -284,7 +256,6 @@ export const PAGES: readonly SitePage[] = [
     icon: '商',
     title: 'Business Nihongo',
     description: 'ISI ビジネス日本語 中級Ⅰ: şirket duyurusu okuma, 敬語 ile davet, iş yazışması kalıpları.',
-    palette: 'rei',
     langs: ['tr'],
     group: 'phrases',
     en: {

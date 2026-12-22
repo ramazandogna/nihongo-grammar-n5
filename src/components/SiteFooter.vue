@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { PageContainer } from 'rei-kit'
 import { TextShimmer } from 'rei-kit/motion'
+import { computed, onMounted, ref } from 'vue'
 import { ArrowUp, ArrowUpRight, Component, Github, Globe, Heart, Mail, Scale } from 'lucide-vue-next'
 
 import BrandLogo from './BrandLogo.vue'
+import ThemePicker from './ThemePicker.vue'
 import { usePageContext } from '@/lib/page'
 
 /**
@@ -11,14 +13,16 @@ import { usePageContext } from '@/lib/page'
  * touch, laid out like rei-kit's own footer (an icon box per link, an arrow
  * for the ones that leave the site, a round arrow back to the top).
  * `id="about"` keeps the old `/#about` links landing here. The address is
- * written out, not linked, so it is not harvested by spam bots.
+ * written out in the page; its mailto link (with a ready subject and
+ * greeting) is put together only in the browser, so the prerendered HTML
+ * holds no address for spam bots.
  */
-const { pick } = usePageContext()
+const { pick, lang } = usePageContext()
 
 const ABOUT = {
   what: [
-    'Ramazan Doğan’ın Japonca çalışmak için hazırladığı kişisel site: gramer, okuma, kanji, iş yeri ifadeleri ve JLPT hazırlığı.',
-    'A personal site Ramazan Doğan made to study Japanese: grammar, reading, kanji, workplace expressions and JLPT preparation.',
+    'Japonca öğrenme uygulaması: gramer, okuma, kanji, iş yeri ifadeleri ve JLPT hazırlığı.',
+    'A Japanese learning app: grammar, reading, kanji, workplace expressions and JLPT preparation.',
   ],
   rights: ['Tüm hakları saklıdır.', 'All rights reserved.'],
   short: [
@@ -39,7 +43,12 @@ const ABOUT = {
   links: ['Bağlantılar', 'Links'],
   reach: ['İletişim', 'Contact'],
   imprint: ['Künye', 'Credits'],
-  made: ['Tasarlayan ve geliştiren', 'Designed and built by'],
+  linkedin: ['Ramazan Doğan, LinkedIn', 'Ramazan Doğan on LinkedIn'],
+  mailSubject: ['reinihongo hakkında bir sorum var', 'A question about reinihongo'],
+  mailBody: [
+    'Merhaba Ramazan,\n\nreinihongo sitesinden geliyorum. Bir sorum var:\n\n',
+    'Hello Ramazan,\n\nI am writing from the reinihongo site. I have a question:\n\n',
+  ],
   builtWith: ['ile yapıldı', 'made with'],
   legal: ['Yasal', 'Legal'],
   github: ['Kaynak ve diğer projeler', 'Source and other projects'],
@@ -51,6 +60,14 @@ const LINKS = [
   { label: 'rei-kit', note: ABOUT.kitNote, href: 'https://ramazandogna.github.io/rei-kit/', icon: Component },
   { label: 'ramazandogna.com', note: ABOUT.portfolio, href: 'https://ramazandogna.com', icon: Globe },
 ]
+
+const mounted = ref(false)
+onMounted(() => (mounted.value = true))
+const mailto = computed(() =>
+  mounted.value
+    ? `mailto:${['doganrmzn40', 'gmail.com'].join('@')}?subject=${encodeURIComponent(pick(ABOUT.mailSubject))}&body=${encodeURIComponent(pick(ABOUT.mailBody))}`
+    : undefined,
+)
 
 function toTop() {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -81,13 +98,13 @@ function toTop() {
       <!-- Brand -->
       <div class="grid gap-2">
         <p class="sf-brand text-ink">
-          <BrandLogo wave />
+          <BrandLogo />
         </p>
         <p class="text-[13px] leading-relaxed">{{ pick(ABOUT.what) }}</p>
       </div>
 
       <!-- Links on the left, the credit on the right. -->
-      <div class="grid grid-cols-2 gap-4">
+      <div class="sf-cols grid grid-cols-[1fr_auto_1fr] gap-4">
         <nav :aria-label="pick(ABOUT.links)">
           <h2 class="sf-title">{{ pick(ABOUT.links) }}</h2>
           <ul class="mt-3 grid gap-1.5">
@@ -110,24 +127,34 @@ function toTop() {
             </li>
           </ul>
         </nav>
+        <span class="sf-rule" aria-hidden="true" />
         <div class="sf-credit">
           <h2 class="sf-title">{{ pick(ABOUT.imprint) }}</h2>
-          <div class="mt-3 grid gap-2 text-xs leading-snug">
-            <p class="flex items-center gap-1.5">
-              <Heart class="sf-heart size-3.5 shrink-0" aria-hidden="true" />{{ pick(ABOUT.made) }}
-            </p>
-            <p class="text-ink text-[13px] font-bold">Ramazan Doğan</p>
-            <p class="flex flex-wrap items-center gap-x-1">
-              <a
-                href="https://ramazandogna.github.io/rei-kit/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="sf-kit focus-ring rounded-control"
-                :title="pick(ABOUT.kit)"
-                ><TextShimmer :duration="9" class="font-extrabold">rei-kit</TextShimmer></a
-              >
-              {{ pick(ABOUT.builtWith) }}
-            </p>
+          <div class="mt-3 grid gap-1 text-xs leading-snug">
+            <a
+              href="https://www.linkedin.com/in/ramazandogna/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sf-credit-link focus-ring rounded-control"
+              :aria-label="pick(ABOUT.linkedin)"
+            >
+              <span class="sf-label text-[13px] font-bold">Ramazan Doğan</span>
+              <Heart class="sf-heart size-3.5 shrink-0" aria-hidden="true" />
+              <ArrowUpRight class="sf-out" aria-hidden="true" />
+            </a>
+            <a
+              href="https://ramazandogna.github.io/rei-kit/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sf-credit-link focus-ring rounded-control"
+              :title="pick(ABOUT.kit)"
+            >
+              <TextShimmer :duration="9" class="sf-kit font-extrabold">rei-kit</TextShimmer>
+              <span>{{ pick(ABOUT.builtWith) }}</span>
+              <ArrowUpRight class="sf-out" aria-hidden="true" />
+            </a>
+            <!-- rei-kit's palettes, two by two: a tap recolours the whole app. -->
+            <ThemePicker palettes-only :lang="lang" class="mt-2" />
           </div>
         </div>
       </div>
@@ -138,7 +165,9 @@ function toTop() {
           <span class="sf-icon" aria-hidden="true"><Mail /></span>
           <span class="grid min-w-0 leading-tight">
             <small class="text-[11px]">{{ pick(ABOUT.contact) }}</small>
-            <span class="sf-label font-mono text-xs select-all">doganrmzn40 [ at ] gmail [ . ] com</span>
+            <a :href="mailto" class="sf-label sf-mail focus-ring rounded-control font-mono text-xs"
+              >doganrmzn40 [ at ] gmail [ . ] com</a
+            >
           </span>
         </div>
         <button type="button" class="sf-top focus-ring rounded-control shrink-0" :aria-label="pick(ABOUT.top)" @click="toTop">
@@ -163,19 +192,49 @@ function toTop() {
 .sf-heart {
   color: var(--color-negative);
 }
-/* rei-kit in the credit: a slow band runs through it, it lifts on hover/press. */
-.sf-kit {
-  display: inline-block;
-  font-size: 0.9375rem;
+/* A faint hairline between the links and the credit. */
+.sf-rule {
+  width: 1px;
+  align-self: stretch;
+  margin-block: 0.25rem;
+  background: color-mix(in oklab, var(--color-ink) 10%, transparent);
+}
+/* The credit lines: a name or rei-kit, a mark, an arrow out; they lift on hover or press. */
+.sf-credit-link {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
   transition: translate 0.35s var(--ease-out-soft);
 }
-.sf-kit :deep(.rk-shimmer) {
+.sf-kit {
+  font-size: 0.9375rem;
   --shimmer-base: var(--color-primary);
   --shimmer-band: var(--color-ink);
 }
-.sf-kit:hover,
-.sf-kit:active {
+.sf-credit-link:active {
   translate: 0 -2px;
+}
+.sf-credit-link:active .sf-out,
+.sf-link:active .sf-out {
+  translate: 2px -2px;
+  opacity: 1;
+  color: var(--color-primary);
+}
+.sf-mail {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
+  text-underline-offset: 3px;
+}
+.sf-link:active .sf-icon,
+.sf-top:active .sf-icon {
+  border-color: color-mix(in oklab, var(--color-primary) 35%, var(--color-hair));
+  background: color-mix(in oklab, var(--color-primary) 10%, var(--color-muted));
+  color: var(--color-primary);
+}
+.sf-link:active .sf-label,
+.sf-mail:active {
+  color: var(--color-primary);
 }
 @media (prefers-reduced-motion: no-preference) {
   .sf-heart {
@@ -254,16 +313,6 @@ function toTop() {
 .sf-brand :deep(.brand-logo) {
   --logo-h: inherit;
 }
-.sf-inline {
-  color: var(--color-primary);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: color-mix(in oklab, var(--color-primary) 35%, transparent);
-  text-underline-offset: 3px;
-  transition:
-    text-underline-offset 0.35s var(--ease-out-soft),
-    text-decoration-color 0.35s var(--ease-out-soft);
-}
 .sf-bottom {
   border-top: 1px solid var(--color-hair);
 }
@@ -297,9 +346,15 @@ function toTop() {
     color: var(--color-primary);
   }
   .sf-link:hover .sf-label,
+  .sf-credit-link:hover .sf-label,
+  .sf-mail:hover,
   .sf-top:hover {
     color: var(--color-primary);
   }
+  .sf-credit-link:hover {
+    translate: 0 -2px;
+  }
+  .sf-credit-link:hover .sf-out,
   .sf-link:hover .sf-out {
     translate: 2px -2px;
     opacity: 1;
@@ -307,10 +362,6 @@ function toTop() {
   }
   .sf-top:hover .sf-icon {
     translate: 0 -2px;
-  }
-  .sf-inline:hover {
-    text-underline-offset: 5px;
-    text-decoration-color: var(--color-primary);
   }
 }
 @media (prefers-reduced-motion: no-preference) {

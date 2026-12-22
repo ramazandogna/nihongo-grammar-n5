@@ -40,7 +40,7 @@ function appJsonLd() {
 
 /**
  * Called once at the top of a page: claims the page's entry in `site.ts`,
- * writes its <head> (title, description, palette, language) and hands the
+ * writes its <head> (title, description, language) and hands the
  * shared parts below it the language they should speak.
  */
 export function usePage(path: string): PageContext {
@@ -93,7 +93,6 @@ export function usePage(path: string): PageContext {
     script: page.path === '/' ? [{ type: 'application/ld+json', textContent: JSON.stringify(appJsonLd()) }] : [],
     htmlAttrs: {
       lang: computed(() => (shown.value === 'zh' ? 'zh-CN' : shown.value)),
-      'data-palette': page.palette,
     },
   })
 

@@ -9,9 +9,9 @@ Scope: `src/site.ts`, `src/main.ts`, `src/pages/index.vue`, `src/pages/n5/`, `sr
 ### src/site.ts
 Purpose: single registry of every page (menu, head, prerender list), menu groups, brand and origin constants.
 Used by: `src/pages/index.vue`, `src/lib/dashboard.ts`, `src/lib/page.ts`, `src/lib/i18n.ts` (type `Lang`), `src/lib/sitemap.test.ts`, `vite.config.ts` (`sitePaths`), `src/pages/n3-kelime/index.vue` and `data.ts` (`GROUPS`).
-Key parts: `Lang` (L11), `BRAND` (L14), `SITE_ORIGIN` (L19), `Palette` (L22), `SitePage` (L34), `Group` (L53), `MenuGroup` (L55), `GROUPS` (L65), `HOME` (L89), `PAGES` (L104), `sitePaths` (L297).
+Key parts: `Lang` (L11), `BRAND` (L14), `SITE_ORIGIN` (L19), `SitePage` (L34), `Group` (L53), `MenuGroup` (L55), `GROUPS` (L65), `HOME` (L89), `PAGES` (L104), `sitePaths` (L297).
 Data: none.
-Notes: `Palette` is exported but only used inside this file (not dead, but needs no export). Route table below.
+Notes: pages carry no palette: the look is global (ThemePicker). Route table below.
 
 Routes (from `PAGES` and `HOME`):
 
@@ -41,7 +41,7 @@ Flags:
 ### src/main.ts
 Purpose: app bootstrap: ViteSSG setup, theme key, transfer import from old GitHub Pages, error bar, boot-screen exit, chunk-reload guard.
 Used by: entry point (Vite).
-Key parts: `createApp` ViteSSG export (L21); boot-screen timing (L87–99: 2200 ms, then `.is-going` 1100 ms, then `.is-done`, remove after 700 ms); `touchstart` listener for iOS `:active` (L46); `vite:preloadError` reload guard (L65).
+Key parts: `createApp` ViteSSG export (L21); boot-screen timing (L87–99: 2200 ms, then `.is-going` 1100 ms, then `.is-done`, remove after 700 ms); `touchstart` listener for iOS `:active` (L46); storage keys `nihongo-theme`, `nihongo-palette`, `nihongo-material` and the app-lifetime `useTheme/usePalette/useMaterial` calls; `vite:preloadError` reload guard (L65).
 Data: sessionStorage `nihongo-left:reloaded`.
 Notes: no flags. Boot screen logic here is what makes the logo pieces leave one by one.
 
@@ -582,6 +582,11 @@ Used by: GuideBlocks.vue, GuidePage.vue, n4/index.vue, n5/index.vue.
 Key parts: `Block` (L2; `header` block has `icon`, L3); `GuideData` (L13); toc entries `{ id, icon, label }` (L15).
 Data: type-only.
 
+### src/components/ThemePicker.vue
+Purpose: the app's one look: rei-kit material (soft / quiet / glass, `SegmentedControl`) and palette (`PALETTES`, four-colour rounded squares, 2 columns). Stored by rei-kit; index.html applies them before first paint.
+Used by: SiteLayout.vue menu (full), SiteFooter.vue credit (`palettes-only`, 44px squares).
+Key parts: props `palettesOnly`, `lang`; `shownMaterial` (brutal not offered).
+
 ### src/components/HomeHeading.vue
 Purpose: the one home section heading: spaced lead + title on the left, two vertical kanji on the right at the same height, fixed margins.
 Used by: pages/index.vue (勉強), HomeDashboard.vue (進歩).
@@ -733,14 +738,14 @@ Data: global hide-answers setting.
 Notes: none.
 
 ### src/components/SiteFooter.vue
-Purpose: footer: about, links, author credit, back-to-top.
+Purpose: footer: about (general tagline), links, credit (Ramazan Doğan ♥ → LinkedIn, rei-kit ile yapıldı ↗, palette squares), hairline between links and credit, mailto with a ready subject/body built only on the client, back-to-top. Logo does not wave.
 Used by: SiteLayout.vue.
 Key parts: `toTop` (L55); `.sf-kit:hover` translate (L176); hover rules (L292-311).
 Data: none.
 Notes: OWN-TYPE: `text-[13px]` / `text-[11px]` (L66, L86, L104, L107, L119, L140) and font-size in style (L169, L202, L276). Author name and email in footer (L119, L141): confirm intended. Hover rule (L296) uses primary tint, not dark.
 
 ### src/components/SiteLayout.vue
-Purpose: app shell: header, menu (language, theme, furigana, answers, backup), floating tabs, back logic, back-to-top.
+Purpose: app shell: header, menu (language, theme, furigana, answers, backup, ThemePicker; tiles use `tap tap-tint` + `icon-plate`), floating tabs, back logic, back-to-top.
 Used by: index.vue, chukyu1, business-nihongo, matsuya, blue-book, kanji-n3-book, n3-kelime, kanji-book-2, radikaller, n3-acil, n3-final, is-sinavi, n4/index, n4/13-15, n5/index.
 Key parts: props (L27); `goUp` (L41); `back` (L59); `onDocPointer` (L75); `setTheme` (L108); `nextLang` (L135); `openBackup` (L149); reminder and sync tip (L154–185); `BackToTop` import (L15) and render (L362, `v-if="!playing"`); the page wrapper `PageContainer` with `:class="{ 'study-type': page.path !== '/' }"` (L330).
 Data: settings in storage (theme, lang, furigana, hideAnswers).

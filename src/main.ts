@@ -1,5 +1,5 @@
 import { ViteSSG } from 'vite-ssg'
-import { setThemeStorageKey, useTheme } from 'rei-kit'
+import { setMaterialStorageKey, setPaletteStorageKey, setThemeStorageKey, useMaterial, usePalette, useTheme } from 'rei-kit'
 
 import App from './App.vue'
 import { routes } from './routes'
@@ -13,6 +13,9 @@ import './assets/main.css'
 // Before anything reads a preference: two rei-kit apps on one origin would
 // otherwise share a theme setting.
 setThemeStorageKey('nihongo-theme')
+// One palette and one material for the whole app, chosen in the menu.
+setPaletteStorageKey('nihongo-palette')
+setMaterialStorageKey('nihongo-material')
 
 // Progress sent along by the old GitHub Pages address (see lib/transfer.ts).
 // Out of the URL now, before the router reads it.
@@ -79,7 +82,12 @@ export const createApp = ViteSSG(
     // first navigation: the button kept changing the preference but nothing
     // wrote `.dark` to <html> any more, until a reload. Created here, outside
     // every component, it lives as long as the app.
-    if (isClient) useTheme()
+    if (isClient) {
+      useTheme()
+      // Same for the palette and the material picked in the menu.
+      usePalette()
+      useMaterial()
+    }
 
     // The boot screen (index.html): once the first page is ready and the logo
     // has come in (about 2.2 s from the start of the load), its pieces leave

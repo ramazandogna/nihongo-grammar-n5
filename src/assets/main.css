@@ -1618,10 +1618,6 @@ tr:has(> .rk-activity-corner) th {
   .seg label:active > span:not(.control) {
     color: var(--color-primary);
   }
-  .menu-tile:active {
-    border-color: var(--color-primary);
-    background: color-mix(in oklab, var(--color-primary) 11%, var(--color-surface));
-  }
 }
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
   .lift {
@@ -1746,26 +1742,14 @@ tr:has(> .rk-activity-corner) th {
   padding: 0.5rem;
   border: 1px solid color-mix(in oklab, var(--color-primary) 18%, var(--color-hair));
   background: color-mix(in oklab, var(--color-primary) 6%, var(--color-surface));
-  transition:
-    background-color 0.35s var(--ease-out-soft),
-    border-color 0.35s var(--ease-out-soft),
-    scale 0.15s var(--ease-out-soft);
-}
-.menu-tile:active {
-  scale: 0.96;
 }
 /* A toggle tile that is on: its plate fills with the primary colour. */
 .menu-tile.is-on {
   border-color: color-mix(in oklab, var(--color-primary) 45%, var(--color-hair));
 }
-.menu-tile.is-on .menu-tile-ico {
+.menu-tile.is-on .icon-plate {
   color: var(--color-on-primary);
   background: var(--color-primary);
-}
-.menu-tile-ico {
-  transition:
-    background-color 0.45s var(--ease-out-soft),
-    color 0.45s var(--ease-out-soft);
 }
 /* A full-width tile (backup): an arrow on the right that slides on hover. */
 .menu-tile.is-wide {
@@ -1781,21 +1765,6 @@ tr:has(> .rk-activity-corner) th {
 .menu-tile:active .menu-tile-go {
   translate: 3px 0;
   color: var(--color-primary);
-}
-.menu-tile-ico {
-  display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: none;
-  place-items: center;
-  color: var(--color-primary);
-  background: color-mix(in oklab, var(--color-primary) 16%, var(--color-surface));
-}
-@media (hover: hover) {
-  .menu-tile:hover {
-    border-color: var(--color-primary);
-    background: color-mix(in oklab, var(--color-primary) 11%, var(--color-surface));
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .menu-tile-spin {

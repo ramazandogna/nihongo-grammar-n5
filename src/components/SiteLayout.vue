@@ -16,6 +16,7 @@ import BackToTop from './BackToTop.vue'
 import BackupSheet from './BackupSheet.vue'
 import BrandLogo from './BrandLogo.vue'
 import SiteFooter from './SiteFooter.vue'
+import ThemePicker from './ThemePicker.vue'
 
 /**
  * The frame every page shares: one column width, one header, one set of
@@ -209,7 +210,7 @@ function dismissReminder() {
           </template>
           <template v-else>
             <span
-              class="bg-primary/10 rounded-control font-jp text-primary grid size-8 shrink-0 place-items-center text-lg leading-none"
+              class="icon-plate font-jp size-8 text-lg leading-none"
               aria-hidden="true"
               >{{ page.icon }}</span
             >
@@ -241,18 +242,18 @@ function dismissReminder() {
           v-if="menuOpen"
           id="site-settings"
           ref="menuPanel"
-          class="surface rounded-card absolute end-4 top-[calc(100%+8px)] z-40 grid w-[19rem] max-w-[calc(100vw-2rem)] gap-2 p-3 shadow-lg"
+          class="surface rounded-card absolute end-4 top-[calc(100%+8px)] z-40 grid max-h-[calc(100dvh-5rem)] w-[19rem] max-w-[calc(100vw-2rem)] gap-2 overflow-y-auto overscroll-contain p-3 shadow-lg"
         >
           <!-- Language and theme: icon tiles, a tap moves to the next choice. -->
           <div class="grid grid-cols-2 gap-2">
             <button
               v-if="page.langs.length > 1"
               type="button"
-              class="menu-tile focus-ring rounded-control"
+              class="menu-tile tap tap-tint focus-ring rounded-control"
               :aria-label="`${t.language}: ${LANG_LABEL[shownLang]}`"
               @click="nextLang"
             >
-              <span class="menu-tile-ico rounded-control" aria-hidden="true"
+              <span class="icon-plate tap-ico size-9" aria-hidden="true"
                 ><Languages :key="shownLang" class="menu-tile-spin size-5"
               /></span>
               <span class="grid min-w-0 text-start leading-tight">
@@ -262,12 +263,12 @@ function dismissReminder() {
             </button>
             <button
               type="button"
-              class="menu-tile focus-ring rounded-control"
+              class="menu-tile tap tap-tint focus-ring rounded-control"
               :class="{ 'col-span-2': page.langs.length <= 1 }"
               :aria-label="`${t.theme}: ${themeTile.label}`"
               @click="nextTheme"
             >
-              <span class="menu-tile-ico rounded-control" aria-hidden="true"
+              <span class="icon-plate tap-ico size-9" aria-hidden="true"
                 ><component :is="themeTile.icon" :key="themeTile.value" class="menu-tile-spin size-5"
               /></span>
               <span class="grid min-w-0 text-start leading-tight">
@@ -283,11 +284,11 @@ function dismissReminder() {
               type="button"
               role="switch"
               :aria-checked="furigana"
-              class="menu-tile focus-ring rounded-control"
+              class="menu-tile tap tap-tint focus-ring rounded-control"
               :class="{ 'is-on': furigana, 'col-span-2': !hideSwitch }"
               @click="furigana = !furigana"
             >
-              <span class="menu-tile-ico font-jp rounded-control text-[15px] font-bold" aria-hidden="true"
+              <span class="icon-plate tap-ico font-jp size-9 text-[15px] font-bold" aria-hidden="true"
                 ><span :key="String(furigana)" class="menu-tile-spin">{{ furigana ? 'あ' : '亜' }}</span></span
               >
               <span class="grid min-w-0 text-start leading-tight">
@@ -301,11 +302,11 @@ function dismissReminder() {
               role="switch"
               :aria-checked="hideAnswers"
               :aria-label="t.hide"
-              class="menu-tile focus-ring rounded-control"
+              class="menu-tile tap tap-tint focus-ring rounded-control"
               :class="{ 'is-on': hideAnswers, 'col-span-2': !furiganaSwitch }"
               @click="hideAnswers = !hideAnswers"
             >
-              <span class="menu-tile-ico rounded-control" aria-hidden="true"
+              <span class="icon-plate tap-ico size-9" aria-hidden="true"
                 ><component :is="hideAnswers ? EyeOff : Eye" :key="String(hideAnswers)" class="menu-tile-spin size-5"
               /></span>
               <span class="grid min-w-0 text-start leading-tight">
@@ -314,14 +315,16 @@ function dismissReminder() {
               </span>
             </button>
           </div>
-          <button type="button" class="menu-tile is-wide focus-ring rounded-control" @click="openBackup">
-            <span class="menu-tile-ico rounded-control" aria-hidden="true"><DatabaseBackup class="size-5" /></span>
+          <button type="button" class="menu-tile is-wide tap tap-tint focus-ring rounded-control" @click="openBackup">
+            <span class="icon-plate tap-ico size-9" aria-hidden="true"><DatabaseBackup class="size-5" /></span>
             <span class="grid min-w-0 flex-1 text-start leading-tight">
               <span class="truncate text-sm font-bold">{{ t.backup }}</span>
               <span class="text-ink-soft truncate text-[11px] font-semibold">{{ BACKUP_SUB[syncCode ? 1 : 0][shownLang === 'en' ? 1 : 0] }}</span>
             </span>
             <ChevronRight class="menu-tile-go size-4 shrink-0" aria-hidden="true" />
           </button>
+          <!-- The look of the whole app: rei-kit material and palette, remembered. -->
+          <ThemePicker class="border-hair mt-1 border-t pt-3" :lang="shownLang" />
         </div>
       </PageContainer>
     </header>

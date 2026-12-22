@@ -82,6 +82,11 @@
         // Nothing stored yet means "system", the kit's default: a dark phone gets dark from the first paint.
         if (s === 'dark' || ((s === null || s === 'system') && matchMedia('(prefers-color-scheme: dark)').matches))
           document.documentElement.classList.add('dark')
+        // The palette and the material the visitor chose in the menu (rei-kit's attributes).
+        var pal = localStorage.getItem('nihongo-palette')
+        if (pal && pal !== 'rei' && /^[a-z-]{2,20}$/.test(pal)) document.documentElement.dataset.palette = pal
+        var mat = localStorage.getItem('nihongo-material')
+        if (mat === 'glass' || mat === 'soft') document.documentElement.dataset.material = mat
         if (localStorage.getItem('nihongo-furigana') === 'off') document.documentElement.classList.add('furigana-off')
       } catch (e) {}
     </script>
