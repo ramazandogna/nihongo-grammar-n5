@@ -304,7 +304,7 @@ Notes: no emoji.
 Purpose: Kanji Book 2 study page: units, blocks, learn cards, unit/block/mix tests, progress and top-miss lists. Route /kanji-book-2/.
 Used by: router (`src/site.ts` L244).
 Key parts: `learnedKey`/`logLearnedOnce` (L4), `usePage('/kanji-book-2/')` (L43), `logLearnedOnce` call (L304), `StampToggle` (L576, L687), `MasteryQuiz`, `KanjiLearnCard` and `Kb2Plan` components.
-Notes: 43 font-size hits (check against the study scale). Top-miss labels hard-coded in Turkish (not i18n). No emoji.
+Notes: 43 font-size hits (check against the study scale). Offered in Turkish and English (`langs` tr, en); every label is a [tr, en] pair, StudyPlan has both texts. No emoji.
 
 ### src/pages/kanji-book-2/data.json
 Purpose: Kanji Book 2 units and kanji data.

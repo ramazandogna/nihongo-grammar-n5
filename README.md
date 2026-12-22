@@ -1,111 +1,110 @@
+<div align="center">
+
 # reinihongo
 
-reinihongo is a Japanese learning app (Japonca öğrenme uygulaması): the books from my Japanese classes, the Japanese I use at work, and JLPT N5–N3 preparation.
+**A calm, sign-up-free Japanese study app, from JLPT N5 to N3.**
 
-**Live:** https://reinihongo.vercel.app/
+Grammar, kanji, vocabulary, reading, listening and workplace Japanese in one place,
+with a test engine that keeps asking until you really know the answer.
 
-Explanations are in Turkish, and the menu is in Turkish and English. Some pages are also in English and Chinese.
+[**Open the app →**](https://reinihongo.vercel.app/)
 
-## Features
+</div>
 
-- **Furigana on every kanji.** One switch turns it on or off.
-- **Hidden meanings.** Translations are blurred until you tap them, so you guess first.
-- **One topic per page.** Long lists are split into pages.
-- **JLPT-style tests.**
-  - Three question types: 漢字読み (readings, with ゛ / long-vowel / っ traps), 表記 (the right kanji among look-alikes) and meaning.
-  - A question keeps coming back until you get it right twice.
-  - If you leave a test, it continues where you stopped.
-  - Each test keeps a history: score trend and the items you missed most.
-- **Works on phones.** No horizontal scrolling at 360px. Light and dark themes.
+<p align="center">
+  <img src="docs/media/dracula-v-home.jpg" width="200" alt="Home: places to study and your progress" />
+  <img src="docs/media/dracula-v-quiz2.jpg" width="200" alt="A test question after answering" />
+  <img src="docs/media/tokyo-night-v-lesson.jpg" width="200" alt="Radicals lesson with the study plan" />
+  <img src="docs/media/tokyo-night-v-activity.jpg" width="200" alt="Activity calendar and daily extras" />
+</p>
 
-## Contents
+## Why it exists
 
-The home menu has four blocks.
+reinihongo started as a private notebook: the books from my Japanese classes, the words I need at work,
+and my JLPT notes. As it grew it turned into a full resource, so it is now open for any learner to use.
 
-### 📖 Grammar
+- **No account.** Open it and start. Progress is saved on your device.
+- **Nothing is lost.** Back up to a file, or sync between devices with one code. Two devices merge; nothing is overwritten.
+- **Made for phones.** Every page works at 360 px, with large Japanese text and 44 px touch targets.
 
-| Page | Content | Languages |
-| --- | --- | --- |
-| [N5 Grammar](https://reinihongo.vercel.app/n5/) | N5 grammar, kanji, quizzes | TR |
-| [N4 Grammar](https://reinihongo.vercel.app/n4/) | All N4 grammar, kanji, vocabulary, quizzes; lessons 13・14・15 ([`/n4/13-15/`](https://reinihongo.vercel.app/n4/13-15/), linked from the N4 page) | TR (13–15: TR · EN · ZH) |
-| [N3 Blue Book](https://reinihongo.vercel.app/blue-book/) | Reading, grammar, word game, exercises and tests, lesson by lesson | TR |
+## What's inside
 
-### 📰 Reading
+| Area | What you study |
+| --- | --- |
+| **Grammar** | Full N5 and N4 guides, N4 lessons 13–15, the N3 Blue Book lesson by lesson, an N3 final review with 92 grammar points, comparison sheets and strategies, last-minute N3 cards |
+| **Vocabulary** | Core N3 word groups with reading and spelling tests |
+| **Kanji** | Kanji Book 2 (210 kanji in 18 units); 55 radicals with 378 N3 kanji and 566 words |
+| **Reading · Listening** | N3 reading (問題4・5) and listening (聴解 問題1・2) lessons |
+| **Workplace Japanese** | Business Nihongo (notices, 敬語, business writing) and real restaurant vocabulary |
 
-| Page | Content | Languages |
-| --- | --- | --- |
-| [N3 Reading · Listening](https://reinihongo.vercel.app/kanji-n3-book/) | Reading (問題4・5) and listening lessons from the N3 Kanji Book | TR |
+Explanations are written in Turkish. The interface is in Turkish and English, and the radicals course and
+N4 lessons 13–15 are fully available in English.
 
-### 🖌️ Kanji
+## How it helps you learn
 
-| Page | Content | Languages |
-| --- | --- | --- |
-| [Kanji Book 2](https://reinihongo.vercel.app/kanji-book-2/) | 210 kanji in 18 units | TR |
-| [Radicals](https://reinihongo.vercel.app/radikaller/) | 55 radicals, 378 N3 kanji and their words, lessons and tests (includes the N3 Kanji Book's kanji questions) | TR |
+### One test engine
 
-### 💬 Expressions
+Every quiz in the app runs on the same mastery loop:
 
-| Page | Content | Languages |
-| --- | --- | --- |
-| [Matsuya](https://reinihongo.vercel.app/matsuya/) | Menu, customer dialogues, order slips, online orders | TR |
-| [Business Nihongo](https://reinihongo.vercel.app/business-nihongo/) | ISI ビジネス日本語 中級Ⅰ: notices, 敬語, business writing | TR |
+- An item is done only after you answer it **right twice**.
+- A wrong answer resets the item and brings the **same question** back two places later, unchanged, until you master it.
+- After two misses on a question, it is simplified to two options so you can rebuild from there.
+- Options are shuffled on every showing.
+- JLPT-style question types: 漢字読み (readings, with ゛ / long-vowel / っ traps), 表記 (the right kanji among look-alikes) and meaning.
+- Leave a test and it picks up exactly where you stopped. Each test keeps a history of scores and your most-missed items.
 
-## Tech stack
+Timed mock exams run on a separate exam screen that records into the same history.
+
+### "I learned this" seals
+
+Every learning section ends with a seal. Tick it when you have learned the section; the home page counts it.
+
+### Daily and yearly tracking
+
+- A **streak** of days in a row and a daily points total.
+- A **study calendar** of the last 16 weeks: tests, learned sections and outside study (reading, listening, watching) each colour a day.
+- Overall accuracy, finished tests and a "continue where you left off" card on the home page.
+
+### Reading comfort
+
+- Furigana on every kanji, with one switch.
+- Translations stay blurred until you tap, so you guess first.
+- One reading scale across every page. Ten colour palettes and three surfaces (plain, soft, glass) that apply to the whole app.
+
+## Built with
 
 - [Vue 3](https://vuejs.org) + TypeScript
+- [rei-kit](https://github.com/ramazandogna/rei-kit): the UI kit behind every component, palette and surface, created by Ramazan Doğan
 - [Tailwind CSS 4](https://tailwindcss.com)
-- [rei-kit](https://github.com/ramazandogna/rei-kit): the UI kit, created and licensed by Ramazan Doğan
-- [vite-ssg](https://github.com/antfu-collective/vite-ssg): every page is prerendered to HTML
-- Hosted on [Vercel](https://vercel.com) (`vercel.json`); the old GitHub Pages address forwards there
+- [vite-ssg](https://github.com/antfu-collective/vite-ssg): every page is prerendered to static HTML
+- Hosted on [Vercel](https://vercel.com)
 
-## Getting started
+## Running it locally
 
 Requires Node ≥ 22.18 and pnpm.
 
 ```sh
 pnpm install
-pnpm dev        # http://localhost:5173
-pnpm build      # type-check + prerendered site in dist/
-pnpm preview
+pnpm dev         # http://localhost:5173
+pnpm build       # type-check + prerendered site in dist/
+pnpm test        # unit tests
 ```
-
-To build for a sub-path, as GitHub Pages does: `VITE_BASE=/nihongo-grammar-n5/ pnpm build`.
-
-## Hosting and the old address
-
-- **Vercel** builds this repo with `pnpm build` and serves `dist/` at https://reinihongo.vercel.app/
-  (`vercel.json`: trailing slashes, long cache for `/assets/`, `404.html` for unknown paths).
-  `public/robots.txt` and `public/sitemap.xml` are for this site; a test keeps the sitemap in step with `src/site.ts`.
-- **GitHub Pages** (https://ramazandogna.github.io/nihongo-grammar-n5/) is still deployed by
-  `.github/workflows/deploy.yml`, with `VITE_REDIRECT=1`: noindex, canonical links to Vercel and a
-  no-JavaScript refresh. An inline script in `index.html` sends every page to the same page on Vercel.
-  GitHub Pages cannot send a real HTTP 301, so this is a client-side redirect.
-- **Progress moves along.** localStorage is per site, so the redirect packs the `nihongo-*` keys
-  (gzip + base64url) into the URL fragment, `#rn-transfer=…`; the new site merges them like a backup
-  file (`src/lib/transfer.ts`). If that is not possible, the new site suggests cloud sync or a backup file,
-  and `?rn-stay=1` opens the old site without redirecting.
 
 ## Project structure
 
 ```
 src/
-  site.ts                  page registry: path, title, palette, languages, menu folder
-  pages/<path>/index.vue   one page per folder; the folder is the URL
-                           (pages/n4/13-15 → /n4/13-15/)
-  components/              SiteLayout, MasteryQuiz, QuizHistory, ReadingLesson,
-                           ListeningLesson, textbook/* (course template)
-  lib/                     jlpt.ts (question builder), kanji-similar.ts,
-                           quiz-store.ts (resume + history), ruby.ts (furigana notation)
-legacy/                    the original single-file HTML pages (data source for n5/n4)
-scripts/extract-legacy.ts  legacy/ → data.json
+  site.ts                  page registry: path, title, languages, menu group
+  pages/<path>/index.vue   one folder per page; the folder is the URL
+  components/              SiteLayout, MasteryQuiz, JlptExam, LearnedStamp,
+                           guide/ and textbook/ page templates
+  lib/                     backup and sync, study log, quiz store, furigana notation
+docs/PROJECT_MAP.md        index of every route, component and data file
+ARCHITECTURE.md            the mastery algorithm and other design decisions
 ```
 
-### Adding a page
-
-1. Create `src/pages/<folder>/index.vue`, calling `usePage('/<folder>/')` and wrapping its content in `<SiteLayout>`.
-2. Add an entry to `PAGES` in `src/site.ts`: title, description, English menu text, palette, languages and menu folder.
-
-The route, menu card, `<head>` and prerendering all come from these two files.
+New study pages follow a fixed recipe (register in `src/site.ts`, pick a template, add seals and tests);
+see [CLAUDE.md](CLAUDE.md) §4.
 
 ### Content notation
 
@@ -119,7 +118,6 @@ The route, menu card, `<head>` and prerendering all come from these two files.
 
 © 2026 Ramazan Doğan. All rights reserved. See [LICENSE](LICENSE).
 
-This project is proprietary. Copying, sharing or distributing it without written permission is prohibited and is a copyright infringement.
-For questions and permission requests: doganrmzn40 [ at ] gmail [ . ] com
-
-Built with [rei-kit](https://github.com/ramazandogna/rei-kit), created and licensed by Ramazan Doğan.
+The app is free to use at [reinihongo.vercel.app](https://reinihongo.vercel.app/). The source code, texts
+and data are proprietary: copying, sharing or redistributing them without written permission is not allowed.
+For permission requests: doganrmzn40 [ at ] gmail [ . ] com
