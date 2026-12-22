@@ -35,6 +35,7 @@ const S = {
   finished: ['bitirilen test', 'tests finished'],
   learnedAll: ['öğrenilen konu', 'topics learned'],
   go: ['Devam et', 'Continue'],
+  noResume: ['Yarım kalan test burada çıkar', 'A test left half-way shows here'],
   weak: ['Tekrar etmen gerekenler', 'Worth reviewing'],
   weakSub: ['En çok yanlış yaptıkların', 'What you miss most'],
   today: ['Bugün', 'Today'],
@@ -147,11 +148,16 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 
 <template>
   <div class="grid grid-cols-[minmax(0,1fr)] gap-3">
-    <!-- One column: the blocks, then the four headline numbers two by two at the
-         same width, then "continue" across the row. -->
+    <!-- One column: the blocks; then "how is it going": the four numbers as
+         squares two by two on the left, and "continue" on the right, a tall
+         plate exactly as high as the two rows. -->
     <div class="grid gap-3">
       <slot name="tiles" />
-      <div class="grid grid-cols-2 gap-3">
+      <header class="mt-3">
+        <p class="text-ink-soft text-xs font-bold tracking-[0.14em] uppercase">{{ pick(S.progressLead) }}</p>
+        <h2 class="text-2xl leading-tight font-extrabold">{{ pick(S.progressHead) }}</h2>
+      </header>
+      <div class="grid grid-cols-3 gap-3">
         <dl class="contents text-center">
           <!-- The streak: flame red, still a soft wash like the others. -->
           <div class="lc-host stat-flame stat-cell rounded-card">
@@ -196,45 +202,51 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
             <dt class="stat-label lc-soft">{{ pick(S.learnedAll) }}</dt>
           </div>
         </dl>
-        <!-- Continue where you stopped: the whole row, its progress ringed round the play sign. -->
+        <!-- Continue where you stopped: a tall plate in the third column, across both rows. -->
         <button
           v-if="sum?.resume"
           type="button"
-          class="lc-host resume-tile rounded-card focus-ring press rise-in col-span-2 flex min-w-0 items-center gap-3 p-3 text-start"
+          class="lc-host resume-tile rounded-card focus-ring press rise-in"
           aria-haspopup="dialog"
           :aria-label="`${pick(S.resume)}: ${pageTitle(sum.resume.place.page)}, ${sum.resume.percent}%`"
           @click.prevent="askResume"
         >
           <LiquidCell :level="Math.max(0.2, sum.resume.percent / 100)" :seed="11.4" :drops="1" :energy="0.6" />
-          <span class="relative grid size-12 shrink-0 place-items-center" aria-hidden="true">
+          <span class="relative grid size-14 place-items-center" aria-hidden="true">
             <svg viewBox="0 0 36 36" class="absolute inset-0 -rotate-90">
-              <circle cx="18" cy="18" r="15" fill="none" class="resume-track" stroke-width="3.5" />
+              <circle cx="18" cy="18" r="15" fill="none" class="resume-track" stroke-width="3" />
               <circle
                 cx="18"
                 cy="18"
                 r="15"
                 fill="none"
                 stroke="var(--color-primary)"
-                stroke-width="3.5"
+                stroke-width="3"
                 stroke-linecap="round"
                 :stroke-dasharray="`${(sum.resume.percent / 100) * 94.2} 94.2`"
               />
             </svg>
-            <Play class="resume-play text-primary size-4" />
+            <Play class="resume-play text-primary size-5" />
           </span>
-          <span class="min-w-0 flex-1 leading-tight" aria-hidden="true">
-            <span class="block font-extrabold">{{ pick(S.go) }}</span>
-            <span class="text-ink-soft block truncate text-xs font-semibold">{{ pageTitle(sum.resume.place.page) }}</span>
+          <span class="grid min-w-0 gap-0.5 text-center leading-tight" aria-hidden="true">
+            <span class="font-extrabold">{{ pick(S.go) }}</span>
+            <span class="text-ink-soft line-clamp-2 text-xs font-semibold">{{ pageTitle(sum.resume.place.page) }}</span>
+            <span class="text-xs font-bold tabular-nums">{{ sum.resume.percent }}%</span>
           </span>
         </button>
+        <!-- Nothing left half-way: the same plate, quiet, saying where "continue" will appear. -->
+        <div v-else class="lc-host resume-tile rounded-card is-empty">
+          <LiquidCell :level="0.15" :seed="11.4" :drops="0" :energy="0.4" />
+          <span class="resume-ghost relative grid size-14 place-items-center rounded-full" aria-hidden="true">
+            <Play class="size-5" />
+          </span>
+          <span class="text-ink-soft grid gap-0.5 text-center text-xs leading-tight font-semibold">
+            <span class="text-ink text-sm font-extrabold">{{ pick(S.go) }}</span>
+            {{ pick(S.noResume) }}
+          </span>
+        </div>
       </div>
     </div>
-
-    <!-- The second part of the page: how it is going, in the same heading style as "places to study". -->
-    <header class="mt-3">
-      <p class="text-ink-soft text-xs font-bold tracking-[0.14em] uppercase">{{ pick(S.progressLead) }}</p>
-      <h2 class="text-2xl leading-tight font-extrabold">{{ pick(S.progressHead) }}</h2>
-    </header>
 
     <!-- Today at a glance, tinted with today's calendar green. -->
     <section v-if="sum" class="today-card rounded-card grid gap-3 p-4" :style="tint" aria-labelledby="today-title">
@@ -249,42 +261,35 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
           {{ pick(S.badge[sum.today.badge]) }}
         </span>
       </h2>
-      <div class="grid grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] gap-2">
-        <div class="text-center">
-          <p class="text-ink-soft text-xs font-semibold">
-            {{ pick(S.points) }}
-          </p>
+      <!-- Two numbers side by side on one baseline, then what was done, all on the same left edge. -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="today-stat rounded-control px-3 py-2">
+          <p class="text-ink-soft text-xs font-semibold">{{ pick(S.points) }}</p>
           <p class="text-3xl leading-tight font-bold">
             <GlowNumber :value="sum.today.points" :decimals="1" tone="warning" :locale="locale" />
           </p>
         </div>
-        <div class="min-w-0">
-          <p class="text-ink-soft text-xs font-semibold">
-            {{ pick(S.did) }}
-          </p>
-          <ul v-if="chips.length" class="mt-1 flex flex-wrap gap-1 text-xs">
-            <li
-              v-for="c in chips"
-              :key="c.key"
-              class="rounded-full px-2 py-0.5 font-semibold"
-              :class="['today-chip', { 'font-jp': c.jp }]"
-            >
-              {{ c.text }}
-            </li>
-          </ul>
-          <p v-else class="text-ink-soft mt-1 text-sm">
-            {{ pick(S.nothing) }}
-          </p>
-        </div>
-        <div class="text-center">
-          <p class="text-ink-soft text-xs font-semibold">
-            {{ pick(S.accuracy) }}
-          </p>
-          <p class="text-2xl leading-tight font-bold">
+        <div class="today-stat rounded-control px-3 py-2">
+          <p class="text-ink-soft text-xs font-semibold">{{ pick(S.accuracy) }}</p>
+          <p class="text-3xl leading-tight font-bold">
             <GlowNumber v-if="sum.today.accuracy !== null" :value="sum.today.accuracy" suffix="%" :locale="locale" />
-            <span v-else>—</span>
+            <span v-else class="text-ink-soft">—</span>
           </p>
         </div>
+      </div>
+      <div>
+        <p class="text-ink-soft text-xs font-semibold">{{ pick(S.did) }}</p>
+        <ul v-if="chips.length" class="mt-1.5 flex flex-wrap gap-1.5 text-sm">
+          <li
+            v-for="c in chips"
+            :key="c.key"
+            class="rounded-full px-2.5 py-0.5 font-semibold"
+            :class="['today-chip', { 'font-jp': c.jp }]"
+          >
+            {{ c.text }}
+          </li>
+        </ul>
+        <p v-else class="text-ink-soft mt-1 text-sm">{{ pick(S.nothing) }}</p>
       </div>
       <p v-if="!sum.today.points" class="text-ink-soft text-sm">{{ pick(S.todayNone) }}</p>
     </section>
@@ -319,7 +324,9 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
       </button>
       <!-- Two columns: left flows down first, then right; closing, right first, then left. -->
       <div id="weak-list" class="weak-body" :inert="!weakOpen" :style="{ '--fold': weakCols.fold }">
-        <div class="weak-list grid min-h-0 grid-cols-2 items-start gap-2 overflow-hidden px-4 pb-4">
+        <!-- The padding sits inside the folding row, so a closed panel is exactly the header. -->
+        <div class="weak-list min-h-0 overflow-hidden">
+        <div class="grid grid-cols-2 items-start gap-2 px-4 pb-4">
           <ul v-for="(col, ci) in weakCols.cols" :key="ci" class="grid min-w-0 gap-2">
             <li v-for="x in col" :key="x.w.label + x.w.n" class="weak-item" :style="x.style">
               <component
@@ -334,6 +341,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
               </component>
             </li>
           </ul>
+        </div>
         </div>
       </div>
     </section>
@@ -363,7 +371,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
 }
 .stat-cell {
   display: grid;
-  min-height: 5.5rem;
+  aspect-ratio: 1;
   align-content: center;
   justify-items: center;
   gap: 0.3rem;
@@ -373,7 +381,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
   display: flex;
   align-items: center;
   gap: 0.3rem;
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   line-height: 1;
   font-weight: 800;
 }
@@ -381,6 +389,19 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
   font-size: 0.8rem;
   line-height: 1.2;
   font-weight: 700;
+}
+.resume-tile {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.5rem;
+}
+.resume-ghost {
+  color: var(--color-ink-soft);
+  border: 2px dashed color-mix(in oklab, var(--color-ink-soft) 45%, transparent);
 }
 .resume-track {
   stroke: color-mix(in oklab, var(--color-primary) 18%, transparent);
@@ -409,6 +430,9 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
   transition:
     background-color 0.8s var(--ease-out-soft),
     border-color 0.8s var(--ease-out-soft);
+}
+.today-stat {
+  background: color-mix(in oklab, var(--color-positive) 7%, var(--color-surface));
 }
 .today-chip {
   background: color-mix(in oklab, var(--color-positive) 14%, var(--color-surface));
