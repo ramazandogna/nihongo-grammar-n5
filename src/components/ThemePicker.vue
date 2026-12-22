@@ -33,11 +33,12 @@ const shownMaterial = computed<Material>({
   <div class="grid gap-2">
     <div v-if="!palettesOnly" class="grid gap-1.5">
       <p class="text-ink-soft text-[11px] font-semibold">{{ en ? 'Surface' : 'Yüzey' }}</p>
-      <SegmentedControl v-model="shownMaterial" :options="MATERIAL_OPTIONS" />
+      <SegmentedControl v-model="shownMaterial" data-tour="surface" :options="MATERIAL_OPTIONS" />
       <p class="text-ink-soft mt-1 text-[11px] font-semibold">{{ en ? 'Colours' : 'Renkler' }}</p>
     </div>
     <div
       class="grid"
+      :data-tour="palettesOnly ? undefined : 'colors'"
       :class="palettesOnly ? 'grid-cols-10 gap-1' : 'grid-cols-2 gap-1.5'"
       role="radiogroup"
       :aria-label="en ? 'Colour palette' : 'Renk paleti'"

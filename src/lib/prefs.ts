@@ -36,6 +36,8 @@ function put(key: string, value: string) {
 export function loadPrefs() {
   const l = get(KEYS.lang)
   if (l === 'tr' || l === 'en' || l === 'zh') lang.value = l
+  // No choice yet: Turkish for a Turkish browser, English for everyone else.
+  else lang.value = (navigator.languages ?? [navigator.language]).some((x) => x?.toLowerCase().startsWith('tr')) ? 'tr' : 'en'
   furigana.value = get(KEYS.furigana) !== 'off'
   hideAnswers.value = get(KEYS.hide) !== 'off'
 

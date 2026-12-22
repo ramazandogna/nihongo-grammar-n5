@@ -162,7 +162,7 @@ const tint = computed(() => ({ '--lv': sum.value?.today.level ?? 0 }))
     <div class="grid gap-3">
       <slot name="tiles" />
       <HomeHeading data-drop :lead="pick(S.progressLead)" :title="pick(S.progressHead)" kanji="進歩" :level="2" />
-      <div data-drop class="grid grid-cols-3 gap-3">
+      <div data-drop data-tour="progress" class="grid grid-cols-3 gap-3">
         <dl class="contents text-center">
           <!-- The streak: flame red, still a soft wash like the others. -->
           <div class="df-host stat-flame stat-cell rounded-card">

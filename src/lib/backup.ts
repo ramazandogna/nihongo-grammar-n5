@@ -233,7 +233,7 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'replace', s: Stor
 /** This device's own settings and notes: never taken from another device once set here. */
 const SETTINGS = new Set(['nihongo-lang', 'nihongo-furigana', 'nihongo-hide', 'nihongo-theme', 'nihongo-palette', 'nihongo-material'])
 const isSetting = (k: string) =>
-  SETTINGS.has(k) || k.startsWith('nihongo-left:') || k.startsWith('nihongo-mentor:') || k.startsWith('nihongo-home:') || k.endsWith(':day')
+  SETTINGS.has(k) || k.startsWith('nihongo-left:') || k.startsWith('nihongo-mentor:') || k.startsWith('nihongo-home:') || k.startsWith('nihongo-tour:') || k.endsWith(':day')
 
 /**
  * Two copies of one progress value joined, the same whichever side comes

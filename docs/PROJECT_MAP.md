@@ -647,6 +647,12 @@ Key parts: props `open` (L13); emit `leave, stay` (L14); `model` (L17).
 Data: none.
 Notes: own font sizes (1 hit).
 
+### src/components/AppTour.vue
+Purpose: first-visit home tour, 9 steps (~45 s): welcome + language, menu, language/theme, backup and sync, surface, colours, today tiles, progress, ideas (mail). Lights an element with `data-tour="<target>"`, frosts the rest (blur + palette dot mosaic, even-odd clip-path hole), card follows below/above. Next/back/skip, arrows, Escape.
+Used by: SiteLayout.vue (`tourOn`, first visit on home, key `nihongo-tour:seen` device-only; menu "Kısa tanıtımı izle" replays).
+Key parts: `STEPS`; `track` (rAF, eased box); `frostClip`; `cardTop`; `go` (emits `menu` to open/close the settings menu, scrolls target); `write` (footer mailto).
+Targets: menu, look, sync (SiteLayout); surface, colors (ThemePicker, menu copy only); today (index.vue nav); progress (HomeDashboard stats grid); contact (SiteFooter mail row).
+
 ### src/components/DotField.vue
 Purpose: halftone tile background (canvas): lower `level` inked, pointer swells nearby dots, `splash()` sends a shock wave, `active` inks it all. Follows the rei-kit material (quiet square dots, soft round, glass glowing) and palette via main.css `.df-host` / `--df-dot`; re-reads on theme change. Draws only while moving; pauses off screen, under `inert` or `data-drop="wait"` (`napped`); still for reduced motion.
 Used by: HomeDashboard.vue, pages/index.vue.
@@ -879,7 +885,7 @@ Used by: 5 files. Key parts: `ExamQuestion` L7, `ScriptLine` L22, `ExamGroup` L2
 Data: types only. Notes: no test file.
 
 ### src/lib/prefs.ts
-Purpose: user preferences refs (language, furigana on/off, hide answers) and load.
+Purpose: user preferences refs (language, furigana on/off, hide answers) and load. No stored language: Turkish for a `tr` browser, English otherwise.
 Used by: 4 files. Key parts: `lang` L14, `furigana` L15, `hideAnswers` L16, `loadPrefs()` L36.
 Data: localStorage prefs. Notes: no test file.
 

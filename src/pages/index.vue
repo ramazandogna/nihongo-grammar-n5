@@ -225,7 +225,7 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
     <HomeDashboard class="mb-4" @summary="(x: Summary) => ((progress = x.progress), (summary = x))">
       <template #tiles>
         <!-- One tile per block: the smaller ones side by side on top, the first (Gramer) under them across the row. Each opens its pages in the sheet. -->
-        <nav data-drop aria-label="reinihongo" class="grid grid-cols-2 gap-3">
+        <nav data-drop data-tour="today" aria-label="reinihongo" class="grid grid-cols-2 gap-3">
           <div
             v-for="[g, gi] in tileOrder"
             :key="g.id"

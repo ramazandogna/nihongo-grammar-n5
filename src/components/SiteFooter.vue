@@ -162,7 +162,7 @@ function toTop() {
 
       <!-- Bottom (a rule above it): the address on the left, the way back up on the right. -->
       <div class="sf-bottom flex items-end justify-between gap-4 pt-4">
-        <div class="flex min-w-0 items-center gap-2.5">
+        <div data-tour="contact" class="flex min-w-0 items-center gap-2.5">
           <span class="sf-icon" aria-hidden="true"><AppIcon name="mail" /></span>
           <span class="grid min-w-0 leading-tight">
             <small class="text-[11px]">{{ pick(ABOUT.contact) }}</small>

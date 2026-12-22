@@ -18,6 +18,7 @@ import BrandLogo from './BrandLogo.vue'
 import SiteFooter from './SiteFooter.vue'
 import ThemePicker from './ThemePicker.vue'
 import AppIcon from '@/components/AppIcon.vue'
+import AppTour from './AppTour.vue'
 
 /**
  * The frame every page shares: one column width, one header, one set of
@@ -86,6 +87,8 @@ function closeMenu(refocus = false) {
 function onDocPointer(e: PointerEvent) {
   const target = e.target as Node
   if (menuPanel.value?.contains(target) || menuButton.value?.contains(target)) return
+  // The tour opens and closes the menu itself; its card and frost are not "outside".
+  if ((target as Element).closest?.('[data-tour-ui]')) return
   closeMenu()
 }
 function onKey(e: KeyboardEvent) {
@@ -193,6 +196,37 @@ function dismissSyncTip() {
     // nothing to remember it in
   }
 }
+/**
+ * The first visit to the home page plays a short tour (AppTour.vue) once the
+ * sections have fallen in; finishing or skipping it is remembered on this
+ * device. The menu can play it again.
+ */
+const TOUR_KEY = 'nihongo-tour:seen'
+const tourOn = ref(false)
+let tourTimer = 0
+onMounted(() => {
+  if (page.path !== '/' || playing.value) return
+  try {
+    if (localStorage.getItem(TOUR_KEY)) return
+  } catch {
+    return
+  }
+  tourTimer = window.setTimeout(() => (tourOn.value = true), 1600)
+})
+onBeforeUnmount(() => clearTimeout(tourTimer))
+function endTour() {
+  tourOn.value = false
+  try {
+    localStorage.setItem(TOUR_KEY, 'true')
+  } catch {
+    // nothing to remember it in: it plays again next time
+  }
+}
+function replayTour() {
+  closeMenu()
+  window.scrollTo({ top: 0 })
+  tourOn.value = true
+}
 function dismissReminder() {
   remindBackup.value = false
   try {
@@ -230,6 +264,7 @@ function dismissReminder() {
         <button
           v-if="hasSettings"
           ref="menuButton"
+          data-tour="menu"
           type="button"
           class="back-btn is-ghost focus-ring press -me-1.5"
           :class="{ 'is-open': menuOpen }"
@@ -255,7 +290,7 @@ function dismissReminder() {
           class="surface rounded-card absolute end-4 top-[calc(100%+8px)] z-40 grid max-h-[calc(100dvh-5rem)] w-[19rem] max-w-[calc(100vw-2rem)] gap-2 overflow-y-auto overscroll-contain p-3 shadow-lg"
         >
           <!-- Language and theme: icon tiles, a tap moves to the next choice. -->
-          <div class="grid grid-cols-2 gap-2">
+          <div data-tour="look" class="grid grid-cols-2 gap-2">
             <button
               v-if="page.langs.length > 1"
               type="button"
@@ -325,7 +360,7 @@ function dismissReminder() {
               </span>
             </button>
           </div>
-          <button type="button" class="menu-tile is-wide tap tap-tint focus-ring rounded-control" @click="openBackup">
+          <button type="button" data-tour="sync" class="menu-tile is-wide tap tap-tint focus-ring rounded-control" @click="openBackup">
             <span class="icon-plate tap-ico size-9" aria-hidden="true"><AppIcon name="database-backup" class="size-5" /></span>
             <span class="grid min-w-0 flex-1 text-start leading-tight">
               <span class="truncate text-sm font-bold">{{ t.backup }}</span>
@@ -335,6 +370,19 @@ function dismissReminder() {
           </button>
           <!-- The look of the whole app: rei-kit material and palette, remembered. -->
           <ThemePicker class="border-hair mt-1 border-t pt-3" :lang="shownLang" />
+          <!-- Home only: the first-visit tour, again. -->
+          <button
+            v-if="page.path === '/' && !tourOn"
+            type="button"
+            class="menu-tile is-wide tap tap-tint focus-ring rounded-control"
+            @click="replayTour"
+          >
+            <span class="icon-plate tap-ico size-9" aria-hidden="true"><AppIcon name="sparkle" class="size-5" /></span>
+            <span class="min-w-0 flex-1 truncate text-start text-sm font-bold">{{
+              shownLang === 'en' ? 'Take the short tour' : 'Kısa tanıtımı izle'
+            }}</span>
+            <AppIcon name="chevron-right" class="menu-tile-go size-4 shrink-0" aria-hidden="true" />
+          </button>
         </div>
       </PageContainer>
     </header>
@@ -374,5 +422,6 @@ function dismissReminder() {
     <SiteFooter v-if="!playing" ref="footer" />
     <BackToTop v-if="!playing" :label="t.toTop" />
     <BackupSheet v-model="backupOpen" @exported="remindBackup = false" />
+    <AppTour v-if="tourOn" @menu="(open: boolean) => (menuOpen = open)" @done="endTour" />
   </div>
 </template>
