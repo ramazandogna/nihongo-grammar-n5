@@ -105,9 +105,15 @@ const sheetPages = computed(() => {
 /** The N3 step: shown first in Gramer while the sheet is at its top. */
 const showN3 = computed(() => open.value === 'grammar' && level.value === null)
 const N3_TEXT = {
-  title: ['N3', 'N3'],
+  title: ['N3 Çalışma Notları', 'N3 Study Notes'],
   tag: ['bölüm · kitap, son tekrar, kelime, okuma', 'sections · book, review, words, reading'],
 } as const
+/** Gramer's two base levels read as study notes on their tiles, like N3. */
+const SHEET_TITLE: Record<string, readonly [string, string]> = {
+  '/n5/': ['N5 Çalışma Notları', 'N5 Study Notes'],
+  '/n4/': ['N4 Çalışma Notları', 'N4 Study Notes'],
+}
+const sheetName = (p: SitePage) => (SHEET_TITLE[p.path] ? pick(SHEET_TITLE[p.path]!) : text(p).title)
 const sheetTitle = computed(() => {
   if (!open.value) return ''
   const t = text(GROUPS.find((x) => x.id === open.value)!).title
@@ -288,21 +294,28 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
       </button>
       <ul v-if="open" :key="level ?? 'top'" class="sheet-grid grid grid-cols-2 gap-3 pt-1 pb-2">
         <!-- N3: a step further in, not a page. -->
+        <!-- Like a home tile: the title alone, the sections it holds in a square bitten off its corner. -->
         <li v-if="showN3" class="sheet-item col-span-2" style="--i: 0">
-          <button
-            type="button"
-            class="df-host sheet-tile focus-ring rounded-card flex w-full min-h-32 items-center gap-4 p-4 text-start"
-            :style="{ '--tone': SHEET_TONE[open] }"
-            @click="level = 'n3'"
-          >
-            <DotField :level="0.45" :seed="0.7" />
-            <span class="sheet-kanji font-jp rounded-control grid size-14 shrink-0 place-items-center text-3xl" aria-hidden="true">三</span>
-            <span class="df-chip grid min-w-0 gap-0.5">
-              <span class="text-xl leading-tight font-extrabold">{{ pick(N3_TEXT.title) }}</span>
-              <span class="sheet-tag text-xs font-semibold">{{ n3Pages.length }} {{ pick(N3_TEXT.tag) }}</span>
+          <div class="cell-wrap relative" :style="{ '--tone': SHEET_TONE[open] }">
+            <button
+              type="button"
+              class="df-host sheet-tile cell-bitten focus-ring rounded-card flex w-full min-h-32 items-center gap-4 p-4 text-start"
+              @click="level = 'n3'"
+            >
+              <DotField :level="0.45" :seed="0.7" />
+              <span class="sheet-kanji font-jp rounded-control grid size-14 shrink-0 place-items-center text-3xl" aria-hidden="true">三</span>
+              <span class="grid min-w-0 gap-1">
+                <span class="df-chip w-fit text-xl leading-tight font-extrabold">{{ pick(N3_TEXT.title) }}</span>
+                <span class="sheet-more"
+                  ><span><span class="df-chip sheet-tag inline-block text-xs font-semibold">{{ n3Pages.length }} {{ pick(N3_TEXT.tag) }}</span></span></span
+                >
+              </span>
+              <AppIcon name="chevron-right" class="df-chip sheet-go ms-auto box-content size-6 shrink-0" aria-hidden="true" />
+            </button>
+            <span class="cell-drop df-host" style="--d: 0.9s" role="img" :aria-label="pick([`${n3Pages.length} bölüm`, `${n3Pages.length} sections`])">
+              <span class="cell-drop-num" aria-hidden="true">{{ n3Pages.length }}</span>
             </span>
-            <AppIcon name="chevron-right" class="df-chip sheet-go ms-auto box-content size-6 shrink-0" aria-hidden="true" />
-          </button>
+          </div>
         </li>
         <li
           v-for="(p, pi) in sheetPages"
@@ -330,9 +343,12 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
               }}</span>
               <AppIcon name="chevron-right" class="df-chip sheet-go box-content size-5 shrink-0" aria-hidden="true" />
             </span>
-            <span class="df-chip grid gap-0.5 self-start">
-              <span class="text-[15px] leading-tight font-extrabold">{{ text(p).title }}</span>
-              <span class="sheet-tag text-xs font-semibold">{{ tag(p) }}</span>
+            <!-- The title alone; its short tag opens under it, on its own patch, while pointed at or pressed. -->
+            <span class="grid gap-1 self-start">
+              <span class="df-chip w-fit text-[15px] leading-tight font-extrabold">{{ sheetName(p) }}</span>
+              <span v-if="tag(p)" class="sheet-more"
+                ><span><span class="df-chip sheet-tag inline-block text-xs font-semibold">{{ tag(p) }}</span></span></span
+              >
             </span>
           </RouterLink>
         </li>
@@ -345,6 +361,33 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 .sheet-kanji {
   color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
   background: color-mix(in oklab, var(--tone) 16%, transparent);
+}
+/* A tile's tag: folded away until the tile is pointed at or pressed, then it
+   opens under the title (the title rises with it). A screen reader reads it
+   all along. Not on focus: the sheet focuses its first tile when it opens. */
+.sheet-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s var(--ease-out-soft, ease),
+    opacity 0.3s ease;
+}
+.sheet-more > span {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0.2rem 0.45rem;
+  margin: -0.2rem -0.45rem;
+}
+.df-host:is(.is-pressed, .is-active) .sheet-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .df-host:hover .sheet-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
 }
 .sheet-back {
   color: var(--color-primary);

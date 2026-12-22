@@ -46,7 +46,7 @@ Data: sessionStorage `nihongo-left:reloaded`.
 Notes: no flags. Boot screen logic here is what makes the logo pieces leave one by one.
 
 ### src/pages/index.vue
-Purpose: home menu: mentor note, dashboard, tiles in one column (the three block tiles stacked; Gramer last), and a sheet per block. Gramer's sheet steps by level: the N3 step first, then N4 and N5.
+Purpose: home menu: mentor note, dashboard, tiles in one column (the three block tiles stacked; Gramer last), and a sheet per block. Gramer's sheet steps by level: the N3 step first ("N3 Çalışma Notları", section count in a bitten corner square like the home tiles), then N4 and N5 (`SHEET_TITLE` → "N4/N5 Çalışma Notları"). Sheet tiles show the title only; the tag unfolds on hover/press (`.sheet-more`).
 Used by: route `/` (folder `src/pages/`).
 Key parts: `ORDER` (L54), `tileOrder` (L78, small blocks first, Gramer last), `BASE_LEVEL` (L79, `/n4/`, `/n5/`), `level` (L80, `'n3' | null`), `n3Pages` (L82), `sheetPages` (L83, N3 step when level is n3, else N4/N5), `N3_TEXT` step label (L329), `TONE`/`SHEET_TONE` (L123–134), `tileStyle` (L140), `tap` (L149), sheet tone on `#sheet-root` (L169–179), `TAG` (L182), `go` (L200), template: MentorNote (L215), HomeDashboard with `#tiles` slot (L224–298), `BaseSheet` (L300), sheet tiles (L316+).
 Data: imports `@/lib/dashboard` (`GroupProgress`, `Summary`) and `@/site`.
@@ -991,7 +991,7 @@ Sections (comment headers, line numbers):
 - L1321 Toasts
 - L1333 Grammar app: larger text (`.bunpo-big`)
 - L1337 One interaction language: `.icon-plate` (tone 16% plate, control radius), `.tap` / `.tap-ico` (hover-press tint and icon tilt), `.tap-tint`, `.ico-float`
-- Dot tiles (DotField.vue): `.df-host` plate per material, `.df-canvas`, `.df-soft`; on hover/press/active each `.df-chip` (words, numbers, arrows) gets a word-sized frosted patch and icon plates turn solid
+- Dot tiles (DotField.vue): `.df-host` plate per material, `.df-canvas`, `.df-soft`; `.df-chip` (words, numbers, arrows) always on a faint word-sized frosted patch, firmer on hover/press/active; icon plates likewise
 - L1474 One standard for every control
 - L1490 Touch: hover vs press
 - L1524 rei-kit NumberInput steppers

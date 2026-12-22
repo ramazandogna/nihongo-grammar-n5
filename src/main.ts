@@ -95,7 +95,15 @@ export const createApp = ViteSSG(
     // every component, it lives as long as the app.
     if (isClient) {
       useTheme()
-      // Same for the palette and the material picked in the menu.
+      // Same for the palette and the material picked in the menu. Nothing
+      // chosen yet: the app's default look, Dracula on the soft material
+      // (index.html paints the same before this runs).
+      try {
+        if (!localStorage.getItem('nihongo-palette')) localStorage.setItem('nihongo-palette', 'dracula')
+        if (!localStorage.getItem('nihongo-material')) localStorage.setItem('nihongo-material', 'soft')
+      } catch {
+        // storage blocked: rei-kit's own defaults
+      }
       usePalette()
       useMaterial()
     }
