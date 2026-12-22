@@ -85,6 +85,10 @@ const shownMaterial = computed<Material>({
   border-color: var(--color-primary);
   box-shadow: inset 0 0 0 1px var(--color-primary);
 }
+/* The chosen one stays straight; only a pointer or a press tilts a square. */
+.pal.is-active:not(:hover, :active) .pal-swatch {
+  rotate: 0deg;
+}
 .pal-swatch {
   display: grid;
   grid-template-columns: 1fr 1fr;

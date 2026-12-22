@@ -53,12 +53,12 @@ const ABOUT = {
   legal: ['Yasal', 'Legal'],
   github: ['Kaynak ve diğer projeler', 'Source and other projects'],
   kitNote: ['Arayüz kiti', 'The UI kit'],
-  portfolio: ['Yapımcının sitesi', 'The maker’s site'],
+  site: ['Web sitesi', 'Website'],
 }
 const LINKS = [
   { label: 'GitHub', note: ABOUT.github, href: 'https://github.com/ramazandogna', icon: 'github' },
   { label: 'rei-kit', note: ABOUT.kitNote, href: 'https://ramazandogna.github.io/rei-kit/', icon: 'component' },
-  { label: 'ramazandogna.com', note: ABOUT.portfolio, href: 'https://ramazandogna.com', icon: 'world' },
+  { label: ABOUT.site, note: ['ramazandogna.com', 'ramazandogna.com'], href: 'https://ramazandogna.com', icon: 'world' },
 ]
 
 const mounted = ref(false)
@@ -108,7 +108,7 @@ function toTop() {
         <nav :aria-label="pick(ABOUT.links)">
           <h2 class="sf-title">{{ pick(ABOUT.links) }}</h2>
           <ul class="mt-3 grid gap-1.5">
-            <li v-for="l in LINKS" :key="l.label">
+            <li v-for="l in LINKS" :key="l.href">
               <a
                 :href="l.href"
                 target="_blank"
@@ -119,7 +119,7 @@ function toTop() {
                 <span class="sf-icon" aria-hidden="true"><AppIcon :name="l.icon" /></span>
                 <span class="grid min-w-0 leading-tight">
                   <span class="sf-label flex items-center gap-1 truncate text-[13px]"
-                    >{{ l.label }}<AppIcon name="arrow-up-right" class="sf-out" aria-hidden="true"
+                    >{{ pick(l.label) }}<AppIcon name="arrow-up-right" class="sf-out" aria-hidden="true"
                   /></span>
                   <small class="truncate text-[11px]">{{ pick(l.note) }}</small>
                 </span>
