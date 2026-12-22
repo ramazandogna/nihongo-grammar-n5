@@ -5,7 +5,8 @@ import { ArrowUp } from 'lucide-vue-next'
 
 /**
  * "Back to the top": rei-kit's icon button, floating in the lower corner once
- * the reader has gone more than a screen down. It rises in, and takes the page
+ * the reader has scrolled a little way down (above the bottom tabs on the
+ * pages that have them). It rises in, and takes the page
  * up smoothly (at once with less motion).
  */
 const { label } = defineProps<{ label: string }>()
@@ -15,7 +16,7 @@ function onScroll() {
   if (frame) return
   frame = requestAnimationFrame(() => {
     frame = 0
-    shown.value = window.scrollY > window.innerHeight * 0.9
+    shown.value = window.scrollY > Math.min(480, window.innerHeight * 0.6)
   })
 }
 onMounted(() => {
@@ -47,7 +48,8 @@ function up() {
 .to-top {
   position: fixed;
   z-index: 30;
-  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  /* Inside the phone frame (430px wide on a large screen), not at the window's edge. */
+  inset-inline-end: max(1rem, env(safe-area-inset-right), calc((100vw - 430px) / 2 + 1rem));
   bottom: max(1rem, env(safe-area-inset-bottom));
   border-radius: var(--radius-control, 0.75rem);
   box-shadow: 0 10px 24px -10px color-mix(in oklab, var(--color-ink) 45%, transparent);
