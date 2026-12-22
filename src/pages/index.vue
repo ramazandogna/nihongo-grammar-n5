@@ -7,11 +7,12 @@ import MentorNote from '@/components/MentorNote.vue'
 import LiquidCell from '@/components/LiquidCell.vue'
 import SiteLayout from '@/components/SiteLayout.vue'
 import { usePage } from '@/lib/page'
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import {
   BookOpen,
   BookOpenText,
   Brush,
+  ChevronLeft,
   ChevronRight,
   ClipboardCheck,
   MessagesSquare,
@@ -66,6 +67,36 @@ const ORDER = [
 const rank = (p: SitePage) => ORDER.indexOf(p.path) + 1 || 99
 const inGroup = (g: Group) =>
   PAGES.filter((p) => !p.hidden && (p.group ?? 'grammar') === g).sort((a, b) => rank(a) - rank(b))
+
+/*
+ * Gramer is sorted by level: N3 first (a step further in: its pages open in
+ * the sheet itself), then N4 and N5, each a page of its own. `level` is the
+ * step the sheet stands on; it goes back to the top whenever the sheet opens
+ * or closes.
+ */
+/** The tiles in reading order: the smaller blocks first, Gramer (GROUPS[0], the wide one) under them. */
+const tileOrder = [...GROUPS.slice(1), GROUPS[0]!].map((g) => [g, GROUPS.indexOf(g)] as const)
+const BASE_LEVEL = ['/n4/', '/n5/']
+const level = ref<'n3' | null>(null)
+watch(open, () => (level.value = null))
+const n3Pages = computed(() => inGroup('grammar').filter((p) => !BASE_LEVEL.includes(p.path)))
+const sheetPages = computed(() => {
+  if (!open.value) return []
+  if (open.value !== 'grammar') return inGroup(open.value)
+  if (level.value === 'n3') return n3Pages.value
+  return inGroup('grammar').filter((p) => BASE_LEVEL.includes(p.path))
+})
+/** The N3 step: shown first in Gramer while the sheet is at its top. */
+const showN3 = computed(() => open.value === 'grammar' && level.value === null)
+const N3_TEXT = {
+  title: ['N3', 'N3'],
+  tag: ['bölüm · kitap, son tekrar, kelime, okuma', 'sections · book, review, words, reading'],
+} as const
+const sheetTitle = computed(() => {
+  if (!open.value) return ''
+  const t = text(GROUPS.find((x) => x.id === open.value)!).title
+  return level.value === 'n3' ? `${t} · N3` : t
+})
 
 /** Each block's tests finished at least once (dashboard.ts groupProgress), once the dashboard has read storage. */
 const progress = ref<Record<Group, GroupProgress> | null>(null)
@@ -195,10 +226,10 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
         <!-- One tile per block: the smaller ones side by side on top, the first (Gramer) under them across the row. Each opens its pages in the sheet. -->
         <nav aria-label="reinihongo" class="grid grid-cols-2 gap-3">
           <div
-            v-for="(g, gi) in GROUPS"
+            v-for="[g, gi] in tileOrder"
             :key="g.id"
             class="cell-wrap rise-in relative"
-            :class="[gi === 0 ? 'col-span-2 order-last' : '', { 'is-active': opening === g.id }]"
+            :class="[gi === 0 ? 'col-span-2' : '', { 'is-active': opening === g.id }]"
             :style="tileStyle(gi, g.id)"
           >
           <button
@@ -268,13 +299,39 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 
     <BaseSheet
       :model-value="open !== null"
-      :title="open ? text(GROUPS.find((x) => x.id === open)!).title : ''"
+      :title="sheetTitle"
       :close-label="pick(['Kapat', 'Close'])"
       @update:model-value="(v: boolean) => !v && toggle(open!)"
     >
       <!-- The block's pages: liquid tiles two by two, each rising in after the sheet has arrived. -->
-      <ul v-if="open" class="sheet-grid grid grid-cols-2 gap-3 pt-1 pb-2">
-        <li v-for="(p, pi) in inGroup(open)" :key="p.path" class="sheet-item" :style="{ '--i': pi }">
+      <!-- One step in (N3): the way back to the top of the block. -->
+      <button
+        v-if="open && level"
+        type="button"
+        class="sheet-back focus-ring rounded-control mb-2 inline-flex min-h-11 items-center gap-1 px-2 text-sm font-bold"
+        @click="level = null"
+      >
+        <ChevronLeft class="size-5" aria-hidden="true" />{{ text(GROUPS.find((x) => x.id === open)!).title }}
+      </button>
+      <ul v-if="open" :key="level ?? 'top'" class="sheet-grid grid grid-cols-2 gap-3 pt-1 pb-2">
+        <!-- N3: a step further in, not a page. -->
+        <li v-if="showN3" class="sheet-item col-span-2" style="--i: 0">
+          <button
+            type="button"
+            class="lc-host sheet-tile focus-ring rounded-card flex w-full min-h-32 items-center gap-4 p-4 text-start"
+            :style="{ '--tone': SHEET_TONE[open] }"
+            @click="level = 'n3'"
+          >
+            <LiquidCell :level="0.45" :seed="0.7" :drops="2" :energy="0.9" />
+            <span class="sheet-kanji font-jp rounded-control grid size-14 shrink-0 place-items-center text-3xl" aria-hidden="true">三</span>
+            <span class="grid min-w-0 flex-1 gap-0.5">
+              <span class="text-xl leading-tight font-extrabold">{{ pick(N3_TEXT.title) }}</span>
+              <span class="sheet-tag text-xs font-semibold">{{ n3Pages.length }} {{ pick(N3_TEXT.tag) }}</span>
+            </span>
+            <ChevronRight class="sheet-go size-6 shrink-0" aria-hidden="true" />
+          </button>
+        </li>
+        <li v-for="(p, pi) in sheetPages" :key="p.path" class="sheet-item" :style="{ '--i': pi + (showN3 ? 1 : 0) }">
           <RouterLink
             :to="p.path"
             class="lc-host sheet-tile focus-ring rounded-card flex h-full min-h-36 flex-col justify-between gap-3 p-3"
@@ -320,6 +377,9 @@ const HEAD = ['Çalışılacak yerler', 'Places to study']
 .sheet-kanji {
   color: color-mix(in oklab, var(--tone) 70%, var(--color-ink));
   background: color-mix(in oklab, var(--tone) 16%, var(--color-surface));
+}
+.sheet-back {
+  color: var(--color-primary);
 }
 .sheet-tag {
   color: var(--lc-soft);
