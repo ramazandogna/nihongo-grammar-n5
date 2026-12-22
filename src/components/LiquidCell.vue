@@ -56,7 +56,6 @@ const clip = ref<SVGPathElement | null>(null)
 const wave1 = ref<SVGPathElement | null>(null)
 const wave2 = ref<SVGPathElement | null>(null)
 const wave3 = ref<SVGPathElement | null>(null)
-const gloss = ref<SVGEllipseElement | null>(null)
 const dropEls = ref<SVGCircleElement[]>([])
 const ready = ref(false)
 const BURST = 5
@@ -300,7 +299,6 @@ function draw() {
   wave1.value?.setAttribute('d', wavePath(y, amp, w * W1.len, W1.speed, seed, tilt))
   wave2.value?.setAttribute('d', wavePath(y + 5, amp * 0.8, w * W2.len, W2.speed, seed + 2, -tilt * 0.6))
   wave3.value?.setAttribute('d', wavePath(y + 11, amp * 0.6, w * W3.len, W3.speed, seed + 4, tilt * 0.3))
-  gloss.value?.setAttribute('cx', String(M + w * 0.3 + Math.sin(t * 0.4 + seed) * w * 0.06))
   ds.forEach((dr, i) => {
     const el = dropEls.value[i]
     if (!el) return
@@ -475,10 +473,6 @@ onBeforeUnmount(() => {
         <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11" />
       </filter>
       <clipPath :id="`lc-clip-${uid}`"><path ref="clip" /></clipPath>
-      <radialGradient :id="`lc-gloss-${uid}`">
-        <stop offset="0" stop-color="#fff" stop-opacity="0.55" />
-        <stop offset="1" stop-color="#fff" stop-opacity="0" />
-      </radialGradient>
     </defs>
     <g :filter="`url(#lc-goo-${uid})`">
       <path ref="skin" class="lc-skin" />
@@ -488,7 +482,6 @@ onBeforeUnmount(() => {
       <path ref="wave3" class="lc-wave2" />
       <path ref="wave2" class="lc-wave2" />
       <path ref="wave1" class="lc-wave" />
-      <ellipse ref="gloss" class="lc-gloss" :fill="`url(#lc-gloss-${uid})`" :cy="M + 18" rx="38%" ry="30%" />
     </g>
   </svg>
 </template>

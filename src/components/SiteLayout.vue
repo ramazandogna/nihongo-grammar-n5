@@ -326,7 +326,7 @@ function dismissReminder() {
       </PageContainer>
     </header>
 
-    <main class="flex-1 outline-none" tabindex="-1">
+    <main id="main" class="flex-1 outline-none" tabindex="-1">
       <PageContainer width="reading" class="py-6" :class="{ 'study-type': page.path !== '/' }">
         <p
           v-if="storageError"

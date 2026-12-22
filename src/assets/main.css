@@ -1334,6 +1334,77 @@ tr:has(> .rk-activity-corner) th {
 .key-ans{color:var(--color-negative,#c2410c);font-size:1.25em;font-weight:800}
 .key-ans rt{font-size:.5em}
 
+/* ── One interaction language for the whole app (CLAUDE.md) ──
+   .icon-plate: every icon sits on a soft plate of its tone (16% wash, the
+   control radius), never bare. .tap: anything tappable answers the same way:
+   hover or press tints it and lifts it a hair; the icon plate inside
+   (.tap-ico) tilts and deepens. .is-active keeps that look while it acts.
+   Liquid tiles (.lc-host) add their rising water on top of this. */
+.icon-plate {
+  --tone: var(--color-primary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-control);
+  color: color-mix(in oklab, var(--tone) 82%, var(--color-ink));
+  background: color-mix(in oklab, var(--tone) 16%, transparent);
+  transition:
+    rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.6s var(--ease-out-soft, ease),
+    color 0.6s var(--ease-out-soft, ease);
+}
+.tap {
+  transition:
+    background-color 0.5s var(--ease-out-soft, ease),
+    border-color 0.5s var(--ease-out-soft, ease),
+    box-shadow 0.5s var(--ease-out-soft, ease),
+    translate 0.4s var(--ease-out-soft, ease),
+    scale 0.3s var(--ease-out-soft, ease);
+}
+.tap:active {
+  scale: 0.985;
+}
+.tap.is-active .tap-ico,
+.tap:active .tap-ico,
+.tap:focus-visible .tap-ico {
+  rotate: -8deg;
+  background: color-mix(in oklab, var(--tone) 30%, transparent);
+}
+@media (hover: hover) {
+  .tap:hover .tap-ico {
+    rotate: -8deg;
+    background: color-mix(in oklab, var(--tone) 30%, transparent);
+  }
+}
+/* Plain plates (no liquid) take a tint of their tone and a firmer edge. */
+.tap-tint:active,
+.tap-tint.is-active {
+  background-color: color-mix(in oklab, var(--tone, var(--color-primary)) 9%, var(--color-surface));
+  border-color: color-mix(in oklab, var(--tone, var(--color-primary)) 38%, var(--color-hair));
+}
+@media (hover: hover) {
+  .tap-tint:hover {
+    background-color: color-mix(in oklab, var(--tone, var(--color-primary)) 9%, var(--color-surface));
+    border-color: color-mix(in oklab, var(--tone, var(--color-primary)) 38%, var(--color-hair));
+    translate: 0 -1px;
+  }
+}
+/* Icons on the home tiles drift on a small axis of their own, never still. */
+@media (prefers-reduced-motion: no-preference) {
+  .ico-float {
+    animation: ico-float 5.5s ease-in-out var(--float-at, 0s) infinite;
+  }
+}
+@keyframes ico-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3px;
+  }
+}
+
 /* ── Study pages: one reading scale (CLAUDE.md) ──
    Every page but home wears .study-type on its content, so N5, N4, N3 and the
    rest read the same on a phone: small print never under 14px, body 17–18px,
@@ -1437,13 +1508,13 @@ tr:has(> .rk-activity-corner) th {
 .lc-host.is-active,
 .lc-host.is-pressed,
 .lc-host:focus-visible {
-  --lc-wave: color-mix(in oklab, var(--tone) 58%, transparent);
-  --lc-wave2: color-mix(in oklab, var(--tone) 38%, transparent);
+  --lc-wave: color-mix(in oklab, var(--tone) 44%, transparent);
+  --lc-wave2: color-mix(in oklab, var(--tone) 28%, transparent);
 }
 @media (hover: hover) {
   .lc-host:hover {
-    --lc-wave: color-mix(in oklab, var(--tone) 58%, transparent);
-    --lc-wave2: color-mix(in oklab, var(--tone) 38%, transparent);
+    --lc-wave: color-mix(in oklab, var(--tone) 44%, transparent);
+    --lc-wave2: color-mix(in oklab, var(--tone) 28%, transparent);
   }
 }
 .lc-host.is-active {
@@ -1496,9 +1567,6 @@ tr:has(> .rk-activity-corner) th {
 }
 .lc-wave2 {
   fill: var(--lc-wave2);
-}
-.dark .lc-gloss {
-  opacity: 0.35;
 }
 .lc-fallback {
   position: absolute;
