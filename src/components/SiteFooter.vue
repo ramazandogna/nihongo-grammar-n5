@@ -153,13 +153,14 @@ function toTop() {
               <span>{{ pick(ABOUT.builtWith) }}</span>
               <AppIcon name="arrow-up-right" class="sf-out" aria-hidden="true" />
             </a>
-            <!-- rei-kit's palettes, two by two: a tap recolours the whole app. -->
-            <ThemePicker palettes-only :lang="lang" class="mt-2" />
           </div>
         </div>
       </div>
 
-      <!-- Bottom: the address on the left, the way back up on the right. -->
+      <!-- rei-kit's ten palettes in one row across the footer: a tap recolours the whole app. -->
+      <ThemePicker palettes-only :lang="lang" />
+
+      <!-- Bottom (a rule above it): the address on the left, the way back up on the right. -->
       <div class="sf-bottom flex items-end justify-between gap-4 pt-4">
         <div class="flex min-w-0 items-center gap-2.5">
           <span class="sf-icon" aria-hidden="true"><AppIcon name="mail" /></span>
@@ -314,7 +315,7 @@ function toTop() {
   --logo-h: inherit;
 }
 .sf-bottom {
-  border-top: 1px solid var(--color-hair);
+  border-top: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
 }
 .sf-top {
   display: inline-flex;

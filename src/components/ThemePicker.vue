@@ -22,7 +22,7 @@ const MATERIAL_OPTIONS = computed<{ value: Material; label: string }[]>(() => [
   { value: 'quiet', label: en.value ? 'Quiet' : 'Sade' },
   { value: 'glass', label: en.value ? 'Glass' : 'Cam' },
 ])
-/** Brutal is in the kit but not offered: its hard edges fight the liquid tiles. */
+/** Brutal is in the kit but not offered: its hard edges fight the dot tiles. */
 const shownMaterial = computed<Material>({
   get: () => (material.value === 'brutal' ? 'quiet' : material.value),
   set: (v) => (material.value = v),
@@ -37,8 +37,8 @@ const shownMaterial = computed<Material>({
       <p class="text-ink-soft mt-1 text-[11px] font-semibold">{{ en ? 'Colours' : 'Renkler' }}</p>
     </div>
     <div
-      class="grid gap-1.5"
-      :class="palettesOnly ? 'w-max grid-cols-3' : 'grid-cols-2'"
+      class="grid"
+      :class="palettesOnly ? 'grid-cols-10 gap-1' : 'grid-cols-2 gap-1.5'"
       role="radiogroup"
       :aria-label="en ? 'Colour palette' : 'Renk paleti'"
     >
@@ -75,11 +75,17 @@ const shownMaterial = computed<Material>({
   text-align: start;
   color: var(--color-ink);
 }
-/* Footer: only the square, the whole button a 44px target around it. */
+/* Footer: ten squares across the full width, each button a 44px-tall target;
+   only the chosen one shows its frame. */
 .pal.is-square {
   justify-content: center;
-  width: 44px;
   padding: 0;
+  border-color: transparent;
+}
+.pal.is-square .pal-swatch {
+  width: min(100%, 2.25rem);
+  height: auto;
+  aspect-ratio: 1;
 }
 .pal.is-active {
   border-color: var(--color-primary);
