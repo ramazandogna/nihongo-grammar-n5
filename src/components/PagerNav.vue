@@ -27,7 +27,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <nav class="bg-canvas/90 sticky bottom-7 z-10 mt-6 flex items-center gap-3 py-3 backdrop-blur" :aria-label="label">
+  <nav class="pager-nav bg-canvas/90 sticky bottom-7 z-10 mt-6 flex items-center gap-3 py-3 backdrop-blur" :aria-label="label">
     <BaseButton variant="secondary" class="flex-1" :disabled="index === 0" @click="go(-1)">← {{ t.prev }}</BaseButton>
     <span class="text-ink-soft min-w-14 text-center text-sm tabular-nums">{{ index + 1 }} / {{ count }}</span>
     <BaseButton class="flex-1" :disabled="index >= count - 1" @click="go(1)">{{ t.next }} →</BaseButton>

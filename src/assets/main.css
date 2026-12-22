@@ -1322,6 +1322,10 @@ tr:has(> .rk-activity-corner) th {
 .app-frame:has(.ftabs) .to-top {
   bottom: calc(80px + env(safe-area-inset-bottom));
 }
+/* Above the sticky Önceki / Sonraki bar of paged topics (PagerNav). */
+.app-frame:has(.pager-nav) .to-top {
+  bottom: calc(104px + env(safe-area-inset-bottom));
+}
 .app-frame:has(.ftabs):not([data-playing]) .quiz-toast {
   bottom: calc(76px + env(safe-area-inset-bottom));
 }
@@ -1329,6 +1333,48 @@ tr:has(> .rk-activity-corner) th {
 /* Solved worksheet: the answer stands out. */
 .key-ans{color:var(--color-negative,#c2410c);font-size:1.25em;font-weight:800}
 .key-ans rt{font-size:.5em}
+
+/* ── Study pages: one reading scale (CLAUDE.md) ──
+   Every page but home wears .study-type on its content, so N5, N4, N3 and the
+   rest read the same on a phone: small print never under 14px, body 17–18px,
+   whatever size a page wrote. The steps, smallest to largest: */
+.study-type :is(.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-xs) {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.study-type .text-\[13px\] {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.study-type :is(.text-sm, .text-\[14px\]) {
+  font-size: 17px;
+  line-height: 1.55;
+}
+.study-type :is(.text-\[15px\], .text-base, .text-\[16px\]) {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.study-type :is(.text-\[17px\], .text-\[1\.1rem\]) {
+  font-size: 19px;
+  line-height: 1.55;
+}
+.study-type .text-lg {
+  font-size: 20px;
+  line-height: 1.45;
+}
+.study-type .text-xl {
+  font-size: 22px;
+  line-height: 1.35;
+}
+/* Unstyled running text (paragraphs, list items) gets the body size too. */
+.study-type {
+  font-size: 18px;
+  line-height: 1.6;
+}
+/* Furigana stays readable over the larger lines. */
+.study-type rt {
+  font-size: 0.55em;
+}
 
 /* Grammar app: everything a few px larger, for reading on a phone. */
 .bunpo-big .text-sm{font-size:18px;line-height:1.5}
